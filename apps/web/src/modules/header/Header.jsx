@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { navItems } from '../../app/routes.js';
 import autoIcon from '../../assets/icons/auto.svg?raw';
 import closeIcon from '../../assets/icons/close.svg?raw';
@@ -9,7 +9,11 @@ import { SvgIcon } from '../../shared/icons/SvgIcon.jsx';
 import { useLanguage, useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
 import { getLanguageOption } from '../../shared/i18n/languages.js';
 import { useThemeMode } from '../../shared/theme/useThemeMode.js';
+import { useAccount } from '../account/AccountProvider.jsx';
+import { accountErrorText, getAccountCopy } from '../account/accountCopy.js';
 import './Header.css';
+
+const AccountDialog = lazy(() => import('../account/AccountDialog.jsx').then((module) => ({ default: module.AccountDialog })));
 
 const themeModeIcons = {
   auto: autoIcon,
@@ -119,6 +123,9 @@ export function Header({ centerLinkKey, variant = 'default' }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isLanguageMenuOpen, setIsLanguageMenuOpen] = useState(false);
   const [isSignInMenuOpen, setIsSignInMenuOpen] = useState(false);
+  const [accountView, setAccountView] = useState(null);
+  const [signOutError, setSignOutError] = useState('');
+  const [signingOut, setSigningOut] = useState(false);
   const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
   const [centerPlacement, setCenterPlacement] = useState({});
   const [menuPlacement, setMenuPlacement] = useState({
@@ -129,6 +136,8 @@ export function Header({ centerLinkKey, variant = 'default' }) {
   const { effectiveTheme, themeMode, selectThemeMode } = useThemeMode();
   const { language, languageOptions, selectLanguage } = useLanguage();
   const copy = useSiteCopy();
+  const { user, mutate } = useAccount();
+  const accountCopy = getAccountCopy(language);
   const isSimple = variant === 'simple';
   const homeItem = navItems.find((item) => item.key === 'home');
   const actionItem = navItems.find((item) => item.key === 'signIn');
@@ -198,7 +207,7 @@ export function Header({ centerLinkKey, variant = 'default' }) {
 
   useLayoutEffect(() => {
     updateHeaderLayout();
-  }, [copy, isOpen, language, themeMode, updateHeaderLayout]);
+  }, [copy, isOpen, language, themeMode, user?.nickname, updateHeaderLayout]);
 
   useEffect(() => {
     const handleWindowChange = () => {
@@ -243,6 +252,7 @@ export function Header({ centerLinkKey, variant = 'default' }) {
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
+        if (isSignInMenuOpen) signInButtonRef.current?.focus();
         closeMenu();
       }
     };
@@ -315,7 +325,29 @@ export function Header({ centerLinkKey, variant = 'default' }) {
     setIsOpen(false);
     setIsLanguageMenuOpen(false);
     setIsThemeMenuOpen(false);
-    setIsSignInMenuOpen((current) => !current);
+    setSignOutError('');
+    if (user) setIsSignInMenuOpen((current) => !current);
+    else setAccountView('signIn');
+  };
+
+  const openAccountView = (view) => {
+    setIsSignInMenuOpen(false);
+    signInButtonRef.current?.focus();
+    setAccountView(view);
+  };
+
+  const signOut = async () => {
+    setSigningOut(true);
+    setSignOutError('');
+    try {
+      await mutate('logout');
+      setIsSignInMenuOpen(false);
+      signInButtonRef.current?.focus();
+    } catch (error) {
+      setSignOutError(error.message);
+    } finally {
+      setSigningOut(false);
+    }
   };
 
   const handleThemeButtonClick = () => {
@@ -395,23 +427,25 @@ export function Header({ centerLinkKey, variant = 'default' }) {
         {actionItem && (
           <div className="site-header__sign-in-control" ref={signInControlRef}>
             <button
-              className="site-header__action-button"
+              className={`site-header__action-button${user ? ' site-header__action-button--nickname' : ''}`}
               ref={signInButtonRef}
               type="button"
-              aria-label={copy.header.signIn.buttonLabel}
-              aria-expanded={isSignInMenuOpen}
-              aria-haspopup="dialog"
+              aria-label={user?.nickname ?? accountCopy.signIn}
+              aria-expanded={user ? isSignInMenuOpen : undefined}
+              aria-haspopup={user ? undefined : 'dialog'}
+              lang={accountCopy.lang}
               onClick={handleSignInButtonClick}
             >
-              <HeaderLabel text={copy.nav[actionItem.key]} />
+              <HeaderLabel text={user?.nickname ?? accountCopy.signIn} dir="ltr" />
             </button>
 
-            {isSignInMenuOpen && (
-              <SignInMenu
+            {isSignInMenuOpen && user && (
+              <AccountMenu
                 className="site-header__sign-in-menu--desktop"
-                copy={copy.header.signIn}
+                copy={accountCopy}
                 menuRef={desktopSignInMenuRef}
                 style={menuPlacement.signIn}
+                onOpen={openAccountView} signingOut={signingOut} signOut={signOut} error={signOutError}
               />
             )}
           </div>
@@ -489,13 +523,20 @@ export function Header({ centerLinkKey, variant = 'default' }) {
         />
       )}
 
-      {isSignInMenuOpen && (
-        <SignInMenu
+      {isSignInMenuOpen && user && (
+        <AccountMenu
           className="site-header__sign-in-menu--mobile"
-          copy={copy.header.signIn}
+          copy={accountCopy}
           menuRef={mobileSignInMenuRef}
           style={menuPlacement.signIn}
+          onOpen={openAccountView} signingOut={signingOut} signOut={signOut} error={signOutError}
         />
+      )}
+
+      {accountView && (
+        <Suspense fallback={<span className="site-header__account-loading" role="status">{accountCopy.loading}</span>}>
+          <AccountDialog view={accountView} setView={setAccountView} copy={accountCopy} triggerRef={signInButtonRef} />
+        </Suspense>
       )}
 
       {!isSimple && isOpen && (
@@ -630,19 +671,26 @@ function ThemeModeMenu({ className = '', copy, currentMode, menuRef, onSelect, s
   );
 }
 
-function SignInMenu({ className = '', copy, menuRef, style }) {
+function AccountMenu({ className, copy, menuRef, style, onOpen, signingOut, signOut, error }) {
+  useLayoutEffect(() => {
+    const menu = menuRef.current;
+    if (menu.getClientRects().length) menu.querySelector('button')?.focus();
+  }, [menuRef]);
+
   return (
     <div
       ref={menuRef}
-      className={`site-header__sign-in-menu ${className}`.trim()}
-      role="dialog"
-      aria-label={copy.menuLabel}
+      className={`site-header__sign-in-menu ${className}`}
+      role="group"
+      aria-label={copy.account}
       style={style}
+      lang={copy.lang}
+      dir="ltr"
     >
-      <div className="site-header__menu-heading">
-        <p className="site-header__menu-title">{copy.menuTitle}</p>
-      </div>
-      <p className="site-header__sign-in-message">{copy.message}</p>
+      <button type="button" onClick={() => onOpen('account')}>{copy.account}</button>
+      <button type="button" onClick={() => onOpen('records')}>{copy.records}</button>
+      <button type="button" disabled={signingOut} onClick={signOut}>{signingOut ? copy.loading : copy.signOut}</button>
+      {error && <p role="alert">{accountErrorText(copy, error)}</p>}
     </div>
   );
 }

@@ -1,0 +1,108 @@
+<?php
+declare(strict_types=1);
+
+if (PHP_SAPI !== 'cli' && realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
+    http_response_code(404);
+    exit;
+}
+
+const RECORD_GAMES = [
+    'dino' => ['dino_records', ['standard'], 1000000],
+    // A 17×15 field starts with one occupied cell. Each fruit adds one cell and up to four points.
+    'snake' => ['snake_records', ['slow', 'normal', 'fast'], 1016],
+    'flappy-bird' => ['flappy_bird_records', ['standard'], 1000000],
+    'game-of-life' => ['game_of_life_records', ['20x20', '31x31', '42x42'], 2000000],
+    'tanks' => ['tanks_records', ['solo'], 10000000],
+];
+
+function recordValue(array $row): array
+{
+    return ['score' => (int) $row['best_score'], 'achievedAt' => asUtc($row['achieved_at'])];
+}
+
+function personalRecords(PDO $db, string $id): array
+{
+    $records = [];
+    foreach (RECORD_GAMES as $game => [$table]) {
+        $rows = query($db, "SELECT category, best_score, achieved_at FROM $table WHERE user_id = ?", $id);
+        foreach ($rows as $row) {
+            $records[$game][$row['category']] = recordValue($row);
+        }
+    }
+    return $records;
+}
+
+function leaderboards(PDO $db): array
+{
+    $leaderboards = [];
+    foreach (RECORD_GAMES as $game => [$table, $categories]) {
+        foreach ($categories as $category) {
+            $rows = query($db, "SELECT u.nickname, r.best_score AS score FROM $table r
+                JOIN users u ON r.user_id = u.id WHERE r.category = ?
+                ORDER BY r.best_score DESC, r.achieved_at, r.user_id LIMIT 3", $category);
+            $leaderboards[$game][$category] = array_map(
+                static fn ($row) => ['nickname' => $row['nickname'], 'score' => (int) $row['score']],
+                $rows->fetchAll(PDO::FETCH_ASSOC)
+            );
+        }
+    }
+    return $leaderboards;
+}
+
+function createGameRound(PDO $db, string $sessionHash, array $body): array
+{
+    $game = accountString($body, 'game', 24, 'invalidRequest');
+    $category = accountString($body, 'category', 24, 'invalidRequest');
+    if (!isset(RECORD_GAMES[$game]) || !in_array($category, RECORD_GAMES[$game][1], true)) {
+        throw new AccountProblem(422, 'invalidCategory');
+    }
+    $token = accountString($body, 'round', 64, 'invalidRequest');
+    if (!preg_match('/^[a-f0-9]{64}$/D', $token)) {
+        throw new AccountProblem(422, 'invalidRequest');
+    }
+    $hash = hash('sha256', $token, true);
+    query($db, 'INSERT INTO game_rounds (token_hash, session_hash, game_key, category, created_at, expires_at)
+        VALUES (?, ?, ?, ?, UTC_TIMESTAMP(6), UTC_TIMESTAMP(6) + INTERVAL 24 HOUR)
+        ON DUPLICATE KEY UPDATE token_hash = token_hash', $hash, $sessionHash, $game, $category);
+    if (!query($db, 'SELECT 1 FROM game_rounds WHERE token_hash = ? AND session_hash = ?
+        AND game_key = ? AND category = ? AND expires_at > UTC_TIMESTAMP(6)',
+        $hash, $sessionHash, $game, $category)->fetchColumn()) {
+        throw new AccountProblem(409, 'roundExpired');
+    }
+    return ['round' => $token];
+}
+
+function submitGameRound(PDO $db, string $sessionHash, string $id, array $body): array
+{
+    $token = accountString($body, 'round', 64, 'invalidRequest');
+    if (!preg_match('/^[a-f0-9]{64}$/D', $token)) {
+        throw new AccountProblem(422, 'invalidRequest');
+    }
+    $hash = hash('sha256', $token, true);
+    $round = query($db, 'SELECT * FROM game_rounds
+        WHERE token_hash = ? AND session_hash = ? AND expires_at > UTC_TIMESTAMP(6) FOR UPDATE',
+        $hash, $sessionHash)->fetch(PDO::FETCH_ASSOC);
+    if (!$round) {
+        throw new AccountProblem(409, 'roundExpired');
+    }
+    [$table, , $maximum] = RECORD_GAMES[$round['game_key']];
+    $category = $round['category'];
+    $score = $body['score'] ?? null;
+    if (!is_int($score) || $score < 0 || $score > $maximum) {
+        throw new AccountProblem(422, 'invalidScore');
+    }
+    if ($round['submitted_score'] === null) {
+        // MySQL evaluates assignments left to right. Check the previous score before replacing it.
+        query($db, "INSERT INTO $table (user_id, category, best_score, achieved_at)
+            VALUES (?, ?, ?, UTC_TIMESTAMP(6))
+            ON DUPLICATE KEY UPDATE
+                achieved_at = IF(VALUES(best_score) > best_score, VALUES(achieved_at), achieved_at),
+                best_score = GREATEST(best_score, VALUES(best_score))", $id, $category, $score);
+        query($db, 'UPDATE game_rounds SET submitted_score = ? WHERE token_hash = ?', $score, $hash);
+    } elseif ((int) $round['submitted_score'] !== $score) {
+        throw new AccountProblem(409, 'roundSubmitted');
+    }
+    $record = query($db, "SELECT best_score, achieved_at FROM $table WHERE user_id = ? AND category = ?",
+        $id, $category)->fetch(PDO::FETCH_ASSOC);
+    return ['record' => recordValue($record)];
+}

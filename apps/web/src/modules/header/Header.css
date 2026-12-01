@@ -152,6 +152,16 @@
   flex: 0 0 auto;
 }
 
+.site-header__action-button--nickname .site-header__label {
+  max-inline-size: clamp(3.5rem, 17vw, 11rem);
+  overflow: hidden;
+}
+
+.site-header__action-button--nickname .site-header__label-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .site-header__language-button,
 .site-header__theme-button {
   width: var(--site-header-icon-button-size);
@@ -319,7 +329,25 @@
   align-items: center;
 }
 
-.site-header__sign-in-message {
+.site-header__sign-in-menu button {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-header__sign-in-menu button:hover,
+.site-header__sign-in-menu button:focus-visible {
+  color: var(--color-text-strong);
+  text-decoration: underline;
+}
+
+.site-header__sign-in-menu p {
   margin: 0;
   padding: 4px 10px 10px;
   line-height: 1.5;

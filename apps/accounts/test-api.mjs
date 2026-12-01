@@ -1,0 +1,141 @@
+import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
+import { test } from 'node:test';
+
+const origin = new URL(process.env.ADVS_TEST_ORIGIN ?? 'https://localhost:5443').origin;
+assert.match(origin, /^https:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/, 'Use an isolated loopback HTTPS fixture');
+const password = '  correctly spaced, long phrase ' + 'локальная фраза '.repeat(12);
+const newPassword = 'another QA-only long phrase';
+const suffix = randomBytes(4).toString('hex');
+
+function client() {
+  let cookie = '';
+  let csrf = '';
+  return async function request(action, body, status = 200, overrides = {}) {
+    const headers = { Cookie: cookie, 'X-Account-CSRF': csrf };
+    if (body !== undefined) Object.assign(headers, {
+      Origin: origin, 'X-Account-Request': '1', 'Content-Type': 'application/json',
+    });
+    Object.assign(headers, overrides);
+    const response = await fetch(`${origin}/api/account.php?action=${action}`, {
+      method: body === undefined ? 'GET' : 'POST',
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    const data = await response.json();
+    assert.equal(response.status, status, `${action}: ${data.error ?? 'unexpected status'}`);
+    assert.equal(response.headers.get('cache-control'), 'private, no-store');
+    const setCookie = response.headers.get('set-cookie');
+    if (setCookie) {
+      assert.match(setCookie, /^__Host-advs-account-dev=/);
+      assert.match(setCookie, /; path=\/; secure; HttpOnly; SameSite=Lax/i);
+      cookie = setCookie.split(';')[0];
+    }
+    if (data.csrf) csrf = data.csrf;
+    return data;
+  };
+}
+
+const register = (nickname, fields = {}) => ({ nickname, password, confirmation: password, ...fields });
+const nonce = () => randomBytes(32).toString('hex');
+const start = async (request, game = 'dino', category = 'standard') => {
+  const round = nonce();
+  assert.equal((await request('roundStart', { game, category, round })).round, round);
+  return round;
+};
+
+test('account API and real MySQL enforce identity, category, ordering and idempotent records', async () => {
+  const first = client();
+  const second = client();
+  const publicClient = client();
+  const name = `First-${suffix}`;
+  const rival = `Rival-${suffix}`;
+  const email = `${suffix}+qa@example.test`;
+  const phone = `+1202${String(parseInt(suffix, 16)).slice(-7).padStart(7, '0')}`;
+  assert.equal((await publicClient('me')).user, null);
+  assert.equal((await publicClient('register', register(name), 403, { Origin: 'https://example.test' })).error, 'invalidOrigin');
+  const { user, csrf: firstCsrf } = await first('register', register(name, {
+    name: 'QA sample', email: email.toUpperCase(), phone: `00${phone.slice(1, 5)} ${phone.slice(5)}`,
+  }));
+  assert.equal(user.email, email);
+  assert.equal(user.phone, phone);
+  assert.equal(user.createdAt, user.lastLoginAt);
+  assert.ok(!Object.hasOwn(user, 'password_hash') && !Object.hasOwn(user, 'id'));
+  const { user: minimal } = await second('register', register(rival));
+  assert.deepEqual([minimal.name, minimal.email, minimal.phone], [null, null, null]);
+
+  assert.equal((await client()('register', register(name.toUpperCase()), 409)).error, 'nicknameTaken');
+  assert.equal((await client()('register', register(`Mail-${suffix}`, { email }), 409)).error, 'emailTaken');
+  assert.equal((await client()('register', register(`Phone-${suffix}`, { phone }), 409)).error, 'phoneTaken');
+  const concurrent = register(`Race-${suffix}`);
+  const raceResults = await Promise.allSettled([
+    client()('register', concurrent),
+    client()('register', concurrent),
+  ]);
+  assert.equal(raceResults.filter((result) => result.status === 'fulfilled').length, 1);
+  assert.match(raceResults.find((result) => result.status === 'rejected').reason.message, /nicknameTaken/);
+  assert.equal((await client()('register', register(`Short-${suffix}`, { password: 'short', confirmation: 'short' }), 422)).error, 'invalidPassword');
+  assert.equal((await client()('register', register(`Limited-${suffix}`), 429)).error, 'rateLimited');
+
+  const loginClients = [client(), client(), client()];
+  for (const [index, identifier] of [name.toLowerCase(), email.toUpperCase(), phone].entries()) {
+    assert.equal((await loginClients[index]('login', { identifier, password })).user.nickname, name);
+  }
+  assert.equal((await publicClient('records', undefined, 401)).error, 'signedOut');
+  assert.equal((await second('records', undefined, 403, { 'X-Account-CSRF': firstCsrf })).error, 'sessionChanged');
+  assert.equal((await second('profile', { field: 'name', value: 'unauthorized' }, 403, { 'X-Account-CSRF': firstCsrf })).error, 'sessionChanged');
+  assert.equal((await second('profile', { field: 'nickname', value: name, currentPassword: password }, 409)).error, 'nicknameTaken');
+  assert.equal((await second('profile', { field: 'email', value: email, currentPassword: password }, 409)).error, 'emailTaken');
+  assert.equal((await second('profile', { field: 'phone', value: phone, currentPassword: password }, 409)).error, 'phoneTaken');
+  assert.equal((await second('profile', { field: 'email', value: 'new@example.test' }, 422)).error, 'invalidCurrentPassword');
+  assert.equal((await second('me')).user.name, null);
+  assert.equal((await first('profile', { field: 'name', value: '', user_id: 2 })).user.name, null);
+
+  const round = await start(first);
+  await first('roundStart', { game: 'dino', category: 'standard', round });
+  assert.equal((await second('roundFinish', { round, score: 5, user_id: 1 }, 409)).error, 'roundExpired');
+  const { record: original } = await first('roundFinish', { round, score: 5 });
+  assert.equal(original.score, 5);
+  assert.deepEqual((await first('roundFinish', { round, score: 5 })).record, original);
+  assert.equal((await first('roundFinish', { round, score: 6 }, 409)).error, 'roundSubmitted');
+  const competing = await start(second);
+  await second('roundFinish', { round: competing, score: 5 });
+  const tied = await start(first);
+  assert.deepEqual((await first('roundFinish', { round: tied, score: 5 })).record, original);
+  const lower = await start(first);
+  assert.deepEqual((await first('roundFinish', { round: lower, score: 2 })).record, original);
+
+  const zero = await start(first, 'game-of-life', '42x42');
+  assert.equal((await first('roundFinish', { round: zero, score: -1 }, 422)).error, 'invalidScore');
+  await first('roundFinish', { round: zero, score: 0 });
+  assert.equal((await first('roundStart', { game: 'game-of-life', category: '40x40', round: nonce() }, 422)).error, 'invalidCategory');
+  const rename = `Renamed-${suffix}`;
+  await first('profile', { field: 'nickname', value: rename, currentPassword: password });
+  const { leaderboards } = await publicClient('leaderboards');
+  assert.deepEqual(leaderboards.dino.standard, [{ nickname: rename, score: 5 }, { nickname: rival, score: 5 }]);
+  assert.deepEqual(leaderboards['game-of-life']['42x42'], [{ nickname: rename, score: 0 }]);
+  assert.deepEqual(leaderboards['game-of-life']['20x20'], []);
+  assert.deepEqual((await loginClients[0]('records')).records.dino.standard, original);
+  assert.notEqual((await first('me')).user.lastLoginAt, user.lastLoginAt);
+
+  const lowerParallel = await start(first);
+  const higherParallel = await start(loginClients[0]);
+  await Promise.all([
+    first('roundFinish', { round: lowerParallel, score: 10 }),
+    loginClients[0]('roundFinish', { round: higherParallel, score: 25 }),
+  ]);
+  assert.equal((await first('records')).records.dino.standard.score, 25);
+
+  const previousRound = await start(first, 'tanks', 'solo');
+  await first('logout', {});
+  await first('login', { identifier: rival, password });
+  assert.equal((await first('roundFinish', { round: previousRound, score: 8 }, 403,
+    { 'X-Account-CSRF': firstCsrf })).error, 'sessionChanged');
+  assert.equal((await first('roundFinish', { round: previousRound, score: 8 }, 409)).error, 'roundExpired');
+  assert.equal((await first('records')).records.tanks, undefined);
+
+  await loginClients[0]('password', { currentPassword: password, password: newPassword, confirmation: newPassword });
+  assert.equal((await loginClients[1]('records', undefined, 401)).error, 'signedOut');
+  assert.equal((await client()('login', { identifier: email, password }, 401)).error, 'invalidLogin');
+  assert.equal((await client()('login', { identifier: email, password: newPassword })).user.nickname, rename);
+});

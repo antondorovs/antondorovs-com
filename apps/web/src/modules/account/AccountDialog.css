@@ -1,0 +1,47 @@
+.account-dialog {
+  width: min(32rem, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  box-sizing: border-box;
+  padding: clamp(14px, 4vw, 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--ui-radius);
+}
+
+.account-dialog::backdrop { background: rgb(0 0 0 / 55%); }
+.account-dialog p, .account-dialog h2, .account-dialog h3, .account-dialog dl, .account-dialog dd { margin: 0; }
+.account-dialog h2, .account-dialog h3 { color: var(--color-text-strong); }
+.account-dialog h3 { margin-block: 16px 8px; }
+.account-dialog__heading, .account-profile__value, .account-form__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.account-dialog__heading, .account-profile__value { justify-content: space-between; }
+.account-dialog__heading { margin-block-end: 16px; }
+.account-dialog button, .account-field input {
+  min-height: 36px;
+  color: inherit;
+  background: var(--color-bg, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--ui-radius);
+  font: inherit;
+  padding: 4px 8px;
+}
+.account-dialog button { cursor: pointer; }
+.account-dialog button:disabled { opacity: .65; cursor: wait; }
+.account-dialog button:focus-visible, .account-field input:focus-visible { outline: 2px solid currentColor; }
+.account-dialog__switch { margin-block-start: 10px; }
+.account-form, .account-field, .account-profile, .account-records dl { display: grid; gap: 8px; }
+.account-field { gap: 4px; }
+.account-field input { box-sizing: border-box; width: 100%; }
+.account-form > button { justify-self: start; }
+.account-profile > div, .account-records li { padding-block: 8px; border-block-end: 1px solid var(--color-border); }
+.account-profile dt { font-weight: 700; }
+.account-profile__value, .account-error { overflow-wrap: anywhere; }
+.account-error { font-weight: 700; }
+.account-records { list-style: none; margin: 0; padding: 0; }
+.account-records time { display: inline-block; margin-inline-start: 6px; }

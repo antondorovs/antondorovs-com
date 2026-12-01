@@ -3,6 +3,7 @@ import { HomePage } from '../pages/HomePage/HomePage.jsx';
 import { LoadingIndicator, LoadErrorBoundary } from '../shared/ui/DeferredContent.jsx';
 import { AnalyticsScripts } from '../modules/analytics/AnalyticsScripts.jsx';
 import { ConsentBanner } from '../modules/privacy/ConsentBanner.jsx';
+import { AccountProvider } from '../modules/account/AccountProvider.jsx';
 import { getGameByRoute, isPrivacyPolicyRoute, privacyAnalyticsRoute } from './routes.js';
 
 const ROUTE_TRANSITION_DURATION_MS = 300;
@@ -70,7 +71,7 @@ export function App() {
   }, [game, hash, isPrivacyPolicy]);
 
   return (
-    <>
+    <AccountProvider>
       <AnalyticsScripts />
       <LoadErrorBoundary key={game?.key ?? (isPrivacyPolicy ? 'privacy' : 'home')}>
         <Suspense fallback={<LoadingIndicator />}>
@@ -78,7 +79,7 @@ export function App() {
         </Suspense>
       </LoadErrorBoundary>
       <ConsentBanner />
-    </>
+    </AccountProvider>
   );
 }
 

@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useLanguage, useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
 import './GameOfLife.css';
 import { useGamePlay, useGameSession } from '../shared/GameSession.jsx';
+import { lifeFieldSizes as fieldSizes } from '../../modules/account/recordCategories.js';
 
-const fieldSizes = [20, 31, 42];
 const [defaultFieldSize] = fieldSizes;
 const largestFieldSize = fieldSizes.at(-1);
 const controlLabels = {
@@ -155,7 +155,8 @@ export function GameOfLife() {
   const [status, setStatus] = useState('');
   const [simulationStarted, setSimulationStarted] = useState(false);
   const [selectedPattern, setSelectedPattern] = useState('');
-  const { running, fullscreen } = useGameSession();
+  const { running, fullscreen, setLifeCategory, startRecordRound } = useGameSession();
+  useEffect(() => { setLifeCategory(`${fieldSize}x${fieldSize}`); }, [fieldSize, setLifeCategory]);
   const { contentLanguage } = useLanguage();
   const copy = useSiteCopy();
   const { rows, columns, cycleTime: localizedCycleTime } = copy.games.life.controls;
@@ -294,6 +295,7 @@ export function GameOfLife() {
   };
 
   const startGame = () => {
+    startRecordRound(`${fieldSize}x${fieldSize}`);
     initialGridRef.current = gridRef.current.map((row) => [...row]);
     setCycleCounter(0);
     setStatus('');

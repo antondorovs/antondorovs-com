@@ -1,0 +1,35 @@
+export async function accountRequest(action, { body, csrf, signal } = {}) {
+  const headers = { Accept: 'application/json' };
+  if (body !== undefined) {
+    headers['Content-Type'] = 'application/json';
+    headers['X-Account-Request'] = '1';
+  }
+  if (csrf) headers['X-Account-CSRF'] = csrf;
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  if (signal?.aborted) abort();
+  else signal?.addEventListener('abort', abort, { once: true });
+  const timeout = setTimeout(abort, 8000);
+  let response;
+  let payload;
+  try {
+    response = await fetch(`/api/account.php?action=${action}`, {
+      method: body === undefined ? 'GET' : 'POST',
+      body: body === undefined ? undefined : JSON.stringify(body),
+      headers,
+      credentials: action === 'leaderboards' ? 'omit' : 'same-origin',
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    payload = await response.json();
+  } catch {
+    throw new Error('unavailable');
+  } finally {
+    clearTimeout(timeout);
+    signal?.removeEventListener('abort', abort);
+  }
+  if (!response.ok || !payload || typeof payload !== 'object') {
+    throw new Error(payload?.error || 'unavailable');
+  }
+  return payload;
+}

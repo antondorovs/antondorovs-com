@@ -11,3 +11,6 @@
 node_modules/
 dist/
 .vite/
+
+# Local account database settings
+account-config.php

@@ -20,7 +20,7 @@
 - Game of Life - доступна;
 - Flappy Bird - доступна. Управление пробелом, стрелкой вверх, клавишей W, щелчком или касанием поля.
 
-Перед началом игры появляется карточка с названием, описанием, управлением и кнопкой «Старт». При паузе эта же карточка показывает «На паузе» и кнопку «Продолжить», после окончания — счёт, личный рекорд и «Начать заново». Рекорды хранятся отдельно для каждой игры в этом браузере; в Game of Life рекорд измеряется числом поколений.
+Перед началом игры появляется карточка с названием, описанием, управлением и кнопкой «Старт». При паузе эта же карточка показывает «На паузе» и кнопку «Продолжить», после окончания — счёт, личный рекорд и «Начать заново». Гостевые рекорды хранятся в браузере, а рекорды партий, начатых после входа, сохраняются в аккаунте. Настройка PHP API и MySQL описана в [инструкции по аккаунтам](apps/accounts/README.md).
 
 При запуске страница фиксируется без изменения расположения поля и хедера. Над полем остаются счёт, рекорд и иконки паузы/продолжения и полноэкранного режима. Завершить текущую партию можно из карточки паузы.
 
@@ -78,7 +78,7 @@ Personal website and portfolio of QA engineer Anton Dorovskikh.
 - Game of Life - available;
 - Flappy Bird - available. Flap with Space, Up, W, or by clicking or tapping the field.
 
-A shared card shows the title, description, controls, and Start button before play. Pausing shows the same card with a Paused message and Continue button. At game over it shows the score, personal best, and Play again button. Records are saved separately per game in this browser; Game of Life records count generations.
+A shared card shows the title, description, controls, and Start button before play. Pausing shows the same card with a Paused message and Continue button. At game over it shows the score, personal best, and Play again button. Guest records stay in the browser. Records from rounds started after sign-in are saved to the player's account. See the [accounts guide](apps/accounts/README.md) for PHP API and MySQL setup.
 
 Game mode locks the page without moving the field or header. The score, personal best, pause/play icon, and fullscreen icon sit above the field. The current round can be finished from the pause card.
 

@@ -9,20 +9,41 @@
   gap: 12px;
 }
 
-.games-section__link {
+.games-section__card {
   min-width: 0;
+  padding: 14px;
+  border: var(--section-divider-height) solid var(--color-border);
+  border-radius: var(--ui-radius);
+}
+
+.games-section__link {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   align-items: center;
   gap: 12px;
-  padding: 14px;
-  border: var(--section-divider-height) solid var(--color-border);
-  border-radius: var(--ui-radius);
-  background: transparent;
   overflow-wrap: anywhere;
   text-align: center;
 }
+
+.games-section__ranking-feedback {
+  text-align: center;
+}
+
+.games-section__ranking-feedback p { margin: 0 0 6px; }
+.game-ranking { border-top: var(--section-divider-height) solid var(--color-border); padding-top: 8px; }
+.game-ranking__heading { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.game-ranking__heading select, .games-section__ranking-feedback button {
+  padding: 3px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--ui-radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+.game-ranking ol { list-style: none; margin: 6px 0 0; padding: 0; }
+.game-ranking li { display: grid; grid-template-columns: 2ch minmax(0, 1fr) auto; gap: 6px; }
+.game-ranking li bdi { overflow-wrap: anywhere; }
 
 .games-section__media {
   width: 100%;
