@@ -72,11 +72,12 @@ function Field({ label, hint, ...props }) {
 }
 
 function FormError({ copy, error }) {
-  return error && <p className="account-error" role="alert">{accountErrorText(copy, error)}</p>;
+  const { minimumPasswordLength } = useAccount();
+  return error && <p className="account-error" role="alert">{accountErrorText(copy, error, minimumPasswordLength)}</p>;
 }
 
 function AuthForm({ screen, setView, copy }) {
-  const { mutate } = useAccount();
+  const { mutate, minimumPasswordLength } = useAccount();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const registering = screen === 'register';
@@ -105,7 +106,8 @@ function AuthForm({ screen, setView, copy }) {
           <Field name="phone" label={`${copy.phone} (${copy.optional})`} type="tel" autoComplete="tel" hint={copy.phoneHint} />
         </> : <Field name="identifier" label={copy.identifier} autoComplete="username" required data-initial-focus />}
         <Field name="password" label={copy.password} type="password" required
-          autoComplete={registering ? 'new-password' : 'current-password'} hint={registering ? copy.passwordHint : undefined} />
+          autoComplete={registering ? 'new-password' : 'current-password'}
+          hint={registering ? copy.passwordHint(minimumPasswordLength) : undefined} />
         {registering && <Field name="confirmation" label={copy.confirmation} type="password" required autoComplete="new-password" />}
         <FormError copy={copy} error={error} />
         <button type="submit" disabled={pending}>{pending ? copy.loading : copy[screen]}</button>
@@ -219,7 +221,7 @@ function ProfileField({ field, value, copy }) {
 }
 
 function PasswordForm({ copy, forced = false, onSuccess }) {
-  const { mutate, user } = useAccount();
+  const { mutate, user, minimumPasswordLength } = useAccount();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const submit = async (event) => {
@@ -244,7 +246,8 @@ function PasswordForm({ copy, forced = false, onSuccess }) {
       {forced && <p>{copy.passwordRequired}</p>}
       <input type="hidden" name="username" autoComplete="username" value={user.nickname} />
       <Field name="currentPassword" label={copy.currentPassword} type="password" required autoComplete="current-password" data-initial-focus={forced || undefined} />
-      <Field name="password" label={copy.newPassword} type="password" required autoComplete="new-password" hint={copy.passwordHint} />
+      <Field name="password" label={copy.newPassword} type="password" required autoComplete="new-password"
+        hint={copy.passwordHint(minimumPasswordLength)} />
       <Field name="confirmation" label={copy.repeatNewPassword} type="password" required autoComplete="new-password" />
       <FormError copy={copy} error={error} />
       <button type="submit" disabled={pending}>{pending ? copy.loading : copy.changePassword}</button>

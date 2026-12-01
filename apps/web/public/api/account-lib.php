@@ -136,11 +136,16 @@ function profileValue(array $body, string $field): ?string
     return $value;
 }
 
-function newPassword(array $body): string
+function accountPasswordMinimum(string $environment): int
+{
+    return $environment === 'dev' ? 1 : 15;
+}
+
+function newPassword(array $body, int $minimumLength): string
 {
     $password = accountString($body, 'password', 4096, 'invalidPassword');
     $length = preg_match_all('/./us', $password);
-    if ($length === false || $length < 15 || $length > 1024) {
+    if ($length === false || $length < $minimumLength || $length > 1024) {
         throw new AccountProblem(422, 'invalidPassword');
     }
     if ($password !== accountString($body, 'confirmation', 4096, 'passwordMismatch')) {

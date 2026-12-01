@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { accountRequest } from './accountApi.js';
 
 const AccountContext = createContext(null);
-const guest = { user: null, csrf: null };
+const guest = { user: null, csrf: null, minimumPasswordLength: 15 };
 
 export function AccountProvider({ children }) {
   const [session, setSession] = useState(guest);
@@ -17,7 +17,7 @@ export function AccountProvider({ children }) {
     try {
       const data = await accountRequest('me');
       if (request === version.current) {
-        setSession(data.user ? data : guest);
+        setSession({ ...guest, ...data });
         setStatus('ready');
       }
     } catch {
@@ -45,7 +45,11 @@ export function AccountProvider({ children }) {
     version.current++;
     try {
       const data = await accountRequest(action, { body, csrf: session.csrf });
-      setSession(data.user ? { user: data.user, csrf: data.csrf ?? session.csrf } : guest);
+      setSession((current) => ({
+        user: data.user ?? null,
+        csrf: data.user ? data.csrf ?? current.csrf : null,
+        minimumPasswordLength: data.minimumPasswordLength ?? current.minimumPasswordLength,
+      }));
       setStatus('ready');
       channel.current?.postMessage('account-updated');
       if (action === 'profile') window.dispatchEvent(new Event('advs-rankings-updated'));

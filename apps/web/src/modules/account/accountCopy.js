@@ -3,7 +3,7 @@ const en = {
   signOut: 'Sign out', identifier: 'Nickname, email, or phone', password: 'Password',
   confirmation: 'Repeat password', currentPassword: 'Current password', newPassword: 'New password',
   repeatNewPassword: 'Repeat new password', name: 'Name', nickname: 'Nickname', email: 'Email', phone: 'Phone',
-  optional: 'optional', passwordHint: 'Use 15–1024 characters. Spaces are allowed.',
+  optional: 'optional', passwordHint: (minimum) => `Use ${minimum}–1024 characters. Spaces are allowed.`,
   nicknameHint: '3–24 characters: Latin letters, digits, _ or -. Start with a letter.',
   phoneHint: 'Include the country code, for example +382 67 123 456.',
   toRegister: 'No account? Register', toSignIn: 'Already have an account? Sign in',
@@ -24,7 +24,7 @@ const en = {
     invalidNickname: 'Use 3–24 Latin letters, digits, underscores or hyphens. Start with a letter.',
     invalidEmail: 'Enter a valid email address.',
     invalidPhone: 'Enter a valid phone number with country code.',
-    invalidPassword: 'Use a password of 15–1024 characters.',
+    invalidPassword: (minimum) => `Use a password of ${minimum}–1024 characters.`,
     passwordMismatch: 'The passwords do not match.',
     passwordReused: 'Choose a different new password.',
     invalidLogin: 'The login details are incorrect or the temporary password has expired.',
@@ -47,7 +47,7 @@ const ru = {
   signOut: 'Выйти', identifier: 'Ник, почта или телефон', password: 'Пароль',
   confirmation: 'Повтор пароля', currentPassword: 'Текущий пароль', newPassword: 'Новый пароль',
   repeatNewPassword: 'Повтор нового пароля', name: 'Имя', nickname: 'Ник', email: 'Почта', phone: 'Телефон',
-  optional: 'необязательно', passwordHint: 'От 15 до 1024 символов. Пробелы разрешены.',
+  optional: 'необязательно', passwordHint: (minimum) => `От ${minimum} до 1024 символов. Пробелы разрешены.`,
   nicknameHint: 'От 3 до 24 символов: латинские буквы, цифры, _ или -. Первый символ — буква.',
   phoneHint: 'Укажите код страны, например +382 67 123 456.',
   toRegister: 'Нет аккаунта? Зарегистрироваться', toSignIn: 'Уже есть аккаунт? Войти',
@@ -68,7 +68,7 @@ const ru = {
     invalidNickname: 'Ник должен начинаться с латинской буквы и содержать 3–24 символа. Допустимы латинские буквы, цифры, подчёркивания и дефисы.',
     invalidEmail: 'Введите корректный адрес почты.',
     invalidPhone: 'Введите корректный номер телефона с кодом страны.',
-    invalidPassword: 'Введите пароль длиной от 15 до 1024 символов.',
+    invalidPassword: (minimum) => `Введите пароль длиной от ${minimum} до 1024 символов.`,
     passwordMismatch: 'Пароли не совпадают.',
     passwordReused: 'Выберите другой новый пароль.',
     invalidLogin: 'Данные для входа неверны или срок временного пароля истёк.',
@@ -87,7 +87,9 @@ const ru = {
 };
 
 export const getAccountCopy = (language) => language === 'ru' ? ru : en;
-export const accountErrorText = (copy, error) => copy.errors[error] ?? copy.errors.unavailable;
+export const accountErrorText = (copy, error, minimum = 15) => error === 'invalidPassword'
+  ? copy.errors.invalidPassword(minimum)
+  : copy.errors[error] ?? copy.errors.unavailable;
 export const categoryLabel = (copy, category) => copy[category] ?? category.replace('x', '×');
 export const accountDate = (copy, value) => new Intl.DateTimeFormat(copy.lang, {
   dateStyle: 'medium', timeStyle: 'short',

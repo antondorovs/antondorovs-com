@@ -24,6 +24,7 @@ final class AccountApi
     private string $cookieName;
     private string $token;
     private string $sessionHash;
+    private int $minimumPasswordLength;
 
     public function __construct(private PDO $db, private array $config)
     {
@@ -31,6 +32,7 @@ final class AccountApi
         $token = $_COOKIE[$this->cookieName] ?? '';
         $this->token = is_string($token) && preg_match('/^[a-f0-9]{64}$/D', $token) ? $token : '';
         $this->sessionHash = hash('sha256', $this->token, true);
+        $this->minimumPasswordLength = accountPasswordMinimum($config['environment']);
     }
 
     public function dispatch(string $action, array $body): array
@@ -40,7 +42,9 @@ final class AccountApi
         }
         if ($action === 'me') {
             $user = $this->sessionUser();
-            return $user ? $this->sessionResponse($user, $this->token) : ['user' => null];
+            return $user
+                ? $this->sessionResponse($user, $this->token)
+                : ['user' => null, 'minimumPasswordLength' => $this->minimumPasswordLength];
         }
         if ($action === 'register' || $action === 'login') {
             return $this->authenticate($action, $body);
@@ -114,7 +118,11 @@ final class AccountApi
         $profile = $user['must_change_password']
             ? ['nickname' => $user['nickname'], 'mustChangePassword' => true]
             : publicUser($user);
-        return ['user' => $profile, 'csrf' => $this->csrf($token)];
+        return [
+            'user' => $profile,
+            'csrf' => $this->csrf($token),
+            'minimumPasswordLength' => $this->minimumPasswordLength,
+        ];
     }
 
     private function issueSession(array $user): array
@@ -171,7 +179,7 @@ final class AccountApi
         $nickname = profileValue($body, 'nickname');
         $email = profileValue($body, 'email');
         $phone = profileValue($body, 'phone');
-        $hash = accountPasswordHash(newPassword($body));
+        $hash = accountPasswordHash(newPassword($body, $this->minimumPasswordLength));
         try {
             return transaction($this->db, function () use ($name, $nickname, $email, $phone, $hash) {
                 query($this->db, 'INSERT INTO users (name, nickname, nickname_key, email, phone,
@@ -260,7 +268,7 @@ final class AccountApi
     private function changePassword(array $user, array $body): array
     {
         $current = $this->verifyCurrentPassword($user, $body);
-        $password = newPassword($body);
+        $password = newPassword($body, $this->minimumPasswordLength);
         if ($current === $password) {
             throw new AccountProblem(422, 'passwordReused');
         }

@@ -5,7 +5,7 @@ import { test } from 'node:test';
 const origin = new URL(process.env.ADVS_TEST_ORIGIN ?? 'https://localhost:5443').origin;
 assert.match(origin, /^https:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/, 'Use an isolated loopback HTTPS fixture');
 const password = '  correctly spaced, long phrase ' + 'локальная фраза '.repeat(12);
-const newPassword = 'another QA-only long phrase';
+const newPassword = 'Ж';
 const suffix = randomBytes(4).toString('hex');
 
 function client() {
@@ -50,9 +50,10 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   const publicClient = client();
   const name = `First-${suffix}`;
   const rival = `Rival-${suffix}`;
+  const rivalPassword = 'x';
   const email = `${suffix}+qa@example.test`;
   const phone = `+1202${String(parseInt(suffix, 16)).slice(-7).padStart(7, '0')}`;
-  assert.equal((await publicClient('me')).user, null);
+  assert.deepEqual(await publicClient('me'), { user: null, minimumPasswordLength: 1 });
   assert.equal((await publicClient('register', register(name), 403, { Origin: 'https://example.test' })).error, 'invalidOrigin');
   const { user, csrf: firstCsrf } = await first('register', register(name, {
     name: 'QA sample', email: email.toUpperCase(), phone: `00${phone.slice(1, 5)} ${phone.slice(5)}`,
@@ -61,7 +62,7 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal(user.phone, phone);
   assert.equal(user.createdAt, user.lastLoginAt);
   assert.ok(!Object.hasOwn(user, 'password_hash') && !Object.hasOwn(user, 'id'));
-  const { user: minimal } = await second('register', register(rival));
+  const { user: minimal } = await second('register', register(rival, { password: rivalPassword, confirmation: rivalPassword }));
   assert.deepEqual([minimal.name, minimal.email, minimal.phone], [null, null, null]);
 
   assert.equal((await client()('register', register(name.toUpperCase()), 409)).error, 'nicknameTaken');
@@ -74,7 +75,7 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   ]);
   assert.equal(raceResults.filter((result) => result.status === 'fulfilled').length, 1);
   assert.match(raceResults.find((result) => result.status === 'rejected').reason.message, /nicknameTaken/);
-  assert.equal((await client()('register', register(`Short-${suffix}`, { password: 'short', confirmation: 'short' }), 422)).error, 'invalidPassword');
+  assert.equal((await client()('register', register(`Empty-${suffix}`, { password: '', confirmation: '' }), 422)).error, 'invalidPassword');
   assert.equal((await client()('register', register(`Limited-${suffix}`), 429)).error, 'rateLimited');
 
   const loginClients = [client(), client(), client()];
@@ -84,9 +85,9 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal((await publicClient('records', undefined, 401)).error, 'signedOut');
   assert.equal((await second('records', undefined, 403, { 'X-Account-CSRF': firstCsrf })).error, 'sessionChanged');
   assert.equal((await second('profile', { field: 'name', value: 'unauthorized' }, 403, { 'X-Account-CSRF': firstCsrf })).error, 'sessionChanged');
-  assert.equal((await second('profile', { field: 'nickname', value: name, currentPassword: password }, 409)).error, 'nicknameTaken');
-  assert.equal((await second('profile', { field: 'email', value: email, currentPassword: password }, 409)).error, 'emailTaken');
-  assert.equal((await second('profile', { field: 'phone', value: phone, currentPassword: password }, 409)).error, 'phoneTaken');
+  assert.equal((await second('profile', { field: 'nickname', value: name, currentPassword: rivalPassword }, 409)).error, 'nicknameTaken');
+  assert.equal((await second('profile', { field: 'email', value: email, currentPassword: rivalPassword }, 409)).error, 'emailTaken');
+  assert.equal((await second('profile', { field: 'phone', value: phone, currentPassword: rivalPassword }, 409)).error, 'phoneTaken');
   assert.equal((await second('profile', { field: 'email', value: 'new@example.test' }, 422)).error, 'invalidCurrentPassword');
   assert.equal((await second('me')).user.name, null);
   assert.equal((await first('profile', { field: 'name', value: '', user_id: 2 })).user.name, null);
@@ -128,7 +129,7 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
 
   const previousRound = await start(first, 'tanks', 'solo');
   await first('logout', {});
-  await first('login', { identifier: rival, password });
+  await first('login', { identifier: rival, password: rivalPassword });
   assert.equal((await first('roundFinish', { round: previousRound, score: 8 }, 403,
     { 'X-Account-CSRF': firstCsrf })).error, 'sessionChanged');
   assert.equal((await first('roundFinish', { round: previousRound, score: 8 }, 409)).error, 'roundExpired');
