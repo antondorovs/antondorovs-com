@@ -1,7 +1,9 @@
+import { useLayoutEffect, useRef } from 'react';
+import { privacyAnalyticsSectionId } from '../../app/routes.js';
 import { Header } from '../../modules/header/Header.jsx';
-import { useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
 import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { useConsent } from '../../modules/privacy/ConsentProvider.jsx';
+import '../../modules/privacy/PrivacyActionButton.css';
 import './PrivacyPolicyPage.css';
 
 function PolicySection({ section }) {
@@ -13,11 +15,21 @@ function PolicySection({ section }) {
   );
 }
 
-export function PrivacyPolicyPage() {
-  const copy = useSiteCopy();
-  const { contentLanguageTag, contentLanguageDirection, privacyCopy } = useLanguage();
+export function PrivacyPolicyPage({ showAnalyticsSection }) {
+  const { copy, contentLanguageTag, contentLanguageDirection, privacyCopy } = useLanguage();
   const currentNotice = privacyCopy.notice;
   const { openSettings } = useConsent();
+  const analyticsSection = useRef(null);
+  const analyticsHeading = useRef(null);
+
+  useLayoutEffect(() => {
+    if (showAnalyticsSection) {
+      analyticsSection.current.scrollIntoView({ block: 'start' });
+      analyticsHeading.current.focus({ preventScroll: true });
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
+  }, [showAnalyticsSection]);
 
   return (
     <>
@@ -31,12 +43,13 @@ export function PrivacyPolicyPage() {
 
           {copy.privacy.sections.slice(0, 4).map((section) => <PolicySection key={section.title} section={section} />)}
 
-          <section className="privacy-policy-page__section" lang={contentLanguageTag} dir={contentLanguageDirection}>
-            <h2>{currentNotice.heading}</h2>
-            {currentNotice.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            <button type="button" className="privacy-policy-page__settings" onClick={openSettings}>
+          <section id={privacyAnalyticsSectionId} className="privacy-policy-page__section" ref={analyticsSection} lang={contentLanguageTag} dir={contentLanguageDirection}>
+            <h2 ref={analyticsHeading} tabIndex={-1}>{currentNotice.heading}</h2>
+            {currentNotice.paragraphs.slice(0, 3).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <button type="button" className="privacy-action-button privacy-policy-page__settings" onClick={openSettings}>
               {privacyCopy.banner.settings}
             </button>
+            {currentNotice.paragraphs.slice(3).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </section>
 
           {copy.privacy.sections.slice(6).map((section) => <PolicySection key={section.title} section={section} />)}

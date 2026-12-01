@@ -3,7 +3,7 @@ import { HomePage } from '../pages/HomePage/HomePage.jsx';
 import { LoadingIndicator, LoadErrorBoundary } from '../shared/ui/DeferredContent.jsx';
 import { AnalyticsScripts } from '../modules/analytics/AnalyticsScripts.jsx';
 import { ConsentBanner } from '../modules/privacy/ConsentBanner.jsx';
-import { getGameByRoute, isPrivacyPolicyRoute } from './routes.js';
+import { getGameByRoute, isPrivacyPolicyRoute, privacyAnalyticsRoute } from './routes.js';
 
 const ROUTE_TRANSITION_DURATION_MS = 300;
 const GamePage = lazy(() => import('../pages/GamePage/GamePage.jsx').then((m) => ({ default: m.GamePage })));
@@ -25,10 +25,10 @@ export function App() {
   }, [game, hash, isPrivacyPolicy]);
 
   useEffect(() => {
-    if (game || isPrivacyPolicy) {
+    if (game) {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }
-  }, [game, isPrivacyPolicy]);
+  }, [game]);
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -74,7 +74,7 @@ export function App() {
       <AnalyticsScripts />
       <LoadErrorBoundary key={game?.key ?? (isPrivacyPolicy ? 'privacy' : 'home')}>
         <Suspense fallback={<LoadingIndicator />}>
-          {isPrivacyPolicy ? <PrivacyPolicyPage /> : game ? <GamePage game={game} /> : <HomePage />}
+          {isPrivacyPolicy ? <PrivacyPolicyPage showAnalyticsSection={hash === privacyAnalyticsRoute} /> : game ? <GamePage game={game} /> : <HomePage />}
         </Suspense>
       </LoadErrorBoundary>
       <ConsentBanner />

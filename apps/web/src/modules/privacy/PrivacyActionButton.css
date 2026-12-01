@@ -1,0 +1,19 @@
+.privacy-action-button {
+  min-height: var(--ui-control-min-height);
+  max-inline-size: 100%;
+  padding: var(--ui-control-padding);
+  border: var(--section-divider-height) solid currentColor;
+  border-radius: var(--ui-radius);
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--content-text-font-size);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.privacy-action-button:hover,
+.privacy-action-button:focus-visible {
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
