@@ -1,62 +1,177 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import cactusOne from '../../assets/games/dino/cactus1.png';
-import cactusTwo from '../../assets/games/dino/cactus2.png';
-import cloudImage from '../../assets/games/dino/cloud.PNG';
-import dinoRunOne from '../../assets/games/dino/main-character1.png';
-import dinoRunTwo from '../../assets/games/dino/main-character2.png';
-import dinoJump from '../../assets/games/dino/main-character3.png';
-import landOne from '../../assets/games/dino/land1.png';
-import landTwo from '../../assets/games/dino/land2.png';
-import landThree from '../../assets/games/dino/land3.png';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import cactusOne from '../../assets/games/dino/sunset-cactus.png';
+import cactusTwo from '../../assets/games/dino/sunset-cactus-cluster.png';
+import cactusPear from '../../assets/games/dino/sunset-cactus-pear.png';
+import cactusColumn from '../../assets/games/dino/sunset-cactus-column.png';
+import dinoRunOne from '../../assets/games/dino/sunset-dino-run-1.png';
+import dinoRunTwo from '../../assets/games/dino/sunset-dino-run-2.png';
+import dinoJump from '../../assets/games/dino/sunset-dino-jump.png';
+import dinoCrouch from '../../assets/games/dino/sunset-dino-crouch.png';
+import dinoCrouchTwo from '../../assets/games/dino/sunset-dino-crouch-2.png';
+import pterosaurUp from '../../assets/games/dino/sunset-pterosaur-up.png';
+import pterosaurDown from '../../assets/games/dino/sunset-pterosaur-down.png';
 import { useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
 import { useGameKeys, useGamePlay, useGameSession } from '../shared/GameSession.jsx';
+import { GameSoundButton } from '../shared/GameSoundButton.jsx';
+import { createDinoAudio, readDinoMute, saveDinoMute } from './dinoAudio.js';
+import { preloadHitMasks, spritesCollide } from './dinoCollision.js';
 import './DinoGame.css';
 
-const KEYS = [' ', 'arrowup', 'w'];
-const groundImages = [landOne, landTwo, landThree];
-const cactusImages = [cactusOne, cactusTwo];
+const JUMP_KEYS = [' ', 'arrowup', 'w'];
+const CROUCH_KEYS = ['arrowdown', 's'];
+const KEYS = [...JUMP_KEYS, ...CROUCH_KEYS];
+const SKY_PANORAMA = { originalWidth: 1600, width: 1920, height: 533, peakTop: 176, sunLeft: 1066, sunRight: 1247, sunY: 320 };
+const cacti = [
+  { image: cactusOne, variant: 'single' },
+  { image: cactusPear, variant: 'pear' },
+  { image: cactusColumn, variant: 'column' },
+  { image: cactusTwo, variant: 'cluster' },
+];
+const pterosaurHeights = ['low', 'middle', 'high'];
+const dinoFrames = {
+  '--dino-run-one': `url(${dinoRunOne})`,
+  '--dino-run-two': `url(${dinoRunTwo})`,
+  '--dino-jump': `url(${dinoJump})`,
+  '--dino-crouch-one': `url(${dinoCrouch})`,
+  '--dino-crouch-two': `url(${dinoCrouchTwo})`,
+};
+const pterosaurFrames = {
+  '--dino-pterosaur-up': `url(${pterosaurUp})`,
+  '--dino-pterosaur-down': `url(${pterosaurDown})`,
+};
 const randomItem = (items) => items[Math.floor(Math.random() * items.length)];
 let nextObstacleId = 0;
 
-const createObstacle = () => ({ id: nextObstacleId += 1, image: randomItem(cactusImages) });
-const createGroundPattern = () => {
-  const pattern = [];
-  while (pattern.length < 12) {
-    const choices = groundImages.filter((image) => image !== pattern.at(-1));
-    pattern.push(randomItem(choices));
-  }
-  if (pattern.at(-1) === pattern[0]) {
-    pattern[pattern.length - 1] = randomItem(groundImages.filter((image) => image !== pattern[0] && image !== pattern.at(-2)));
-  }
-  return pattern;
-};
+function createCactus() {
+  const { image, variant } = randomItem(cacti);
+  return {
+    id: nextObstacleId += 1,
+    className: `dino-game__cactus dino-game__cactus--${variant}`,
+    style: { backgroundImage: `url(${image})` },
+  };
+}
+
+function createObstacle() {
+  if (Math.random() >= .15) return createCactus();
+  return {
+    id: nextObstacleId += 1,
+    className: `dino-game__pterosaur dino-game__pterosaur--${randomItem(pterosaurHeights)}`,
+    style: pterosaurFrames,
+  };
+}
 
 export function DinoGame() {
   const dinoRef = useRef(null);
   const stageRef = useRef(null);
   const [score, setScore] = useState(0);
   const [isJumping, setIsJumping] = useState(false);
+  const [crouchControls, setCrouchControls] = useState([]);
   const [isGameOver, setIsGameOver] = useState(false);
   const [round, setRound] = useState(0);
-  const [groundPattern, setGroundPattern] = useState(createGroundPattern);
-  const [obstacles, setObstacles] = useState(() => [createObstacle()]);
+  const [obstacles, setObstacles] = useState(() => [createCactus()]);
+  const [muted, setMuted] = useState(readDinoMute);
+  const [audio] = useState(createDinoAudio);
   const copy = useSiteCopy();
-  const { running } = useGameSession();
+  const { running, fieldRef, copy: gameCopy } = useGameSession();
+  const soundActive = running && !isGameOver && !muted;
+  const pose = isJumping ? 'jump' : crouchControls.length > 0 ? 'crouch' : 'run';
   const jump = useCallback(() => {
-    if (running && !isGameOver) setIsJumping(true);
-  }, [running, isGameOver]);
-  useGameKeys(jump, KEYS);
+    if (!running || isGameOver || isJumping) return;
+    if (!muted) audio.unlock();
+    setIsJumping(true);
+  }, [audio, running, isGameOver, isJumping, muted]);
+  const holdCrouch = useCallback((control, held) => {
+    setCrouchControls(current => {
+      if (current.includes(control) === held) return current;
+      return held ? [...current, control] : current.filter(key => key !== control);
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    const positionPanorama = (width, height) => {
+      if (width <= 0 || height <= 0) return;
+      const scale = Math.max(width / SKY_PANORAMA.originalWidth, height / SKY_PANORAMA.height);
+      const tileWidth = SKY_PANORAMA.width * scale;
+      const panelHeight = SKY_PANORAMA.height * scale;
+      const verticalOffset = Math.max(0, (SKY_PANORAMA.height - SKY_PANORAMA.peakTop) * scale - height + 2);
+      const sunRadius = (SKY_PANORAMA.sunRight - SKY_PANORAMA.sunLeft) * scale / 2;
+      const sunCenter = Math.min(width * .872, width - sunRadius - 4);
+      const sunCenterY = height - panelHeight + verticalOffset + SKY_PANORAMA.sunY * scale;
+      const moonRadius = sunRadius * .85;
+      const moonCenter = sunCenter + tileWidth;
+      // Alternate the sun and moon at the same point in successive panorama tiles.
+      const cycleDistance = 2 * tileWidth;
+      const sunset = sunCenter + sunRadius;
+      const moonrise = moonCenter - moonRadius - width;
+      // Wait for the daytime sun disk beneath the smaller moon to clear the edge too.
+      const dawn = moonCenter + sunRadius;
+      const sunrise = sunCenter + cycleDistance - sunRadius - width;
+      stage.style.setProperty('--dino-panorama-width', `${tileWidth}px`);
+      stage.style.setProperty('--dino-panorama-height', `${panelHeight}px`);
+      stage.style.setProperty('--dino-panorama-drop', `${verticalOffset}px`);
+      stage.style.setProperty('--dino-panorama-origin', `${sunCenter - sunRadius - SKY_PANORAMA.sunLeft * scale}px`);
+      stage.style.setProperty('--dino-cycle-distance', `${cycleDistance}px`);
+      stage.style.setProperty('--dino-sunset-progress', sunset / cycleDistance);
+      stage.style.setProperty('--dino-dawn-progress', dawn / cycleDistance);
+      stage.style.setProperty('--dino-dusk-fade', Math.min(.01, (moonrise - sunset) / cycleDistance));
+      stage.style.setProperty('--dino-dawn-fade', Math.min(.01, (sunrise - dawn) / cycleDistance));
+      stage.style.setProperty('--dino-moon-size', `${2 * moonRadius}px`);
+      stage.style.setProperty('--dino-moon-left', `${moonCenter - moonRadius}px`);
+      stage.style.setProperty('--dino-moon-top', `${sunCenterY - moonRadius}px`);
+    };
+    positionPanorama(stage.clientWidth, stage.clientHeight);
+    const observer = new ResizeObserver(([{ contentRect }]) => positionPanorama(contentRect.width, contentRect.height));
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [round]);
+  const handleKey = useCallback((key) => {
+    if (CROUCH_KEYS.includes(key)) holdCrouch(key, true);
+    else jump();
+  }, [holdCrouch, jump]);
+  useGameKeys(handleKey, KEYS);
+
+  useEffect(() => audio.dispose, [audio]);
+
+  useEffect(() => {
+    if (!soundActive) return undefined;
+    audio.setActive(true);
+    return () => audio.setActive(false);
+  }, [audio, soundActive]);
+
+  useEffect(() => {
+    if (isJumping) audio.jump();
+  }, [audio, isJumping]);
+
+  useEffect(() => {
+    preloadHitMasks([
+      ...cacti.map(({ image }) => image),
+      dinoRunOne, dinoRunTwo, dinoJump, dinoCrouch, dinoCrouchTwo,
+      pterosaurUp, pterosaurDown,
+    ]);
+  }, []);
+
+  useEffect(() => {
+    const releaseKey = (event) => {
+      const key = event.code === 'KeyS' ? 's' : event.key.toLowerCase();
+      if (CROUCH_KEYS.includes(key)) holdCrouch(key, false);
+    };
+    const releaseControls = () => setCrouchControls([]);
+    window.addEventListener('keyup', releaseKey);
+    window.addEventListener('blur', releaseControls);
+    return () => {
+      window.removeEventListener('keyup', releaseKey);
+      window.removeEventListener('blur', releaseControls);
+    };
+  }, [holdCrouch]);
 
   useEffect(() => {
     if (!running || isGameOver) return undefined;
     const intervalId = window.setInterval(() => {
-      const dino = dinoRef.current.getBoundingClientRect();
-      const cacti = stageRef.current.querySelectorAll('.dino-game__cactus');
-      const collision = [...cacti].some((cactusElement) => {
-        const cactus = cactusElement.getBoundingClientRect();
-        return dino.right + 4 > cactus.left && dino.left + 6 < cactus.right - 3
-          && dino.bottom - 3 > cactus.top + 3 && dino.top + 3 < cactus.bottom;
-      });
+      const dino = dinoRef.current;
+      const dinoRect = dino.getBoundingClientRect();
+      const obstacles = stageRef.current.querySelectorAll('.dino-game__obstacle');
+      const collision = [...obstacles].some(obstacle => spritesCollide(dino, dinoRect, obstacle));
       if (collision) {
         setIsGameOver(true);
       }
@@ -68,9 +183,10 @@ export function DinoGame() {
     if (!running || isGameOver) return undefined;
     let timeoutId;
     const scheduleObstacle = () => {
-      const delay = 1400 + Math.random() * 1200;
+      const delay = 1100 + Math.random() * 800;
       timeoutId = window.setTimeout(() => {
-        setObstacles((current) => current.length < 3 ? [...current, createObstacle()] : current);
+        const obstacle = createObstacle();
+        setObstacles((current) => current.length < 3 ? [...current, obstacle] : current);
         scheduleObstacle();
       }, delay);
     };
@@ -81,19 +197,32 @@ export function DinoGame() {
   const restartGame = useCallback(() => {
     setScore(0);
     setIsJumping(false);
+    setCrouchControls([]);
     setIsGameOver(false);
     setRound((value) => value + 1);
-    setGroundPattern(createGroundPattern());
-    setObstacles([createObstacle()]);
+    setObstacles([createCactus()]);
   }, []);
   const startGame = useCallback((initialKey) => {
     if (isGameOver) restartGame();
-    if (KEYS.includes(initialKey)) setIsJumping(true);
-  }, [isGameOver, restartGame]);
+    if (JUMP_KEYS.includes(initialKey)) {
+      if (!muted) audio.unlock();
+      setIsJumping(true);
+    }
+    if (CROUCH_KEYS.includes(initialKey)) holdCrouch(initialKey, true);
+  }, [audio, holdCrouch, isGameOver, muted, restartGame]);
   useGamePlay(startGame, isGameOver, score, restartGame);
+
+  const toggleSound = () => {
+    const nextMuted = !muted;
+    if (nextMuted) audio.setActive(false);
+    saveDinoMute(nextMuted);
+    setMuted(nextMuted);
+    if (running) fieldRef.current?.focus({ preventScroll: true });
+  };
 
   return (
     <section className="dino-game" aria-label={copy.games.dino.ariaLabel}>
+      <GameSoundButton muted={muted} onToggle={toggleSound} />
       <div key={round} ref={stageRef} className={`dino-game__stage ${!running || isGameOver ? 'dino-game__stage--paused' : ''}`}
         tabIndex={0} aria-label={copy.games.dino.ariaLabel}
         onPointerDown={(event) => {
@@ -101,24 +230,54 @@ export function DinoGame() {
           event.currentTarget.focus({ preventScroll: true });
           jump();
         }}>
-        <div className="dino-game__ground">
-          {[...groundPattern, ...groundPattern].map((image, index) => (
-            <span className="dino-game__ground-segment" style={{ backgroundImage: `url(${image})` }}
-              key={`${index}-${image}`} />
-          ))}
+        <div className="dino-game__scenery" aria-hidden="true">
+          <div className="dino-game__panorama">
+            <div className="dino-game__day" />
+            <div className="dino-game__night" />
+            <div className="dino-game__moon" />
+          </div>
+          <div className="dino-game__terrain">
+            <div className="dino-game__rocks" />
+            <div className="dino-game__ground" />
+          </div>
         </div>
-        <div className="dino-game__cloud" style={{ backgroundImage: `url(${cloudImage})` }} />
-        <div ref={dinoRef} className={`dino-game__dino ${isJumping ? 'dino-game__dino--jump' : ''}`}
-          style={{ '--dino-run-one': `url(${dinoRunOne})`, '--dino-run-two': `url(${dinoRunTwo})`, '--dino-jump': `url(${dinoJump})` }}
+        <div ref={dinoRef} className={`dino-game__dino dino-game__dino--${pose}`}
+          style={dinoFrames}
           onAnimationEnd={() => setIsJumping(false)} />
+        <div className="dino-game__trail" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
         {obstacles.map((obstacle) => <div key={obstacle.id}
-          className={`dino-game__cactus ${obstacle.image === cactusTwo ? 'dino-game__cactus--cluster' : ''}`}
-          style={{ backgroundImage: `url(${obstacle.image})` }}
-          onAnimationEnd={() => {
-            if (!running || isGameOver) return;
+          className={`dino-game__obstacle ${obstacle.className}`}
+          style={obstacle.style}
+          onAnimationEnd={(event) => {
+            if (event.animationName !== 'dino-obstacle-move' || !running || isGameOver) return;
             setScore((current) => current + 1);
             setObstacles((current) => current.filter(({ id }) => id !== obstacle.id));
           }} />)}
+        <button type="button" className="dino-game__crouch-control"
+          onPointerDown={(event) => {
+            if (!event.isPrimary || event.button !== 0) return;
+            event.stopPropagation();
+            event.preventDefault();
+            event.currentTarget.setPointerCapture(event.pointerId);
+            holdCrouch('touch', true);
+          }}
+          onLostPointerCapture={() => holdCrouch('touch', false)}
+          onKeyDown={(event) => {
+            if (event.key !== ' ' && event.key !== 'Enter') return;
+            event.preventDefault();
+            holdCrouch('button', true);
+          }}
+          onKeyUp={(event) => {
+            if (event.key === ' ' || event.key === 'Enter') holdCrouch('button', false);
+          }}
+          onBlur={() => holdCrouch('button', false)}>
+          {gameCopy.dinoCrouch}
+        </button>
       </div>
     </section>
   );

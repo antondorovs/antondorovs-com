@@ -7,6 +7,7 @@ import fullscreenIcon from '../../assets/icons/game-fullscreen.svg?raw';
 import exitFullscreenIcon from '../../assets/icons/game-exit-fullscreen.svg?raw';
 import { getGameModeCopy } from './gameModeCopy.js';
 import { readGameRecord, saveGameRecord } from './gameRecords.js';
+import { SNAKE_SPEEDS } from '../snake/snakeSettings.js';
 import './GameSession.css';
 
 const GameSessionContext = createContext(null);
@@ -42,7 +43,7 @@ export function useGameKeys(onKey, keys) {
       if (!keys.includes(key)) return;
       if (event.key === ' ' && event.target.closest('button')) return;
       event.preventDefault();
-      onKey(key);
+      onKey(key, event);
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
@@ -60,6 +61,9 @@ export function GameSession({ title, gameKey, children }) {
   const [bestScore, setBestScore] = useState(() => readGameRecord(gameKey));
   const [fullscreen, setFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState(false);
+  const [snakeSpeed, setSnakeSpeed] = useState(SNAKE_SPEEDS.normal);
+  const [toolbarActions, setToolbarActions] = useState(null);
+  const hasSound = gameKey === 'dino' || gameKey === 'flappy-bird';
   const sessionRef = useRef(null);
   const fieldRef = useRef(null);
   const playButtonRef = useRef(null);
@@ -72,7 +76,12 @@ export function GameSession({ title, gameKey, children }) {
   const roundOver = gameOver || finishedRound;
   const running = active && !paused && !roundOver;
   const playLabel = roundOver ? copy.restart : started ? copy.resume : copy.start;
-  const controls = gameKey === 'snake' ? copy.snakeControls : gameKey === 'dino' ? copy.dinoControls : copy.lifeControls;
+  const controls = {
+    snake: copy.snakeControls,
+    dino: copy.dinoControls,
+    'flappy-bird': copy.flappyControls,
+    'game-of-life': copy.lifeControls,
+  }[gameKey];
   const uiLanguage = contentLanguage === 'ru' ? 'ru' : 'en';
   const panelState = roundOver ? 'over' : started ? 'paused' : 'start';
   const showPanel = !running;
@@ -96,7 +105,8 @@ export function GameSession({ title, gameKey, children }) {
     const startOnAnyKey = (event) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
       if (['Tab', 'Escape'].includes(event.key) || event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
-      if (event.target.closest('button') && event.key === 'Enter') return;
+      const button = event.target.closest('button');
+      if (button && (event.key === 'Enter' || (event.key === ' ' && button.hasAttribute('aria-pressed')))) return;
       event.preventDefault();
       play(physicalKey(event));
     };
@@ -233,7 +243,7 @@ export function GameSession({ title, gameKey, children }) {
           <span>{gameKey === 'game-of-life' ? copy.bestGenerations : copy.record}: <strong>{Math.max(bestScore, score)}</strong></span>
           <span>{gameKey === 'game-of-life' ? copy.generations : copy.score}: <strong>{score}</strong></span>
         </div>}
-        <div className="game-session__actions" lang={uiLanguage}>
+        <div className="game-session__actions" lang={uiLanguage} ref={hasSound ? setToolbarActions : null}>
           <GameIconButton buttonRef={playButtonRef} onActivate={togglePause} onPause={() => setPaused(true)}
             disabled={!ready} label={running ? copy.pause : playLabel} icon={running ? pauseIcon : playIcon} />
           {document.fullscreenEnabled && <GameIconButton
@@ -244,7 +254,7 @@ export function GameSession({ title, gameKey, children }) {
       </div>
       {fullscreenError && <p className="game-session__error" role="status" lang={uiLanguage}>{copy.fullscreenError}</p>}
       <div className="game-session__content" ref={fieldRef} tabIndex={-1} aria-label={title}>
-        <GameSessionContext.Provider value={{ running, fullscreen, copy, fieldRef, playHandlerRef, finishHandlerRef, setRound }}>
+        <GameSessionContext.Provider value={{ running, fullscreen, copy, fieldRef, playHandlerRef, finishHandlerRef, setRound, snakeSpeed, toolbarActions }}>
           <div className="game-session__game" inert={!running ? true : undefined}>{children}</div>
         </GameSessionContext.Provider>
         {showPanel && <div className="game-session__overlay">
@@ -279,6 +289,16 @@ export function GameSession({ title, gameKey, children }) {
               <p>{gameKey === 'game-of-life' ? copy.generations : copy.score}: <strong>{score}</strong></p>
               <p className="game-session__record">{gameKey === 'game-of-life' ? copy.bestGenerations : copy.record}: <strong>{Math.max(bestScore, score)}</strong></p>
             </div>}
+            {gameKey === 'snake' && panelState !== 'over' && (
+              <label className="snake-speed">
+                {copy.snakeSpeedLabel}
+                <select value={snakeSpeed} onChange={(event) => setSnakeSpeed(Number(event.target.value))}>
+                  {Object.entries(SNAKE_SPEEDS).map(([speed, delay]) => (
+                    <option key={speed} value={delay}>{copy.snakeSpeeds[speed]}</option>
+                  ))}
+                </select>
+              </label>
+            )}
             <div className="game-session__card-actions">
               <button className="game-session__primary" type="button" ref={cardButtonRef} disabled={!ready} onClick={() => play()}>{playLabel}</button>
               {panelState !== 'start' && <button type="button" onClick={finish}>{copy.finish}</button>}

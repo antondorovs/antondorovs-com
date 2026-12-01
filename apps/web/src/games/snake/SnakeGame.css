@@ -12,13 +12,107 @@
   place-items: start center;
 }
 
-.snake-game {
+.snake-field {
+  position: relative;
   width: min(608px, 100cqw, 100cqh);
+}
+
+.snake-game {
+  display: block;
+  width: 100%;
   height: auto;
   aspect-ratio: 1;
   touch-action: none;
   user-select: none;
-  background: #b4d15b;
+  border-radius: 3px;
+  background: #0a123a;
+  outline: 1px solid #3d5293;
+  outline-offset: -1px;
+}
+
+.snake-bonus-progress {
+  --bonus-fill: #20dff8;
+  position: absolute;
+  top: 13.5%;
+  left: 50%;
+  width: min(38%, 224px);
+  height: 4px;
+  transform: translateX(-50%);
+  appearance: none;
+  border: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #1b2444;
+  accent-color: var(--bonus-fill);
+  pointer-events: none;
+}
+
+.snake-bonus-progress[data-multiplier='3'] {
+  --bonus-fill: #db84ff;
+}
+
+.snake-bonus-progress[data-multiplier='4'] {
+  --bonus-fill: #648bff;
+}
+
+.snake-bonus-progress[data-collected='true'] {
+  filter: brightness(1.16);
+}
+
+.snake-bonus-progress::-webkit-progress-bar {
+  background: #1b2444;
+}
+
+.snake-bonus-progress::-webkit-progress-value {
+  background: var(--bonus-fill);
+  transition: width 75ms linear;
+}
+
+.snake-bonus-progress::-moz-progress-bar {
+  background: var(--bonus-fill);
+}
+
+.snake-speed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+  text-align: start;
+}
+
+.snake-speed select {
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--ui-radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.snake-speed select:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.game-session--snake:fullscreen .game-session__toolbar {
+  position: relative;
+  inset: auto;
+  transform: none;
+}
+
+.game-session--snake:fullscreen .game-session__overlay {
+  padding-top: 8px;
+}
+
+.game-session--snake:fullscreen .snake-field {
+  width: min(100cqw, 100cqh);
+}
+
+.game-session--snake .snake-game:focus-visible {
+  outline-offset: -2px;
 }
 
 .snake-directions {

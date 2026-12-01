@@ -1,0 +1,325 @@
+.game-session--flappy-bird {
+  container-type: inline-size;
+}
+
+.game-session--flappy-bird .game-session__content {
+  max-height: 165cqw;
+}
+
+.flappy-bird {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  container-type: size;
+}
+
+.flappy-bird__hud {
+  position: absolute;
+  inset-inline: max(8px, calc((100cqw - 180cqh) / 2 + 8px));
+  inset-block-end: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 8px;
+  pointer-events: none;
+}
+
+.flappy-bird__journey {
+  display: flex;
+  margin-inline-start: auto;
+  gap: 8px;
+  padding: 5px 9px;
+  border: 1px solid #b9e9e99e;
+  border-radius: var(--ui-radius);
+  background: #102e32f2;
+  color: #f0f8e5;
+  font-size: .8rem;
+}
+
+.flappy-bird__pickup-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.flappy-bird__pickup-icon {
+  display: block;
+  flex: none;
+  width: var(--pickup-icon-width);
+  height: var(--pickup-icon-height);
+  image-rendering: pixelated;
+}
+
+.flappy-bird__feathers {
+  --feather-gap: 5px;
+  --feather-step: calc(var(--pickup-icon-width) + var(--feather-gap));
+  position: relative;
+  align-self: end;
+  min-height: var(--pickup-icon-height);
+}
+
+.flappy-bird__feather-row {
+  display: flex;
+  gap: var(--feather-gap);
+}
+
+.flappy-bird__feather-combo {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  width: max-content;
+}
+
+.flappy-bird__merging-feather {
+  animation: flappy-feather-merge 320ms ease-in-out calc(160ms + var(--merge-delay)) both;
+}
+
+.flappy-bird__merging-feather:first-child {
+  animation: flappy-feather-merged 250ms ease-out 590ms both;
+}
+
+.flappy-bird__feathers[data-running="false"] {
+  visibility: hidden;
+}
+
+.flappy-bird__feathers[data-running="false"] .flappy-bird__merging-feather {
+  animation-play-state: paused;
+}
+
+@keyframes flappy-feather-merge {
+  from { transform: none; opacity: 1; }
+  76% { opacity: 1; }
+  to { transform: translateX(calc(-1 * var(--feather-step) * var(--merge-slot))); opacity: 0; }
+}
+
+@keyframes flappy-feather-merged {
+  from { transform: none; opacity: 1; }
+  35% { transform: scale(1.13); opacity: 1; }
+  to { transform: none; opacity: 0; }
+}
+
+.flappy-bird__life {
+  position: absolute;
+  display: flex;
+  gap: 4px;
+  inset-inline-start: max(8px, calc((100cqw - 180cqh) / 2 + 8px));
+  inset-block-start: 8px;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .game-session--flappy-bird:fullscreen .flappy-bird__life {
+    inset-block-start: max(100px, calc(env(safe-area-inset-top) + 88px));
+  }
+}
+
+.flappy-bird__scenery,
+.flappy-bird__field {
+  position: relative;
+  grid-area: 1 / 1;
+  width: min(100cqw, 180cqh);
+  height: 100cqh;
+  border-radius: var(--ui-radius);
+}
+
+.flappy-bird__scenery {
+  overflow: hidden;
+  background: #42b9e4;
+  pointer-events: none;
+}
+
+.flappy-bird__field {
+  display: block;
+  box-shadow: inset 0 0 0 1px #123e4250;
+  image-rendering: pixelated;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.flappy-bird__scene {
+  --scene-x: 50%;
+  --scene-y: 20%;
+  --scene-playback: paused;
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  opacity: 0;
+  transition: opacity var(--flappy-scene-fade) ease-in-out;
+}
+
+.flappy-bird__scene[data-scene="gorge"] {
+  --scene-y: 40%;
+}
+
+.flappy-bird__scene[data-moving="true"] {
+  --scene-playback: running;
+}
+
+/* Each layer uses the same 3:2 artboard for the picture and the details painted over it. */
+.flappy-bird__artboard {
+  position: absolute;
+  left: var(--scene-x);
+  top: var(--scene-y);
+  width: max(100cqw, 150cqh);
+  height: max(66.6667cqw, 100cqh);
+  transform: translate(calc(-1 * var(--scene-x)), calc(-1 * var(--scene-y)));
+  container-type: size;
+  overflow: hidden;
+}
+
+.flappy-bird__art,
+.flappy-bird__backdrop-motion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.flappy-bird__cloud,
+.flappy-bird__stream,
+.flappy-bird__leaf {
+  position: absolute;
+}
+
+.flappy-bird__cloud {
+  left: 0;
+  opacity: .46;
+  background: linear-gradient(#fff5d7 58%, #caedf0 58%);
+  clip-path: polygon(0 82%, 8% 82%, 8% 69%, 16% 69%, 16% 57%, 29% 57%, 29% 39%,
+    39% 39%, 39% 19%, 47% 19%, 47% 6%, 57% 6%, 57% 16%, 65% 16%, 65% 36%, 73% 36%,
+    73% 55%, 84% 55%, 84% 69%, 94% 69%, 94% 79%, 100% 79%, 100% 91%, 64% 91%,
+    64% 97%, 22% 97%, 22% 91%, 0 91%);
+  animation: flappy-cloud-drift var(--duration) linear var(--delay) infinite;
+}
+
+.flappy-bird__stream {
+  width: .38%;
+  overflow: hidden;
+  transform: skewX(-5deg);
+  mask-image: linear-gradient(transparent, #000 15% 82%, transparent);
+}
+
+.flappy-bird__stream::before {
+  content: '';
+  position: absolute;
+  inset: -80px 0 0;
+  background: repeating-linear-gradient(transparent 0 13px, #e8fffc55 13px 25px,
+    transparent 25px 42px, #9af0ee42 42px 51px, transparent 51px 80px);
+  animation: flappy-water-flow 3s linear var(--delay) infinite;
+}
+
+.flappy-bird__leaf {
+  left: 0;
+  width: max(4px, var(--size));
+  height: max(3px, calc(var(--size) * .64));
+  clip-path: polygon(0 62%, 20% 62%, 20% 30%, 43% 30%, 43% 10%, 100% 10%,
+    100% 45%, 80% 45%, 80% 75%, 32% 75%, 32% 93%, 0 93%);
+  background: linear-gradient(145deg, var(--leaf-color) 50%, #77604f 50%);
+  animation: flappy-leaf-drift var(--duration) linear var(--delay) infinite;
+}
+
+.flappy-bird__cloud,
+.flappy-bird__stream::before,
+.flappy-bird__leaf {
+  animation-play-state: var(--scene-playback);
+}
+
+@keyframes flappy-cloud-drift {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100cqw); }
+}
+
+@keyframes flappy-water-flow {
+  to { transform: translateY(80px); }
+}
+
+@keyframes flappy-leaf-drift {
+  0% { transform: translate(-2cqw, 2cqh) rotate(-25deg); opacity: 0; }
+  20% { transform: translate(19cqw, -1cqh) rotate(32deg); opacity: .65; }
+  50% { transform: translate(49cqw, 2cqh) rotate(118deg); opacity: .55; }
+  80% { transform: translate(81cqw, -.7cqh) rotate(220deg); opacity: .65; }
+  100% { transform: translate(102cqw, 1.5cqh) rotate(282deg); opacity: 0; }
+}
+
+.flappy-bird__scene[data-scene="valley"],
+.flappy-bird__scenery:is([data-region="waterfall"], [data-region="gorge"]) [data-scene="waterfall"],
+.flappy-bird__scenery[data-region="gorge"] [data-scene="gorge"] {
+  opacity: 1;
+}
+
+.flappy-bird__scenery[data-region="valley"] .flappy-bird__scene {
+  transition: none;
+}
+
+@container (aspect-ratio < 1) {
+  .flappy-bird__scene[data-scene="valley"] {
+    --scene-x: 100%;
+    --scene-y: 50%;
+  }
+
+  .flappy-bird__scene[data-scene="waterfall"],
+  .flappy-bird__scene[data-scene="gorge"] {
+    --scene-x: 77%;
+    --scene-y: 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flappy-bird__scene {
+    transition: none;
+  }
+
+  .flappy-bird__backdrop-motion {
+    display: none;
+  }
+
+  .flappy-bird__feather-combo {
+    display: none;
+  }
+}
+
+.game-session--flappy-bird .game-session__overlay {
+  place-items: end center;
+  background: transparent;
+}
+
+.game-session--flappy-bird .game-session__card {
+  width: min(390px, 100%);
+  padding: 18px;
+  border: 1px solid #b8e0ad85;
+  background: linear-gradient(160deg, #1c4f43f5, #102e32f7);
+  color: #f0f8e5;
+  box-shadow: 0 9px 28px #072a3280;
+}
+
+.game-session--flappy-bird .game-session__card h2 {
+  color: #fff0a8;
+}
+
+.game-session--flappy-bird .game-session__instructions {
+  margin: 10px 0;
+  padding: 8px 0;
+  border-color: #b8e0ad55;
+}
+
+.game-session--flappy-bird .game-session__result {
+  margin-bottom: 10px;
+}
+
+.game-session--flappy-bird .game-session__card[data-state="start"] .game-session__result {
+  display: none;
+}
+
+.game-session--flappy-bird button.game-session__primary {
+  border-color: #bad873;
+  background: #d1ed80;
+  color: #132d28;
+}
+
+.game-session--flappy-bird .game-session__card button:focus-visible {
+  outline-color: #fff0a8;
+}

@@ -1,5 +1,12 @@
+@property --dino-sky-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 .dino-game {
   --dino-world-duration: 3s;
+  --dino-sky-cycle: 120s;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -9,21 +16,15 @@
   padding-top: 8px;
 }
 
-.dino-game__status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
 .dino-game__stage {
   width: min(800px, 100%);
   height: 180px;
   flex-shrink: 0;
   overflow: hidden;
-  background: #f7f7f7;
+  background: #e5a555;
+  border-radius: 12px;
   position: relative;
+  container-type: size;
   touch-action: none;
   user-select: none;
 }
@@ -38,33 +39,173 @@
   position: absolute;
   bottom: 14px;
   left: 20px;
-  background-image: var(--dino-run-one);
-  background-size: 40px 43px;
-  animation: dino-run .25s infinite;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
   z-index: 2;
 }
 
+.dino-game__dino--run {
+  background-image: var(--dino-frame, var(--dino-run-one));
+  animation: dino-run .25s step-end infinite;
+}
+
 .dino-game__dino--jump {
-  animation: dino-jump .7s linear;
+  animation: dino-jump .92s linear;
   background-image: var(--dino-jump);
 }
 
-.dino-game__cactus {
-  width: 23px;
-  height: 46px;
+.dino-game__dino--crouch {
+  left: 8px;
+  width: 52px;
+  height: 26px;
+  background-image: var(--dino-frame, var(--dino-crouch-one));
+  animation: dino-crouch-run .25s step-end infinite;
+}
+
+.dino-game__crouch-control {
+  display: none;
   position: absolute;
-  bottom: 14px;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+}
+
+@media (any-pointer: coarse) {
+  .game-session button.dino-game__crouch-control {
+    display: block;
+    background: #2d1e1ae0;
+    border-color: #ffe1ae85;
+    color: #fff0d6;
+    font-size: .8rem;
+    touch-action: none;
+  }
+}
+
+.dino-game__obstacle {
+  position: absolute;
   left: 100%;
   background-size: contain;
   background-position: center bottom;
   background-repeat: no-repeat;
-  animation: cactus-move var(--dino-world-duration) 1 linear forwards;
+  image-rendering: pixelated;
+  animation: dino-obstacle-move var(--dino-world-duration) linear forwards;
   z-index: 1;
 }
 
+.dino-game__cactus {
+  width: clamp(25px, 3.625cqw, 29px);
+  height: clamp(49px, 6.375cqw, 51px);
+  bottom: 14px;
+  background-size: 100% 100%;
+}
+
 .dino-game__cactus--cluster {
-  width: 49px;
-  height: 33px;
+  width: clamp(49px, 15cqw, 62px);
+  height: clamp(33px, 10cqw, 40px);
+}
+
+.dino-game__cactus--pear {
+  width: clamp(34px, 4.75cqw, 38px);
+  height: clamp(34px, 4.625cqw, 37px);
+}
+
+.dino-game__cactus--column {
+  width: clamp(41px, 5.875cqw, 47px);
+  height: clamp(39px, 5.375cqw, 43px);
+}
+
+.dino-game__pterosaur {
+  width: clamp(48px, 7.75cqw, 62px);
+  height: clamp(33px, 5.25cqw, 42px);
+  background-image: var(--dino-frame, var(--dino-pterosaur-up));
+  background-size: 100% 100%;
+  animation: dino-obstacle-move var(--dino-world-duration) linear forwards,
+    dino-pterosaur-flap .36s step-end infinite;
+}
+
+.dino-game__pterosaur--low {
+  bottom: 12px;
+}
+
+.dino-game__pterosaur--middle {
+  width: clamp(55px, 8.75cqw, 70px);
+  height: clamp(42px, 6.25cqw, 50px);
+  bottom: 43px;
+}
+
+.dino-game__pterosaur--high {
+  bottom: 65px;
+}
+
+.dino-game__scenery,
+.dino-game__night,
+.dino-game__day,
+.dino-game__terrain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dino-game__scenery {
+  --dino-night-blend: min(
+    clamp(0, calc((var(--dino-sky-progress) - var(--dino-sunset-progress)) / var(--dino-dusk-fade)), 1),
+    clamp(0, calc(1 - (var(--dino-sky-progress) - var(--dino-dawn-progress)) / var(--dino-dawn-fade)), 1)
+  );
+  animation: dino-sky-clock var(--dino-sky-cycle) linear infinite;
+}
+
+.dino-game__panorama {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% + var(--dino-cycle-distance));
+  transform: translateX(calc(-1 * var(--dino-cycle-distance) * var(--dino-sky-progress)));
+}
+
+.dino-game__day,
+.dino-game__night {
+  background-position: var(--dino-panorama-origin) calc(100% + var(--dino-panorama-drop));
+  background-repeat: repeat-x;
+  background-size: var(--dino-panorama-width) var(--dino-panorama-height);
+}
+
+.dino-game__day {
+  background-image: url('../../assets/games/dino/sunset-desert.webp');
+}
+
+.dino-game__night {
+  background-image: url('../../assets/games/dino/moonlit-desert.webp');
+  opacity: var(--dino-night-blend);
+}
+
+.dino-game__moon {
+  position: absolute;
+  left: var(--dino-moon-left);
+  top: var(--dino-moon-top);
+  width: var(--dino-moon-size);
+  aspect-ratio: 1;
+  background: url('../../assets/games/dino/moonlit-full-moon.png') center / contain no-repeat;
+  image-rendering: pixelated;
+  opacity: var(--dino-night-blend);
+}
+
+.dino-game__terrain {
+  filter: brightness(calc(1 - .4 * var(--dino-night-blend)))
+    grayscale(calc(.8 * var(--dino-night-blend)))
+    sepia(calc(.4 * var(--dino-night-blend)))
+    hue-rotate(calc(182deg * var(--dino-night-blend)))
+    saturate(calc(1 + .8 * var(--dino-night-blend)));
+}
+
+.dino-game__rocks {
+  --dino-rocks-tile-width: 640px;
+  position: absolute;
+  bottom: 29px;
+  left: 0;
+  width: calc(100% + var(--dino-rocks-tile-width));
+  height: 42px;
+  background: url('../../assets/games/dino/sunset-rocks.webp') left bottom / var(--dino-rocks-tile-width) 100% repeat-x;
+  pointer-events: none;
+  animation: dino-rocks-scroll 24s linear infinite;
 }
 
 .dino-game__ground {
@@ -73,34 +214,93 @@
   left: 0;
   width: calc(200% + 160px);
   height: 29px;
-  display: grid;
-  grid-template-columns: repeat(24, minmax(0, 1fr));
+  background: #d98a47 url('../../assets/games/dino/sunset-track.webp') left bottom / 50% 100% repeat-x;
   animation: ground-move var(--dino-world-duration) infinite linear;
 }
 
-.dino-game__ground-segment {
-  height: 29px;
-  background-position: center bottom;
-  background-repeat: no-repeat;
-  background-size: 100% 29px;
-}
-
-.dino-game__cloud {
-  width: 48px;
-  height: 26px;
+.dino-game__trail {
   position: absolute;
-  top: 15px;
-  left: 100%;
-  background-size: 48px 26px;
-  animation: cactus-move 10s infinite linear;
+  bottom: 12px;
+  left: 38px;
+  pointer-events: none;
 }
 
-@keyframes cactus-move {
+.dino-game__stage--paused .dino-game__trail,
+.dino-game__dino--jump + .dino-game__trail {
+  visibility: hidden;
+}
+
+.dino-game__trail span {
+  position: absolute;
+  left: 0;
+  bottom: 1px;
+  width: 8px;
+  height: 1px;
+  background: #ffe1aa;
+  box-shadow: -3px 2px #ca8a55, 2px 1px #e9b980;
+  animation: dino-trail-drift .72s steps(12) infinite;
+}
+
+.dino-game__trail span:nth-child(2) {
+  width: 6px;
+  animation-delay: -.18s;
+}
+
+.dino-game__trail span:nth-child(3) {
+  bottom: 3px;
+  width: 4px;
+  animation-delay: -.36s;
+}
+
+.dino-game__trail span:nth-child(4) {
+  width: 3px;
+  animation-delay: -.54s;
+}
+
+@keyframes dino-sky-clock {
+  to {
+    --dino-sky-progress: 1;
+  }
+}
+
+@keyframes dino-rocks-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(0px - var(--dino-rocks-tile-width)));
+  }
+}
+
+@keyframes dino-trail-drift {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  16%, 34% {
+    opacity: .65;
+  }
+  100% {
+    transform: translate(-37px, -1px);
+    opacity: 0;
+  }
+}
+
+@keyframes dino-obstacle-move {
   from {
     left: 100%;
   }
   to {
     left: -80px;
+  }
+}
+
+@keyframes dino-pterosaur-flap {
+  0% {
+    --dino-frame: var(--dino-pterosaur-up);
+  }
+  50%, 100% {
+    --dino-frame: var(--dino-pterosaur-down);
   }
 }
 
@@ -114,11 +314,20 @@
 }
 
 @keyframes dino-run {
-  0%, 100% {
-    background-image: var(--dino-run-one);
+  0% {
+    --dino-frame: var(--dino-run-one);
   }
-  50% {
-    background-image: var(--dino-run-two);
+  50%, 100% {
+    --dino-frame: var(--dino-run-two);
+  }
+}
+
+@keyframes dino-crouch-run {
+  0% {
+    --dino-frame: var(--dino-crouch-one);
+  }
+  50%, 100% {
+    --dino-frame: var(--dino-crouch-two);
   }
 }
 
@@ -126,8 +335,27 @@
   0%, 100% {
     transform: translateY(0);
   }
-  30%, 60% {
-    transform: translateY(-90px);
+  22%, 74% {
+    transform: translateY(-53px);
+    animation-timing-function: ease-in;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dino-game__rocks {
+    animation: none;
+  }
+
+  .dino-game__panorama {
+    transform: none;
+  }
+
+  .dino-game__moon {
+    left: calc(var(--dino-moon-left) - var(--dino-panorama-width));
+  }
+
+  .dino-game__trail {
+    display: none;
   }
 }
 

@@ -16,7 +16,7 @@ export function GamePage({ game }) {
   const GameComponent = gameComponents[game.key];
   const copy = useSiteCopy();
   const title = game.key === 'snake' ? game.title : copy.games.titles[game.key] ?? game.title;
-  const playable = ['snake', 'dino', 'game-of-life'].includes(game.key);
+  const playable = ['snake', 'dino', 'flappy-bird', 'game-of-life'].includes(game.key);
   const content = (
     <LoadErrorBoundary key={game.key}>
       <Suspense fallback={<LoadingIndicator />}>

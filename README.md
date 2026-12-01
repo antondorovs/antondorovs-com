@@ -18,7 +18,7 @@
 - Dino - доступна;
 - Snake Unlimited - доступна;
 - Game of Life - доступна;
-- Flappy Bird - в разработке.
+- Flappy Bird - доступна. Управление пробелом, стрелкой вверх, клавишей W, щелчком или касанием поля.
 
 Перед началом игры появляется карточка с названием, описанием, управлением и кнопкой «Старт». При паузе эта же карточка показывает «На паузе» и кнопку «Продолжить», после окончания — счёт, личный рекорд и «Начать заново». Рекорды хранятся отдельно для каждой игры в этом браузере; в Game of Life рекорд измеряется числом поколений.
 
@@ -76,7 +76,7 @@ Personal website and portfolio of QA engineer Anton Dorovskikh.
 - Dino - available;
 - Snake Unlimited - available;
 - Game of Life - available;
-- Flappy Bird - in development.
+- Flappy Bird - available. Flap with Space, Up, W, or by clicking or tapping the field.
 
 A shared card shows the title, description, controls, and Start button before play. Pausing shows the same card with a Paused message and Continue button. At game over it shows the score, personal best, and Play again button. Records are saved separately per game in this browser; Game of Life records count generations.
 
