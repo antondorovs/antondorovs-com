@@ -24,7 +24,7 @@ for (const { id } of languageOptions) {
     if (imported.includes('/siteCopy')) assert.equal(imported, key, 'A language eagerly imports another language');
   }
 }
-const gameComponents = ['dino/DinoGame', 'snake/SnakeGame', 'flappy-bird/FlappyBirdGame', 'game-of-life/GameOfLife'];
+const gameComponents = ['dino/DinoGame', 'snake/SnakeGame', 'flappy-bird/FlappyBirdGame', 'game-of-life/GameOfLife', 'tanks/TanksGame'];
 for (const component of gameComponents) {
   const key = `src/games/${component}.jsx`;
   assert.ok(manifest[key]?.isDynamicEntry, `Game is not independently loadable: ${component}`);

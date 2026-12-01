@@ -10,6 +10,10 @@ const en = {
   dinoControls: ['Space / ↑ / W to jump', 'Hold ↓ / S to duck', 'Touch: tap the field to jump, hold Duck to duck'],
   dinoCrouch: 'Duck', lifeControls: ['Set up the grid', 'Press Start to run the simulation'],
   flappyControls: ['Space / ↑ / W', 'Click or tap the field to flap'],
+  tanksControls: ['Arrow keys or WASD to move', 'Space to fire', 'Use the direction and fire buttons on a touchscreen'],
+  tanksLives: 'Lives', tanksFire: 'Fire', tanksBoard: 'Tank battle arena',
+  tanksArmor: 'Armor', tanksWeapon: 'Burst', tanksBase: 'Base', tanksShield: 'Shield', tanksSeconds: 's',
+  tanksBonuses: { armor: 'Armor upgrade', weapon: 'Weapon upgrade', shield: 'Invulnerability', wipe: 'Clear enemies' },
   flappyFeathers: 'Feathers', flappySeriesComplete: 'Streak complete',
   flappySpareLife: 'Spare lives',
   sound: 'Sound', muteSound: 'Mute sound', unmuteSound: 'Enable sound',
@@ -27,6 +31,10 @@ const en = {
       'Reach the waterfall after 10 passes and the gorge after 25.',
     ],
     'game-of-life': 'Create a pattern of living cells and watch it evolve. Open the Game of Life rules below for a detailed explanation.',
+    tanks: [
+      'Defend the base. The fifth hit destroys it.',
+      'Pick up armor and weapon upgrades, temporary shields, and bombs that clear the enemy tanks.',
+    ],
   },
   up: 'Up', down: 'Down', left: 'Left', right: 'Right', controls: 'Direction controls',
 };
@@ -42,6 +50,10 @@ const ru = {
   dinoControls: ['Пробел / ↑ / W для прыжка', 'Удерживайте ↓ / S, чтобы пригнуться', 'На телефоне коснитесь поля для прыжка или удерживайте кнопку «Пригнуться»'],
   dinoCrouch: 'Пригнуться', lifeControls: ['Настройте поле', 'Нажмите «Старт» для запуска симуляции'],
   flappyControls: ['Пробел / ↑ / W', 'Щелчок или касание поля для взмаха'],
+  tanksControls: ['Стрелки или WASD для движения', 'Пробел для выстрела', 'На сенсорном экране используйте кнопки направлений и выстрела'],
+  tanksLives: 'Жизни', tanksFire: 'Огонь', tanksBoard: 'Поле танкового боя',
+  tanksArmor: 'Броня', tanksWeapon: 'Очередь', tanksBase: 'База', tanksShield: 'Щит', tanksSeconds: 'с',
+  tanksBonuses: { armor: 'Усиление брони', weapon: 'Усиление оружия', shield: 'Неуязвимость', wipe: 'Подрыв врагов' },
   flappyFeathers: 'Перья', flappySeriesComplete: 'Серия собрана',
   flappySpareLife: 'Запас жизней',
   sound: 'Звук', muteSound: 'Выключить звук', unmuteSound: 'Включить звук',
@@ -59,6 +71,10 @@ const ru = {
       'Через 10 пролётов будет водопад, через 25 — ущелье.',
     ],
     'game-of-life': 'Создайте узор из живых клеток и наблюдайте за его развитием. Подробные правила доступны в раскрывающемся блоке Game of Life ниже.',
+    tanks: [
+      'Защищайте базу. Она разрушается от пятого попадания.',
+      'Подбирайте усиления брони и оружия, временный щит и бомбу, уничтожающую вражеские танки.',
+    ],
   },
   up: 'Вверх', down: 'Вниз', left: 'Влево', right: 'Вправо', controls: 'Управление направлением',
 };

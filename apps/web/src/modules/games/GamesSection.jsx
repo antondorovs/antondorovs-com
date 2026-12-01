@@ -1,3 +1,4 @@
+import { getGameTitle } from '../../app/routes.js';
 import { games } from './games.config.js';
 import { useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
 import './GamesSection.css';
@@ -10,7 +11,7 @@ export function GamesSection() {
       <h2>{copy.games.sectionTitle}</h2>
       <div className="games-section__list">
         {games.map((game) => (
-          <a className="games-section__link" key={game.href} href={game.href}>
+          <a className="games-section__link" key={game.route} href={game.route}>
             <span className="games-section__media" aria-hidden="true">
               <img
                 className="games-section__image"
@@ -22,7 +23,7 @@ export function GamesSection() {
                 decoding="async"
               />
             </span>
-            <span className="games-section__title">{game.key === 'snake' ? game.title : copy.games.titles[game.key] ?? game.title}</span>
+            <span className="games-section__title">{getGameTitle(game, copy)}</span>
           </a>
         ))}
       </div>

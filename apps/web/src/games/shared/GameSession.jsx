@@ -63,7 +63,7 @@ export function GameSession({ title, gameKey, children }) {
   const [fullscreenError, setFullscreenError] = useState(false);
   const [snakeSpeed, setSnakeSpeed] = useState(SNAKE_SPEEDS.normal);
   const [toolbarActions, setToolbarActions] = useState(null);
-  const hasSound = gameKey === 'dino' || gameKey === 'flappy-bird';
+  const hasSound = gameKey === 'dino' || gameKey === 'flappy-bird' || gameKey === 'tanks';
   const sessionRef = useRef(null);
   const fieldRef = useRef(null);
   const playButtonRef = useRef(null);
@@ -81,6 +81,7 @@ export function GameSession({ title, gameKey, children }) {
     dino: copy.dinoControls,
     'flappy-bird': copy.flappyControls,
     'game-of-life': copy.lifeControls,
+    tanks: copy.tanksControls,
   }[gameKey];
   const uiLanguage = contentLanguage === 'ru' ? 'ru' : 'en';
   const panelState = roundOver ? 'over' : started ? 'paused' : 'start';

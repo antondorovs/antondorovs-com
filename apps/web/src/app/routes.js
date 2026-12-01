@@ -33,7 +33,17 @@ export const gameRoutes = [
     title: 'Game of Life',
     route: '#/games/game-of-life',
   },
+  {
+    key: 'tanks',
+    title: 'Battle City',
+    route: '#/games/tanks',
+  },
 ];
+
+export function getGameTitle(game, copy) {
+  if (game.key === 'snake') return game.title;
+  return copy.games.titles[game.key] ?? game.title;
+}
 
 export function getGameByRoute(hash) {
   return gameRoutes.find((game) => game.route === hash);

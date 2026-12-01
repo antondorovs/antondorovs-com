@@ -4,17 +4,17 @@ import dinoImage from '../../assets/games/previews/dino.webp';
 import flappyBirdImage from '../../assets/games/previews/flappy-bird.webp';
 import gameOfLifeImage from '../../assets/games/previews/game-of-life.webp';
 import snakeUnlimitedImage from '../../assets/games/previews/snake-unlimited.webp';
+import tanksImage from '../../assets/games/previews/tanks.png';
 
 const gameImages = {
   dino: dinoImage,
   snake: snakeUnlimitedImage,
   'flappy-bird': flappyBirdImage,
   'game-of-life': gameOfLifeImage,
+  tanks: tanksImage,
 };
 
 export const games = gameRoutes.map((game) => ({
-  key: game.key,
-  title: game.title,
-  href: game.route,
+  ...game,
   image: gameImages[game.key],
 }));

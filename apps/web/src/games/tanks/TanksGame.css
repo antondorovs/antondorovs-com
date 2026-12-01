@@ -1,0 +1,104 @@
+.tanks-layout {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  gap: 8px;
+}
+
+.tanks-status {
+  min-height: 2.7rem;
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.tanks-status__stats,
+.tanks-status__timers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+}
+
+.tanks-status span {
+  white-space: nowrap;
+}
+
+.tanks-status__timers {
+  min-height: 1.4em;
+  margin-top: 3px;
+  font-size: .8rem;
+}
+
+.tanks-board {
+  min-height: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+}
+
+.tanks-canvas {
+  display: block;
+  width: min(720px, 100cqw, 112.5cqh);
+  height: auto;
+  image-rendering: pixelated;
+  background: #080907;
+  border-radius: 2px;
+  outline: 1px solid #666662;
+  box-shadow: 0 8px 26px #10191038;
+}
+
+.tanks-controls {
+  display: none;
+  grid-template-columns: repeat(3, 46px) minmax(80px, auto);
+  grid-template-rows: repeat(2, 44px);
+  gap: 5px;
+  justify-content: center;
+}
+
+.game-session .tanks-controls button {
+  padding: 0;
+  touch-action: none;
+  user-select: none;
+}
+
+.game-session .tanks-controls button:active {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.tanks-controls__up { grid-column: 2; }
+.tanks-controls__left { grid-area: 2 / 1; }
+.tanks-controls__down { grid-area: 2 / 2; }
+.tanks-controls__right { grid-area: 2 / 3; }
+
+.tanks-controls__fire {
+  grid-area: 2 / 4;
+  margin-left: 8px;
+}
+
+.game-session--tanks:fullscreen .game-session__toolbar {
+  position: relative;
+  inset: auto;
+  transform: none;
+}
+
+.game-session--tanks:fullscreen .game-session__overlay {
+  padding-top: 8px;
+}
+
+@media (any-pointer: coarse) {
+  .tanks-layout { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .tanks-controls { display: grid; }
+}
+
+@media (any-pointer: coarse) and (min-width: 560px) and (max-height: 540px) {
+  .tanks-layout {
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .tanks-status { grid-column: 1 / -1; }
+  .tanks-controls { align-self: center; }
+}
