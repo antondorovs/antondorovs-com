@@ -20,7 +20,7 @@ const physicalKey = (event) => {
 };
 
 // The field stays mounted in every mode so exiting never resets a round.
-export function useGamePlay(onPlay, over = false, score = 0, onFinish = onPlay) {
+export function useGamePlay(onPlay, over = false, score = 0, onFinish = onPlay, won = false) {
   const { playHandlerRef, finishHandlerRef, setRound } = useGameSession();
   useEffect(() => {
     playHandlerRef.current = onPlay;
@@ -30,7 +30,7 @@ export function useGamePlay(onPlay, over = false, score = 0, onFinish = onPlay) 
     finishHandlerRef.current = onFinish;
     return () => { finishHandlerRef.current = null; };
   }, [onFinish, finishHandlerRef]);
-  useEffect(() => { setRound({ over, score, ready: true }); }, [over, score, setRound]);
+  useEffect(() => { setRound({ over, score, won, ready: true }); }, [over, score, won, setRound]);
 }
 
 export function useGameKeys(onKey, keys) {
@@ -56,7 +56,7 @@ export function GameSession({ title, gameKey, children }) {
   const [active, setActive] = useState(false);
   const [started, setStarted] = useState(false);
   const [paused, setPaused] = useState(true);
-  const [{ over: gameOver, score, ready }, setRound] = useState({ over: false, score: 0, ready: false });
+  const [{ over: gameOver, score, won, ready }, setRound] = useState({ over: false, score: 0, won: false, ready: false });
   const [finishedRound, setFinishedRound] = useState(false);
   const [bestScore, setBestScore] = useState(() => readGameRecord(gameKey));
   const [fullscreen, setFullscreen] = useState(false);
@@ -85,6 +85,7 @@ export function GameSession({ title, gameKey, children }) {
   }[gameKey];
   const uiLanguage = contentLanguage === 'ru' ? 'ru' : 'en';
   const panelState = roundOver ? 'over' : started ? 'paused' : 'start';
+  const endMessage = won ? copy.tanksVictory : copy.gameOver;
   const showPanel = !running;
   const description = copy.descriptions[gameKey];
 
@@ -186,7 +187,7 @@ export function GameSession({ title, gameKey, children }) {
     if (roundOver) {
       finishHandlerRef.current?.();
       setFinishedRound(false);
-      setRound((current) => ({ ...current, over: false, score: 0 }));
+      setRound((current) => ({ ...current, over: false, won: false, score: 0 }));
     } else {
       playHandlerRef.current?.(initialKey);
     }
@@ -213,7 +214,7 @@ export function GameSession({ title, gameKey, children }) {
     setStarted(false);
     setActive(false);
     setPaused(true);
-    setRound((current) => ({ ...current, over: false, score: 0 }));
+    setRound((current) => ({ ...current, over: false, won: false, score: 0 }));
   };
   const toggleFullscreen = async () => {
     setPaused(true);
@@ -261,7 +262,7 @@ export function GameSession({ title, gameKey, children }) {
         {showPanel && <div className="game-session__overlay">
           <section className="game-session__card" role="dialog"
             aria-labelledby={panelState === 'over' ? undefined : 'game-panel-title'}
-            aria-label={panelState === 'over' ? copy.gameOver : undefined}
+            aria-label={panelState === 'over' ? endMessage : undefined}
             aria-describedby={panelState === 'over' ? undefined : 'game-panel-description game-panel-controls'}
             data-state={panelState} lang={uiLanguage}>
             {panelState !== 'over' && <>
@@ -286,7 +287,7 @@ export function GameSession({ title, gameKey, children }) {
               <p className="game-session__record">{gameKey === 'game-of-life' ? copy.bestGenerations : copy.record}: <strong>{Math.max(bestScore, score)}</strong></p>
             </div>}
             {panelState === 'over' && <div className="game-session__result" role="status">
-              <p className="game-session__message">{copy.gameOver}</p>
+              <p className="game-session__message">{endMessage}</p>
               <p>{gameKey === 'game-of-life' ? copy.generations : copy.score}: <strong>{score}</strong></p>
               <p className="game-session__record">{gameKey === 'game-of-life' ? copy.bestGenerations : copy.record}: <strong>{Math.max(bestScore, score)}</strong></p>
             </div>}

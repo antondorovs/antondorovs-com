@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { GameSoundButton } from '../shared/GameSoundButton.jsx';
 import { useGamePlay, useGameSession } from '../shared/GameSession.jsx';
 import { createTanksAudio, readTanksMute, saveTanksMute } from './tanksAudio.js';
 import { createTanksGame, ENEMY_TYPES, MAX_BURST, PLAYER_ARMOR, SIMULATION_STEP, stepTanksGame } from './tanksEngine.js';
 import { createTanksRenderer, TILE_SIZE } from './tanksRenderer.js';
+import { TanksEnemyHud, TanksPlayerHud } from './TanksHud.jsx';
+import { TANKS_STAGES } from './tanksStages.js';
 import './TanksGame.css';
 
 const KEY_ACTIONS = new Map([
@@ -41,14 +44,19 @@ function takeInput(input) {
 function readRound(game) {
   const { player, bonus } = game;
   return {
-    score: game.score, over: game.over, lives: game.lives, baseArmor: game.baseArmor,
+    score: game.score, over: game.over, victory: game.victory, lives: game.lives, baseArmor: game.baseArmor,
     armorTier: PLAYER_ARMOR[player?.armorTier ?? 0], armor: player?.armor ?? 0, weapon: player?.weapon ?? 1,
     shield: Math.ceil(game.shield), bonus: bonus?.type, bonusTime: bonus ? Math.ceil(bonus.expiresAt - game.clock) : 0,
+    freeze: Math.ceil(game.freeze), stageIndex: game.stageIndex, stageName: game.stage.name,
+    activeEnemies: game.enemies.length, remainingEnemies: game.enemies.length + game.enemiesToSpawn,
+    stageCleared: game.stageClearedAt !== null,
   };
 }
 
 export function TanksGame() {
   const { running, copy } = useGameSession();
+  const { contentLanguage } = useLanguage();
+  const language = contentLanguage === 'ru' ? 'ru' : 'en';
   const gameRef = useRef(null);
   if (!gameRef.current) gameRef.current = createTanksGame();
   const game = gameRef.current;
@@ -71,7 +79,7 @@ export function TanksGame() {
     audio.prepare();
     const code = INITIAL_CODES[initialKey];
     if (KEY_ACTIONS.has(code)) press(inputRef.current, code, KEY_ACTIONS.get(code));
-  }, round.over, round.score, reset);
+  }, round.over, round.score, reset, round.victory);
 
   useEffect(() => audio.dispose, [audio]);
 
@@ -132,7 +140,7 @@ export function TanksGame() {
       drawRef.current?.(current);
       if (stepped) {
         const moving = player === current.player && (player?.x !== startX || player?.y !== startY);
-        audio.setMotor(current.over || !current.player ? 'off' : moving ? 'driving' : 'idle');
+        audio.setMotor(current.over || current.stageClearedAt !== null || !current.player ? 'off' : moving ? 'driving' : 'idle');
       }
       const next = readRound(current);
       if (Object.keys(next).some((key) => next[key] !== displayed[key])) {
@@ -159,41 +167,37 @@ export function TanksGame() {
     setMuted(next);
   }
 
+  function renderControl([action, glyph]) {
+    return (
+      <button type="button" key={action} className={`tanks-controls__${action}`} aria-label={action === 'fire' ? copy.tanksFire : copy[action]}
+        onPointerDown={(event) => {
+          if (!running || event.button !== 0) return;
+          event.preventDefault();
+          event.currentTarget.setPointerCapture(event.pointerId);
+          press(inputRef.current, event.pointerId, action);
+        }}
+        onPointerUp={releasePointer} onPointerCancel={releasePointer} onLostPointerCapture={releasePointer}
+        onClick={(event) => { if (running && event.detail === 0) queueAction(inputRef.current, action); }}>
+        {glyph ?? copy.tanksFire}
+      </button>
+    );
+  }
+
   return (
-    <section className="tanks-layout">
+    <section className="tanks-layout" lang={language}>
       <GameSoundButton muted={muted} onToggle={toggleSound} />
-      <div className="tanks-status">
-        <div className="tanks-status__stats" aria-live="polite">
-          <span>{copy.tanksLives} <strong>{round.lives}</strong></span>
-          <span>{copy.tanksArmor} <strong>{round.armor}/{ENEMY_TYPES[round.armorTier].armor}</strong></span>
-          <span>{copy.tanksWeapon} <strong>{round.weapon}/{MAX_BURST}</strong></span>
-          <span>{copy.tanksBase} <strong>{round.baseArmor}/{game.settings.baseArmor}</strong></span>
-        </div>
-        {(round.shield || round.bonus) ? (
-          <div className="tanks-status__timers">
-            {round.shield > 0 && <span>{copy.tanksShield} <strong>{round.shield} {copy.tanksSeconds}</strong></span>}
-            {round.bonus && <span data-bonus={round.bonus}>{copy.tanksBonuses[round.bonus]} <strong>{round.bonusTime} {copy.tanksSeconds}</strong></span>}
-          </div>
-        ) : null}
-      </div>
+      <TanksPlayerHud round={round} copy={copy} language={language} stageCount={TANKS_STAGES.length}
+        armorLimit={ENEMY_TYPES[round.armorTier].armor} livesLimit={game.settings.lives}
+        baseLimit={game.settings.baseArmor} weaponLimit={MAX_BURST} />
       <div className="tanks-board">
         <canvas className="tanks-canvas" ref={canvasRef} width={game.width * TILE_SIZE} height={game.height * TILE_SIZE}
           aria-label={copy.tanksBoard} />
+        {round.stageCleared && <div className="tanks-stage-callout" role="status">{copy.tanksClear}</div>}
       </div>
+      <TanksEnemyHud remaining={round.remainingEnemies} active={round.activeEnemies} label={copy.tanksEnemies} />
       <div className="tanks-controls" role="group" aria-label={copy.howToPlay}>
-        {BUTTONS.map(([action, glyph]) => (
-          <button type="button" key={action} className={`tanks-controls__${action}`} aria-label={action === 'fire' ? copy.tanksFire : copy[action]}
-            onPointerDown={(event) => {
-              if (!running || event.button !== 0) return;
-              event.preventDefault();
-              event.currentTarget.setPointerCapture(event.pointerId);
-              press(inputRef.current, event.pointerId, action);
-            }}
-            onPointerUp={releasePointer} onPointerCancel={releasePointer} onLostPointerCapture={releasePointer}
-            onClick={(event) => { if (running && event.detail === 0) queueAction(inputRef.current, action); }}>
-            {glyph ?? copy.tanksFire}
-          </button>
-        ))}
+        <div className="tanks-controls__pad">{BUTTONS.slice(0, 4).map(renderControl)}</div>
+        {renderControl(BUTTONS[4])}
       </div>
     </section>
   );
