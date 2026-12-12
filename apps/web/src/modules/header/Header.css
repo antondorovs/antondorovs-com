@@ -54,15 +54,6 @@
   font-size: clamp(14px, 1.6vw, 18px);
 }
 
-.site-header--section .site-header__bar::after {
-  content: '';
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline: max(16px, calc((100% - var(--content-width)) / 2));
-  border-block-end: var(--section-divider-height) solid var(--color-section-divider);
-  pointer-events: none;
-}
-
 .site-header__center {
   position: absolute;
   top: 50%;
