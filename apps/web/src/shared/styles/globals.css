@@ -35,6 +35,11 @@ body {
   text-align: center;
 }
 
+body:has(.content-section__divider) {
+  /* Let the divider stick to the viewport rather than the body. */
+  overflow-x: clip;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -95,9 +100,10 @@ main {
 }
 
 .content-section {
+  --section-scroll-overlap: 2px;
+
   position: relative;
-  /* Keep the divider clear of the header after subpixel scroll rounding. */
-  scroll-margin-top: calc(var(--site-header-height) + 2px);
+  scroll-margin-top: calc(var(--site-header-height) - var(--section-scroll-overlap));
   width: 100%;
   margin: 0 auto;
   padding: var(--content-section-padding-block) 16px;
@@ -109,15 +115,22 @@ main {
   line-height: 1.5;
 }
 
-.content-section::before {
-  content: '';
+.content-section__divider {
   position: absolute;
-  top: 0;
-  left: 50%;
+  inset: 0 0 auto;
   width: min(calc(100% - 32px), var(--content-width));
-  height: 0;
+  margin-inline: auto;
+  /* Give the divider room to meet the header despite subpixel scroll rounding. */
+  height: calc(var(--section-divider-height) + 2 * var(--section-scroll-overlap));
+  pointer-events: none;
+}
+
+.content-section__divider::before {
+  content: '';
+  display: block;
+  position: sticky;
+  top: var(--site-header-height);
   border-top: var(--section-divider-height) solid var(--color-section-divider);
-  transform: translateX(-50%);
 }
 
 .content-section > * {

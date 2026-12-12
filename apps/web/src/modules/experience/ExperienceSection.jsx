@@ -18,6 +18,7 @@ export function ExperienceSection() {
 
   return (
     <section className="content-section experience-section" id="experience">
+      <span className="content-section__divider" aria-hidden="true" />
       <h2>{copy.experience.title}</h2>
 
       <div className="experience-section__content">

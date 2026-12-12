@@ -53,6 +53,7 @@ export function GamesSection() {
 
   return (
     <section className="content-section games-section" id="games" ref={section}>
+      <span className="content-section__divider" aria-hidden="true" />
       <h2>{copy.games.sectionTitle}</h2>
       {visible && ranking.status !== 'ready' && (
         <div className="games-section__ranking-feedback" lang={rankingCopy.lang}>

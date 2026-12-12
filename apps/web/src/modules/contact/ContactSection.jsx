@@ -8,6 +8,7 @@ export function ContactSection() {
 
   return (
     <section className="content-section contact-section" id="contacts" aria-labelledby="contacts-title">
+      <span className="content-section__divider" aria-hidden="true" />
       <h2 id="contacts-title">{copy.footer.title}</h2>
       <p className="contact-section__message" dir="auto">{copy.footer.message}</p>
       <a className="contact-section__email" href={`mailto:${contactEmail}`}>

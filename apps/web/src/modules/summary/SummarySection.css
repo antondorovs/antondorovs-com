@@ -2,10 +2,6 @@
   padding-top: var(--content-section-padding-block);
 }
 
-.summary-section::before {
-  display: none;
-}
-
 .summary-section__copy {
   width: 100%;
   display: grid;

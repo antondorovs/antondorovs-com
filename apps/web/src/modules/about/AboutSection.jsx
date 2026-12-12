@@ -6,6 +6,7 @@ export function AboutSection() {
 
   return (
     <section className="content-section about-section" id="about">
+      <span className="content-section__divider" aria-hidden="true" />
       <h2>{copy.about.title}</h2>
       <div className="about-section__copy">
         {copy.about.lines.map((line) => (
