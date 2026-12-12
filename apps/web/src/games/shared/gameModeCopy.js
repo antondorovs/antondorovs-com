@@ -8,6 +8,8 @@ const en = {
   dinoControls: ['Space / ↑ / W to jump', 'Hold ↓ / S to duck', 'Touch: tap the field to jump, hold Duck to duck'],
   dinoCrouch: 'Duck', lifeControls: ['Set up the grid', 'Press Start to run the simulation'],
   flappyControls: ['Space / ↑ / W', 'Click or tap the field to flap'],
+  nightCircuitControls: ['← / → or A / D to change lanes', 'Tap or drag across the road to steer', 'Esc to pause'],
+  nightCircuitBoard: 'Night Circuit road',
   tanksControls: ['Arrow keys or WASD to move', 'Space to fire', 'Use the direction and fire buttons on a touchscreen'],
   tanksLives: 'Lives', tanksFire: 'Fire', tanksBoard: 'Tank battle arena',
   tanksArmor: 'Armor', tanksWeapon: 'Burst', tanksBase: 'Base', tanksShield: 'Shield', tanksSeconds: 's',
@@ -29,6 +31,7 @@ const en = {
       'Reach the waterfall after 10 passes and the gorge after 25.',
     ],
     'game-of-life': 'Create a pattern of living cells and watch it evolve. Open the Game of Life rules below for a detailed explanation.',
+    'night-circuit': 'Dodge traffic as the pace picks up. Every car you pass earns one point. Gold batteries give five points and a shield that absorbs one hit.',
     tanks: [
       'Defend the base. The fifth hit destroys it.',
       'Pick up armor and weapon upgrades, temporary shields, and bombs that clear the enemy tanks.',
@@ -46,6 +49,8 @@ const ru = {
   dinoControls: ['Пробел / ↑ / W для прыжка', 'Удерживайте ↓ / S, чтобы пригнуться', 'На телефоне коснитесь поля для прыжка или удерживайте кнопку «Пригнуться»'],
   dinoCrouch: 'Пригнуться', lifeControls: ['Настройте поле', 'Нажмите «Старт» для запуска симуляции'],
   flappyControls: ['Пробел / ↑ / W', 'Щелчок или касание поля для взмаха'],
+  nightCircuitControls: ['← / → или A / D для смены полосы', 'Коснитесь дороги или проведите пальцем в нужную сторону', 'Esc — пауза'],
+  nightCircuitBoard: 'Ночная трасса',
   tanksControls: ['Стрелки или WASD для движения', 'Пробел для выстрела', 'На сенсорном экране используйте кнопки направлений и выстрела'],
   tanksLives: 'Жизни', tanksFire: 'Огонь', tanksBoard: 'Поле танкового боя',
   tanksArmor: 'Броня', tanksWeapon: 'Очередь', tanksBase: 'База', tanksShield: 'Щит', tanksSeconds: 'с',
@@ -67,6 +72,7 @@ const ru = {
       'Через 10 пролётов будет водопад, через 25 — ущелье.',
     ],
     'game-of-life': 'Создайте узор из живых клеток и наблюдайте за его развитием. Подробные правила доступны в раскрывающемся блоке Game of Life ниже.',
+    'night-circuit': 'Объезжайте машины, пока трасса набирает скорость. За каждую пройденную машину — одно очко. Золотая батарейка даёт пять очков и защищает от одного столкновения.',
     tanks: [
       'Защищайте базу. Она разрушается от пятого попадания.',
       'Подбирайте усиления брони и оружия, временный щит и бомбу, уничтожающую вражеские танки.',

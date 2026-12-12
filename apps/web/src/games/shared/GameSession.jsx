@@ -82,6 +82,7 @@ export function GameSession({ title, gameKey, children }) {
     'flappy-bird': copy.flappyControls,
     'game-of-life': copy.lifeControls,
     tanks: copy.tanksControls,
+    'night-circuit': copy.nightCircuitControls,
   }[gameKey];
   const uiLanguage = contentLanguage === 'ru' ? 'ru' : 'en';
   const panelState = roundOver ? 'over' : started ? 'paused' : 'start';

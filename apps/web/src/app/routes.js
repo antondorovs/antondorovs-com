@@ -41,6 +41,11 @@ export const gameRoutes = [
     title: 'Battle City',
     route: '#/games/tanks',
   },
+  {
+    key: 'night-circuit',
+    title: 'Night Circuit',
+    route: '#/games/night-circuit',
+  },
 ];
 
 export function getGameTitle(game, copy) {

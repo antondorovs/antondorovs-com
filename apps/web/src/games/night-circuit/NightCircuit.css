@@ -1,0 +1,21 @@
+.night-circuit {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 2px;
+  container-type: size;
+}
+
+.night-circuit__field {
+  display: block;
+  width: min(100cqw - 4px, (100cqh - 4px) * 224 / 180);
+  height: auto;
+  image-rendering: pixelated;
+  background: #11172b;
+  border-radius: var(--ui-radius);
+  touch-action: none;
+}
+
+.game-session--night-circuit:fullscreen .game-session__content {
+  padding-top: 90px;
+}

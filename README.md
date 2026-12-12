@@ -18,7 +18,8 @@
 - Dino - доступна;
 - Snake Unlimited - доступна;
 - Game of Life - доступна;
-- Flappy Bird - доступна. Управление пробелом, стрелкой вверх, клавишей W, щелчком или касанием поля.
+- Flappy Bird - доступна. Управление пробелом, стрелкой вверх, клавишей W, щелчком или касанием поля;
+- Night Circuit — пиксельная гонка с видом сверху. Меняйте полосы стрелками, A / D или касанием дороги.
 
 Перед началом игры появляется карточка с названием, описанием, управлением и кнопкой «Старт». При паузе эта же карточка показывает «На паузе» и кнопку «Продолжить», после окончания — счёт, личный рекорд и «Начать заново». Гостевые рекорды хранятся в браузере, а рекорды партий, начатых после входа, сохраняются в аккаунте. Настройка PHP API и MySQL описана в [инструкции по аккаунтам](apps/accounts/README.md).
 
@@ -76,7 +77,8 @@ Personal website and portfolio of QA engineer Anton Dorovskikh.
 - Dino - available;
 - Snake Unlimited - available;
 - Game of Life - available;
-- Flappy Bird - available. Flap with Space, Up, W, or by clicking or tapping the field.
+- Flappy Bird - available. Flap with Space, Up, W, or by clicking or tapping the field;
+- Night Circuit is a top-down pixel racer. Steer with the arrow keys, A / D, or by touching the road.
 
 A shared card shows the title, description, controls, and Start button before play. Pausing shows the same card with a Paused message and Continue button. At game over it shows the score, personal best, and Play again button. Guest records stay in the browser. Records from rounds started after sign-in are saved to the player's account. See the [accounts guide](apps/accounts/README.md) for PHP API and MySQL setup.
 
