@@ -8,7 +8,7 @@ import { accountRequest } from './accountApi.js';
 import { accountAge, accountDate, accountErrorText, accountSignInDate } from './accountCopy.js';
 import { CountryField, CountryGlobe, EmailField, Field, NameField, NicknameField, PasswordFields, PhoneField, phoneDigits } from './AccountFields.jsx';
 import { CountryFlag, countryName } from './CountryFlag.jsx';
-import { featuredRecordCategory } from './recordCategories.js';
+import { featuredRecordCategory, lifeFieldSizes } from './recordCategories.js';
 import './AccountDialog.css';
 
 const profileFields = ['nickname', 'country', 'name', 'email', 'phone'];
@@ -414,10 +414,17 @@ function PersonalRecords({ copy, csrf }) {
   if (!records) return <p role="status">{copy.loading}</p>;
   return <ul className="account-records">
     {gameRoutes.map((game) => {
-      const record = records[game.key]?.[featuredRecordCategory[game.key]];
+      const isLife = game.key === 'game-of-life';
+      const categories = isLife ? lifeFieldSizes.map((size) => `${size}x${size}`) : [featuredRecordCategory[game.key]];
       return <li key={game.key}>
         <h3>{getGameTitle(game, siteCopy)}</h3>
-        <p>{record ? <><strong>{record.score}</strong> <time dateTime={record.achievedAt}>{accountDate(copy, record.achievedAt)}</time></> : copy.noRecord}</p>
+        {categories.map((category) => {
+          const record = records[game.key]?.[category];
+          return <p key={category}>
+            {isLife && `${category.replace('x', '×')}: `}
+            {record ? <><strong>{record.score}</strong> <time dateTime={record.achievedAt}>{accountDate(copy, record.achievedAt)}</time></> : copy.noRecord}
+          </p>;
+        })}
       </li>;
     })}
   </ul>;

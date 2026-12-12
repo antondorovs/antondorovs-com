@@ -4,7 +4,7 @@ export const featuredRecordCategory = {
   dino: 'standard',
   snake: 'normal',
   'flappy-bird': 'standard',
-  'game-of-life': '42x42',
+  'game-of-life': 'overall',
   tanks: 'solo',
   'night-circuit': 'standard',
   'ember-court': 'standard',

@@ -142,6 +142,13 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   const zero = await start(first, 'game-of-life', '42x42');
   assert.equal((await first('roundFinish', { round: zero, score: -1 }, 422)).error, 'invalidScore');
   await first('roundFinish', { round: zero, score: 0 });
+  const smallLife = await start(first, 'game-of-life', '20x20');
+  await first('roundFinish', { round: smallLife, score: 8 });
+  const rivalLife = await start(second, 'game-of-life', '42x42');
+  await second('roundFinish', { round: rivalLife, score: 9 });
+  const { records: lifeRecords } = await first('records');
+  assert.equal(lifeRecords['game-of-life']['20x20'].score, 8);
+  assert.equal(lifeRecords['game-of-life']['42x42'].score, 0);
   assert.equal((await first('roundStart', { game: 'game-of-life', category: '40x40', round: nonce() }, 422)).error, 'invalidCategory');
   assert.equal((await first('roundStart', { game: 'game-of-life', category: '31x31', round: nonce() }, 422)).error, 'invalidCategory');
   assert.equal((await first('roundStart', { game: 'snake', category: 'slow', round: nonce() }, 422)).error, 'invalidCategory');
@@ -152,8 +159,12 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal(renamed.country, 'DE');
   const { leaderboards } = await publicClient('leaderboards');
   assert.deepEqual(leaderboards.dino.standard, [{ nickname: rename, country: 'DE', score: 5 }, { nickname: rival, country: null, score: 5 }]);
-  assert.deepEqual(leaderboards['game-of-life']['42x42'], [{ nickname: rename, country: 'DE', score: 0 }]);
-  assert.deepEqual(leaderboards['game-of-life']['20x20'], []);
+  const lifeLeaderboards = leaderboards['game-of-life'];
+  const smallLeader = { nickname: rename, country: 'DE', score: 8 };
+  const largeLeader = { nickname: rival, country: null, score: 9 };
+  assert.deepEqual(lifeLeaderboards['42x42'], [largeLeader, { ...smallLeader, score: 0 }]);
+  assert.deepEqual(lifeLeaderboards['20x20'], [smallLeader]);
+  assert.deepEqual(lifeLeaderboards.overall, [largeLeader, smallLeader]);
   assert.deepEqual((await loginClients[0]('records')).records.dino.standard, original);
   assert.notEqual((await first('me')).user.lastLoginAt, user.lastLoginAt);
 

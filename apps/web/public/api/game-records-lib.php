@@ -56,13 +56,31 @@ function leaderboards(PDO $db): array
             $rows = query($db, "SELECT u.nickname, u.country, $score AS score FROM $table r
                 JOIN users u ON r.user_id = u.id WHERE r.category = ?
                 ORDER BY r.best_score DESC, r.achieved_at, r.user_id LIMIT 3", $category);
-            $leaderboards[$game][$category] = array_map(
-                static fn ($row) => ['nickname' => $row['nickname'], 'country' => $row['country'], 'score' => (int) $row['score']],
-                $rows->fetchAll(PDO::FETCH_ASSOC)
-            );
+            $leaderboards[$game][$category] = leaderboardEntries($rows);
         }
     }
+    [$table, $sizes] = RECORD_GAMES['game-of-life'];
+    $rows = query($db, "SELECT u.nickname, u.country, r.best_score AS score FROM $table r
+        JOIN users u ON r.user_id = u.id
+        WHERE r.category IN (?, ?) AND NOT EXISTS (
+            SELECT 1 FROM $table better
+            WHERE better.user_id = r.user_id AND better.category IN (?, ?)
+                AND (better.best_score > r.best_score
+                    OR (better.best_score = r.best_score AND better.achieved_at < r.achieved_at)
+                    OR (better.best_score = r.best_score AND better.achieved_at = r.achieved_at
+                        AND better.category < r.category))
+        )
+        ORDER BY r.best_score DESC, r.achieved_at, r.user_id LIMIT 3", ...$sizes, ...$sizes);
+    $leaderboards['game-of-life']['overall'] = leaderboardEntries($rows);
     return $leaderboards;
+}
+
+function leaderboardEntries(PDOStatement $rows): array
+{
+    return array_map(
+        static fn ($row) => ['nickname' => $row['nickname'], 'country' => $row['country'], 'score' => (int) $row['score']],
+        $rows->fetchAll(PDO::FETCH_ASSOC)
+    );
 }
 
 function createGameRound(PDO $db, string $sessionHash, array $body): array
