@@ -30,7 +30,7 @@ const en = {
   finish: 'Finish', startHint: 'Press Start or any other key to begin',
   descriptions: {
     'ember-court': 'Return the ball with your racket. Score one point per return and three more when your opponent misses. Side walls bounce the ball back. Three misses end the game.',
-    snake: 'Eat fruit, wrap around the edges and avoid your tail. Coins multiply your points by 2, 3 or 4 without growing the snake until the timer ends.',
+    snake: 'Eat fruit, wrap around the edges and avoid your tail. Fruit can spawn a coin when no coin or multiplier is active. Fruit and coins grow the snake. Coins multiply points from fruit by 2, 3 or 4 until the timer ends.',
     dino: ['Clear the cacti and watch how high the pterodactyls fly.', 'Each obstacle you pass earns a point.'],
     'flappy-bird': [
       'Earn one point for each pass and one for each feather.',
@@ -78,7 +78,7 @@ const ru = {
   finish: 'Закончить', startHint: 'Чтобы начать игру, нажмите «Старт» или любую другую клавишу',
   descriptions: {
     'ember-court': 'Отбивайте мяч ракеткой. За каждый удар — одно очко, за промах соперника — ещё три. Мяч отскакивает от боковых стенок. Три промаха заканчивают игру.',
-    snake: 'Собирайте фрукты, проходите сквозь края поля и избегайте хвоста. Монеты ×2, ×3 и ×4 умножают очки за фрукты без роста змейки, пока полоска не исчезнет.',
+    snake: 'Собирайте фрукты, проходите сквозь края поля и избегайте хвоста. После фрукта может появиться монета, если на поле нет монеты и множитель не действует. Фрукты и монеты удлиняют змейку. Монеты умножают очки за фрукты на 2, 3 или 4 до конца таймера.',
     dino: ['Перепрыгивайте кактусы и следите за высотой полёта птеродактилей.', 'Каждое пройденное препятствие приносит очко.'],
     'flappy-bird': [
       'За каждый пролёт и каждое перо начисляется по одному очку.',

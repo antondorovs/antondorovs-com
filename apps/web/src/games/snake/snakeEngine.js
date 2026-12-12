@@ -1,5 +1,5 @@
 import {
-  SNAKE_SPEEDS, BONUS_DELAY_MS, BONUS_LIFETIME_MS, TRIPLE_BONUS_CHANCE, QUADRUPLE_BONUS_CHANCE,
+  SNAKE_SPEEDS, BONUS_SPAWN_CHANCE, BONUS_LIFETIME_MS, TRIPLE_BONUS_CHANCE, QUADRUPLE_BONUS_CHANCE,
 } from './snakeSettings.js';
 
 const vectors = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
@@ -36,7 +36,7 @@ export function createSnake() {
   const snake = [{ x: 9, y: 10 }];
   return {
     snake, food: fruitAt(emptyCell(snake, Math.random()), Math.random()), score: 0, direction: null, nextDirection: null, over: false,
-    elapsedMs: 0, bonus: null, boost: null, nextBonusAt: randomInRange(BONUS_DELAY_MS, Math.random()),
+    elapsedMs: 0, bonus: null, boost: null,
   };
 }
 
@@ -47,7 +47,8 @@ export function turnSnake(game, direction) {
 
 export function sampleSnakeRandom() {
   return {
-    food: Math.random(), fruit: Math.random(), bonus: Math.random(), lifetime: Math.random(), multiplier: Math.random(),
+    food: Math.random(), fruit: Math.random(), bonusSpawn: Math.random(), bonusCell: Math.random(),
+    lifetime: Math.random(), multiplier: Math.random(),
   };
 }
 
@@ -63,51 +64,45 @@ export function stepSnake(game, tickMs = SNAKE_SPEEDS.normal, random = sampleSna
     y: nextY < top ? bottom : nextY > bottom ? top : nextY,
   };
   const elapsedMs = game.elapsedMs + tickMs;
-  let { bonus, boost, nextBonusAt } = game;
+  let { bonus, boost } = game;
   if (boost && elapsedMs >= boost.expiresAt) boost = null;
-  if (bonus && elapsedMs >= bonus.expiresAt) {
-    nextBonusAt = bonus.expiresAt + randomInRange(BONUS_DELAY_MS, random.bonus);
-    bonus = null;
-  }
+  if (bonus && elapsedMs >= bonus.expiresAt) bonus = null;
 
   const multiplier = boost?.multiplier ?? 1;
-  const eating = game.food && same(head, game.food);
-  const body = eating && !boost ? game.snake : game.snake.slice(0, -1);
+  const eatingFruit = game.food && same(head, game.food);
+  const collectingBonus = bonus && same(head, bonus);
+  const body = eatingFruit || collectingBonus ? game.snake : game.snake.slice(0, -1);
   if (body.some((part) => same(part, head))) {
     return { ...game, over: true };
   }
 
   const snake = [head, ...body];
-  if (bonus && same(head, bonus)) {
+  if (collectingBonus) {
     const { durationMs, expiresAt, multiplier } = bonus;
     boost = { durationMs, expiresAt, multiplier };
-    nextBonusAt = expiresAt + randomInRange(BONUS_DELAY_MS, random.bonus);
     bonus = null;
   }
 
-  let food = eating ? fruitAt(emptyCell(snake, random.food, bonus), random.fruit) : game.food;
+  let food = eatingFruit ? fruitAt(emptyCell(snake, random.food, bonus), random.fruit) : game.food;
   if (!food && bonus) {
     // The last free cell is reserved for fruit when the board is nearly full.
     food = fruitAt(bonus, random.fruit);
     bonus = null;
-    nextBonusAt = elapsedMs + randomInRange(BONUS_DELAY_MS, random.bonus);
   }
-  if (!bonus && food && elapsedMs >= nextBonusAt) {
-    const cell = emptyCell(snake, random.bonus, food);
+  if (eatingFruit && food && !bonus && !boost && random.bonusSpawn < BONUS_SPAWN_CHANCE) {
+    const cell = emptyCell(snake, random.bonusCell, food);
     if (cell) {
       const durationMs = randomInRange(BONUS_LIFETIME_MS, random.lifetime);
       bonus = {
         ...cell, durationMs, expiresAt: elapsedMs + durationMs,
         multiplier: coinMultiplier(random.multiplier),
       };
-    } else {
-      nextBonusAt = elapsedMs + randomInRange(BONUS_DELAY_MS, random.bonus);
     }
   }
 
   return {
-    snake, food, direction, nextDirection: null, score: game.score + (eating ? multiplier : 0), over: !food,
-    elapsedMs, bonus, boost, nextBonusAt,
+    snake, food, direction, nextDirection: null, score: game.score + (eatingFruit ? multiplier : 0), over: !food,
+    elapsedMs, bonus, boost,
   };
 }
 
