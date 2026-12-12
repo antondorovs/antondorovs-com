@@ -8,7 +8,7 @@
 
 .night-circuit__field {
   display: block;
-  width: min(100cqw - 4px, (100cqh - 4px) * 224 / 180);
+  width: min(100cqw - 4px, (100cqh - 4px) * 272 / 224);
   height: auto;
   image-rendering: pixelated;
   background: #11172b;

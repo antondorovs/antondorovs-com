@@ -26,6 +26,26 @@ test('traffic waves reserve free lanes and put batteries outside traffic', () =>
   }
 });
 
+test('cars vary in lane position, spacing and color at the top of the track', () => {
+  const race = createRace();
+  race.wave = 10;
+  race.untilTraffic = 0;
+  const samples = [
+    0.99,
+    0.03, 0.02, 0.80, 0.99,
+    0.94, 0.50, 0.08, 0.02,
+    0.51, 0.96, 0.40, 0.52,
+    0.60,
+  ];
+  advanceRace(race, 1 / 60, () => samples.shift());
+  assert.deepEqual(race.traffic.map(({ lane, offset, paint }) => [lane, offset, paint]), [
+    [0, -4, 3], [4, 0, 0], [2, 4, 2],
+  ]);
+  assert.equal(new Set(race.traffic.map(({ y }) => y)).size, 3);
+  assert.ok(race.traffic.every(({ y }) => y < 0));
+  assert.ok(race.untilTraffic > 120 && race.untilTraffic < 124);
+});
+
 test('a passed car scores once, and a battery absorbs one collision', () => {
   const race = createRace();
   race.traffic.push({ kind: 'car', lane: 1, y: PLAYER_Y + 16 });

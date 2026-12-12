@@ -1,11 +1,20 @@
-import { HEIGHT, LANES, LANE_WIDTH, PLAYER_Y, ROAD_LEFT, WIDTH, laneCenter } from './nightCircuitEngine.js';
+import { HEIGHT, LANES, LANE_WIDTH, PLAYER_Y, ROAD_LEFT, WIDTH, trafficX } from './nightCircuitEngine.js';
 
 const ROAD_RIGHT = ROAD_LEFT + LANES * LANE_WIDTH;
-const PLAYER_PAINT = ['#177c83', '#45e5da', '#bcfff2'];
+const SCENERY_REPEAT = 176;
+const PLAYER_PAINT = ['#14656b', '#39d4d1', '#befcf0'];
 const TRAFFIC_PAINT = [
-  ['#943d52', '#ee6881', '#ffacc4'],
-  ['#624d9c', '#a082ef', '#cfbdff'],
-  ['#936239', '#e8a760', '#ffe4a3'],
+  ['#883b59', '#ed6482', '#fcb0b9'],
+  ['#514381', '#a083ec', '#d4c4ff'],
+  ['#855230', '#e39b56', '#ffe2a1'],
+  ['#2e5d82', '#66aee9', '#b1e6ff'],
+];
+
+const PINES = [
+  [18, 5, 19], [56, 18, 29], [34, 46, 23], [61, 77, 15],
+  [10, 108, 22], [39, 132, 25], [61, 151, 29],
+  [213, 3, 18], [235, 21, 29], [258, 42, 23], [221, 54, 22],
+  [240, 93, 27], [264, 113, 25], [218, 126, 21], [248, 149, 31],
 ];
 
 export function drawNightCircuit(context, race) {
@@ -14,82 +23,133 @@ export function drawNightCircuit(context, race) {
     context.fillRect(Math.round(x), Math.round(y), width, height);
   };
 
-  rect('#11172b', 0, 0, WIDTH, HEIGHT);
-  rect('#151f35', ROAD_LEFT - 12, 0, ROAD_RIGHT - ROAD_LEFT + 24, HEIGHT);
-  rect('#182334', ROAD_LEFT, 0, ROAD_RIGHT - ROAD_LEFT, HEIGHT);
-  rect('#202940', ROAD_LEFT + LANE_WIDTH * 2, 0, LANE_WIDTH, HEIGHT);
-  rect('#303956', ROAD_LEFT - 3, 0, 3, HEIGHT);
-  rect('#303956', ROAD_RIGHT, 0, 3, HEIGHT);
-
-  const trackOffset = race.distance % 32;
-  for (let y = trackOffset - 32; y < HEIGHT; y += 32) {
-    for (let lane = 1; lane < LANES; lane += 1) {
-      rect('#424967', ROAD_LEFT + lane * LANE_WIDTH, y, 1, 10);
-    }
-    rect('#d26b80', ROAD_LEFT - 3, y + 10, 3, 7);
-    rect('#d26b80', ROAD_RIGHT, y + 10, 3, 7);
-    rect('#a5a4c5', ROAD_LEFT - 3, y + 17, 3, 4);
-    rect('#a5a4c5', ROAD_RIGHT, y + 17, 3, 4);
+  rect('#14212e', 0, 0, WIDTH, HEIGHT);
+  rect('#1b2d37', ROAD_LEFT - 29, 0, 24, HEIGHT);
+  rect('#1b2d37', ROAD_RIGHT + 5, 0, 24, HEIGHT);
+  rect('#252b3d', ROAD_LEFT - 5, 0, ROAD_RIGHT - ROAD_LEFT + 10, HEIGHT);
+  rect('#1e2534', ROAD_LEFT, 0, ROAD_RIGHT - ROAD_LEFT, HEIGHT);
+  for (let lane = 0; lane < LANES; lane += 2) {
+    rect('#212939', ROAD_LEFT + lane * LANE_WIDTH, 0, LANE_WIDTH, HEIGHT);
   }
 
-  const sceneryOffset = race.distance % 92;
-  for (let y = sceneryOffset - 92; y < HEIGHT; y += 92) {
-    drawLamp(rect, ROAD_LEFT - 10, y + 11, -1);
-    drawLamp(rect, ROAD_RIGHT + 10, y + 55, 1);
-    drawPine(rect, 13, y + 10, 15);
-    drawPine(rect, 31, y + 40, 21);
-    drawPine(rect, 17, y + 67, 17);
-    drawPine(rect, 204, y + 20, 21);
-    drawPine(rect, 215, y + 43, 15);
-    drawPine(rect, 195, y + 75, 17);
-  }
+  drawScenery(rect, race.distance);
+  drawRoad(rect, race.distance);
 
   for (const item of race.traffic) {
-    const x = laneCenter(item.lane);
-    if (item.kind === 'battery') {
-      rect('#573e39', x - 5, item.y - 5, 10, 10);
-      rect('#ffca6c', x - 3, item.y - 3, 6, 6);
-      rect('#ffedbb', x - 1, item.y - 5, 2, 2);
-      rect('#a66d38', x - 1, item.y - 1, 2, 2);
-    } else {
-      drawCar(rect, x, item.y, TRAFFIC_PAINT[item.paint]);
-    }
+    const x = trafficX(item);
+    if (item.kind === 'battery') drawBattery(rect, x, item.y);
+    else drawCar(rect, x, item.y, TRAFFIC_PAINT[item.paint], false);
+  }
+  if (race.shield) drawShield(rect, race.x, PLAYER_Y);
+  drawCar(rect, race.x, PLAYER_Y, race.over ? TRAFFIC_PAINT[0] : PLAYER_PAINT, !race.over);
+}
+
+function drawScenery(rect, distance) {
+  const riverOffset = Math.floor(distance) % 128;
+  for (let worldY = -16; worldY < HEIGHT; worldY += 4) {
+    const bank = 19 + Math.round(7 * Math.sin((worldY - riverOffset) * Math.PI / 64));
+    rect('#263740', 0, worldY, bank + 4, 4);
+    rect('#172d42', 0, worldY, bank + 1, 4);
+    rect('#214456', 0, worldY, bank - 3, 4);
   }
 
-  if (race.shield) {
-    rect('#214857', race.x - 9, PLAYER_Y - 12, 18, 24);
-    rect('#5de3e9', race.x - 7, PLAYER_Y - 12, 14, 1);
-    rect('#5de3e9', race.x - 7, PLAYER_Y + 11, 14, 1);
-    rect('#5de3e9', race.x - 9, PLAYER_Y - 9, 1, 18);
-    rect('#5de3e9', race.x + 8, PLAYER_Y - 9, 1, 18);
+  const offset = distance % SCENERY_REPEAT;
+  for (let y = offset - SCENERY_REPEAT; y < HEIGHT; y += SCENERY_REPEAT) {
+    for (let patch = 0; patch < 24; patch += 1) {
+      const x = 12 + patch * 41 % 55;
+      const height = patch % 3 + 1;
+      rect('#2b4650', x, y + patch * 59 % SCENERY_REPEAT, 2 + height, height);
+      rect('#2a414a', WIDTH - x, y + patch * 23 % SCENERY_REPEAT, 3 + height, height);
+    }
+    rect('#315466', 4, y + 29, 12, 1);
+    rect('#315466', 1, y + 85, 9, 1);
+    rect('#315466', 7, y + 157, 10, 1);
+
+    for (const [x, top, size] of PINES) drawPine(rect, x, y + top, size);
+    drawLamp(rect, ROAD_LEFT - 11, y + 31, 1);
+    drawLamp(rect, ROAD_RIGHT + 11, y + 83, -1);
+    drawLamp(rect, ROAD_LEFT - 11, y + 137, 1);
   }
-  drawCar(rect, race.x, PLAYER_Y, race.over ? TRAFFIC_PAINT[0] : PLAYER_PAINT);
+}
+
+function drawRoad(rect, distance) {
+  const offset = distance % 34;
+  for (let y = offset - 34; y < HEIGHT; y += 34) {
+    for (let lane = 1; lane < LANES; lane += 1) {
+      const x = ROAD_LEFT + lane * LANE_WIDTH;
+      rect('#151d2d', x + 1, y + 1, 1, 10);
+      rect('#617085', x, y, 1, 10);
+      rect('#424e61', x, y + 8, 1, 2);
+    }
+    for (const x of [ROAD_LEFT - 4, ROAD_RIGHT + 1]) {
+      rect('#c06073', x, y + 8, 3, 8);
+      rect('#c6b3a5', x, y + 16, 3, 3);
+      rect('#584756', x, y + 19, 3, 4);
+    }
+  }
 }
 
 function drawLamp(rect, x, y, side) {
-  rect('#25283b', x - 8, y - 5, 16, 16);
-  rect('#373247', x - 5, y - 3, 10, 8);
-  rect('#747095', x + side * 4, y + 2, 2, 11);
-  rect('#ffd589', x - 3, y, 7, 2);
-  rect('#fff0be', x - 1, y, 3, 1);
+  const center = x + side * 4;
+  rect('#d8995930', center - 12, y - 5, 24, 15);
+  rect('#d8995928', center - 9, y - 9, 18, 22);
+  rect('#0e1a27', x - 2, y + 3, 4, 11);
+  rect('#5d656d', x, y + 1, 1, 11);
+  rect('#8c6460', x - 3, y - 1, 7, 4);
+  rect('#f5ba73', x - 3, y, 7, 2);
+  rect('#fff0b6', x - 2, y, 5, 1);
 }
 
 function drawPine(rect, x, y, size) {
-  rect('#101222', x - 7, y + size - 4, 17, 6);
-  rect('#263746', x - 1, y + size - 6, 3, 9);
-  rect('#1b343e', x - 8, y + size - 10, 17, 6);
-  rect('#234650', x - 5, y + size - 15, 11, 7);
-  rect('#2b5560', x - 2, y, 5, size - 9);
+  const spread = Math.floor(size / 2.8);
+  rect('#0e1c29', x - spread + 1, y + size - 6, spread * 2 + 5, 8);
+  rect('#624c43', x - 1, y + size - 8, 3, 8);
+  rect('#203540', x - spread, y + size - 10, spread * 2 + 1, 5);
+  rect('#284952', x - spread + 2, y + size - 15, spread * 2 - 3, 7);
+  rect('#30585e', x - spread + 4, y + size - 19, spread * 2 - 7, 7);
+  rect('#41716f', x - 1, y, 3, size - 12);
+  rect('#547c73', x, y + 2, 1, size - 12);
+  rect('#1d3c47', x + 1, y + size - 11, spread - 1, 2);
 }
 
-function drawCar(rect, x, y, [shadow, body, highlight]) {
-  rect('#101220', x - 7, y - 6, 14, 16);
+function drawBattery(rect, x, y) {
+  rect('#f9bb572f', x - 7, y - 7, 14, 14);
+  rect('#563a41', x - 5, y - 4, 10, 9);
+  rect('#e2924f', x - 4, y - 3, 8, 7);
+  rect('#ffda73', x - 3, y - 4, 6, 7);
+  rect('#fff1a9', x - 1, y - 6, 2, 2);
+  rect('#a66842', x, y - 2, 2, 3);
+  rect('#a66842', x - 1, y, 2, 2);
+}
+
+function drawShield(rect, x, y) {
+  rect('#40e5e533', x - 10, y - 13, 20, 26);
+  rect('#5de3e9', x - 7, y - 13, 14, 1);
+  rect('#5de3e9', x - 7, y + 12, 14, 1);
+  rect('#5de3e9', x - 10, y - 9, 1, 18);
+  rect('#5de3e9', x + 9, y - 9, 1, 18);
+}
+
+function drawCar(rect, x, y, [shadow, body, highlight], player) {
+  if (player) {
+    rect('#c4f5dc25', x - 8, y - 25, 16, 17);
+    rect('#c4f5dc25', x - 5, y - 18, 10, 10);
+  }
+
+  rect('#101621', x - 7, y - 6, 14, 16);
+  rect('#0c1320', x - 7, y - 5, 3, 5);
+  rect('#0c1320', x + 4, y - 5, 3, 5);
+  rect('#0c1320', x - 7, y + 4, 3, 5);
+  rect('#0c1320', x + 4, y + 4, 3, 5);
   rect(shadow, x - 6, y - 7, 12, 15);
-  rect(body, x - 4, y - 9, 8, 18);
-  rect(highlight, x - 4, y - 8, 8, 3);
-  rect('#253747', x - 4, y - 4, 8, 4);
-  rect('#4c6378', x - 3, y - 4, 6, 1);
-  rect(shadow, x - 4, y + 4, 8, 2);
-  rect('#ff8486', x - 5, y + 7, 3, 2);
-  rect('#ff8486', x + 2, y + 7, 3, 2);
+  rect(body, x - 5, y - 8, 10, 16);
+  rect(highlight, x - 4, y - 9, 8, 2);
+  rect('#26374a', x - 4, y - 4, 8, 4);
+  rect('#64808c', x - 3, y - 4, 6, 1);
+  rect(shadow, x - 2, y + 2, 4, 4);
+  rect(body, x - 1, y + 2, 2, 4);
+  rect('#f8edbd', x - 5, y - 7, 2, 2);
+  rect('#f8edbd', x + 3, y - 7, 2, 2);
+  rect('#ff847e', x - 5, y + 7, 3, 2);
+  rect('#ff847e', x + 2, y + 7, 3, 2);
 }

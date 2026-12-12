@@ -112,6 +112,20 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   const lower = await start(first);
   assert.deepEqual((await first('roundFinish', { round: lower, score: 2 })).record, original);
 
+  const oldTanks = await start(first, 'tanks', 'solo');
+  const { record: tanksRecord } = await first('roundFinish', { round: oldTanks, score: 17000 });
+  assert.equal(tanksRecord.score, 170);
+  const newTanks = await start(first, 'tanks', 'solo-v2');
+  assert.deepEqual((await first('roundFinish', { round: newTanks, score: 73 })).record, tanksRecord);
+  assert.deepEqual((await first('roundFinish', { round: oldTanks, score: 17000 })).record, tanksRecord);
+  assert.deepEqual((await first('records')).records.tanks.solo, tanksRecord);
+  const race = await start(first, 'night-circuit', 'standard');
+  assert.equal((await first('roundFinish', { round: race, score: 6 })).record.score, 6);
+  assert.equal((await first('records')).records['night-circuit'].standard.score, 6);
+  const raceRanks = (await publicClient('leaderboards')).leaderboards;
+  assert.equal(raceRanks['night-circuit'].standard[0].score, 6);
+  assert.equal(raceRanks.tanks.solo[0].score, 170);
+
   const zero = await start(first, 'game-of-life', '42x42');
   assert.equal((await first('roundFinish', { round: zero, score: -1 }, 422)).error, 'invalidScore');
   await first('roundFinish', { round: zero, score: 0 });
@@ -144,7 +158,7 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal((await first('roundFinish', { round: previousRound, score: 8 }, 403,
     { 'X-Account-CSRF': firstCsrf })).error, 'sessionChanged');
   assert.equal((await first('roundFinish', { round: previousRound, score: 8 }, 409)).error, 'roundExpired');
-  assert.equal((await first('records')).records.tanks, undefined);
+  assert.deepEqual((await first('records')).records.tanks.solo, tanksRecord);
 
   assert.equal((await loginClients[0]('password', { password, confirmation: password }, 422)).error, 'passwordReused');
   await loginClients[0]('password', { password: newPassword, confirmation: newPassword });

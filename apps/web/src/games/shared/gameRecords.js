@@ -1,9 +1,14 @@
-const keyFor = (gameKey) => `anton-game-best:${gameKey}`;
+const keyFor = (gameKey) => gameKey === 'tanks' ? 'anton-game-best:tanks:v2' : `anton-game-best:${gameKey}`;
 const validScore = (score) => Number.isSafeInteger(score) && score >= 0;
 
 export function readGameRecord(gameKey, storage) {
   try {
-    const value = (storage ?? window.localStorage).getItem(keyFor(gameKey));
+    const records = storage ?? window.localStorage;
+    const value = records.getItem(keyFor(gameKey));
+    if (value === null && gameKey === 'tanks') {
+      const legacyScore = Number(records.getItem('anton-game-best:tanks'));
+      return validScore(legacyScore) ? Math.floor(legacyScore / 100) : 0;
+    }
     const score = Number(value);
     return value !== null && validScore(score) ? score : 0;
   } catch {

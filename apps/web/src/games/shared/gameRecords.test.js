@@ -33,3 +33,12 @@ test('blocked storage does not prevent displaying the result or replaying', () =
   assert.equal(readGameRecord('snake', blocked), 0);
   assert.equal(saveGameRecord('snake', 9, blocked), 9);
 });
+
+test('legacy tank records convert once and new scores stay in whole points', () => {
+  const saved = storage();
+  saved.setItem('anton-game-best:tanks', '17000');
+  assert.equal(readGameRecord('tanks', saved), 170);
+  assert.equal(saveGameRecord('tanks', 73, saved), 170);
+  assert.equal(saveGameRecord('tanks', 181, saved), 181);
+  assert.equal(readGameRecord('tanks', saved), 181);
+});

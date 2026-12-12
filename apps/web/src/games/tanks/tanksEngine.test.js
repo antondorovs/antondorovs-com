@@ -87,7 +87,7 @@ test('an offset strip can hit two adjacent brick tiles at the same depth', () =>
 });
 
 for (const [type, armor, points, randomType] of [
-  ['light', 1, 100, 0], ['fast', 1, 200, 0.4], ['medium', 3, 300, 0.6], ['heavy', 4, 400, 0.9],
+  ['light', 1, 1, 0], ['fast', 1, 2, 0.4], ['medium', 3, 3, 0.6], ['heavy', 4, 4, 0.9],
 ]) {
   test(`${type} armour and points`, () => {
     const samples = [0.5, 0.5, 0.5, 0.5, randomType, 0.5];
@@ -127,7 +127,7 @@ test('regular enemy speeds sort from heavy to medium to light to fast, and the p
 });
 
 test('rare pink variants have two hits of armor and double points for their own type', () => {
-  for (const [roll, points] of [[0, 200], [0.4, 400], [0.6, 600], [0.9, 800]]) {
+  for (const [roll, points] of [[0, 2], [0.4, 4], [0.6, 6], [0.9, 8]]) {
     const rolls = [0.5, 0.5, 0.5, 0.5, roll, 0.03];
     const game = fixture({ random: () => rolls.shift() ?? 0.5 });
     game.nextSpawn = 0;
@@ -211,7 +211,7 @@ test('capacity skips an attempt and fresh enemies keep spawning after repeated k
     shell(game, enemy.x - 0.4, enemy.y);
     stepTanksGame(game, {});
     assert.equal(game.enemies.length, 0);
-    assert.equal(game.score, (kill + 1) * 100);
+    assert.equal(game.score, kill + 1);
     game.nextSpawn = 0;
     stepTanksGame(game, {});
     assert.equal(game.enemies.length, 1);
@@ -439,10 +439,10 @@ test('the bomb clears the present enemies with individual scores and leaves the 
   );
   collect(game, 'wipe');
   assert.equal(game.enemies.length, 0);
-  assert.equal(game.score, 1000);
+  assert.equal(game.score, 10);
   assert.equal(game.baseArmor, 5);
   assert.equal(game.player.armor, 1);
-  assert.deepEqual(game.effects.filter(({ type }) => type === 'score').map(({ points }) => points), [400, 600]);
+  assert.deepEqual(game.effects.filter(({ type }) => type === 'score').map(({ points }) => points), [4, 6]);
   assert.ok(game.sounds.has('explosion') && game.sounds.has('pickup'));
 });
 
@@ -554,7 +554,7 @@ test('all twenty stages exhaust their queues on kills, carry results, and reach 
       collect(game, 'wipe');
       kills++;
       assert.equal(game.enemiesToSpawn + game.enemies.length, remaining - 1);
-      assert.equal(game.score, kills * 100);
+      assert.equal(game.score, kills);
     }
     assert.notEqual(game.stageClearedAt, null);
     assert.equal(game.over, false);

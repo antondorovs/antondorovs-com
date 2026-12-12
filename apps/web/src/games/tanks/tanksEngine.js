@@ -5,10 +5,10 @@ export const DIRECTIONS = {
 };
 
 export const ENEMY_TYPES = {
-  light: { speed: 2.75, armor: 1, points: 100 },
-  fast: { speed: 3.3, armor: 1, points: 200 },
-  medium: { speed: 2.05, armor: 3, points: 300 },
-  heavy: { speed: 1.35, armor: 4, points: 400 },
+  light: { speed: 2.75, armor: 1, points: 1 },
+  fast: { speed: 3.3, armor: 1, points: 2 },
+  medium: { speed: 2.05, armor: 3, points: 3 },
+  heavy: { speed: 1.35, armor: 4, points: 4 },
 };
 
 const PINK_TANK = { armor: 2, speedMultiplier: 1.75, fireMultiplier: 2, pointsMultiplier: 2 };

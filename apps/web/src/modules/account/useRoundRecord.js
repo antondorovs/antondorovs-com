@@ -9,7 +9,9 @@ const newRoundToken = () => Array.from(crypto.getRandomValues(new Uint8Array(32)
 
 function acquireRound(round) {
   return accountRequest('roundStart', { csrf: round.csrf, body: {
-    game: round.game, category: round.category, round: round.token,
+    game: round.game,
+    category: round.game === 'tanks' ? 'solo-v2' : round.category,
+    round: round.token,
   } }).then(() => null, (error) => error.message);
 }
 

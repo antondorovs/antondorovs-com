@@ -55,10 +55,18 @@ function manageSchema(PDO $db, bool $apply): void
             applied_at DATETIME(6) NOT NULL
         ) ENGINE=InnoDB');
         foreach ($pending as $version => [$sql, $checksum]) {
-            foreach (array_filter(array_map('trim', explode(';', $sql))) as $statement) {
-                $db->exec($statement);
+            $applyMigration = static function () use ($db, $sql, $version, $checksum): void {
+                foreach (array_filter(array_map('trim', explode(';', $sql))) as $statement) {
+                    $db->exec($statement);
+                }
+                query($db, 'INSERT INTO advs_account_migrations VALUES (?, ?, UTC_TIMESTAMP(6))', $version, $checksum);
+            };
+            // Data migrations contain only transactional statements. Include the checksum in the same commit.
+            if (str_ends_with($version, '.data.sql')) {
+                transaction($db, $applyMigration);
+            } else {
+                $applyMigration();
             }
-            query($db, 'INSERT INTO advs_account_migrations VALUES (?, ?, UTC_TIMESTAMP(6))', $version, $checksum);
             printf("Applied: %s\n", $version);
         }
     } finally {

@@ -6,4 +6,5 @@ export const featuredRecordCategory = {
   'flappy-bird': 'standard',
   'game-of-life': '42x42',
   tanks: 'solo',
+  'night-circuit': 'standard',
 };
