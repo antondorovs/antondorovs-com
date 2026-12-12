@@ -126,7 +126,7 @@ function profileValue(array $body, string $field): ?string
     }
     switch ($field) {
         case 'name':
-            $valid = preg_match('/^[\p{L}\p{M} .\x{27}\x{2019}\x{02BC}\x{00B7}-]{1,100}$/uD', $value);
+            $valid = preg_match('/^[\p{L}\p{M}\p{Nd} .\x{27}\x{2019}\x{02BC}\x{00B7}-]{1,100}$/uD', $value);
             break;
         case 'nickname':
             $valid = preg_match('/^[A-Za-z][A-Za-z0-9_-]{0,23}$/D', $value);

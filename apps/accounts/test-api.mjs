@@ -56,10 +56,11 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.deepEqual(await publicClient('me'), { user: null, minimumPasswordLength: 1 });
   assert.equal((await publicClient('register', register(name), 403, { Origin: 'https://example.test' })).error, 'invalidOrigin');
   const { user, csrf: firstCsrf } = await first('register', register(name, {
-    name: 'QA sample', country: 'ME', email: email.toUpperCase(), phone: phone.slice(1),
+    name: 'QA sample 42', country: 'ME', email: email.toUpperCase(), phone: phone.slice(1),
   }));
   assert.equal(user.email, email);
   assert.equal(user.phone, phone);
+  assert.equal(user.name, 'QA sample 42');
   assert.equal(user.country, 'ME');
   assert.equal(user.createdAt, user.lastLoginAt);
   assert.ok(!Object.hasOwn(user, 'password_hash') && !Object.hasOwn(user, 'id'));

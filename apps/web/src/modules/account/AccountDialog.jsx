@@ -5,7 +5,7 @@ import { useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
 import { contactEmail } from '../contact/contactDetails.js';
 import { useAccount } from './AccountProvider.jsx';
 import { accountRequest } from './accountApi.js';
-import { accountAge, accountDate, accountErrorText } from './accountCopy.js';
+import { accountAge, accountDate, accountErrorText, accountSignInDate } from './accountCopy.js';
 import { CountryField, CountryGlobe, EmailField, Field, NameField, NicknameField, PasswordField, PhoneField, phoneDigits } from './AccountFields.jsx';
 import { CountryFlag, countryName } from './CountryFlag.jsx';
 import { featuredRecordCategory } from './recordCategories.js';
@@ -164,12 +164,14 @@ function Profile({ user, copy, onDeleted, passwordChanged, onPasswordChanged }) 
       <DeleteAccount copy={copy} onDeleted={onDeleted} />
       <dl className="account-profile__dates">
         <div><dt>{copy.registered}</dt><dd>{accountAge(copy, user.createdAt)}</dd></div>
-        {['createdAt', 'lastLoginAt'].map((field) => (
-          <div key={field}>
-            <dt>{copy[field]}</dt>
-            <dd><time dateTime={user[field]}>{accountDate(copy, user[field], 'UTC')}</time> <bdi>(UTC)</bdi></dd>
-          </div>
-        ))}
+        <div>
+          <dt>{copy.createdAt}</dt>
+          <dd><time dateTime={user.createdAt}>{accountDate(copy, user.createdAt, 'UTC')}</time> <bdi>(UTC)</bdi></dd>
+        </div>
+        <div className="account-profile__last-login">
+          <dt>{copy.lastLoginAt}</dt>
+          <dd><time dateTime={user.lastLoginAt}>{accountSignInDate(copy, user.lastLoginAt)}</time> <bdi>(UTC)</bdi></dd>
+        </div>
       </dl>
     </>
   );

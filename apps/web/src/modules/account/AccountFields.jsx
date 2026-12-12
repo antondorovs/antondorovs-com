@@ -4,7 +4,7 @@ import { CountryFlag, countryName } from './CountryFlag.jsx';
 
 const nicknamePattern = '[A-Za-z][A-Za-z0-9_\\-]{0,23}';
 const formatNickname = (value) => value.replace(/[^A-Za-z0-9_-]/g, '').replace(/^[^A-Za-z]+/, '');
-const formatName = (value) => value.replace(/[^\p{L}\p{M} .'’ʼ·-]/gu, '');
+const formatName = (value) => value.replace(/[^\p{L}\p{M}\p{Nd} .'’ʼ·-]/gu, '');
 const formatPassword = (value) => value.replace(/[^!-~]/g, '');
 export const phoneDigits = (value) => (value ?? '').replace(/[^0-9]/g, '').slice(0, 15);
 
@@ -44,7 +44,7 @@ export function PasswordField({ copy, label, newPassword, ...props }) {
 
 export function NicknameField({ copy, ...props }) {
   return <Field name="nickname" label={copy.nickname} autoComplete="username" dir="ltr" required
-    placeholder="anton_qa" pattern={nicknamePattern} maxLength={24} format={formatNickname} {...props} />;
+    placeholder={copy.nicknamePlaceholder} pattern={nicknamePattern} maxLength={24} format={formatNickname} {...props} />;
 }
 
 export function NameField({ copy, ...props }) {
@@ -105,7 +105,7 @@ export function CountryField({ value, onChange, copy }) {
       }}>
         <summary ref={summary} aria-label={value ? `${copy.country}: ${countryName(value, copy.lang)}` : copy.country}>
           {value ? <><CountryFlag code={value} locale={copy.lang} decorative />
-            <span>{countryName(value, copy.lang)}</span></> : <CountryGlobe />}
+            <span>{countryName(value, copy.lang)}</span></> : <><CountryGlobe /><span className="account-country__placeholder">{copy.chooseCountry}</span></>}
         </summary>
         <div ref={panel} className="account-country__panel">
           <div className="account-country__search">
@@ -140,7 +140,7 @@ export function PhoneField({ copy, country, value: controlledValue, onValueChang
         <CountryFlag code={phoneCountry} locale={copy.lang} />
         <span aria-hidden="true">+</span>
         <input type="tel" name="phone" inputMode="numeric" autoComplete="tel" className="ym-disable-keys"
-          pattern="[1-9][0-9]{6,14}" value={digits} onChange={(event) => {
+          placeholder="1 (212) 555-0101" pattern="[1-9][0-9]{6,14}" value={digits} onChange={(event) => {
             (onValueChange ?? setLocalValue)(phoneDigits(event.target.value));
           }} />
       </span>

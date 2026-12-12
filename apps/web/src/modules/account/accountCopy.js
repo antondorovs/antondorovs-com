@@ -3,12 +3,13 @@ const en = {
   account: 'Profile', records: 'My records', menuRecords: 'Records', signOut: 'Sign out', password: 'Password',
   confirmation: 'Repeat password', currentPassword: 'Current password', newPassword: 'New password',
   repeatNewPassword: 'Repeat new password', name: 'Name', nickname: 'Nickname', country: 'Country', email: 'Email', phone: 'Phone',
-  namePlaceholder: 'Your name', noCountry: 'No country selected', showPassword: 'Show password', hidePassword: 'Hide password',
+  nicknamePlaceholder: 'your_nick', namePlaceholder: 'First and last name', chooseCountry: 'Choose a country',
+  noCountry: 'No country selected', showPassword: 'Show password', hidePassword: 'Hide password',
   passwordRecovery: 'Forgot your password? Email the administrator at',
   registered: 'Registered', lessThanMonth: 'Less than a month ago', ago: '{duration} ago',
   noAccount: 'No account?', alreadyAccount: 'Already have an account?',
   edit: 'Edit', save: 'Save', cancel: 'Cancel', close: 'Close',
-  createdAt: 'Registration date', lastLoginAt: 'Last successful sign-in', changePassword: 'Change password',
+  createdAt: 'Registration date', lastLoginAt: 'Last sign-in', changePassword: 'Change password',
   passwordChanged: 'Password changed.', passwordRequired: 'Set your own password to use your account.',
   deleteAccount: 'Delete account', deleteWarning: 'This permanently deletes your profile and records.',
   loading: 'Loading…', retry: 'Try again', noRecord: 'No record yet',
@@ -50,12 +51,13 @@ const ru = {
   account: 'Профиль', records: 'Мои рекорды', menuRecords: 'Рекорды', signOut: 'Выйти', password: 'Пароль',
   confirmation: 'Повтор пароля', currentPassword: 'Текущий пароль', newPassword: 'Новый пароль',
   repeatNewPassword: 'Повтор нового пароля', name: 'Имя', nickname: 'Ник', country: 'Страна', email: 'Почта', phone: 'Телефон',
-  namePlaceholder: 'Ваше имя', noCountry: 'Страна не выбрана', showPassword: 'Показать пароль', hidePassword: 'Скрыть пароль',
+  nicknamePlaceholder: 'твой_ник', namePlaceholder: 'Имя Фамилия', chooseCountry: 'Выберите страну',
+  noCountry: 'Страна не выбрана', showPassword: 'Показать пароль', hidePassword: 'Скрыть пароль',
   passwordRecovery: 'Забыли пароль? Напишите администратору на почту',
   registered: 'Зарегистрирован', lessThanMonth: 'Меньше месяца назад', ago: '{duration} назад',
   noAccount: 'Нет аккаунта?', alreadyAccount: 'Уже есть аккаунт?',
   edit: 'Редактировать', save: 'Сохранить', cancel: 'Отменить', close: 'Закрыть',
-  createdAt: 'Дата регистрации', lastLoginAt: 'Последний успешный вход', changePassword: 'Изменить пароль',
+  createdAt: 'Дата регистрации', lastLoginAt: 'Последний вход', changePassword: 'Изменить пароль',
   passwordChanged: 'Пароль изменён.', passwordRequired: 'Установите свой пароль для доступа к аккаунту.',
   deleteAccount: 'Удалить аккаунт', deleteWarning: 'Профиль и рекорды будут удалены навсегда.',
   loading: 'Загрузка…', retry: 'Повторить', noRecord: 'Рекорда пока нет',
@@ -110,7 +112,6 @@ export async function loadAccountCopy(language, { htmlLang, direction }) {
     lang: htmlLang,
     direction,
     repeatNewPassword: labels.confirmation,
-    namePlaceholder: labels.name,
     errors: {
       unavailable, invalidRequest: invalidInput, invalidIdentifier: invalidInput, accountNotFound,
       invalidLogin: wrongPassword, invalidCurrentPassword: invalidCredentials,
@@ -126,6 +127,11 @@ export const accountErrorText = (copy, error, minimum = 15) => error === 'invali
   : copy.errors[error] ?? copy.errors.unavailable;
 export const accountDate = (copy, value, timeZone) => new Intl.DateTimeFormat(copy.lang, {
   dateStyle: 'medium', timeStyle: 'short', timeZone,
+}).format(new Date(value));
+
+export const accountSignInDate = (copy, value) => new Intl.DateTimeFormat(copy.lang, {
+  year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  calendar: 'gregory', timeZone: 'UTC',
 }).format(new Date(value));
 
 export function accountAge(copy, value, today = new Date()) {

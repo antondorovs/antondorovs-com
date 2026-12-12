@@ -84,11 +84,16 @@
 .account-profile__password[open] summary { margin-block-end: 8px; }
 .account-dialog .account-profile__dates { margin-block-start: 24px; font-size: .78em; opacity: .75; }
 .account-profile__dates > div { display: flex; gap: 8px; flex-wrap: wrap; }
+.account-profile__dates .account-profile__last-login { gap: 6px; flex-wrap: nowrap; white-space: nowrap; }
+@media (width < 360px) {
+  .account-profile__dates .account-profile__last-login { font-size: .92em; }
+}
 .account-profile__password + [role="status"] { margin-block-start: 8px; }
 .account-country__panel { display: grid; gap: 4px; margin-block-start: 4px; }
 .account-country__search { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
 .account-country__search button { display: grid; place-items: center; }
 .account-country summary { display: flex; align-items: center; gap: 8px; }
+.account-country__placeholder { opacity: .65; }
 .account-country summary::after { content: '▾'; margin-inline-start: auto; }
 .account-country[open] summary::after { content: '▴'; }
 .account-country__options {

@@ -41,7 +41,7 @@
   font: inherit;
 }
 .game-ranking ol { list-style: none; margin: 6px 0 0; padding: 0; }
-.game-ranking li { display: grid; grid-template-columns: 1ch 24px minmax(0, 1fr) auto; align-items: center; gap: 6px; text-align: left; }
+.game-ranking li { display: grid; grid-template-columns: calc(1ch + 3px) 24px minmax(0, 1fr) auto; align-items: center; gap: 6px; text-align: left; }
 .game-ranking li bdi { overflow-wrap: anywhere; }
 .game-ranking li > :last-child { text-align: right; }
 
