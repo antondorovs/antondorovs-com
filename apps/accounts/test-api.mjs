@@ -48,11 +48,11 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   const first = client();
   const second = client();
   const publicClient = client();
-  const name = `First-${suffix}`;
-  const rival = `Rival-${suffix}`;
+  const name = `7First-${suffix}`;
   const rivalPassword = 'x';
   const email = `${suffix}+qa@example.test`;
   const phone = `+1202${String(parseInt(suffix, 16)).slice(-7).padStart(7, '0')}`;
+  const rival = phone.slice(1);
   assert.deepEqual(await publicClient('me'), { user: null, minimumPasswordLength: 1 });
   assert.equal((await publicClient('register', register(name), 403, { Origin: 'https://example.test' })).error, 'invalidOrigin');
   const { user, csrf: firstCsrf } = await first('register', register(name, {
@@ -84,6 +84,7 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   for (const [index, identifier] of [name.toLowerCase(), email.toUpperCase(), phone].entries()) {
     assert.equal((await loginClients[index]('login', { identifier, password })).user.nickname, name);
   }
+  assert.equal((await client()('login', { identifier: rival, password: rivalPassword })).user.nickname, rival);
   assert.equal((await client()('login', { identifier: `Noacct-${suffix}`, password }, 401)).error, 'accountNotFound');
   assert.equal((await client()('login', { identifier: name, password: 'wrong' }, 401)).error, 'invalidLogin');
   assert.equal((await client()('login', { identifier: 'invalid@address', password }, 422)).error, 'invalidIdentifier');

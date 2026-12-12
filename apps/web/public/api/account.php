@@ -199,21 +199,31 @@ final class AccountApi
     {
         $identifier = trim(accountString($body, 'identifier', 1024, 'invalidIdentifier'));
         $password = accountString($body, 'password', 4096, 'invalidLogin');
-        $field = str_contains($identifier, '@') ? 'email' : (preg_match('/^[A-Za-z]/', $identifier) ? 'nickname' : 'phone');
-        try {
-            $key = profileValue([$field => $identifier], $field);
-        } catch (AccountProblem) {
-            throw new AccountProblem(422, 'invalidIdentifier');
+        $columns = str_contains($identifier, '@') ? ['email' => 'email'] : ['nickname' => 'nickname_key', 'phone' => 'phone'];
+        $identifiers = [];
+        foreach ($columns as $field => $column) {
+            try {
+                $key = profileValue([$field => $identifier], $field);
+            } catch (AccountProblem) {
+                continue;
+            }
+            if ($key !== null) {
+                $identifiers[$column] = strtolower($key);
+            }
         }
-        if ($key === null) {
+        if ($identifiers === []) {
             throw new AccountProblem(422, 'invalidIdentifier');
         }
         if ($password === '') {
             throw new AccountProblem(422, 'invalidLogin');
         }
-        $column = $field === 'nickname' ? 'nickname_key' : $field;
-        $key = strtolower($key);
-        $found = query($this->db, "SELECT id, password_hash FROM users WHERE $column = ?", $key)->fetch(PDO::FETCH_ASSOC);
+        $found = false;
+        foreach ($identifiers as $column => $key) {
+            $found = query($this->db, "SELECT id, password_hash FROM users WHERE $column = ?", $key)->fetch(PDO::FETCH_ASSOC);
+            if ($found) {
+                break;
+            }
+        }
         // Limit attempts against the account across all its login identifiers.
         limitAccountAction($this->db, $this->config, 'login-identifier',
             $found ? 'user:' . $found['id'] : $column . ':' . $key, 15, 900);

@@ -2,8 +2,8 @@ import { useId, useMemo, useRef, useState } from 'react';
 import { countryCodes, phoneRegion } from './countryData.js';
 import { CountryFlag, countryName } from './CountryFlag.jsx';
 
-const nicknamePattern = '[A-Za-z][A-Za-z0-9_\\-]{0,23}';
-const formatNickname = (value) => value.replace(/[^A-Za-z0-9_-]/g, '').replace(/^[^A-Za-z]+/, '');
+const nicknamePattern = '[A-Za-z0-9][A-Za-z0-9_\\-]{0,23}';
+const formatNickname = (value) => value.replace(/[^A-Za-z0-9_-]/g, '').replace(/^[_-]+/, '');
 const formatName = (value) => value.replace(/[^\p{L}\p{M}\p{Nd} .'’ʼ·-]/gu, '');
 const formatPassword = (value) => value.replace(/[^!-~]/g, '');
 export const phoneDigits = (value) => (value ?? '').replace(/[^0-9]/g, '').slice(0, 15);
