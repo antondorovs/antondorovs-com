@@ -87,7 +87,7 @@ function createGameRound(PDO $db, string $sessionHash, array $body): array
     return ['round' => $token];
 }
 
-function submitGameRound(PDO $db, string $sessionHash, string $id, array $body): array
+function submitGameRound(PDO $db, string $sessionHash, string $id, array $body, bool $checkpoint = false): array
 {
     $token = accountString($body, 'round', 64, 'invalidRequest');
     if (!preg_match('/^[a-f0-9]{64}$/D', $token)) {
@@ -104,8 +104,7 @@ function submitGameRound(PDO $db, string $sessionHash, string $id, array $body):
         throw new AccountProblem(409, 'roundExpired');
     }
     $game = $round['game_key'];
-    $checkpoint = $body['checkpoint'] ?? false;
-    if (!is_bool($checkpoint) || ($checkpoint && $game !== 'night-circuit')) {
+    if ($checkpoint && $game !== 'night-circuit') {
         throw new AccountProblem(422, 'invalidRequest');
     }
     [$table, , $maximum] = RECORD_GAMES[$game];

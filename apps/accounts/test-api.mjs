@@ -120,13 +120,13 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.deepEqual((await first('roundFinish', { round: oldTanks, score: 17000 })).record, tanksRecord);
   assert.deepEqual((await first('records')).records.tanks.solo, tanksRecord);
   const race = await start(first, 'night-circuit', 'standard');
-  assert.equal((await second('roundFinish', { round: race, score: 2, checkpoint: true }, 409)).error, 'roundExpired');
-  assert.equal((await first('roundFinish', { round: race, score: 2, checkpoint: true })).record.score, 2);
+  assert.equal((await second('roundProgress', { round: race, score: 2 }, 409)).error, 'roundExpired');
+  assert.equal((await first('roundProgress', { round: race, score: 2 })).record.score, 2);
   assert.equal((await first('records')).records['night-circuit'].standard.score, 2);
   assert.equal((await first('roundFinish', { round: race, score: 6 })).record.score, 6);
-  assert.equal((await first('roundFinish', { round: race, score: 8, checkpoint: true })).record.score, 6);
+  assert.equal((await first('roundProgress', { round: race, score: 8 })).record.score, 6);
   assert.equal((await first('roundFinish', { round: race, score: 8 }, 409)).error, 'roundSubmitted');
-  assert.equal((await first('roundFinish', { round, score: 5, checkpoint: true }, 422)).error, 'invalidRequest');
+  assert.equal((await first('roundProgress', { round, score: 5 }, 422)).error, 'invalidRequest');
   assert.equal((await first('records')).records['night-circuit'].standard.score, 6);
   const raceRanks = (await publicClient('leaderboards')).leaderboards;
   assert.equal(raceRanks['night-circuit'].standard[0].score, 6);

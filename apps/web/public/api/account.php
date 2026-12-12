@@ -65,8 +65,9 @@ final class AccountApi
             return ['records' => personalRecords($this->db, $id)];
         }
 
-        if ($action === 'roundStart' || $action === 'roundFinish') {
-            limitAccountAction($this->db, $this->config, $action, $id, 60, 60);
+        if (in_array($action, ['roundStart', 'roundProgress', 'roundFinish'], true)) {
+            $scope = $action === 'roundProgress' ? 'roundFinish' : $action;
+            limitAccountAction($this->db, $this->config, $scope, $id, 60, 60);
         } elseif (in_array($action, ['profile', 'password', 'deleteAccount'], true)) {
             limitAccountAction($this->db, $this->config, 'profile', $id, 20, 600);
         }
@@ -87,7 +88,7 @@ final class AccountApi
                 'password' => $this->changePassword($user, $body),
                 'deleteAccount' => $this->deleteAccount($user, $body),
                 'roundStart' => createGameRound($this->db, $this->sessionHash, $body),
-                'roundFinish' => submitGameRound($this->db, $this->sessionHash, $id, $body),
+                'roundFinish', 'roundProgress' => submitGameRound($this->db, $this->sessionHash, $id, $body, $action === 'roundProgress'),
             };
         });
         if ($action === 'logout' || $action === 'deleteAccount') {
@@ -326,7 +327,7 @@ try {
     $methods = [
         'me' => 'GET', 'records' => 'GET', 'leaderboards' => 'GET', 'login' => 'POST', 'register' => 'POST',
         'logout' => 'POST', 'profile' => 'POST', 'password' => 'POST', 'deleteAccount' => 'POST',
-        'roundStart' => 'POST', 'roundFinish' => 'POST',
+        'roundStart' => 'POST', 'roundProgress' => 'POST', 'roundFinish' => 'POST',
     ];
     $action = $_GET['action'] ?? '';
     if (!is_string($action) || !isset($methods[$action])) {
