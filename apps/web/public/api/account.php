@@ -32,7 +32,7 @@ final class AccountApi
         $token = $_COOKIE[$this->cookieName] ?? '';
         $this->token = is_string($token) && preg_match('/^[a-f0-9]{64}$/D', $token) ? $token : '';
         $this->sessionHash = hash('sha256', $this->token, true);
-        $this->minimumPasswordLength = accountPasswordMinimum($config['environment']);
+        $this->minimumPasswordLength = accountPasswordMinimum();
     }
 
     public function dispatch(string $action, array $body): array

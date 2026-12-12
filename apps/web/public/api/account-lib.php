@@ -157,9 +157,9 @@ function profileValue(array $body, string $field): ?string
     return $value;
 }
 
-function accountPasswordMinimum(string $environment): int
+function accountPasswordMinimum(): int
 {
-    return $environment === 'dev' ? 1 : 15;
+    return 1;
 }
 
 function newPassword(array $body, int $minimumLength): string
