@@ -9,9 +9,9 @@ if (PHP_SAPI !== 'cli' && realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE
 const RECORD_GAMES = [
     'dino' => ['dino_records', ['standard'], 1000000],
     // A 17×15 field starts with one occupied cell. Each fruit adds one cell and up to four points.
-    'snake' => ['snake_records', ['slow', 'normal', 'fast'], 1016],
+    'snake' => ['snake_records', ['normal'], 1016],
     'flappy-bird' => ['flappy_bird_records', ['standard'], 1000000],
-    'game-of-life' => ['game_of_life_records', ['20x20', '31x31', '42x42'], 2000000],
+    'game-of-life' => ['game_of_life_records', ['20x20', '42x42'], 2000000],
     'tanks' => ['tanks_records', ['solo'], 10000000],
 ];
 
@@ -37,11 +37,11 @@ function leaderboards(PDO $db): array
     $leaderboards = [];
     foreach (RECORD_GAMES as $game => [$table, $categories]) {
         foreach ($categories as $category) {
-            $rows = query($db, "SELECT u.nickname, r.best_score AS score FROM $table r
+            $rows = query($db, "SELECT u.nickname, u.country, r.best_score AS score FROM $table r
                 JOIN users u ON r.user_id = u.id WHERE r.category = ?
                 ORDER BY r.best_score DESC, r.achieved_at, r.user_id LIMIT 3", $category);
             $leaderboards[$game][$category] = array_map(
-                static fn ($row) => ['nickname' => $row['nickname'], 'score' => (int) $row['score']],
+                static fn ($row) => ['nickname' => $row['nickname'], 'country' => $row['country'], 'score' => (int) $row['score']],
                 $rows->fetchAll(PDO::FETCH_ASSOC)
             );
         }

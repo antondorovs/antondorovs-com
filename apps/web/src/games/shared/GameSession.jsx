@@ -6,9 +6,8 @@ import pauseIcon from '../../assets/icons/game-pause.svg?raw';
 import fullscreenIcon from '../../assets/icons/game-fullscreen.svg?raw';
 import exitFullscreenIcon from '../../assets/icons/game-exit-fullscreen.svg?raw';
 import { getGameModeCopy } from './gameModeCopy.js';
-import { SNAKE_SPEEDS } from '../snake/snakeSettings.js';
-import { accountErrorText, categoryLabel, getAccountCopy } from '../../modules/account/accountCopy.js';
-import { recordCategories } from '../../modules/account/recordCategories.js';
+import { accountErrorText } from '../../modules/account/accountCopy.js';
+import { featuredRecordCategory, lifeFieldSizes } from '../../modules/account/recordCategories.js';
 import { useRoundRecord } from '../../modules/account/useRoundRecord.js';
 import './GameSession.css';
 
@@ -53,7 +52,7 @@ export function useGameKeys(onKey, keys) {
 }
 
 export function GameSession({ title, gameKey, children }) {
-  const { contentLanguage } = useLanguage();
+  const { contentLanguage, accountCopy } = useLanguage();
   const copy = getGameModeCopy(contentLanguage);
   const [active, setActive] = useState(false);
   const [started, setStarted] = useState(false);
@@ -62,8 +61,7 @@ export function GameSession({ title, gameKey, children }) {
   const [finishedRound, setFinishedRound] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState(false);
-  const [snakeSpeed, setSnakeSpeed] = useState(SNAKE_SPEEDS.normal);
-  const [lifeCategory, setLifeCategory] = useState(recordCategories['game-of-life'][0]);
+  const [lifeCategory, setLifeCategory] = useState(`${lifeFieldSizes[0]}x${lifeFieldSizes[0]}`);
   const [toolbarActions, setToolbarActions] = useState(null);
   const hasSound = gameKey === 'dino' || gameKey === 'flappy-bird' || gameKey === 'tanks';
   const sessionRef = useRef(null);
@@ -89,11 +87,9 @@ export function GameSession({ title, gameKey, children }) {
   const panelState = roundOver ? 'over' : started ? 'paused' : 'start';
   const showPanel = !running;
   const description = copy.descriptions[gameKey];
-  const category = gameKey === 'game-of-life' ? lifeCategory : gameKey === 'snake'
-    ? Object.keys(SNAKE_SPEEDS).find((key) => SNAKE_SPEEDS[key] === snakeSpeed) : recordCategories[gameKey][0];
+  const category = gameKey === 'game-of-life' ? lifeCategory : featuredRecordCategory[gameKey];
   const record = useRoundRecord(gameKey, category);
   const canPlay = ready && !record.checkingSession;
-  const accountCopy = getAccountCopy(contentLanguage);
   const bestLabel = gameKey === 'game-of-life' ? copy.bestGenerations : copy.record;
   const bestScore = record.bestStatus === 'loading' ? '…' : record.best ?? '—';
   const shownBest = record.ranked || record.hasServerRound ? bestScore : Math.max(record.best ?? 0, score);
@@ -266,7 +262,7 @@ export function GameSession({ title, gameKey, children }) {
       </div>
       {fullscreenError && <p className="game-session__error" role="status" lang={uiLanguage}>{copy.fullscreenError}</p>}
       <div className="game-session__content" ref={fieldRef} tabIndex={-1} aria-label={title}>
-        <GameSessionContext.Provider value={{ running, fullscreen, copy, fieldRef, playHandlerRef, finishHandlerRef, setRound, snakeSpeed, toolbarActions,
+        <GameSessionContext.Provider value={{ running, fullscreen, copy, fieldRef, playHandlerRef, finishHandlerRef, setRound, toolbarActions,
           setLifeCategory, startRecordRound: record.start }}>
           <div className="game-session__game" inert={!running ? true : undefined}>{children}</div>
         </GameSessionContext.Provider>
@@ -302,22 +298,11 @@ export function GameSession({ title, gameKey, children }) {
               <p>{gameKey === 'game-of-life' ? copy.generations : copy.score}: <strong>{score}</strong></p>
               <p className="game-session__record">{bestLabel}: <strong>{shownBest}</strong></p>
             </div>}
-            {record.ranked && <p>{accountCopy.category}: {categoryLabel(accountCopy, category)}</p>}
             {record.bestStatus === 'error' && <div>
               <p role="alert">{accountErrorText(accountCopy, record.bestError)}</p>
               <button type="button" onClick={record.retryBest}>{accountCopy.retry}</button>
             </div>}
             {panelState === 'over' && <RoundSaveStatus record={record} copy={accountCopy} />}
-            {gameKey === 'snake' && panelState !== 'over' && (
-              <label className="snake-speed">
-                {copy.snakeSpeedLabel}
-                <select value={snakeSpeed} disabled={record.hasServerRound} onChange={(event) => setSnakeSpeed(Number(event.target.value))}>
-                  {Object.entries(SNAKE_SPEEDS).map(([speed, delay]) => (
-                    <option key={speed} value={delay}>{copy.snakeSpeeds[speed]}</option>
-                  ))}
-                </select>
-              </label>
-            )}
             <div className="game-session__card-actions">
               <button className="game-session__primary" type="button" ref={cardButtonRef} disabled={!canPlay} onClick={() => play()}>{playLabel}</button>
               {panelState !== 'start' && <button type="button" onClick={finish}>{copy.finish}</button>}

@@ -1,17 +1,15 @@
 const en = {
-  lang: 'en', signIn: 'Sign in', register: 'Register', account: 'My account', records: 'My game records',
-  signOut: 'Sign out', identifier: 'Nickname, email, or phone', password: 'Password',
+  lang: 'en', direction: 'ltr', signIn: 'Sign in', register: 'Sign up', registration: 'Registration',
+  account: 'Profile', records: 'My records', menuRecords: 'Records', signOut: 'Sign out', password: 'Password',
   confirmation: 'Repeat password', currentPassword: 'Current password', newPassword: 'New password',
-  repeatNewPassword: 'Repeat new password', name: 'Name', nickname: 'Nickname', email: 'Email', phone: 'Phone',
-  optional: 'optional', passwordHint: (minimum) => `Use ${minimum}–1024 characters. Spaces are allowed.`,
-  nicknameHint: '3–24 characters: Latin letters, digits, _ or -. Start with a letter.',
-  phoneHint: 'Include the country code, for example +382 67 123 456.',
-  toRegister: 'No account? Register', toSignIn: 'Already have an account? Sign in',
-  edit: 'Edit', save: 'Save', cancel: 'Cancel', clear: 'Clear', close: 'Close',
+  repeatNewPassword: 'Repeat new password', name: 'Name', nickname: 'Nickname', country: 'Country', email: 'Email', phone: 'Phone',
+  passwordHint: (minimum) => `Use ${minimum}–1024 characters. Latin letters, digits and symbols only.`,
+  noAccount: 'No account?', alreadyAccount: 'Already have an account?',
+  edit: 'Edit', save: 'Save', cancel: 'Cancel', close: 'Close',
   createdAt: 'Registered', lastLoginAt: 'Last successful sign-in', changePassword: 'Change password',
   passwordChanged: 'Password changed.', passwordRequired: 'Set your own password to use your account.',
-  loading: 'Loading…', retry: 'Try again', noRecord: 'No record yet', top: 'Top 3', category: 'Category',
-  standard: 'Standard', slow: 'Slow', normal: 'Normal', fast: 'Fast', solo: 'Solo',
+  deleteAccount: 'Delete account', deleteWarning: 'This permanently deletes your profile and records.',
+  loading: 'Loading…', retry: 'Try again', noRecord: 'No record yet',
   roundSaving: 'Saving result…', roundSaved: 'Result saved.', roundFailed: 'Could not save the result.',
   roundUnavailable: 'This round is no longer eligible for server saving.',
   roundGuest: 'This round uses a local guest record.',
@@ -21,10 +19,11 @@ const en = {
     invalidOrigin: 'The request could not be verified. Reload the page and try again.',
     invalidRequest: 'The request could not be processed.',
     invalidName: 'Enter a name up to 100 characters long.',
-    invalidNickname: 'Use 3–24 Latin letters, digits, underscores or hyphens. Start with a letter.',
+    invalidNickname: 'Start with a Latin letter. Use up to 24 Latin letters, digits, underscores or hyphens.',
+    invalidCountry: 'Choose a country from the list.',
     invalidEmail: 'Enter a valid email address.',
     invalidPhone: 'Enter a valid phone number with country code.',
-    invalidPassword: (minimum) => `Use a password of ${minimum}–1024 characters.`,
+    invalidPassword: (minimum) => `Use ${minimum}–1024 Latin letters, digits or symbols, without spaces.`,
     passwordMismatch: 'The passwords do not match.',
     passwordReused: 'Choose a different new password.',
     invalidLogin: 'The login details are incorrect or the temporary password has expired.',
@@ -43,19 +42,17 @@ const en = {
 };
 
 const ru = {
-  lang: 'ru', signIn: 'Войти', register: 'Зарегистрироваться', account: 'Личный кабинет', records: 'Мои рекорды в играх',
-  signOut: 'Выйти', identifier: 'Ник, почта или телефон', password: 'Пароль',
+  lang: 'ru', direction: 'ltr', signIn: 'Войти', register: 'Зарегистрироваться', registration: 'Регистрация',
+  account: 'Профиль', records: 'Мои рекорды', menuRecords: 'Рекорды', signOut: 'Выйти', password: 'Пароль',
   confirmation: 'Повтор пароля', currentPassword: 'Текущий пароль', newPassword: 'Новый пароль',
-  repeatNewPassword: 'Повтор нового пароля', name: 'Имя', nickname: 'Ник', email: 'Почта', phone: 'Телефон',
-  optional: 'необязательно', passwordHint: (minimum) => `От ${minimum} до 1024 символов. Пробелы разрешены.`,
-  nicknameHint: 'От 3 до 24 символов: латинские буквы, цифры, _ или -. Первый символ — буква.',
-  phoneHint: 'Укажите код страны, например +382 67 123 456.',
-  toRegister: 'Нет аккаунта? Зарегистрироваться', toSignIn: 'Уже есть аккаунт? Войти',
-  edit: 'Редактировать', save: 'Сохранить', cancel: 'Отменить', clear: 'Очистить', close: 'Закрыть',
+  repeatNewPassword: 'Повтор нового пароля', name: 'Имя', nickname: 'Ник', country: 'Страна', email: 'Почта', phone: 'Телефон',
+  passwordHint: (minimum) => `От ${minimum} до 1024 символов. Латинские буквы, цифры и знаки без пробелов.`,
+  noAccount: 'Нет аккаунта?', alreadyAccount: 'Уже есть аккаунт?',
+  edit: 'Редактировать', save: 'Сохранить', cancel: 'Отменить', close: 'Закрыть',
   createdAt: 'Дата регистрации', lastLoginAt: 'Последний успешный вход', changePassword: 'Изменить пароль',
   passwordChanged: 'Пароль изменён.', passwordRequired: 'Установите свой пароль для доступа к аккаунту.',
-  loading: 'Загрузка…', retry: 'Повторить', noRecord: 'Рекорда пока нет', top: 'Топ-3', category: 'Категория',
-  standard: 'Стандарт', slow: 'Медленно', normal: 'Обычно', fast: 'Быстро', solo: 'Одиночный режим',
+  deleteAccount: 'Удалить аккаунт', deleteWarning: 'Профиль и рекорды будут удалены навсегда.',
+  loading: 'Загрузка…', retry: 'Повторить', noRecord: 'Рекорда пока нет',
   roundSaving: 'Сохраняем результат…', roundSaved: 'Результат сохранён.', roundFailed: 'Не удалось сохранить результат.',
   roundUnavailable: 'Эту партию уже нельзя сохранить на сервере.',
   roundGuest: 'Рекорд этой партии хранится в браузере.',
@@ -65,10 +62,11 @@ const ru = {
     invalidOrigin: 'Не удалось проверить запрос. Обновите страницу и попробуйте ещё раз.',
     invalidRequest: 'Не удалось обработать запрос.',
     invalidName: 'Введите имя длиной до 100 символов.',
-    invalidNickname: 'Ник должен начинаться с латинской буквы и содержать 3–24 символа. Допустимы латинские буквы, цифры, подчёркивания и дефисы.',
+    invalidNickname: 'Начните ник с латинской буквы. Допустимы до 24 букв, цифр, подчёркиваний и дефисов.',
+    invalidCountry: 'Выберите страну из списка.',
     invalidEmail: 'Введите корректный адрес почты.',
     invalidPhone: 'Введите корректный номер телефона с кодом страны.',
-    invalidPassword: (minimum) => `Введите пароль длиной от ${minimum} до 1024 символов.`,
+    invalidPassword: (minimum) => `Введите от ${minimum} до 1024 латинских букв, цифр или знаков без пробелов.`,
     passwordMismatch: 'Пароли не совпадают.',
     passwordReused: 'Выберите другой новый пароль.',
     invalidLogin: 'Данные для входа неверны или срок временного пароля истёк.',
@@ -86,11 +84,36 @@ const ru = {
   },
 };
 
-export const getAccountCopy = (language) => language === 'ru' ? ru : en;
+export async function loadAccountCopy(language, { htmlLang, direction }) {
+  if (language === 'ru' || language === 'en') return language === 'ru' ? ru : en;
+  const { translations } = await import('./accountTranslations.js');
+  const localized = translations[language];
+  if (!localized) throw new Error(`Missing account translation: ${language}`);
+  const { unavailable, invalidInput, invalidCredentials, taken, passwordMismatch, ...labels } = localized;
+  const fieldErrors = Object.fromEntries(['name', 'nickname', 'country', 'email', 'phone'].map((field) =>
+    [`invalid${field[0].toUpperCase()}${field.slice(1)}`, `${labels[field]} · ${invalidInput}`]));
+  const duplicateErrors = Object.fromEntries(['nickname', 'email', 'phone'].map((field) =>
+    [`${field}Taken`, `${labels[field]} · ${taken}`]));
+  const passwordHint = (minimum) => `${minimum}–1024 · A–Z, a–z, 0–9, !–~`;
+  return {
+    ...en,
+    ...labels,
+    lang: htmlLang,
+    direction,
+    repeatNewPassword: labels.confirmation,
+    passwordHint,
+    errors: {
+      unavailable, invalidRequest: invalidInput, invalidLogin: invalidCredentials, invalidCurrentPassword: invalidCredentials,
+      ...fieldErrors, ...duplicateErrors, passwordMismatch,
+      passwordRequired: labels.passwordRequired,
+      invalidPassword: (minimum) => `${invalidInput} · ${passwordHint(minimum)}`,
+    },
+  };
+}
+
 export const accountErrorText = (copy, error, minimum = 15) => error === 'invalidPassword'
   ? copy.errors.invalidPassword(minimum)
   : copy.errors[error] ?? copy.errors.unavailable;
-export const categoryLabel = (copy, category) => copy[category] ?? category.replace('x', '×');
 export const accountDate = (copy, value) => new Intl.DateTimeFormat(copy.lang, {
   dateStyle: 'medium', timeStyle: 'short',
 }).format(new Date(value));

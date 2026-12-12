@@ -26,18 +26,18 @@ export const accountPrivacyNotice = {
     title: 'Accounts and game records',
     lastUpdated: 'Last updated: 1 December 2026',
     paragraphs: [
-      'When you create an account, the site stores your nickname, any name, email or phone number you provide, a password hash, and the dates of registration and the last successful sign-in. Your optional contact details are private. You can edit or remove them in My account.',
+      'When you create an account, the site stores your nickname, any name, country, email or phone number you provide, a password hash, and the dates of registration and the last successful sign-in. Your contact details are private. You can edit your details or delete your account and records in Profile.',
       'Sign-in uses an essential first-party cookie with a random session identifier, valid for up to 14 days. The server stores a hash of the identifier, its expiry and revocation status. Sign-in works with optional analytics disabled. The site uses short-lived, hashed identifiers to limit repeated requests and keeps an audit entry for each administrator password reset.',
-      'Guest records stay in your browser. Games started while signed in can save your best score and the date you achieved it to your account. The top three in each category display the players’ current nicknames and scores publicly. Previous guest scores stay in the browser after you sign in.',
+      'Guest records stay in your browser. Games started while signed in can save your best score and the date you achieved it to your account. The public rankings display the top three players’ nicknames, scores and any country flags they chose. Previous guest scores stay in the browser after you sign in.',
     ],
   },
   ru: {
     title: 'Аккаунты и игровые рекорды',
     lastUpdated: 'Последнее обновление: 1 декабря 2026 года',
     paragraphs: [
-      'При регистрации сайт хранит ник, указанные вами имя, почту или телефон, хеш пароля, дату регистрации и дату последнего успешного входа. Контактные данные видны в личном кабинете, где их можно изменить или удалить.',
+      'При регистрации сайт хранит ник, указанные вами имя, страну, почту или телефон, хеш пароля, дату регистрации и дату последнего успешного входа. Контактные данные видны в профиле. Там можно изменить данные или удалить аккаунт вместе с рекордами.',
       'Для входа используется обязательная cookie сайта со случайным идентификатором сессии сроком до 14 дней. Сервер хранит хеш идентификатора, срок действия и сведения об отзыве сессии. Вход работает и при отключённой необязательной аналитике. Сайт ограничивает частоту запросов с помощью краткосрочных хешированных идентификаторов и фиксирует факт каждого административного сброса пароля.',
-      'Гостевые рекорды хранятся в браузере. Рекорд партии, начатой после входа, может сохраниться в аккаунте вместе с датой его установки. Для трёх лучших результатов в каждой категории сайт показывает текущие ники игроков и их баллы. После входа прежние гостевые результаты остаются в браузере.',
+      'Гостевые рекорды хранятся в браузере. Рекорд партии, начатой после входа, может сохраниться в аккаунте вместе с датой его установки. Для трёх лучших результатов сайт показывает ники, баллы и флаги выбранных игроками стран. После входа прежние гостевые результаты остаются в браузере.',
     ],
   },
 };

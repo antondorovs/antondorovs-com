@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { getGameTitle } from '../../app/routes.js';
 import { games } from './games.config.js';
-import { useLanguage, useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
+import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { accountRequest } from '../account/accountApi.js';
-import { accountErrorText, categoryLabel, getAccountCopy } from '../account/accountCopy.js';
-import { recordCategories } from '../account/recordCategories.js';
+import { accountErrorText } from '../account/accountCopy.js';
+import { CountryFlag } from '../account/CountryFlag.jsx';
+import { featuredRecordCategory } from '../account/recordCategories.js';
 import './GamesSection.css';
 
 export function GamesSection() {
-  const copy = useSiteCopy();
-  const rankingCopy = getAccountCopy(useLanguage().language);
+  const { copy, accountCopy: rankingCopy } = useLanguage();
   const section = useRef(null);
   const [visible, setVisible] = useState(false);
   const [ranking, setRanking] = useState({ status: 'loading' });
@@ -36,8 +36,8 @@ export function GamesSection() {
     const controller = new AbortController();
     setRanking({ status: 'loading' });
     accountRequest('leaderboards', { signal: controller.signal }).then(({ leaderboards }) => {
-      const hasAllCategories = Object.entries(recordCategories).every(([game, categories]) =>
-        categories.every((category) => Array.isArray(leaderboards?.[game]?.[category])));
+      const hasAllCategories = Object.entries(featuredRecordCategory).every(([game, category]) =>
+        Array.isArray(leaderboards?.[game]?.[category]));
       if (!hasAllCategories) throw new Error('unavailable');
       if (!controller.signal.aborted) setRanking({ status: 'ready', leaderboards });
     }).catch((error) => {
@@ -57,7 +57,7 @@ export function GamesSection() {
       {visible && ranking.status !== 'ready' && (
         <div className="games-section__ranking-feedback" lang={rankingCopy.lang}>
           <p role={ranking.status === 'error' ? 'alert' : 'status'}>
-            {rankingCopy.top} · {ranking.status === 'error' ? accountErrorText(rankingCopy, ranking.error) : rankingCopy.loading}
+            {ranking.status === 'error' ? accountErrorText(rankingCopy, ranking.error) : rankingCopy.loading}
           </p>
           {ranking.status === 'error' && <button type="button" onClick={retry}>{rankingCopy.retry}</button>}
         </div>
@@ -79,8 +79,8 @@ export function GamesSection() {
               </span>
               <span className="games-section__title">{getGameTitle(game, copy)}</span>
             </a>
-            {ranking.status === 'ready' && <GameRanking game={game.key} title={getGameTitle(game, copy)}
-              categories={ranking.leaderboards[game.key]} copy={rankingCopy} />}
+            {ranking.status === 'ready' && <GameRanking title={getGameTitle(game, copy)}
+              ranks={ranking.leaderboards[game.key][featuredRecordCategory[game.key]]} copy={rankingCopy} />}
           </article>
         ))}
       </div>
@@ -88,24 +88,14 @@ export function GamesSection() {
   );
 }
 
-function GameRanking({ game, title, categories, copy }) {
-  const options = recordCategories[game];
-  const [selected, setSelected] = useState(options[0]);
-  const ranks = categories[selected];
+function GameRanking({ title, ranks, copy }) {
   return (
-    <section className="game-ranking" lang={copy.lang} aria-label={`${title} · ${copy.top}`}>
-      <div className="game-ranking__heading">
-        <strong>{copy.top}</strong>
-        {options.length === 1 ? <span>{categoryLabel(copy, selected)}</span> : (
-          <select aria-label={`${title} · ${copy.category}`} value={selected} onChange={(event) => setSelected(event.target.value)}>
-            {options.map((category) => <option key={category} value={category}>{categoryLabel(copy, category)}</option>)}
-          </select>
-        )}
-      </div>
+    <section className="game-ranking" lang={copy.lang} dir="ltr" aria-label={`${title} · ${copy.menuRecords}`}>
       <ol role="list">
         {[0, 1, 2].map((index) => (
           <li key={index}>
             <span aria-hidden="true">{index + 1}.</span>
+            <CountryFlag code={ranks[index]?.country} locale={copy.lang} />
             <bdi>{ranks[index]?.nickname ?? '…'}</bdi>
             <span>{ranks[index]?.score ?? ''}</span>
           </li>

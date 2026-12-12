@@ -7,11 +7,14 @@ import {
 import { loadSiteCopy } from './loadSiteCopy.js';
 import { persistLanguage } from './languagePreference.js';
 import { loadPrivacyCopy } from '../../modules/privacy/loadPrivacyCopy.js';
+import { loadAccountCopy } from '../../modules/account/accountCopy.js';
 
 const LanguageContext = createContext(null);
 
-export function LanguageProvider({ children, initialLanguage, initialCopy, initialPrivacyCopy }) {
-  const [{ language, copy, privacyCopy }, setLoadedLanguage] = useState({ language: initialLanguage, copy: initialCopy, privacyCopy: initialPrivacyCopy });
+export function LanguageProvider({ children, initialLanguage, initialCopy, initialPrivacyCopy, initialAccountCopy }) {
+  const [{ language, copy, privacyCopy, accountCopy }, setLoadedLanguage] = useState({
+    language: initialLanguage, copy: initialCopy, privacyCopy: initialPrivacyCopy, accountCopy: initialAccountCopy,
+  });
   const [pendingLanguage, setPendingLanguage] = useState(null);
   const [failedLanguage, setFailedLanguage] = useState(null);
   const requestId = useRef(0);
@@ -27,12 +30,13 @@ export function LanguageProvider({ children, initialLanguage, initialCopy, initi
     setFailedLanguage(null);
     setPendingLanguage(nextLanguage);
     try {
-      const [loaded, loadedPrivacyCopy] = await Promise.all([
+      const [loaded, loadedPrivacyCopy, loadedAccountCopy] = await Promise.all([
         loadSiteCopy(nextLanguage),
         loadPrivacyCopy(nextLanguage),
+        loadAccountCopy(nextLanguage, getLanguageOption(nextLanguage)),
       ]);
       if (currentRequest !== requestId.current) return;
-      setLoadedLanguage({ ...loaded, privacyCopy: loadedPrivacyCopy });
+      setLoadedLanguage({ ...loaded, privacyCopy: loadedPrivacyCopy, accountCopy: loadedAccountCopy });
       persistLanguage(loaded.language);
     } catch {
       if (currentRequest === requestId.current) setFailedLanguage(nextLanguage);
@@ -57,11 +61,12 @@ export function LanguageProvider({ children, initialLanguage, initialCopy, initi
       contentLanguageDirection: contentLanguageOption.direction,
       copy,
       privacyCopy,
+      accountCopy,
       languageOptions,
       selectLanguage,
       pendingLanguage,
     }),
-    [contentLanguage, contentLanguageOption.direction, contentLanguageOption.htmlLang, copy, privacyCopy, language, pendingLanguage],
+    [contentLanguage, contentLanguageOption.direction, contentLanguageOption.htmlLang, copy, privacyCopy, accountCopy, language, pendingLanguage],
   );
 
   return (

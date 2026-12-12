@@ -3,6 +3,7 @@ import coverImage from '../../assets/games/previews/snake-unlimited.webp';
 import { useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
 import { useGameKeys, useGamePlay, useGameSession } from '../shared/GameSession.jsx';
 import { createSnake, sampleSnakeRandom, stepSnake, turnSnake, swipeDirection } from './snakeEngine.js';
+import { SNAKE_SPEEDS } from './snakeSettings.js';
 import { BOARD_SIZE, createSnakeBackdrop, drawSnakeGame } from './snakeRenderer.js';
 import './SnakeGame.css';
 
@@ -15,7 +16,7 @@ export function SnakeGame() {
   const backdropRef = useRef(null);
   const [game, setGame] = useState(createSnake);
   const [cover, setCover] = useState(null);
-  const { running, copy, snakeSpeed } = useGameSession();
+  const { running, copy } = useGameSession();
   const siteCopy = useSiteCopy();
   const turn = useCallback((direction) => setGame((current) => turnSnake(current, direction)), []);
   const onKey = useCallback((key) => turn(DIRECTIONS[key]), [turn]);
@@ -30,10 +31,10 @@ export function SnakeGame() {
     if (!running || game.over) return undefined;
     const timer = window.setInterval(() => {
       const random = sampleSnakeRandom();
-      setGame((current) => stepSnake(current, snakeSpeed, random));
-    }, snakeSpeed);
+      setGame((current) => stepSnake(current, SNAKE_SPEEDS.normal, random));
+    }, SNAKE_SPEEDS.normal);
     return () => window.clearInterval(timer);
-  }, [running, game.over, snakeSpeed]);
+  }, [running, game.over]);
 
   useEffect(() => {
     const image = new Image();

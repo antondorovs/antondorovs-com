@@ -1,0 +1,10 @@
+.country-flag {
+  display: inline-block;
+  flex: none;
+  width: 24px;
+  height: 18px;
+  background: url('../../assets/account/country-flags.webp') no-repeat;
+  background-size: 384px 288px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--color-border);
+}

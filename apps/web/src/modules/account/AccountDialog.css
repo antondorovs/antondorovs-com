@@ -1,5 +1,10 @@
 .account-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
   width: min(32rem, calc(100% - 24px));
+  height: fit-content;
+  max-height: calc(100vh - 24px);
   max-height: calc(100dvh - 24px);
   box-sizing: border-box;
   padding: clamp(14px, 4vw, 24px);
@@ -9,20 +14,20 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--ui-radius);
+  text-align: start;
 }
 
 .account-dialog::backdrop { background: rgb(0 0 0 / 55%); }
 .account-dialog p, .account-dialog h2, .account-dialog h3, .account-dialog dl, .account-dialog dd { margin: 0; }
 .account-dialog h2, .account-dialog h3 { color: var(--color-text-strong); }
 .account-dialog h3 { margin-block: 16px 8px; }
-.account-dialog__heading, .account-profile__value, .account-form__actions {
+.account-dialog__heading, .account-form__actions, .account-country-value {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.account-dialog__heading, .account-profile__value { justify-content: space-between; }
-.account-dialog__heading { margin-block-end: 16px; }
-.account-dialog button, .account-field input {
+.account-dialog__heading { justify-content: space-between; margin-block-end: 16px; }
+.account-dialog button, .account-field input, .account-country summary, .account-phone {
   min-height: 36px;
   color: inherit;
   background: var(--color-bg, transparent);
@@ -32,16 +37,49 @@
   padding: 4px 8px;
 }
 .account-dialog button { cursor: pointer; }
+.account-dialog .account-dialog__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
+}
 .account-dialog button:disabled { opacity: .65; cursor: wait; }
 .account-dialog button:focus-visible, .account-field input:focus-visible { outline: 2px solid currentColor; }
-.account-dialog__switch { margin-block-start: 10px; }
-.account-form, .account-field, .account-profile, .account-records dl { display: grid; gap: 8px; }
+.account-dialog__switch { display: grid; justify-items: center; gap: 6px; margin-block-start: 14px; text-align: center; }
+.account-form, .account-field, .account-profile, .account-form fieldset { display: grid; gap: 8px; }
+.account-form fieldset { min-inline-size: 0; border: 0; }
 .account-field { gap: 4px; }
 .account-field input { box-sizing: border-box; width: 100%; }
-.account-form > button { justify-self: start; }
-.account-profile > div, .account-records li { padding-block: 8px; border-block-end: 1px solid var(--color-border); }
+.account-form > button { justify-self: center; }
+.account-profile > div, .account-records li { padding-block: 6px; border-block-end: 1px solid var(--color-border); }
 .account-profile dt { font-weight: 700; }
-.account-profile__value, .account-error { overflow-wrap: anywhere; }
+.account-profile dd, .account-error { overflow-wrap: anywhere; }
+.account-profile + .account-form__actions { margin-block-start: 12px; }
+.account-profile__password, .account-delete { margin-block-start: 16px; }
+.account-profile__password summary, .account-country summary { cursor: pointer; }
+.account-profile__password[open] summary { margin-block-end: 8px; }
+.account-dialog .account-profile__dates { margin-block-start: 24px; font-size: .78em; opacity: .75; }
+.account-profile__dates > div { display: flex; gap: 8px; flex-wrap: wrap; }
+.account-delete__button { text-decoration: underline; text-underline-offset: 3px; }
+.account-profile__password + [role="status"] { margin-block-start: 8px; }
+.account-country summary { display: flex; align-items: center; gap: 8px; }
+.account-country summary::after { content: '▾'; margin-inline-start: auto; }
+.account-country[open] summary::after { content: '▴'; }
+.account-country__options { display: grid; gap: 4px; margin-block-start: 4px; max-block-size: 190px; overflow: auto; }
+.account-country__options > input { position: sticky; inset-block-start: 0; }
+.account-country__options button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+  text-align: start;
+}
+.account-phone { display: flex; align-items: center; gap: 6px; }
+.account-phone input { flex: 1; min-inline-size: 0; min-height: 26px; padding: 0; background: transparent; border: 0; }
+.account-phone:focus-within { outline: 2px solid currentColor; }
+.account-phone input:focus-visible { outline: none; }
 .account-error { font-weight: 700; }
 .account-records { list-style: none; margin: 0; padding: 0; }
-.account-records time { display: inline-block; margin-inline-start: 6px; }
+.account-records time { display: inline-block; margin-inline-start: 6px; opacity: .78; font-size: .85em; }

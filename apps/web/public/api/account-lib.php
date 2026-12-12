@@ -85,6 +85,7 @@ function publicUser(array $user): array
     return [
         'name' => $user['name'],
         'nickname' => $user['nickname'],
+        'country' => $user['country'] ?? null,
         'email' => $user['email'],
         'phone' => $user['phone'],
         'createdAt' => asUtc($user['created_at']),
@@ -102,6 +103,20 @@ function accountString(array $body, string $key, int $maxBytes, string $error): 
     return $value;
 }
 
+const ACCOUNT_COUNTRIES =
+    'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG ' .
+    'BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI ' .
+    'CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ' .
+    'ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ ' .
+    'GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT ' .
+    'JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS ' .
+    'LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU ' .
+    'MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG ' .
+    'PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG ' .
+    'SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK ' .
+    'TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU ' .
+    'WF WS XK YE YT ZA ZM ZW';
+
 function profileValue(array $body, string $field): ?string
 {
     $error = 'invalid' . ucfirst($field);
@@ -111,10 +126,14 @@ function profileValue(array $body, string $field): ?string
     }
     switch ($field) {
         case 'name':
-            $valid = preg_match('/^[^\p{Cc}]{1,100}$/uD', $value);
+            $valid = preg_match('/^[\p{L}\p{M} .\x{27}\x{2019}\x{02BC}\x{00B7}-]{1,100}$/uD', $value);
             break;
         case 'nickname':
-            $valid = preg_match('/^[A-Za-z][A-Za-z0-9_-]{2,23}$/D', $value);
+            $valid = preg_match('/^[A-Za-z][A-Za-z0-9_-]{0,23}$/D', $value);
+            break;
+        case 'country':
+            $value = strtoupper($value);
+            $valid = preg_match('/^[A-Z]{2}$/D', $value) && str_contains(' ' . ACCOUNT_COUNTRIES . ' ', ' ' . $value . ' ');
             break;
         case 'email':
             $value = strtolower($value);
@@ -124,6 +143,8 @@ function profileValue(array $body, string $field): ?string
             $value = preg_replace('/[ ().-]/', '', $value);
             if (str_starts_with($value, '00')) {
                 $value = '+' . substr($value, 2);
+            } elseif (ctype_digit($value)) {
+                $value = '+' . $value;
             }
             $valid = preg_match('/^\+[1-9][0-9]{6,14}$/D', $value);
             break;
@@ -144,8 +165,7 @@ function accountPasswordMinimum(string $environment): int
 function newPassword(array $body, int $minimumLength): string
 {
     $password = accountString($body, 'password', 4096, 'invalidPassword');
-    $length = preg_match_all('/./us', $password);
-    if ($length === false || $length < $minimumLength || $length > 1024) {
+    if (strlen($password) < $minimumLength || strlen($password) > 1024 || !preg_match('/^[!-~]+$/D', $password)) {
         throw new AccountProblem(422, 'invalidPassword');
     }
     if ($password !== accountString($body, 'confirmation', 4096, 'passwordMismatch')) {

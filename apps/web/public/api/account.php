@@ -67,7 +67,7 @@ final class AccountApi
 
         if ($action === 'roundStart' || $action === 'roundFinish') {
             limitAccountAction($this->db, $this->config, $action, $id, 60, 60);
-        } elseif ($action === 'profile' || $action === 'password') {
+        } elseif (in_array($action, ['profile', 'password', 'deleteAccount'], true)) {
             limitAccountAction($this->db, $this->config, 'profile', $id, 20, 600);
         }
 
@@ -85,11 +85,12 @@ final class AccountApi
                 'logout' => $this->revokeCurrentSession(),
                 'profile' => ['user' => publicUser($this->editProfile($user, $body))],
                 'password' => $this->changePassword($user, $body),
+                'deleteAccount' => $this->deleteAccount($user, $body),
                 'roundStart' => createGameRound($this->db, $this->sessionHash, $body),
                 'roundFinish' => submitGameRound($this->db, $this->sessionHash, $id, $body),
             };
         });
-        if ($action === 'logout') {
+        if ($action === 'logout' || $action === 'deleteAccount') {
             sessionCookie($this->cookieName, '', 1);
         } elseif ($action === 'password') {
             return $this->deliverSession($result);
@@ -177,15 +178,16 @@ final class AccountApi
     {
         $name = profileValue($body, 'name');
         $nickname = profileValue($body, 'nickname');
+        $country = profileValue($body, 'country');
         $email = profileValue($body, 'email');
         $phone = profileValue($body, 'phone');
         $hash = accountPasswordHash(newPassword($body, $this->minimumPasswordLength));
         try {
-            return transaction($this->db, function () use ($name, $nickname, $email, $phone, $hash) {
-                query($this->db, 'INSERT INTO users (name, nickname, nickname_key, email, phone,
+            return transaction($this->db, function () use ($name, $nickname, $country, $email, $phone, $hash) {
+                query($this->db, 'INSERT INTO users (name, nickname, nickname_key, country, email, phone,
                     password_hash, created_at, updated_at, last_login_at)
-                    VALUES (?, ?, ?, ?, ?, ?, UTC_TIMESTAMP(6), UTC_TIMESTAMP(6), UTC_TIMESTAMP(6))',
-                    $name, $nickname, strtolower($nickname), $email, $phone, $hash);
+                    VALUES (?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP(6), UTC_TIMESTAMP(6), UTC_TIMESTAMP(6))',
+                    $name, $nickname, strtolower($nickname), $country, $email, $phone, $hash);
                 return $this->issueSession(accountUser($this->db, $this->db->lastInsertId()));
             });
         } catch (PDOException $error) {
@@ -243,26 +245,54 @@ final class AccountApi
 
     private function editProfile(array $user, array $body): array
     {
-        $field = $body['field'] ?? null;
-        if (!in_array($field, ['name', 'nickname', 'email', 'phone'], true)
-            || !array_key_exists('value', $body) || !is_string($body['value'])) {
+        $allowed = ['name', 'nickname', 'country', 'email', 'phone'];
+        $changes = $body['changes'] ?? null;
+        if ($changes instanceof stdClass) {
+            $changes = (array) $changes;
+        } elseif (is_string($body['field'] ?? null) && array_key_exists('value', $body)) {
+            $changes = [$body['field'] => $body['value']];
+        }
+        if (!is_array($changes) || !$changes || array_diff(array_keys($changes), $allowed)) {
             throw new AccountProblem(422, 'invalidRequest');
         }
-        $value = profileValue([$field => $body['value']], $field);
-        if ($field !== 'name') {
+
+        $values = [];
+        foreach ($changes as $field => $input) {
+            if (!is_string($input)) {
+                throw new AccountProblem(422, 'invalidRequest');
+            }
+            $value = profileValue([$field => $input], $field);
+            if ($value !== ($user[$field] ?? null)) {
+                $values[$field] = $value;
+            }
+        }
+        if (!$values) {
+            return $user;
+        }
+        if (array_intersect(array_keys($values), ['nickname', 'email', 'phone'])) {
             $this->verifyCurrentPassword($user, $body);
         }
+        if (isset($values['nickname'])) {
+            $values['nickname_key'] = strtolower($values['nickname']);
+        }
+        $assignments = implode(', ', array_map(static fn ($field) => "$field = ?", array_keys($values)));
         try {
-            if ($field === 'nickname') {
-                query($this->db, 'UPDATE users SET nickname = ?, nickname_key = ?, updated_at = UTC_TIMESTAMP(6) WHERE id = ?',
-                    $value, strtolower($value), $user['id']);
-            } else {
-                query($this->db, "UPDATE users SET $field = ?, updated_at = UTC_TIMESTAMP(6) WHERE id = ?", $value, $user['id']);
-            }
+            query($this->db, "UPDATE users SET $assignments, updated_at = UTC_TIMESTAMP(6) WHERE id = ?",
+                ...[...array_values($values), $user['id']]);
         } catch (PDOException $error) {
             duplicateProfileField($error);
         }
         return accountUser($this->db, (string) $user['id']);
+    }
+
+    private function deleteAccount(array $user, array $body): array
+    {
+        if (($body['confirm'] ?? false) !== true) {
+            throw new AccountProblem(422, 'invalidRequest');
+        }
+        $this->verifyCurrentPassword($user, $body);
+        query($this->db, 'DELETE FROM users WHERE id = ?', $user['id']);
+        return ['user' => null];
     }
 
     private function changePassword(array $user, array $body): array
@@ -293,7 +323,8 @@ try {
     }
     $methods = [
         'me' => 'GET', 'records' => 'GET', 'leaderboards' => 'GET', 'login' => 'POST', 'register' => 'POST',
-        'logout' => 'POST', 'profile' => 'POST', 'password' => 'POST', 'roundStart' => 'POST', 'roundFinish' => 'POST',
+        'logout' => 'POST', 'profile' => 'POST', 'password' => 'POST', 'deleteAccount' => 'POST',
+        'roundStart' => 'POST', 'roundFinish' => 'POST',
     ];
     $action = $_GET['action'] ?? '';
     if (!is_string($action) || !isset($methods[$action])) {

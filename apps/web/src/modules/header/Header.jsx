@@ -10,7 +10,7 @@ import { useLanguage, useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx
 import { getLanguageOption } from '../../shared/i18n/languages.js';
 import { useThemeMode } from '../../shared/theme/useThemeMode.js';
 import { useAccount } from '../account/AccountProvider.jsx';
-import { accountErrorText, getAccountCopy } from '../account/accountCopy.js';
+import { accountErrorText } from '../account/accountCopy.js';
 import './Header.css';
 
 const AccountDialog = lazy(() => import('../account/AccountDialog.jsx').then((module) => ({ default: module.AccountDialog })));
@@ -134,10 +134,9 @@ export function Header({ centerLinkKey, variant = 'default' }) {
     theme: {},
   });
   const { effectiveTheme, themeMode, selectThemeMode } = useThemeMode();
-  const { language, languageOptions, selectLanguage } = useLanguage();
+  const { language, languageOptions, selectLanguage, accountCopy } = useLanguage();
   const copy = useSiteCopy();
   const { user, mutate } = useAccount();
-  const accountCopy = getAccountCopy(language);
   const isSimple = variant === 'simple';
   const homeItem = navItems.find((item) => item.key === 'home');
   const actionItem = navItems.find((item) => item.key === 'signIn');
@@ -436,7 +435,7 @@ export function Header({ centerLinkKey, variant = 'default' }) {
               lang={accountCopy.lang}
               onClick={handleSignInButtonClick}
             >
-              <HeaderLabel text={user?.nickname ?? accountCopy.signIn} dir="ltr" />
+              <HeaderLabel text={user?.nickname ?? accountCopy.signIn} dir={user ? 'ltr' : accountCopy.direction} />
             </button>
 
             {isSignInMenuOpen && user && (
@@ -685,10 +684,10 @@ function AccountMenu({ className, copy, menuRef, style, onOpen, signingOut, sign
       aria-label={copy.account}
       style={style}
       lang={copy.lang}
-      dir="ltr"
+      dir={copy.direction}
     >
       <button type="button" onClick={() => onOpen('account')}>{copy.account}</button>
-      <button type="button" onClick={() => onOpen('records')}>{copy.records}</button>
+      <button type="button" onClick={() => onOpen('records')}>{copy.menuRecords}</button>
       <button type="button" disabled={signingOut} onClick={signOut}>{signingOut ? copy.loading : copy.signOut}</button>
       {error && <p role="alert">{accountErrorText(copy, error)}</p>}
     </div>

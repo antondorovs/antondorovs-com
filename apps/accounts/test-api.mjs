@@ -4,8 +4,8 @@ import { test } from 'node:test';
 
 const origin = new URL(process.env.ADVS_TEST_ORIGIN ?? 'https://localhost:5443').origin;
 assert.match(origin, /^https:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/, 'Use an isolated loopback HTTPS fixture');
-const password = '  correctly spaced, long phrase ' + 'локальная фраза '.repeat(12);
-const newPassword = 'Ж';
+const password = 'QA-long-password.42!'.repeat(12);
+const newPassword = '#';
 const suffix = randomBytes(4).toString('hex');
 
 function client() {
@@ -56,10 +56,11 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.deepEqual(await publicClient('me'), { user: null, minimumPasswordLength: 1 });
   assert.equal((await publicClient('register', register(name), 403, { Origin: 'https://example.test' })).error, 'invalidOrigin');
   const { user, csrf: firstCsrf } = await first('register', register(name, {
-    name: 'QA sample', email: email.toUpperCase(), phone: `00${phone.slice(1, 5)} ${phone.slice(5)}`,
+    name: 'QA sample', country: 'ME', email: email.toUpperCase(), phone: phone.slice(1),
   }));
   assert.equal(user.email, email);
   assert.equal(user.phone, phone);
+  assert.equal(user.country, 'ME');
   assert.equal(user.createdAt, user.lastLoginAt);
   assert.ok(!Object.hasOwn(user, 'password_hash') && !Object.hasOwn(user, 'id'));
   const { user: minimal } = await second('register', register(rival, { password: rivalPassword, confirmation: rivalPassword }));
@@ -91,6 +92,7 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal((await second('profile', { field: 'email', value: 'new@example.test' }, 422)).error, 'invalidCurrentPassword');
   assert.equal((await second('me')).user.name, null);
   assert.equal((await first('profile', { field: 'name', value: '', user_id: 2 })).user.name, null);
+  assert.equal((await first('profile', { changes: { country: 'ZZ' } }, 422)).error, 'invalidCountry');
 
   const round = await start(first);
   await first('roundStart', { game: 'dino', category: 'standard', round });
@@ -110,11 +112,16 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal((await first('roundFinish', { round: zero, score: -1 }, 422)).error, 'invalidScore');
   await first('roundFinish', { round: zero, score: 0 });
   assert.equal((await first('roundStart', { game: 'game-of-life', category: '40x40', round: nonce() }, 422)).error, 'invalidCategory');
+  assert.equal((await first('roundStart', { game: 'game-of-life', category: '31x31', round: nonce() }, 422)).error, 'invalidCategory');
+  assert.equal((await first('roundStart', { game: 'snake', category: 'slow', round: nonce() }, 422)).error, 'invalidCategory');
   const rename = `Renamed-${suffix}`;
-  await first('profile', { field: 'nickname', value: rename, currentPassword: password });
+  const { user: renamed } = await first('profile', {
+    changes: { nickname: rename, country: 'DE' }, currentPassword: password,
+  });
+  assert.equal(renamed.country, 'DE');
   const { leaderboards } = await publicClient('leaderboards');
-  assert.deepEqual(leaderboards.dino.standard, [{ nickname: rename, score: 5 }, { nickname: rival, score: 5 }]);
-  assert.deepEqual(leaderboards['game-of-life']['42x42'], [{ nickname: rename, score: 0 }]);
+  assert.deepEqual(leaderboards.dino.standard, [{ nickname: rename, country: 'DE', score: 5 }, { nickname: rival, country: null, score: 5 }]);
+  assert.deepEqual(leaderboards['game-of-life']['42x42'], [{ nickname: rename, country: 'DE', score: 0 }]);
   assert.deepEqual(leaderboards['game-of-life']['20x20'], []);
   assert.deepEqual((await loginClients[0]('records')).records.dino.standard, original);
   assert.notEqual((await first('me')).user.lastLoginAt, user.lastLoginAt);
@@ -139,4 +146,11 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal((await loginClients[1]('records', undefined, 401)).error, 'signedOut');
   assert.equal((await client()('login', { identifier: email, password }, 401)).error, 'invalidLogin');
   assert.equal((await client()('login', { identifier: email, password: newPassword })).user.nickname, rename);
+  assert.equal((await loginClients[0]('deleteAccount', { currentPassword: newPassword }, 422)).error, 'invalidRequest');
+  assert.equal((await loginClients[0]('deleteAccount', { currentPassword: password, confirm: true }, 422)).error, 'invalidCurrentPassword');
+  assert.equal((await loginClients[0]('deleteAccount', { currentPassword: newPassword, confirm: true })).user, null);
+  assert.equal((await loginClients[0]('me')).user, null);
+  assert.equal((await client()('login', { identifier: email, password: newPassword }, 401)).error, 'invalidLogin');
+  assert.deepEqual((await publicClient('leaderboards')).leaderboards.dino.standard,
+    [{ nickname: rival, country: null, score: 5 }]);
 });

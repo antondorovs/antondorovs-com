@@ -52,7 +52,7 @@ export function AccountProvider({ children }) {
       }));
       setStatus('ready');
       channel.current?.postMessage('account-updated');
-      if (action === 'profile') window.dispatchEvent(new Event('advs-rankings-updated'));
+      if (action === 'profile' || action === 'deleteAccount') window.dispatchEvent(new Event('advs-rankings-updated'));
       return data;
     } catch (error) {
       if (status === 'loading' || ['sessionChanged', 'signedOut'].includes(error.message)) {

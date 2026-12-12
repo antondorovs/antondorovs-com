@@ -1,9 +1,9 @@
-export const lifeFieldSizes = [20, 31, 42];
+export const lifeFieldSizes = [20, 42];
 
-export const recordCategories = {
-  dino: ['standard'],
-  snake: ['normal', 'slow', 'fast'],
-  'flappy-bird': ['standard'],
-  'game-of-life': lifeFieldSizes.map((size) => `${size}x${size}`),
-  tanks: ['solo'],
+export const featuredRecordCategory = {
+  dino: 'standard',
+  snake: 'normal',
+  'flappy-bird': 'standard',
+  'game-of-life': '42x42',
+  tanks: 'solo',
 };
