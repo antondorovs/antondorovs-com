@@ -1,4 +1,4 @@
-export async function accountRequest(action, { body, csrf, signal } = {}) {
+export async function accountRequest(action, { body, csrf, signal, keepalive = false } = {}) {
   const headers = { Accept: 'application/json' };
   if (body !== undefined) {
     headers['Content-Type'] = 'application/json';
@@ -20,6 +20,7 @@ export async function accountRequest(action, { body, csrf, signal } = {}) {
       credentials: action === 'leaderboards' ? 'omit' : 'same-origin',
       cache: 'no-store',
       signal: controller.signal,
+      keepalive,
     });
     payload = await response.json();
   } catch {
