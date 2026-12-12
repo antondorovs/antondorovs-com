@@ -129,10 +129,15 @@ export const accountDate = (copy, value, timeZone) => new Intl.DateTimeFormat(co
   dateStyle: 'medium', timeStyle: 'short', timeZone,
 }).format(new Date(value));
 
-export const accountSignInDate = (copy, value) => new Intl.DateTimeFormat(copy.lang, {
-  year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-  calendar: 'gregory', timeZone: 'UTC',
-}).format(new Date(value));
+export function accountSignInDate(copy, value) {
+  const stamp = new Date(value);
+  const timeZone = 'UTC';
+  const date = new Intl.DateTimeFormat(copy.lang, {
+    year: 'numeric', month: '2-digit', day: '2-digit', calendar: 'gregory', timeZone,
+  }).format(stamp);
+  const time = new Intl.DateTimeFormat(copy.lang, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone }).format(stamp);
+  return `${date} ${time}`;
+}
 
 export function accountAge(copy, value, today = new Date()) {
   const created = new Date(value);

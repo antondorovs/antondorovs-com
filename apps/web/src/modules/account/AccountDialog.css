@@ -84,7 +84,13 @@
 .account-profile__password[open] summary { margin-block-end: 8px; }
 .account-dialog .account-profile__dates { margin-block-start: 24px; font-size: .78em; opacity: .75; }
 .account-profile__dates > div { display: flex; gap: 8px; flex-wrap: wrap; }
-.account-profile__dates .account-profile__last-login { gap: 6px; flex-wrap: nowrap; white-space: nowrap; }
+.account-profile__dates .account-profile__last-login {
+  gap: 4px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  font-family: system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
 @media (width < 360px) {
   .account-profile__dates .account-profile__last-login { font-size: .92em; }
 }
