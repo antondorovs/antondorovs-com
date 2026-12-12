@@ -108,10 +108,13 @@ export function CountryField({ value, onChange, copy }) {
             <span>{countryName(value, copy.lang)}</span></> : <CountryGlobe />}
         </summary>
         <div ref={panel} className="account-country__panel">
-          <input type="search" aria-label={copy.country} placeholder={copy.country}
-            value={search} onChange={(event) => setSearch(event.target.value)} />
+          <div className="account-country__search">
+            <input type="search" aria-label={copy.country} placeholder={copy.country}
+              value={search} onChange={(event) => setSearch(event.target.value)} />
+            {value && <button type="button" aria-label={copy.noCountry} title={copy.noCountry}
+              onClick={(event) => choose(event, '')}><CountryGlobe /></button>}
+          </div>
           <div className="account-country__options site-scrollbar">
-            {value && !query && <button type="button" aria-label={copy.noCountry} onClick={(event) => choose(event, '')}><CountryGlobe /></button>}
             {matches.map(({ code, name }) => (
               <button key={code} type="button" onClick={(event) => choose(event, code)}>
                 <CountryFlag code={code} locale={copy.lang} decorative />
