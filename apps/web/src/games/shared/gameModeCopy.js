@@ -10,7 +10,10 @@ const en = {
   flappyControls: ['Space / ↑ / W', 'Click or tap the field to flap'],
   nightCircuitControls: ['← / → or A / D to change lanes', 'Tap or drag across the road to steer', 'Esc to pause'],
   nightCircuitBoard: 'Night Circuit road',
-  nightCircuitGuestHint: 'Sign in before starting to save your score to the leaderboard.',
+  emberCourtBoard: 'Ember Court tennis court',
+  emberCourtControls: ['← / → or A / D to move the racket', 'Drag across the court to move on a touchscreen', 'Esc to pause'],
+  emberCourtLives: (lives) => lives === 1 ? '1 chance left' : `${lives} chances left`,
+  liveRecordGuestHint: 'Sign in before starting to save your score to the leaderboard.',
   tanksControls: ['Arrow keys or WASD to move', 'Space to fire', 'Use the direction and fire buttons on a touchscreen'],
   tanksLives: 'Lives', tanksFire: 'Fire', tanksBoard: 'Tank battle arena',
   tanksArmor: 'Armor', tanksWeapon: 'Burst', tanksBase: 'Base', tanksShield: 'Shield', tanksSeconds: 's',
@@ -26,6 +29,7 @@ const en = {
   record: 'Your best', generations: 'Generations', bestGenerations: 'Most generations', howToPlay: 'Controls',
   finish: 'Finish', startHint: 'Press Start or any other key to begin',
   descriptions: {
+    'ember-court': 'Return the ball with your racket. Score one point per return and three more when your opponent misses. Side walls bounce the ball back. Three misses end the game.',
     snake: 'Eat fruit, wrap around the edges and avoid your tail. Coins multiply your points by 2, 3 or 4 without growing the snake until the timer ends.',
     dino: ['Clear the cacti and watch how high the pterodactyls fly.', 'Each obstacle you pass earns a point.'],
     'flappy-bird': [
@@ -54,7 +58,10 @@ const ru = {
   flappyControls: ['Пробел / ↑ / W', 'Щелчок или касание поля для взмаха'],
   nightCircuitControls: ['← / → или A / D для смены полосы', 'Коснитесь дороги или проведите пальцем в нужную сторону', 'Esc — пауза'],
   nightCircuitBoard: 'Ночная трасса',
-  nightCircuitGuestHint: 'Войдите перед стартом, чтобы результат попал в рейтинг.',
+  emberCourtBoard: 'Теннисный корт Ember Court',
+  emberCourtControls: ['← / → или A / D для движения ракетки', 'Проведите по корту пальцем, чтобы переместить ракетку', 'Esc — пауза'],
+  emberCourtLives: (lives) => `Попыток осталось: ${lives}`,
+  liveRecordGuestHint: 'Войдите перед стартом, чтобы результат попал в рейтинг.',
   tanksControls: ['Стрелки или WASD для движения', 'Пробел для выстрела', 'На сенсорном экране используйте кнопки направлений и выстрела'],
   tanksLives: 'Жизни', tanksFire: 'Огонь', tanksBoard: 'Поле танкового боя',
   tanksArmor: 'Броня', tanksWeapon: 'Очередь', tanksBase: 'База', tanksShield: 'Щит', tanksSeconds: 'с',
@@ -70,6 +77,7 @@ const ru = {
   record: 'Ваш рекорд', generations: 'Поколений', bestGenerations: 'Рекорд поколений', howToPlay: 'Управление',
   finish: 'Закончить', startHint: 'Чтобы начать игру, нажмите «Старт» или любую другую клавишу',
   descriptions: {
+    'ember-court': 'Отбивайте мяч ракеткой. За каждый удар — одно очко, за промах соперника — ещё три. Мяч отскакивает от боковых стенок. Три промаха заканчивают игру.',
     snake: 'Собирайте фрукты, проходите сквозь края поля и избегайте хвоста. Монеты ×2, ×3 и ×4 умножают очки за фрукты без роста змейки, пока полоска не исчезнет.',
     dino: ['Перепрыгивайте кактусы и следите за высотой полёта птеродактилей.', 'Каждое пройденное препятствие приносит очко.'],
     'flappy-bird': [

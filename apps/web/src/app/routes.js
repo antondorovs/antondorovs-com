@@ -46,6 +46,11 @@ export const gameRoutes = [
     title: 'Night Circuit',
     route: '#/games/night-circuit',
   },
+  {
+    key: 'ember-court',
+    title: 'Ember Court',
+    route: '#/games/ember-court',
+  },
 ];
 
 export function getGameTitle(game, copy) {

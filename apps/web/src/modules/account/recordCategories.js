@@ -7,4 +7,7 @@ export const featuredRecordCategory = {
   'game-of-life': '42x42',
   tanks: 'solo',
   'night-circuit': 'standard',
+  'ember-court': 'standard',
 };
+
+export const liveRecordGames = new Set(['night-circuit', 'ember-court']);

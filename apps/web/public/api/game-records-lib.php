@@ -14,7 +14,10 @@ const RECORD_GAMES = [
     'game-of-life' => ['game_of_life_records', ['20x20', '42x42'], 2000000],
     'tanks' => ['tanks_records', ['solo'], 100000],
     'night-circuit' => ['night_circuit_records', ['standard'], 1000000],
+    'ember-court' => ['ember_court_records', ['standard'], 1000000],
 ];
+
+const LIVE_RECORD_GAMES = ['night-circuit', 'ember-court'];
 
 // Keep the API in whole points while the physical storage is upgraded on each host.
 const TANKS_STORAGE_FACTOR = "(CASE WHEN EXISTS (
@@ -104,7 +107,7 @@ function submitGameRound(PDO $db, string $sessionHash, string $id, array $body, 
         throw new AccountProblem(409, 'roundExpired');
     }
     $game = $round['game_key'];
-    if ($checkpoint && $game !== 'night-circuit') {
+    if ($checkpoint && !in_array($game, LIVE_RECORD_GAMES, true)) {
         throw new AccountProblem(422, 'invalidRequest');
     }
     [$table, , $maximum] = RECORD_GAMES[$game];

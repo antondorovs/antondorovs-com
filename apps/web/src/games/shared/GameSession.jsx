@@ -7,7 +7,7 @@ import fullscreenIcon from '../../assets/icons/game-fullscreen.svg?raw';
 import exitFullscreenIcon from '../../assets/icons/game-exit-fullscreen.svg?raw';
 import { getGameModeCopy } from './gameModeCopy.js';
 import { accountErrorText } from '../../modules/account/accountCopy.js';
-import { featuredRecordCategory, lifeFieldSizes } from '../../modules/account/recordCategories.js';
+import { featuredRecordCategory, lifeFieldSizes, liveRecordGames } from '../../modules/account/recordCategories.js';
 import { useRoundRecord } from '../../modules/account/useRoundRecord.js';
 import './GameSession.css';
 
@@ -83,6 +83,7 @@ export function GameSession({ title, gameKey, children }) {
     'game-of-life': copy.lifeControls,
     tanks: copy.tanksControls,
     'night-circuit': copy.nightCircuitControls,
+    'ember-court': copy.emberCourtControls,
   }[gameKey];
   const uiLanguage = contentLanguage === 'ru' ? 'ru' : 'en';
   const panelState = roundOver ? 'over' : started ? 'paused' : 'start';
@@ -97,25 +98,25 @@ export function GameSession({ title, gameKey, children }) {
   const shownBest = record.ranked || record.hasServerRound ? bestScore : Math.max(record.best ?? 0, score);
 
   const finishRecord = useEffectEvent((finalScore) => record.finish(finalScore));
-  const sampleNightRecord = useEffectEvent((keepalive = false) => {
+  const sampleLiveRecord = useEffectEvent((keepalive = false) => {
     if (started && !roundOver && score > 0) void record.saveProgress(score, keepalive);
   });
-  const finishNightOnExit = useEffectEvent(() => {
+  const finishLiveRecordOnExit = useEffectEvent(() => {
     if (started && !roundOver && score > 0) record.finish(score, true);
   });
 
   useEffect(() => {
-    if (gameKey !== 'night-circuit') return undefined;
-    const timer = window.setInterval(() => sampleNightRecord(), 1500);
+    if (!liveRecordGames.has(gameKey)) return undefined;
+    const timer = window.setInterval(() => sampleLiveRecord(), 1500);
     const onPageHide = (event) => {
-      if (event.persisted) sampleNightRecord(true);
-      else finishNightOnExit();
+      if (event.persisted) sampleLiveRecord(true);
+      else finishLiveRecordOnExit();
     };
     window.addEventListener('pagehide', onPageHide);
     return () => {
       window.clearInterval(timer);
       window.removeEventListener('pagehide', onPageHide);
-      finishNightOnExit();
+      finishLiveRecordOnExit();
     };
   }, [gameKey]);
   useEffect(() => {
@@ -310,8 +311,8 @@ export function GameSession({ title, gameKey, children }) {
             {panelState === 'start' && <div className="game-session__result">
               <p>{bestLabel}: <strong>{bestScore}</strong></p>
               <p className="game-session__start-hint">{record.checkingSession ? accountCopy.loading : copy.startHint}</p>
-              {gameKey === 'night-circuit' && !record.ranked && !record.checkingSession && (
-                <p>{copy.nightCircuitGuestHint}</p>
+              {liveRecordGames.has(gameKey) && !record.ranked && !record.checkingSession && (
+                <p>{copy.liveRecordGuestHint}</p>
               )}
             </div>}
             {panelState === 'paused' && <div className="game-session__result" role="status">

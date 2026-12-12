@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { readGameRecord, saveGameRecord } from '../../games/shared/gameRecords.js';
 import { useAccount } from './AccountProvider.jsx';
 import { accountRequest } from './accountApi.js';
+import { liveRecordGames } from './recordCategories.js';
 
 const terminalErrors = ['signedOut', 'sessionChanged', 'passwordRequired', 'roundExpired', 'roundSubmitted', 'invalidScore'];
 const newRoundToken = () => Array.from(crypto.getRandomValues(new Uint8Array(32)),
@@ -76,7 +77,7 @@ export function useRoundRecord(game, category) {
   const saveProgress = async (score, keepalive = false) => {
     const round = roundRef.current;
     const personalBest = personal?.csrf === round?.csrf ? personal?.records?.[round?.category]?.score : 0;
-    if (game !== 'night-circuit' || !round?.token || round.csrf !== activeSession.current || round.score !== undefined
+    if (!liveRecordGames.has(game) || !round?.token || round.csrf !== activeSession.current || round.score !== undefined
       || score <= Math.max(personalBest ?? 0, round.progressSaved ?? 0, round.progressPending ?? 0)
       || (!keepalive && round.progressPending)) return;
 
