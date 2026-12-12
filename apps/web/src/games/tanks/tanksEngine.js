@@ -1,4 +1,4 @@
-import { TANKS_MAP } from './tanksMap.js';
+import { TANKS_STAGES } from './tanksStages.js';
 
 export const DIRECTIONS = {
   up: [0, -1], right: [1, 0], down: [0, 1], left: [-1, 0],
@@ -19,19 +19,21 @@ export const MAX_BURST = 3;
 export const TANKS_SETTINGS = {
   lives: 3,
   baseArmor: 5,
-  spawnMin: 3.5,
-  spawnMax: 5.5,
+  spawnMin: 2.3,
+  spawnMax: 3.7,
   maxEnemies: 4,
   pinkChance: 0.06,
   bonusDelayMin: 8,
   bonusDelayMax: 15,
   bonusLifetime: 14,
   bonusShield: 12,
+  bonusFreeze: 7,
   respawnDelay: 0.7,
   respawnShield: 1.8,
   playerSpeed: ENEMY_TYPES.light.speed,
   playerCooldown: 0.32,
   burstSpacing: 0.13,
+  stageBreak: 2,
 };
 
 export const SIMULATION_STEP = 1 / 120;
@@ -49,7 +51,7 @@ const CARDINAL_STEPS = Object.values(DIRECTIONS);
 const PINK_AIM_RANGE = 7;
 const BLAST_DURATION = 0.46;
 const SCORE_DISPLAY_DURATION = 0.65;
-const BONUS_TYPES = ['weapon', 'armor', 'shield', 'wipe'];
+const BONUS_TYPES = ['weapon', 'armor', 'shield', 'wipe', 'repair', 'freeze'];
 const EFFECT_SOUNDS = { spark: 'impact', brick: 'brick', clash: 'clash', blast: 'explosion' };
 
 function between(min, max, random) {
@@ -75,26 +77,32 @@ function makePlayer(position) {
   };
 }
 
-export function createTanksGame({ map = TANKS_MAP, settings = TANKS_SETTINGS, random = Math.random } = {}) {
+export function createTanksGame({ map, stageIndex = 0, settings = TANKS_SETTINGS, random = Math.random } = {}) {
+  const stage = map ? null : TANKS_STAGES[stageIndex];
   const spawns = [];
+  const patrolPoints = [];
   let base;
   let playerStart;
-  const tiles = map.map((row, y) => Array.from(row, (tile, x) => {
+  const tiles = (map ?? stage.map).map((row, y) => Array.from(row, (tile, x) => {
     const position = { x: x + 0.5, y: y + 0.5 };
     if (tile === 'P') playerStart = position;
     if (tile === 'B') base = position;
     if (tile === 'E') spawns.push(position);
+    if (stage && x % 4 === 2 && y >= 2 && y <= 11 && y % 3 === 2 && !BLOCKS_DRIVING.has(tile)) {
+      patrolPoints.push({ x, y });
+    }
     return tile === 'E' || tile === 'P' ? '.' : tile;
   }));
 
   return {
-    width: tiles[0].length, height: tiles.length, tiles, base, playerStart, spawns, settings, random,
+    width: tiles[0].length, height: tiles.length, tiles, base, playerStart, spawns, settings, random, patrolPoints,
     bricks: tiles.map((row) => row.map((tile) => tile === 'K' ? FULL_BRICK : 0)),
     baseArmor: settings.baseArmor,
     player: makePlayer(playerStart), lives: settings.lives, score: 0,
-    enemies: [], shells: [], effects: [], sounds: new Set(), clock: 0, shield: 0, respawnIn: 0,
+    enemies: [], shells: [], effects: [], sounds: new Set(), clock: 0, shield: 0, freeze: 0, respawnIn: 0,
     nextSpawn: between(settings.spawnMin, settings.spawnMax, random),
     bonus: null, nextBonus: between(settings.bonusDelayMin, settings.bonusDelayMax, random),
+    stage, stageIndex, enemiesToSpawn: stage?.enemies, stageClearedAt: null, victory: false,
     over: false, terrainVersion: 0, distances: null,
   };
 }
@@ -199,6 +207,12 @@ function collectBonus(game, { x, y, type }) {
     case 'wipe':
       for (const enemy of [...game.enemies]) destroyEnemy(game, enemy);
       break;
+    case 'repair':
+      game.baseArmor = Math.min(game.baseArmor + 1, game.settings.baseArmor);
+      break;
+    case 'freeze':
+      game.freeze = Math.max(game.freeze, game.settings.bonusFreeze);
+      break;
   }
   effectAt(game, x, y, 'upgrade', 0.42);
   game.sounds.add('pickup');
@@ -218,8 +232,9 @@ function stepBonus(game) {
   if (!game.player || game.clock < game.nextBonus) return;
   const spots = findBonusSpots(game);
   if (spots.length) {
+    const available = BONUS_TYPES.filter((type) => type !== 'repair' || game.baseArmor < game.settings.baseArmor);
     game.bonus = {
-      ...pick(spots, game.random), type: pick(BONUS_TYPES, game.random),
+      ...pick(spots, game.random), type: pick(available, game.random),
       expiresAt: game.clock + game.settings.bonusLifetime,
     };
     game.sounds.add('bonus');
@@ -229,7 +244,9 @@ function stepBonus(game) {
 }
 
 function spawnEnemy(game) {
-  game.nextSpawn += between(game.settings.spawnMin, game.settings.spawnMax, game.random);
+  if (game.enemiesToSpawn === 0) return;
+  const pace = 1 - game.stageIndex * 0.012;
+  game.nextSpawn += between(game.settings.spawnMin, game.settings.spawnMax, game.random) * pace;
   if (game.enemies.length >= game.settings.maxEnemies) return;
   const freeSpawns = game.spawns.filter(({ x, y }) => !occupied(game, x, y));
   if (!freeSpawns.length) return;
@@ -241,7 +258,9 @@ function spawnEnemy(game) {
   game.enemies.push({
     ...enemy, pink, armor: pink ? PINK_TANK.armor : ENEMY_TYPES[type].armor, next: null,
     cooldown: pink ? 1 / PINK_TANK.fireMultiplier : 1,
+    patrolUntil: game.clock + 7 + spawn.x % 5,
   });
+  if (game.stage) game.enemiesToSpawn--;
   game.effects.push({ ...spawn, type: 'spawn', at: game.clock, duration: 0.35 });
 }
 
@@ -249,14 +268,13 @@ function routeCost(tile) {
   return tile === 'K' ? 4 : 1;
 }
 
-function distancesToBase(game) {
+function routeDistances(game, destination) {
   const distances = game.tiles.map((row) => row.map(() => Infinity));
-  const base = { x: Math.floor(game.base.x), y: Math.floor(game.base.y) };
-  distances[base.y][base.x] = 0;
-  const queue = [base];
+  distances[destination.y][destination.x] = 0;
+  const queue = [destination];
   for (let index = 0; index < queue.length; index++) {
     const { x, y } = queue[index];
-    // Search outward from the base, charging for entering the tile from each neighbor.
+    // Charge for entering the tile from each neighbor.
     const distance = distances[y][x] + routeCost(tileAt(game, x, y));
     for (const [dx, dy] of CARDINAL_STEPS) {
       const column = x + dx;
@@ -269,31 +287,62 @@ function distancesToBase(game) {
   return distances;
 }
 
+function enemyDistances(game, enemy, x, y) {
+  if (game.patrolPoints.length && game.clock < enemy.patrolUntil) {
+    if (!enemy.patrol || (enemy.patrol.x === x && enemy.patrol.y === y)) {
+      const nearby = game.patrolPoints.filter((point) => {
+        const distance = Math.abs(point.x - x) + Math.abs(point.y - y);
+        return distance >= 4 && distance <= 11;
+      });
+      if (nearby.length) {
+        enemy.patrol = pick(nearby, game.random);
+        enemy.patrolDistances = null;
+      }
+    }
+    if (enemy.patrol) {
+      if (!enemy.patrolDistances || enemy.patrolVersion !== game.terrainVersion) {
+        enemy.patrolDistances = routeDistances(game, enemy.patrol);
+        enemy.patrolVersion = game.terrainVersion;
+      }
+      if (Number.isFinite(enemy.patrolDistances[y][x])) return enemy.patrolDistances;
+    }
+  }
+  game.distances ??= routeDistances(game, { x: Math.floor(game.base.x), y: Math.floor(game.base.y) });
+  return game.distances;
+}
+
 function chooseEnemyMove(game, enemy) {
-  game.distances ??= distancesToBase(game);
   const x = Math.floor(enemy.x);
   const y = Math.floor(enemy.y);
-  const currentDistance = game.distances[y][x];
+  const distances = enemyDistances(game, enemy, x, y);
+  const currentDistance = distances[y][x];
   const choices = [];
+  const detours = [];
   for (const [direction, [dx, dy]] of Object.entries(DIRECTIONS)) {
     const nextX = x + dx;
     const nextY = y + dy;
     const tile = tileAt(game, nextX, nextY);
     if (tile === 'B') {
-      enemy.direction = direction;
-      return;
+      if (distances === game.distances) {
+        enemy.direction = direction;
+        return;
+      }
+      continue;
     }
     if (BLOCKS_ENEMY_ROUTE.has(tile) || occupied(game, nextX + 0.5, nextY + 0.5, enemy)) continue;
-    const distance = game.distances[nextY][nextX];
+    const distance = distances[nextY][nextX];
+    const choice = { x: nextX + 0.5, y: nextY + 0.5, direction, tile, distance: distance + routeCost(tile) };
     if (distance < currentDistance) {
-      choices.push({ x: nextX + 0.5, y: nextY + 0.5, direction, tile, distance: distance + routeCost(tile) });
+      choices.push(choice);
     }
+    if (tile !== 'K' && Number.isFinite(distance)) detours.push(choice);
   }
-  if (choices.length) {
-    const best = Math.min(...choices.map(({ distance }) => distance));
-    const choice = pick(choices.filter(({ distance }) => distance === best), game.random);
+  const moves = choices.length ? choices : detours;
+  if (moves.length) {
+    const best = Math.min(...moves.map(({ distance }) => distance));
+    const choice = pick(moves.filter(({ distance }) => distance === best), game.random);
     if (choice.tile === 'K') enemy.direction = choice.direction;
-    else enemy.next = choice;
+    else enemy.next = { ...choice, origin: { x: enemy.x, y: enemy.y } };
   }
 }
 
@@ -335,12 +384,19 @@ function stepEnemy(game, enemy, seconds) {
     const speed = ENEMY_TYPES[enemy.type].speed * (enemy.pink ? PINK_TANK.speedMultiplier : 1);
     const movement = Math.min(distance, speed * seconds);
     if (canDrive(game, enemy, enemy.x + dx * movement, enemy.y + dy * movement)) {
+      enemy.blockedFor = 0;
       enemy.x += dx * movement;
       enemy.y += dy * movement;
       if (distance - movement < CENTER_TOLERANCE) {
         enemy.x = x;
         enemy.y = y;
         enemy.next = null;
+      }
+    } else if (enemy.next.origin) {
+      enemy.blockedFor = (enemy.blockedFor ?? 0) + seconds;
+      if (enemy.blockedFor >= 0.45) {
+        const reverse = Object.keys(DIRECTIONS).find((key) => DIRECTIONS[key][0] === -dx && DIRECTIONS[key][1] === -dy);
+        enemy.next = { ...enemy.next.origin, direction: reverse };
       }
     }
   }
@@ -560,7 +616,12 @@ export function stepTanksGame(game, input, seconds = SIMULATION_STEP) {
   if (game.over) return;
   game.clock += seconds;
   game.effects = game.effects.filter((effect) => game.clock - effect.at < effect.duration);
+  if (game.stageClearedAt !== null) {
+    if (game.clock - game.stageClearedAt >= game.settings.stageBreak) advanceStage(game);
+    return;
+  }
   game.shield = Math.max(0, game.shield - seconds);
+  game.freeze = Math.max(0, game.freeze - seconds);
   if (!game.player) {
     game.respawnIn -= seconds;
     const { x, y } = game.playerStart;
@@ -569,11 +630,41 @@ export function stepTanksGame(game, input, seconds = SIMULATION_STEP) {
       game.shield = game.settings.respawnShield;
     }
   }
-  if (game.player && input.direction) movePlayer(game, input.direction, seconds);
+  if (game.player) {
+    const player = game.player;
+    const ice = tileAt(game, Math.floor(player.x), Math.floor(player.y)) === 'I';
+    player.coast = input.direction && ice ? 0.24 : Math.max(0, (player.coast ?? 0) - seconds);
+    if (input.direction || (ice && player.coast)) movePlayer(game, input.direction || player.direction, seconds);
+  }
   stepBonus(game);
   if (game.player) stepPlayerWeapon(game, input.fire, seconds);
-  game.nextSpawn -= seconds;
-  if (game.nextSpawn <= 0) spawnEnemy(game);
-  for (const enemy of game.enemies) stepEnemy(game, enemy, seconds);
+  if (!game.freeze) {
+    game.nextSpawn -= seconds;
+    if (game.nextSpawn <= 0) spawnEnemy(game);
+    for (const enemy of game.enemies) stepEnemy(game, enemy, seconds);
+  }
   moveShells(game, seconds);
+  if (!game.over && game.stage && game.enemiesToSpawn === 0 && !game.enemies.length) {
+    game.stageClearedAt = game.clock;
+    game.shells = [];
+    game.bonus = null;
+  }
+}
+
+function advanceStage(game) {
+  const stageIndex = game.stageIndex + 1;
+  if (stageIndex === TANKS_STAGES.length) {
+    game.victory = true;
+    game.over = true;
+    return;
+  }
+  const next = createTanksGame({ stageIndex, settings: game.settings, random: game.random });
+  if (game.player) {
+    const { armorTier, armor, weapon } = game.player;
+    Object.assign(next.player, { armorTier, armor, weapon });
+  }
+  next.lives = game.lives;
+  next.score = game.score;
+  next.shield = game.settings.respawnShield;
+  Object.assign(game, next);
 }

@@ -2,6 +2,10 @@ import { BRICK_GRID, PLAYER_ARMOR } from './tanksEngine.js';
 
 export const TILE_SIZE = 24;
 const FIELD_COLOR = '#080907';
+const FIELD_COLORS = {
+  lowland: FIELD_COLOR, ruins: '#100d0a', forest: '#0a1009', foundry: '#0d1113',
+  winter: '#0c131b', night: '#10101b',
+};
 const BRICK_PART = TILE_SIZE / BRICK_GRID;
 
 function box(context, color, x, y, width, height) {
@@ -9,7 +13,7 @@ function box(context, color, x, y, width, height) {
   context.fillRect(x, y, width, height);
 }
 
-function drawBrick(context, x, y, mask) {
+function drawBrick(context, x, y, mask, background) {
   box(context, '#716761', x, y, 24, 24);
   for (let row = 0; row < BRICK_GRID; row++) {
     const segments = row % 2 ? [[0, 5], [6, 10], [17, 7]] : [[1, 10], [12, 11]];
@@ -26,7 +30,7 @@ function drawBrick(context, x, y, mask) {
   for (let row = 0; row < BRICK_GRID; row++) {
     for (let column = 0; column < BRICK_GRID; column++) {
       if (mask & (1 << (row * BRICK_GRID + column))) continue;
-      box(context, FIELD_COLOR, x + column * BRICK_PART, y + row * BRICK_PART, BRICK_PART, BRICK_PART);
+      box(context, background, x + column * BRICK_PART, y + row * BRICK_PART, BRICK_PART, BRICK_PART);
     }
   }
 }
@@ -59,17 +63,29 @@ function drawWater(context, x, y, variant) {
   }
 }
 
+function drawIce(context, x, y, variant) {
+  box(context, '#526c80', x, y, 24, 24);
+  box(context, '#9abcd0', x, y, 24, 1);
+  box(context, '#759bad', x + 1, y + 1, 22, 21);
+  box(context, '#cee4e6', x + variant, y + 5, 7, 1);
+  box(context, '#cee4e6', x + 7 + variant, y + 6, 4, 1);
+  box(context, '#b3d3da', x + 13, y + 16 + variant, 8, 1);
+  box(context, '#b3d3da', x + 11, y + 15 + variant, 3, 1);
+}
+
 export function drawTanksTerrain(context, game) {
-  box(context, FIELD_COLOR, 0, 0, game.width * TILE_SIZE, game.height * TILE_SIZE);
+  const background = FIELD_COLORS[game.stage?.theme] ?? FIELD_COLOR;
+  box(context, background, 0, 0, game.width * TILE_SIZE, game.height * TILE_SIZE);
   for (let row = 0; row < game.height; row++) {
     for (let column = 0; column < game.width; column++) {
       const x = column * TILE_SIZE;
       const y = row * TILE_SIZE;
       const variant = (column * 17 + row * 13 + column * row * 3) % 5;
       const tile = game.tiles[row][column];
-      if (tile === 'K') drawBrick(context, x, y, game.bricks[row][column]);
+      if (tile === 'K') drawBrick(context, x, y, game.bricks[row][column], background);
       if (tile === '#') drawConcrete(context, x, y);
       if (tile === 'W') drawWater(context, x, y, variant);
+      if (tile === 'I') drawIce(context, x, y, variant);
       if (tile === 'F') box(context, '#121c08', x + 1, y + 1, 22, 22);
     }
   }
@@ -229,6 +245,8 @@ const BONUS_ART = {
   armor: { frame: '#bdc1bc', ink: '#eaf1e8', dark: '#35413d', rows: [62, 65, 93, 65, 93, 65, 62] },
   shield: { frame: '#5499b2', ink: '#acecff', dark: '#1a3f53', rows: [62, 65, 73, 85, 65, 34, 28] },
   wipe: { frame: '#cf7869', ink: '#ffc392', dark: '#582735', rows: [2, 20, 56, 124, 124, 124, 56] },
+  repair: { frame: '#e1a25d', ink: '#fff0bb', dark: '#604324', rows: [5, 7, 14, 28, 56, 112, 32] },
+  freeze: { frame: '#86b8d4', ink: '#deffff', dark: '#274c63', rows: [42, 28, 8, 127, 8, 28, 42] },
 };
 
 function drawBonus(context, bonus, clock) {

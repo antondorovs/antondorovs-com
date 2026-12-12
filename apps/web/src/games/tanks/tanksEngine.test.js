@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createTanksGame, ENEMY_TYPES, SIMULATION_STEP, stepTanksGame, TANKS_SETTINGS } from './tanksEngine.js';
+import { TANKS_STAGES } from './tanksStages.js';
 
 const EMPTY_MAP = [
   'E..E..E',
@@ -176,11 +177,11 @@ test('pink variants aim directly at the player through a clear lane and respect 
 test('spawns choose from the remaining free points and retry after all points are occupied', () => {
   const samples = [0, 0.5, 0.75, 0, 0.8, 0.5];
   const game = fixture({ random: () => samples.shift() ?? 0.5 });
-  assert.equal(game.nextSpawn, 3.5);
+  assert.equal(game.nextSpawn, 2.3);
   Object.assign(game.player, game.spawns[1]);
   game.nextSpawn = 0;
   stepTanksGame(game, {});
-  assert.ok(game.nextSpawn > 4.9 && game.nextSpawn < 5.1);
+  assert.ok(game.nextSpawn > 3.3 && game.nextSpawn < 3.4);
   assert.equal(game.enemies[0].type, 'heavy');
   assert.equal(Math.floor(game.enemies[0].x), Math.floor(game.spawns[0].x));
   assert.equal(Math.floor(game.enemies[0].y), Math.floor(game.spawns[0].y));
@@ -217,19 +218,29 @@ test('capacity skips an attempt and fresh enemies keep spawning after repeated k
   }
 });
 
-test('opponents can approach and destroy the base from every spawn on the shipped map', () => {
-  for (const spawnRoll of [0, 0.5, 0.99]) {
-    const rolls = [0.5, 0.5, 0.5, spawnRoll, 0, 0.5];
-    const game = createTanksGame({
-      random: () => rolls.shift() ?? 0.5,
-      settings: { ...TANKS_SETTINGS, maxEnemies: 1 },
-    });
-    advance(game, 55);
-    assert.equal(game.baseArmor, 0);
-    assert.equal(game.over, true);
-    const x = Math.floor(game.base.x);
-    const y = Math.floor(game.base.y);
-    assert.ok([game.tiles[y - 1][x], game.tiles[y][x - 1], game.tiles[y][x + 1]].includes('.'));
+test('opponents can patrol and then reach and destroy the base from all 60 campaign spawns', () => {
+  for (const [stageIndex, stage] of TANKS_STAGES.entries()) {
+    for (const spawnRoll of [0, 0.5, 0.99]) {
+      const rolls = [0.5, 0.5, 0.5, spawnRoll, 0, 0.5];
+      const game = createTanksGame({
+        stageIndex,
+        random: () => rolls.shift() ?? 0.5,
+        settings: { ...TANKS_SETTINGS, maxEnemies: 1 },
+      });
+      game.player = null;
+      game.respawnIn = Infinity;
+      game.nextSpawn = 0;
+      stepTanksGame(game, {});
+      assert.equal(game.enemies.length, 1);
+      game.nextSpawn = Infinity;
+      advance(game, 100);
+      const route = `${stage.name.en}, spawn ${spawnRoll}`;
+      assert.equal(game.baseArmor, 0, route);
+      assert.equal(game.over, true, route);
+      const x = Math.floor(game.base.x);
+      const y = Math.floor(game.base.y);
+      assert.ok([game.tiles[y - 1][x], game.tiles[y][x - 1], game.tiles[y][x + 1]].includes('.'), route);
+    }
   }
 });
 
@@ -319,7 +330,7 @@ test('the base ignores friendly fire and survives four of five enemy hits', () =
 });
 
 test('a bonus appears on reachable ground, sounds a cue, expires and respawns elsewhere', () => {
-  const rolls = [0.5, 0, 0, 0.62, 0.5, 0.99, 0.9];
+  const rolls = [0.5, 0, 0, 0.45, 0.5, 0.99, 0.65];
   const game = fixture({
     map: ['E..#..E', '...#...', '...#...', 'P..#..B', '...#...'],
     settings: { ...TANKS_SETTINGS, bonusDelayMin: 0.25, bonusDelayMax: 0.25 },
@@ -433,6 +444,124 @@ test('the bomb clears the present enemies with individual scores and leaves the 
   assert.equal(game.player.armor, 1);
   assert.deepEqual(game.effects.filter(({ type }) => type === 'score').map(({ points }) => points), [400, 600]);
   assert.ok(game.sounds.has('explosion') && game.sounds.has('pickup'));
+});
+
+test('repair restores exactly one base hit and stops at full health', () => {
+  const game = fixture();
+  game.baseArmor = 2;
+  collect(game, 'repair');
+  assert.equal(game.baseArmor, 3);
+  for (let repair = 0; repair < 3; repair++) collect(game, 'repair');
+  assert.equal(game.baseArmor, TANKS_SETTINGS.baseArmor);
+});
+
+test('freeze halts enemy movement, firing, and arrivals while the player stays in control', () => {
+  const game = fixture();
+  game.enemies.push({ x: 2.5, y: 2.5, type: 'light', armor: 1, direction: 'right', next: { x: 3.5, y: 2.5, direction: 'right' }, cooldown: 0.1 });
+  collect(game, 'freeze');
+  const [enemy] = game.enemies;
+  const nextSpawn = game.nextSpawn;
+  const startX = game.player.x;
+  advance(game, 0.4, { direction: 'right' });
+  assert.equal(enemy.x, 2.5);
+  assert.equal(enemy.cooldown, 0.1);
+  assert.equal(game.nextSpawn, nextSpawn);
+  assert.ok(game.player.x > startX);
+  advance(game, 6.8);
+  assert.ok(enemy.x > 2.5);
+  assert.ok(game.shells.some((projectile) => !projectile.friendly));
+});
+
+test('ice carries a tank briefly after releasing movement', () => {
+  const game = fixture({ map: [...EMPTY_MAP.slice(0, 3), 'PIII..B', '.......'] });
+  advance(game, 0.55, { direction: 'right' });
+  const position = game.player.x;
+  advance(game, 0.1);
+  assert.ok(game.player.x > position);
+  advance(game, 0.25);
+  const resting = game.player.x;
+  advance(game, 0.1);
+  assert.equal(game.player.x, resting);
+});
+
+test('twenty unique campaign layouts have reachable spawns, a defended base, and terrain variety', () => {
+  assert.equal(TANKS_STAGES.length, 20);
+  assert.equal(new Set(TANKS_STAGES.map(({ map }) => map.join())).size, 20);
+  assert.equal(new Set(TANKS_STAGES.map(({ theme }) => theme)).size, 6);
+  assert.ok(TANKS_STAGES.filter(({ map }) => map.some((row) => row.includes('I'))).length > 1);
+  for (const [index, stage] of TANKS_STAGES.entries()) {
+    const map = stage.map;
+    assert.equal(map.length, 16, stage.name.en);
+    assert.ok(map.every((row) => row.length === 18 && /^[.#KFWIEPB]+$/.test(row)), stage.name.en);
+    assert.equal(map.join().match(/P/g)?.length, 1, stage.name.en);
+    assert.equal(map.join().match(/B/g)?.length, 1, stage.name.en);
+    assert.ok(map[15].includes('KBK'), stage.name.en);
+    const game = createTanksGame({ stageIndex: index });
+    assert.equal(game.spawns.length, 3, stage.name.en);
+    assert.ok(game.patrolPoints.length >= 5, stage.name.en);
+    const x = Math.floor(game.base.x);
+    const queue = [[x, 15]];
+    const seen = new Set([15 * 18 + x]);
+    for (let next = 0; next < queue.length; next++) {
+      const [column, row] = queue[next];
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = column + dx;
+        const ny = row + dy;
+        const index = ny * 18 + nx;
+        if (!map[ny]?.[nx] || '#W'.includes(map[ny][nx]) || seen.has(index)) continue;
+        seen.add(index);
+        queue.push([nx, ny]);
+      }
+    }
+    for (const spawn of [...game.spawns, game.playerStart]) {
+      assert.ok(seen.has(Math.floor(spawn.y) * 18 + Math.floor(spawn.x)), stage.name.en);
+    }
+  }
+});
+
+test('a newly spawned campaign tank patrols the map before switching to the base route', () => {
+  const game = createTanksGame({ random: () => 0.35, settings: { ...TANKS_SETTINGS, maxEnemies: 1 } });
+  game.nextSpawn = 0;
+  stepTanksGame(game, {});
+  const [enemy] = game.enemies;
+  const { x, y } = enemy;
+  assert.ok(enemy.patrol);
+  assert.ok(enemy.patrol.y < game.height - 4);
+  advance(game, 3);
+  assert.ok(Math.abs(enemy.x - x) + Math.abs(enemy.y - y) >= 3);
+  assert.equal(game.distances, null);
+  advance(game, 12);
+  assert.ok(game.distances);
+});
+
+test('all twenty stages exhaust their queues on kills, carry results, and reach campaign victory', () => {
+  const game = createTanksGame({ random: () => 0.1 });
+  collect(game, 'weapon');
+  game.lives = 2;
+  let kills = 0;
+  for (const [index, stage] of TANKS_STAGES.entries()) {
+    assert.equal(game.stageIndex, index);
+    assert.equal(stage.enemies, 20 + index * 2);
+    assert.equal(game.enemiesToSpawn, stage.enemies);
+    assert.equal(game.baseArmor, 5);
+    assert.equal(game.lives, 2);
+    assert.equal(game.player.weapon, 2);
+    game.baseArmor = 1;
+    for (let remaining = stage.enemies; remaining > 0; remaining--) {
+      game.nextSpawn = 0;
+      stepTanksGame(game, {});
+      assert.equal(game.enemiesToSpawn + game.enemies.length, remaining);
+      collect(game, 'wipe');
+      kills++;
+      assert.equal(game.enemiesToSpawn + game.enemies.length, remaining - 1);
+      assert.equal(game.score, kills * 100);
+    }
+    assert.notEqual(game.stageClearedAt, null);
+    assert.equal(game.over, false);
+    advance(game, game.settings.stageBreak + 0.01);
+  }
+  assert.equal(game.over, true);
+  assert.equal(game.victory, true);
 });
 
 test('new rounds start with a clean board, base, lives, timers and score', () => {
