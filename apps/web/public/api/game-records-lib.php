@@ -104,6 +104,10 @@ function submitGameRound(PDO $db, string $sessionHash, string $id, array $body):
         throw new AccountProblem(409, 'roundExpired');
     }
     $game = $round['game_key'];
+    $checkpoint = $body['checkpoint'] ?? false;
+    if (!is_bool($checkpoint) || ($checkpoint && $game !== 'night-circuit')) {
+        throw new AccountProblem(422, 'invalidRequest');
+    }
     [$table, , $maximum] = RECORD_GAMES[$game];
     $category = $game === 'tanks' ? 'solo' : $round['category'];
     $clientFactor = $game === 'tanks' && $round['category'] === 'solo' ? 100 : 1;
@@ -121,8 +125,10 @@ function submitGameRound(PDO $db, string $sessionHash, string $id, array $body):
             ON DUPLICATE KEY UPDATE
                 achieved_at = IF(VALUES(best_score) > best_score, VALUES(achieved_at), achieved_at),
                 best_score = GREATEST(best_score, VALUES(best_score))", $id, $category, $storedScore);
-        query($db, 'UPDATE game_rounds SET submitted_score = ? WHERE token_hash = ?', $storedScore, $hash);
-    } elseif ((int) $round['submitted_score'] !== $storedScore) {
+        if (!$checkpoint) {
+            query($db, 'UPDATE game_rounds SET submitted_score = ? WHERE token_hash = ?', $storedScore, $hash);
+        }
+    } elseif (!$checkpoint && (int) $round['submitted_score'] !== $storedScore) {
         throw new AccountProblem(409, 'roundSubmitted');
     }
     $record = query($db, "SELECT best_score DIV $storageFactor AS best_score, achieved_at FROM $table

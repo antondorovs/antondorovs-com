@@ -61,7 +61,43 @@ export function useRoundRecord(game, category) {
     }
   };
 
-  const save = async (round, retry = false) => {
+  const updatePersonal = (round, record) => {
+    if (round.csrf !== activeSession.current) return;
+    setPersonal((previous) => {
+      const records = previous?.csrf === round.csrf ? previous.records : null;
+      const current = records?.[round.category];
+      return {
+        csrf: round.csrf,
+        records: { ...records, [round.category]: current?.score > record.score ? current : record },
+      };
+    });
+  };
+
+  const saveProgress = async (score, keepalive = false) => {
+    const round = roundRef.current;
+    const personalBest = personal?.csrf === round?.csrf ? personal?.records?.[round?.category]?.score : 0;
+    if (game !== 'night-circuit' || !round?.token || round.csrf !== activeSession.current || round.score !== undefined
+      || score <= Math.max(personalBest ?? 0, round.progressSaved ?? 0, round.progressPending ?? 0)
+      || (!keepalive && round.progressPending)) return;
+
+    round.progressPending = score;
+    try {
+      if (await round.started || round.score !== undefined || round.csrf !== activeSession.current) return;
+      const { record } = await accountRequest('roundFinish', {
+        csrf: round.csrf,
+        body: { round: round.token, score, checkpoint: true },
+        keepalive,
+      });
+      round.progressSaved = Math.max(round.progressSaved ?? 0, score);
+      updatePersonal(round, record);
+    } catch {
+      // The next sample can retry. The final score has its own visible save status.
+    } finally {
+      if (round.progressPending === score) round.progressPending = 0;
+    }
+  };
+
+  const save = async (round, { retry = false, keepalive = false } = {}) => {
     if (round.csrf !== activeSession.current) {
       setResult({ round, status: 'expired' });
       return;
@@ -79,17 +115,9 @@ export function useRoundRecord(game, category) {
       const { record } = await accountRequest('roundFinish', {
         csrf: round.csrf,
         body: { round: round.token, score: round.score },
+        keepalive,
       });
-      if (round.csrf === activeSession.current) {
-        setPersonal((previous) => {
-          const records = previous?.csrf === round.csrf ? previous.records : null;
-          const current = records?.[round.category];
-          return {
-            csrf: round.csrf,
-            records: { ...records, [round.category]: current?.score > record.score ? current : record },
-          };
-        });
-      }
+      updatePersonal(round, record);
       if (roundRef.current === round) setResult({ round, status: 'saved' });
       window.dispatchEvent(new Event('advs-rankings-updated'));
     } catch (error) {
@@ -101,17 +129,18 @@ export function useRoundRecord(game, category) {
     }
   };
 
-  const finish = (score) => {
+  const finish = (score, keepalive = false) => {
     const round = roundRef.current;
     if (!round || round.score !== undefined) return;
     round.score = score;
     if (!round.csrf) {
-      setGuestBest((previous) => Math.max(previous, saveGameRecord(game, score)));
+      const best = saveGameRecord(game, score);
+      setGuestBest((previous) => Math.max(previous, best));
       setResult({ round, status: 'guest' });
     } else if (round.blocked) {
       setResult({ round, status: 'expired', error: 'passwordRequired' });
     } else {
-      void save(round);
+      void save(round, { keepalive });
     }
   };
 
@@ -124,7 +153,7 @@ export function useRoundRecord(game, category) {
   const status = result?.round.csrf && result.round.csrf !== csrf ? 'expired' : result?.status;
 
   return {
-    start, finish, clear, hasServerRound, ranked, checkingSession: Boolean(category) && sessionStatus === 'loading',
+    start, finish, saveProgress, clear, hasServerRound, ranked, checkingSession: Boolean(category) && sessionStatus === 'loading',
     best: category && user ? currentPersonal?.records?.[category]?.score ?? null : guestBest,
     bestStatus: ranked ? (currentPersonal?.error ? 'error' : currentPersonal ? 'ready' : 'loading') : 'ready',
     bestError: currentPersonal?.error,
@@ -134,6 +163,6 @@ export function useRoundRecord(game, category) {
     },
     status,
     error: result?.error,
-    retry: () => { if (status === 'error') void save(result.round, true); },
+    retry: () => { if (status === 'error') void save(result.round, { retry: true }); },
   };
 }
