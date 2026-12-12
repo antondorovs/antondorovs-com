@@ -155,7 +155,7 @@ deploy_prod:
     - |
       set +e
 
-      deploy_target="${PROD_DEPLOY_PATH:-/public_html/}"
+      deploy_target="/antondorovs-prod/public_html/"
 
       if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$FTP_PASSWORD" ]; then
         echo "DEPLOY_STATUS=missing_ftp_variables" > deploy-status.env
