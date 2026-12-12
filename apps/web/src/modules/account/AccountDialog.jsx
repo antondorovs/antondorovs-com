@@ -186,7 +186,7 @@ function AuthForm({ screen, setView, copy }) {
           <PhoneField copy={copy} country={country} error={validation.fieldError('phone')} />
         </>}
         <FormError copy={copy} error={validation.error} />
-        {validation.fields.password === 'invalidLogin' && <p className="account-recovery">{copy.passwordRecovery}{' '}
+        {validation.fields.password === 'invalidLogin' && <p className="account-recovery">{copy.passwordRecovery}
           <a href={`mailto:${contactEmail}`} dir="ltr">{contactEmail}</a>
         </p>}
         <button type="submit" disabled={pending}>{pending ? copy.loading : copy[screen]}</button>

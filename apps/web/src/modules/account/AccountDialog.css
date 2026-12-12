@@ -128,6 +128,6 @@
 .account-phone input:focus-visible { outline: none; }
 .account-error { color: var(--color-field-error); font-weight: 700; }
 .account-recovery { font-size: .875em; overflow-wrap: anywhere; }
-.account-recovery a { text-decoration: underline; }
+.account-recovery a { display: block; inline-size: fit-content; text-decoration: underline; }
 .account-records { list-style: none; margin: 0; padding: 0; }
 .account-records time { display: inline-block; margin-inline-start: 6px; opacity: .78; font-size: .85em; }
