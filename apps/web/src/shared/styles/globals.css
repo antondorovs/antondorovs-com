@@ -1,3 +1,29 @@
+:is(html, .site-scrollbar) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar-thumb) transparent;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  :is(html, .site-scrollbar) { scrollbar-width: auto; scrollbar-color: auto; }
+  :is(html, .site-scrollbar)::-webkit-scrollbar { width: 6px; height: 6px; background: transparent; }
+  :is(html, .site-scrollbar)::-webkit-scrollbar-track,
+  :is(html, .site-scrollbar)::-webkit-scrollbar-corner { background: transparent; }
+  :is(html, .site-scrollbar)::-webkit-scrollbar-thumb {
+    min-height: 32px;
+    border-radius: 999px;
+    background: var(--color-scrollbar-thumb);
+  }
+  :is(html, .site-scrollbar)::-webkit-scrollbar-thumb:hover { background: var(--color-scrollbar-thumb-hover); }
+  :is(html, .site-scrollbar)::-webkit-scrollbar-button { display: none; }
+}
+
+@media (forced-colors: active) {
+  :is(html, .site-scrollbar) {
+    --color-scrollbar-thumb: ButtonText;
+    --color-scrollbar-thumb-hover: Highlight;
+  }
+}
+
 body {
   --content-text-font-size: 12px;
 

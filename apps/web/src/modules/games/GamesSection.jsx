@@ -94,7 +94,7 @@ function GameRanking({ title, ranks, copy }) {
       <ol role="list">
         {[0, 1, 2].map((index) => (
           <li key={index}>
-            <span aria-hidden="true">{index + 1}.</span>
+            <span aria-hidden="true">{index + 1}</span>
             <CountryFlag code={ranks[index]?.country} locale={copy.lang} />
             <bdi>{ranks[index]?.nickname ?? '…'}</bdi>
             <span>{ranks[index]?.score ?? ''}</span>

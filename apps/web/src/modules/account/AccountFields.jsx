@@ -1,47 +1,82 @@
 import { useId, useMemo, useRef, useState } from 'react';
-import { callingRegions, countryCodes } from './countryData.js';
+import { countryCodes, phoneRegion } from './countryData.js';
 import { CountryFlag, countryName } from './CountryFlag.jsx';
 
 const nicknamePattern = '[A-Za-z][A-Za-z0-9_\\-]{0,23}';
 const formatNickname = (value) => value.replace(/[^A-Za-z0-9_-]/g, '').replace(/^[^A-Za-z]+/, '');
 const formatName = (value) => value.replace(/[^\p{L}\p{M} .'’ʼ·-]/gu, '');
-export const formatPassword = (value) => value.replace(/[^!-~]/g, '');
+const formatPassword = (value) => value.replace(/[^!-~]/g, '');
 export const phoneDigits = (value) => (value ?? '').replace(/[^0-9]/g, '').slice(0, 15);
 
-export function Field({ label, hint, format, required, onChange, ...props }) {
-  const hintId = useId();
+export function Field({ label, format, required, onChange, trailing, ...props }) {
+  const id = useId();
   return (
-    <label className="account-field">
-      <span>{label}{required && <span aria-hidden="true"> *</span>}</span>
-      <input {...props} required={required} className="ym-disable-keys" aria-describedby={hint ? hintId : undefined}
-        onChange={(event) => {
-          if (format) event.target.value = format(event.target.value);
-          onChange?.(event);
-        }} />
-      {hint && <small id={hintId}>{hint}</small>}
-    </label>
+    <div className="account-field">
+      <label htmlFor={id}>{label}{required && <span aria-hidden="true"> *</span>}</label>
+      <span className="account-field__control">
+        <input {...props} id={id} required={required} className="ym-disable-keys"
+          onChange={(event) => {
+            if (format) event.target.value = format(event.target.value);
+            onChange?.(event);
+          }} />
+        {trailing}
+      </span>
+    </div>
   );
+}
+
+export function PasswordField({ copy, label, newPassword, ...props }) {
+  const [visible, setVisible] = useState(false);
+  return <Field {...props} label={label} type={visible ? 'text' : 'password'} dir="ltr" spellCheck={false}
+    autoCapitalize="none" autoComplete={newPassword ? 'new-password' : 'current-password'}
+    format={newPassword ? formatPassword : undefined} maxLength={newPassword ? 1024 : undefined}
+    data-password-field="" trailing={
+      <button type="button" className="account-password-toggle" aria-label={visible ? copy.hidePassword : copy.showPassword}
+        onClick={() => setVisible((current) => !current)}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+          <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="2.5" />
+          {visible && <path d="m4 3 16 18" />}
+        </svg>
+      </button>
+    } />;
 }
 
 export function NicknameField({ copy, ...props }) {
   return <Field name="nickname" label={copy.nickname} autoComplete="username" dir="ltr" required
-    pattern={nicknamePattern} maxLength={24} format={formatNickname} {...props} />;
+    placeholder="anton_qa" pattern={nicknamePattern} maxLength={24} format={formatNickname} {...props} />;
 }
 
 export function NameField({ copy, ...props }) {
   return <Field name="name" label={copy.name} autoComplete="name" dir="auto"
-    maxLength={100} format={formatName} {...props} />;
+    placeholder={copy.namePlaceholder} maxLength={100} format={formatName} {...props} />;
 }
 
-export function EmailField({ copy, ...props }) {
-  return <Field name="email" label={copy.email} autoComplete="email" type="email" dir="ltr"
-    maxLength={254} format={formatPassword} {...props} />;
+export function EmailField({ copy, onChange, ...props }) {
+  const [touched, setTouched] = useState(false);
+  const [invalid, setInvalid] = useState(false);
+  const check = (event) => setInvalid(!event.currentTarget.validity.valid);
+  return <Field name="email" label={copy.email} autoComplete="email" type="email" dir="ltr" spellCheck={false}
+    placeholder="name@example.com" maxLength={254} pattern={'[^@\\s]+@[^@\\s]+\\.[^@\\s]+'}
+    format={formatPassword} {...props} aria-invalid={touched && invalid ? true : undefined}
+    onBlur={(event) => { setTouched(true); check(event); }}
+    onInvalid={(event) => { setTouched(true); check(event); }}
+    onChange={(event) => { check(event); onChange?.(event); }} />;
+}
+
+export function CountryGlobe() {
+  return <svg className="account-country-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="1.6" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" />
+    <ellipse cx="12" cy="12" rx="4" ry="9" />
+    <path d="M3 12h18" />
+  </svg>;
 }
 
 export function CountryField({ value, onChange, copy }) {
   const [search, setSearch] = useState('');
-  const searchInput = useRef(null);
   const summary = useRef(null);
+  const panel = useRef(null);
   const options = useMemo(() => {
     const collator = new Intl.Collator(copy.lang, { sensitivity: 'base' });
     return countryCodes.map((code) => ({ code, name: countryName(code, copy.lang) }))
@@ -59,7 +94,7 @@ export function CountryField({ value, onChange, copy }) {
     <div className="account-field">
       <span>{copy.country}</span>
       <details className="account-country" onToggle={(event) => {
-        if (event.currentTarget.open) searchInput.current?.focus();
+        if (event.currentTarget.open) panel.current?.scrollIntoView({ block: 'nearest' });
         else setSearch('');
       }} onKeyDown={(event) => {
         if (event.key !== 'Escape' || !event.currentTarget.open) return;
@@ -69,19 +104,21 @@ export function CountryField({ value, onChange, copy }) {
         summary.current.focus();
       }}>
         <summary ref={summary} aria-label={value ? `${copy.country}: ${countryName(value, copy.lang)}` : copy.country}>
-          <CountryFlag code={value} locale={copy.lang} decorative />
-          <span>{countryName(value, copy.lang) || '—'}</span>
+          {value ? <><CountryFlag code={value} locale={copy.lang} decorative />
+            <span>{countryName(value, copy.lang)}</span></> : <CountryGlobe />}
         </summary>
-        <div className="account-country__options">
-          <input ref={searchInput} type="search" aria-label={copy.country} placeholder={copy.country}
+        <div ref={panel} className="account-country__panel">
+          <input type="search" aria-label={copy.country} placeholder={copy.country}
             value={search} onChange={(event) => setSearch(event.target.value)} />
-          {!query && <button type="button" onClick={(event) => choose(event, '')}>—</button>}
-          {matches.map(({ code, name }) => (
-            <button key={code} type="button" onClick={(event) => choose(event, code)}>
-              <CountryFlag code={code} locale={copy.lang} decorative />
-              {name}
-            </button>
-          ))}
+          <div className="account-country__options site-scrollbar">
+            {value && !query && <button type="button" aria-label={copy.noCountry} onClick={(event) => choose(event, '')}><CountryGlobe /></button>}
+            {matches.map(({ code, name }) => (
+              <button key={code} type="button" onClick={(event) => choose(event, code)}>
+                <CountryFlag code={code} locale={copy.lang} decorative />
+                {name}
+              </button>
+            ))}
+          </div>
         </div>
       </details>
       <input type="hidden" name="country" value={value} />
@@ -92,15 +129,14 @@ export function CountryField({ value, onChange, copy }) {
 export function PhoneField({ copy, country, value: controlledValue, onValueChange }) {
   const [localValue, setLocalValue] = useState('');
   const digits = controlledValue ?? localValue;
-  const regions = callingRegions.find(([prefix]) => digits.startsWith(prefix))?.[1].split(' ') ?? [];
-  const phoneCountry = !digits || regions.includes(country) ? country : regions.length === 1 ? regions[0] : null;
+  const phoneCountry = phoneRegion(digits, country);
   return (
     <label className="account-field">
       <span>{copy.phone}</span>
       <span className="account-phone" dir="ltr">
         <CountryFlag code={phoneCountry} locale={copy.lang} />
         <span aria-hidden="true">+</span>
-        <input type="tel" name="phone" inputMode="numeric" autoComplete="tel-national" className="ym-disable-keys"
+        <input type="tel" name="phone" inputMode="numeric" autoComplete="tel" className="ym-disable-keys"
           pattern="[1-9][0-9]{6,14}" value={digits} onChange={(event) => {
             (onValueChange ?? setLocalValue)(phoneDigits(event.target.value));
           }} />

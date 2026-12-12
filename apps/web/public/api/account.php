@@ -197,16 +197,19 @@ final class AccountApi
 
     private function login(array $body): array
     {
-        $identifier = trim(accountString($body, 'identifier', 1024, 'invalidLogin'));
+        $identifier = trim(accountString($body, 'identifier', 1024, 'invalidIdentifier'));
         $password = accountString($body, 'password', 4096, 'invalidLogin');
         $field = str_contains($identifier, '@') ? 'email' : (preg_match('/^[A-Za-z]/', $identifier) ? 'nickname' : 'phone');
         try {
             $key = profileValue([$field => $identifier], $field);
         } catch (AccountProblem) {
-            throw new AccountProblem(401, 'invalidLogin');
+            throw new AccountProblem(422, 'invalidIdentifier');
         }
-        if ($key === null || $password === '') {
-            throw new AccountProblem(401, 'invalidLogin');
+        if ($key === null) {
+            throw new AccountProblem(422, 'invalidIdentifier');
+        }
+        if ($password === '') {
+            throw new AccountProblem(422, 'invalidLogin');
         }
         $column = $field === 'nickname' ? 'nickname_key' : $field;
         $key = strtolower($key);
@@ -219,7 +222,10 @@ final class AccountApi
             $dummy = 'bcrypt-sha384:$2y$12$' . str_repeat('A', 53);
         }
         $matches = accountPasswordMatches($password, $found['password_hash'] ?? $dummy);
-        if (!$found || !$matches) {
+        if (!$found) {
+            throw new AccountProblem(401, 'accountNotFound');
+        }
+        if (!$matches) {
             throw new AccountProblem(401, 'invalidLogin');
         }
         return transaction($this->db, function () use ($found, $column, $key) {
@@ -269,9 +275,6 @@ final class AccountApi
         if (!$values) {
             return $user;
         }
-        if (array_intersect(array_keys($values), ['nickname', 'email', 'phone'])) {
-            $this->verifyCurrentPassword($user, $body);
-        }
         if (isset($values['nickname'])) {
             $values['nickname_key'] = strtolower($values['nickname']);
         }
@@ -297,9 +300,8 @@ final class AccountApi
 
     private function changePassword(array $user, array $body): array
     {
-        $current = $this->verifyCurrentPassword($user, $body);
         $password = newPassword($body, $this->minimumPasswordLength);
-        if ($current === $password) {
+        if (accountPasswordMatches($password, $user['password_hash'])) {
             throw new AccountProblem(422, 'passwordReused');
         }
         $id = (string) $user['id'];

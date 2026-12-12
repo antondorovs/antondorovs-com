@@ -83,13 +83,16 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   for (const [index, identifier] of [name.toLowerCase(), email.toUpperCase(), phone].entries()) {
     assert.equal((await loginClients[index]('login', { identifier, password })).user.nickname, name);
   }
+  assert.equal((await client()('login', { identifier: `Noacct-${suffix}`, password }, 401)).error, 'accountNotFound');
+  assert.equal((await client()('login', { identifier: name, password: 'wrong' }, 401)).error, 'invalidLogin');
+  assert.equal((await client()('login', { identifier: 'invalid@address', password }, 422)).error, 'invalidIdentifier');
   assert.equal((await publicClient('records', undefined, 401)).error, 'signedOut');
   assert.equal((await second('records', undefined, 403, { 'X-Account-CSRF': firstCsrf })).error, 'sessionChanged');
   assert.equal((await second('profile', { field: 'name', value: 'unauthorized' }, 403, { 'X-Account-CSRF': firstCsrf })).error, 'sessionChanged');
-  assert.equal((await second('profile', { field: 'nickname', value: name, currentPassword: rivalPassword }, 409)).error, 'nicknameTaken');
-  assert.equal((await second('profile', { field: 'email', value: email, currentPassword: rivalPassword }, 409)).error, 'emailTaken');
-  assert.equal((await second('profile', { field: 'phone', value: phone, currentPassword: rivalPassword }, 409)).error, 'phoneTaken');
-  assert.equal((await second('profile', { field: 'email', value: 'new@example.test' }, 422)).error, 'invalidCurrentPassword');
+  assert.equal((await second('profile', { field: 'nickname', value: name.toLowerCase() }, 409)).error, 'nicknameTaken');
+  assert.equal((await second('profile', { field: 'email', value: email.toUpperCase() }, 409)).error, 'emailTaken');
+  assert.equal((await second('profile', { field: 'phone', value: phone }, 409)).error, 'phoneTaken');
+  assert.equal((await second('profile', { field: 'email', value: 'new@example.test' })).user.email, 'new@example.test');
   assert.equal((await second('me')).user.name, null);
   assert.equal((await first('profile', { field: 'name', value: '', user_id: 2 })).user.name, null);
   assert.equal((await first('profile', { changes: { country: 'ZZ' } }, 422)).error, 'invalidCountry');
@@ -116,7 +119,7 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal((await first('roundStart', { game: 'snake', category: 'slow', round: nonce() }, 422)).error, 'invalidCategory');
   const rename = `Renamed-${suffix}`;
   const { user: renamed } = await first('profile', {
-    changes: { nickname: rename, country: 'DE' }, currentPassword: password,
+    changes: { nickname: rename, country: 'DE' },
   });
   assert.equal(renamed.country, 'DE');
   const { leaderboards } = await publicClient('leaderboards');
@@ -142,7 +145,8 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal((await first('roundFinish', { round: previousRound, score: 8 }, 409)).error, 'roundExpired');
   assert.equal((await first('records')).records.tanks, undefined);
 
-  await loginClients[0]('password', { currentPassword: password, password: newPassword, confirmation: newPassword });
+  assert.equal((await loginClients[0]('password', { password, confirmation: password }, 422)).error, 'passwordReused');
+  await loginClients[0]('password', { password: newPassword, confirmation: newPassword });
   assert.equal((await loginClients[1]('records', undefined, 401)).error, 'signedOut');
   assert.equal((await client()('login', { identifier: email, password }, 401)).error, 'invalidLogin');
   assert.equal((await client()('login', { identifier: email, password: newPassword })).user.nickname, rename);
@@ -150,7 +154,7 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal((await loginClients[0]('deleteAccount', { currentPassword: password, confirm: true }, 422)).error, 'invalidCurrentPassword');
   assert.equal((await loginClients[0]('deleteAccount', { currentPassword: newPassword, confirm: true })).user, null);
   assert.equal((await loginClients[0]('me')).user, null);
-  assert.equal((await client()('login', { identifier: email, password: newPassword }, 401)).error, 'invalidLogin');
+  assert.equal((await client()('login', { identifier: email, password: newPassword }, 401)).error, 'accountNotFound');
   assert.deepEqual((await publicClient('leaderboards')).leaderboards.dino.standard,
     [{ nickname: rival, country: null, score: 5 }]);
 });

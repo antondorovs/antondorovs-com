@@ -2,13 +2,14 @@
   position: fixed;
   inset: 0;
   margin: auto;
-  width: min(32rem, calc(100% - 24px));
+  width: min(26rem, calc(100% - 24px));
   height: fit-content;
   max-height: calc(100vh - 24px);
   max-height: calc(100dvh - 24px);
   box-sizing: border-box;
   padding: clamp(14px, 4vw, 24px);
   overflow: auto;
+  scrollbar-gutter: stable both-edges;
   overscroll-behavior: contain;
   color: var(--color-text);
   background: var(--color-surface);
@@ -37,6 +38,9 @@
   padding: 4px 8px;
 }
 .account-dialog button { cursor: pointer; }
+.account-dialog button:not(:disabled):is(:hover, :focus-visible),
+.account-profile__password summary:is(:hover, :focus-visible),
+.account-country summary:is(:hover, :focus-visible) { color: var(--color-text-strong); font-weight: 700; }
 .account-dialog .account-dialog__close {
   display: grid;
   place-items: center;
@@ -52,6 +56,24 @@
 .account-form fieldset { min-inline-size: 0; border: 0; }
 .account-field { gap: 4px; }
 .account-field input { box-sizing: border-box; width: 100%; }
+.account-field input::placeholder { color: currentColor; opacity: .55; }
+.account-field input[aria-invalid='true'] { border-color: var(--color-field-error); outline-color: var(--color-field-error); }
+.account-field__control { position: relative; display: block; }
+.account-field input[data-password-field] { padding-right: 42px; }
+.account-field input[data-password-field]::-ms-reveal { display: none; }
+.account-dialog .account-password-toggle {
+  position: absolute;
+  inset-block: 1px;
+  right: 1px;
+  display: grid;
+  place-items: center;
+  width: 39px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.account-password-toggle svg, .account-country-globe { width: 22px; height: 22px; flex: none; }
 .account-form > button { justify-self: center; }
 .account-profile > div, .account-records li { padding-block: 6px; border-block-end: 1px solid var(--color-border); }
 .account-profile dt { font-weight: 700; }
@@ -62,13 +84,20 @@
 .account-profile__password[open] summary { margin-block-end: 8px; }
 .account-dialog .account-profile__dates { margin-block-start: 24px; font-size: .78em; opacity: .75; }
 .account-profile__dates > div { display: flex; gap: 8px; flex-wrap: wrap; }
-.account-delete__button { text-decoration: underline; text-underline-offset: 3px; }
 .account-profile__password + [role="status"] { margin-block-start: 8px; }
+.account-country__panel { display: grid; gap: 4px; margin-block-start: 4px; }
 .account-country summary { display: flex; align-items: center; gap: 8px; }
 .account-country summary::after { content: '▾'; margin-inline-start: auto; }
 .account-country[open] summary::after { content: '▴'; }
-.account-country__options { display: grid; gap: 4px; margin-block-start: 4px; max-block-size: 190px; overflow: auto; }
-.account-country__options > input { position: sticky; inset-block-start: 0; }
+.account-country__options {
+  display: grid;
+  gap: 4px;
+  max-block-size: 396px;
+  max-block-size: min(396px, calc(100dvh - 112px));
+  overflow: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
 .account-country__options button {
   display: flex;
   align-items: center;
@@ -81,5 +110,7 @@
 .account-phone:focus-within { outline: 2px solid currentColor; }
 .account-phone input:focus-visible { outline: none; }
 .account-error { font-weight: 700; }
+.account-recovery { font-size: .875em; overflow-wrap: anywhere; }
+.account-recovery a { text-decoration: underline; }
 .account-records { list-style: none; margin: 0; padding: 0; }
 .account-records time { display: inline-block; margin-inline-start: 6px; opacity: .78; font-size: .85em; }

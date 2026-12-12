@@ -581,7 +581,7 @@ function LanguageMenu({ className = '', copy, currentLanguage, languageOptions, 
   return (
     <div
       ref={menuRef}
-      className={`site-header__language-menu ${className}`.trim()}
+      className={`site-header__language-menu site-scrollbar ${className}`.trim()}
       role="menu"
       aria-label={copy.menuLabel}
       style={style}

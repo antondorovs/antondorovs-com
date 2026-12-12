@@ -65,3 +65,66 @@ export const translations = Object.fromEntries(rows.trim().split('\n').map((row)
   if (values.length !== keys.length) throw new Error(`Invalid account translation: ${language}`);
   return [language, Object.fromEntries(keys.map((key, index) => [key, values[index]]))];
 }));
+
+const detailKeys = 'noCountry showPassword hidePassword accountNotFound wrongPassword passwordRecovery registered lessThanMonth ago'.split(' ');
+const detailRows = `
+ar|لم يُحدد البلد|إظهار كلمة المرور|إخفاء كلمة المرور|لا يوجد حساب بهذه البيانات.|كلمة المرور غير صحيحة.|هل نسيت كلمة المرور؟ راسل المسؤول عبر|مسجل|منذ أقل من شهر|منذ {duration}
+az|Ölkə seçilməyib|Şifrəni göstər|Şifrəni gizlət|Bu məlumatlara uyğun hesab tapılmadı.|Şifrə yanlışdır.|Şifrəni unutmusunuz? Administratora yazın|Qeydiyyatdan keçib|Bir aydan az əvvəl|{duration} əvvəl
+be|Краіна не выбрана|Паказаць пароль|Схаваць пароль|Акаўнт з такімі данымі не знойдзены.|Няправільны пароль.|Забылі пароль? Напішыце адміністратару|Зарэгістраваны|Менш за месяц таму|{duration} таму
+bg|Няма избрана държава|Покажи паролата|Скрий паролата|Няма акаунт с тези данни.|Паролата е грешна.|Забравили сте паролата? Пишете на администратора на|Регистриран|Преди по-малко от месец|Преди {duration}
+bn|দেশ নির্বাচন করা হয়নি|পাসওয়ার্ড দেখান|পাসওয়ার্ড লুকান|এই তথ্যের সঙ্গে মিলে এমন অ্যাকাউন্ট নেই।|পাসওয়ার্ড ভুল।|পাসওয়ার্ড ভুলে গেছেন? অ্যাডমিনকে ইমেইল করুন|নিবন্ধিত|এক মাসেরও কম আগে|{duration} আগে
+bs|Država nije odabrana|Prikaži lozinku|Sakrij lozinku|Nema računa s tim podacima.|Lozinka nije tačna.|Zaboravili ste lozinku? Pišite administratoru na|Registrovan|Prije manje od mjesec dana|Prije {duration}
+cs|Země není vybrána|Zobrazit heslo|Skrýt heslo|Účet s těmito údaji nebyl nalezen.|Nesprávné heslo.|Zapomněli jste heslo? Napište správci na|Registrován|Před méně než měsícem|Před {duration}
+da|Intet land valgt|Vis adgangskode|Skjul adgangskode|Ingen konto matcher oplysningerne.|Forkert adgangskode.|Glemt adgangskoden? Skriv til administratoren på|Registreret|For under en måned siden|For {duration} siden
+de|Kein Land ausgewählt|Passwort anzeigen|Passwort ausblenden|Zu diesen Angaben wurde kein Konto gefunden.|Falsches Passwort.|Passwort vergessen? Schreiben Sie an die Administration unter|Registriert|Vor weniger als einem Monat|Vor {duration}
+el|Δεν επιλέχθηκε χώρα|Εμφάνιση κωδικού|Απόκρυψη κωδικού|Δεν βρέθηκε λογαριασμός με αυτά τα στοιχεία.|Λανθασμένος κωδικός πρόσβασης.|Ξεχάσατε τον κωδικό; Γράψτε στον διαχειριστή στο|Εγγραφή πριν από|Λιγότερο από έναν μήνα πριν|Πριν από {duration}
+es|Ningún país seleccionado|Mostrar contraseña|Ocultar contraseña|No hay ninguna cuenta con esos datos.|Contraseña incorrecta.|¿Olvidaste tu contraseña? Escribe al administrador a|Registro|Hace menos de un mes|Hace {duration}
+et|Riiki pole valitud|Kuva parool|Peida parool|Nende andmetega kontot ei leitud.|Vale parool.|Unustasid parooli? Kirjuta administraatorile aadressil|Registreeritud|Vähem kui kuu tagasi|{duration} tagasi
+fa|کشوری انتخاب نشده است|نمایش گذرواژه|پنهان کردن گذرواژه|حسابی با این مشخصات پیدا نشد.|گذرواژه نادرست است.|گذرواژه را فراموش کرده‌اید؟ به مدیر ایمیل بزنید|ثبت‌نام|کمتر از یک ماه پیش|{duration} پیش
+fi|Maata ei ole valittu|Näytä salasana|Piilota salasana|Näillä tiedoilla ei löytynyt tiliä.|Väärä salasana.|Unohditko salasanasi? Lähetä sähköpostia ylläpitoon|Rekisteröity|Alle kuukausi sitten|{duration} sitten
+fil|Walang napiling bansa|Ipakita ang password|Itago ang password|Walang account na tumutugma sa impormasyong iyon.|Mali ang password.|Nakalimutan ang password? Mag-email sa administrator sa|Nakarehistro|Wala pang isang buwan ang nakalipas|{duration} na ang nakalipas
+fr|Aucun pays sélectionné|Afficher le mot de passe|Masquer le mot de passe|Aucun compte ne correspond à ces informations.|Mot de passe incorrect.|Mot de passe oublié ? Écrivez à l’administration à|Inscription|Il y a moins d’un mois|Il y a {duration}
+ha|Ba a zaɓi ƙasa ba|Nuna kalmar sirri|Ɓoye kalmar sirri|Ba a sami asusun da ya dace da waɗannan bayanai ba.|Kalmar sirri ba daidai ba ce.|Ka manta kalmar sirri? Tura wa mai gudanarwa imel a|An yi rajista|Kasa da wata ɗaya da ya wuce|{duration} da suka wuce
+he|לא נבחרה מדינה|הצגת סיסמה|הסתרת סיסמה|לא נמצא חשבון שתואם לפרטים האלה.|הסיסמה שגויה.|שכחתם את הסיסמה? שלחו דוא״ל למנהל האתר בכתובת|הרשמה|לפני פחות מחודש|לפני {duration}
+hi|कोई देश नहीं चुना गया|पासवर्ड दिखाएँ|पासवर्ड छिपाएँ|इन विवरणों से मेल खाता खाता नहीं मिला।|पासवर्ड गलत है।|पासवर्ड भूल गए? व्यवस्थापक को ईमेल करें|पंजीकृत|एक महीने से कम समय पहले|{duration} पहले
+hr|Država nije odabrana|Prikaži lozinku|Sakrij lozinku|Nema računa s tim podacima.|Lozinka nije ispravna.|Zaboravili ste lozinku? Pišite administratoru na|Registriran|Prije manje od mjesec dana|Prije {duration}
+hu|Nincs kiválasztva ország|Jelszó mutatása|Jelszó elrejtése|Ezekkel az adatokkal nem található fiók.|Hibás jelszó.|Elfelejtette a jelszavát? Írjon az adminisztrátornak a következő címre|Regisztrálva|Kevesebb mint egy hónapja|Ennyi ideje: {duration}
+hy|Երկիր ընտրված չէ|Ցույց տալ գաղտնաբառը|Թաքցնել գաղտնաբառը|Այս տվյալներով հաշիվ չի գտնվել։|Գաղտնաբառը սխալ է։|Մոռացե՞լ եք գաղտնաբառը։ Գրեք ադմինիստրատորին՝|Գրանցվել է|Մեկ ամսից պակաս առաջ|{duration} առաջ
+id|Belum memilih negara|Tampilkan kata sandi|Sembunyikan kata sandi|Tidak ada akun dengan data tersebut.|Kata sandi salah.|Lupa kata sandi? Kirim email ke administrator di|Terdaftar|Kurang dari sebulan yang lalu|{duration} yang lalu
+is|Ekkert land valið|Sýna lykilorð|Fela lykilorð|Enginn reikningur passar við þessar upplýsingar.|Rangt lykilorð.|Gleymdirðu lykilorðinu? Sendu umsjónarmanni tölvupóst á|Skráð|Fyrir innan við mánuði|Fyrir {duration} síðan
+it|Nessun paese selezionato|Mostra password|Nascondi password|Nessun account corrisponde a questi dati.|Password errata.|Hai dimenticato la password? Scrivi all’amministratore a|Registrazione|Meno di un mese fa|{duration} fa
+ja|国は未選択です|パスワードを表示|パスワードを非表示|入力内容に一致するアカウントが見つかりません。|パスワードが正しくありません。|パスワードをお忘れですか？管理者にメールしてください|登録時期|1か月未満前|{duration}前
+ka|ქვეყანა არ არის არჩეული|პაროლის ჩვენება|პაროლის დამალვა|ამ მონაცემებით ანგარიში ვერ მოიძებნა.|პაროლი არასწორია.|დაგავიწყდათ პაროლი? მისწერეთ ადმინისტრატორს|დარეგისტრირდა|ერთ თვეზე ნაკლები ხნის წინ|{duration} წინ
+kk|Ел таңдалмаған|Құпиясөзді көрсету|Құпиясөзді жасыру|Бұл деректерге сәйкес аккаунт табылмады.|Құпиясөз қате.|Құпиясөзді ұмыттыңыз ба? Әкімшіге жазыңыз|Тіркелген|Бір айдан аз уақыт бұрын|{duration} бұрын
+ko|선택한 국가 없음|비밀번호 표시|비밀번호 숨기기|입력한 정보와 일치하는 계정이 없습니다.|비밀번호가 올바르지 않습니다.|비밀번호를 잊으셨나요? 관리자에게 이메일을 보내세요|가입|한 달 미만 전|{duration} 전
+lt|Šalis nepasirinkta|Rodyti slaptažodį|Slėpti slaptažodį|Paskyra su šiais duomenimis nerasta.|Neteisingas slaptažodis.|Pamiršote slaptažodį? Parašykite administratoriui adresu|Užsiregistruota|Prieš mažiau nei mėnesį|Prieš {duration}
+lv|Valsts nav izvēlēta|Rādīt paroli|Slēpt paroli|Ar šiem datiem konts nav atrasts.|Nepareiza parole.|Aizmirsāt paroli? Rakstiet administratoram uz|Reģistrēts|Pirms mazāk nekā mēneša|Pirms {duration}
+me|Država nije izabrana|Prikaži lozinku|Sakrij lozinku|Nema naloga s tim podacima.|Lozinka je pogrešna.|Zaboravili ste lozinku? Pišite administratoru na|Registrovan|Prije manje od mjesec dana|Prije {duration}
+mk|Не е избрана земја|Прикажи лозинка|Скриј лозинка|Не е пронајдена сметка со овие податоци.|Лозинката е погрешна.|Ја заборавивте лозинката? Пишете му на администраторот на|Регистриран|Пред помалку од еден месец|Пред {duration}
+my|နိုင်ငံ မရွေးရသေးပါ|စကားဝှက် ပြပါ|စကားဝှက် ဖျောက်ပါ|ဤအချက်အလက်နှင့် ကိုက်ညီသော အကောင့်မရှိပါ။|စကားဝှက် မှားနေပါသည်။|စကားဝှက် မေ့နေပါသလား။ စီမံခန့်ခွဲသူထံ အီးမေးလ်ပို့ပါ|စာရင်းသွင်းခဲ့သည်|တစ်လမပြည့်မီက|လွန်ခဲ့သော {duration} က
+nb|Ingen land valgt|Vis passord|Skjul passord|Ingen konto samsvarer med opplysningene.|Feil passord.|Glemt passordet? Skriv til administratoren på|Registrert|For under en måned siden|For {duration} siden
+nl|Geen land geselecteerd|Wachtwoord tonen|Wachtwoord verbergen|Geen account gevonden met deze gegevens.|Onjuist wachtwoord.|Wachtwoord vergeten? Mail de beheerder op|Geregistreerd|Minder dan een maand geleden|{duration} geleden
+om|Biyyi hin filatamne|Jecha iccitii agarsiisi|Jecha iccitii dhoksi|Akkaawuntiin odeeffannoo kanaan hin argamne.|Jechi iccitii dogoggora.|Jecha iccitii dagatte? Bulchaaf imeelii ergi|Galmaa’e|Ji’a tokko hin guutin dura|{duration} dura
+pl|Nie wybrano kraju|Pokaż hasło|Ukryj hasło|Nie znaleziono konta z tymi danymi.|Nieprawidłowe hasło.|Nie pamiętasz hasła? Napisz do administratora na adres|Rejestracja|Mniej niż miesiąc temu|{duration} temu
+pt|Nenhum país selecionado|Mostrar palavra-passe|Ocultar palavra-passe|Nenhuma conta corresponde a estes dados.|Palavra-passe incorreta.|Esqueceu-se da palavra-passe? Escreva ao administrador para|Registo|Há menos de um mês|Há {duration}
+ro|Nicio țară selectată|Afișează parola|Ascunde parola|Nu există niciun cont cu aceste date.|Parolă incorectă.|Ai uitat parola? Scrie administratorului la|Înregistrat|Acum mai puțin de o lună|Acum {duration}
+sk|Krajina nie je vybraná|Zobraziť heslo|Skryť heslo|Účet s týmito údajmi sa nenašiel.|Nesprávne heslo.|Zabudli ste heslo? Napíšte správcovi na|Registrovaný|Pred menej než mesiacom|Pred {duration}
+sl|Država ni izbrana|Pokaži geslo|Skrij geslo|Računa s temi podatki ni bilo mogoče najti.|Napačno geslo.|Ste pozabili geslo? Pišite skrbniku na|Registriran|Pred manj kot mesecem|Pred {duration}
+sq|Nuk është zgjedhur shteti|Shfaq fjalëkalimin|Fshih fjalëkalimin|Nuk u gjet llogari me këto të dhëna.|Fjalëkalim i pasaktë.|E harruat fjalëkalimin? Shkruajini administratorit në|Regjistruar|Më pak se një muaj më parë|{duration} më parë
+sr|Држава није изабрана|Прикажи лозинку|Сакриј лозинку|Налог са тим подацима није пронађен.|Лозинка је погрешна.|Заборавили сте лозинку? Пишите администратору на|Регистрован|Пре мање од месец дана|Пре {duration}
+sv|Inget land valt|Visa lösenord|Dölj lösenord|Inget konto matchar de uppgifterna.|Fel lösenord.|Glömt lösenordet? Mejla administratören på|Registrerad|För mindre än en månad sedan|För {duration} sedan
+sw|Hakuna nchi iliyochaguliwa|Onyesha nenosiri|Ficha nenosiri|Hakuna akaunti inayolingana na taarifa hizo.|Nenosiri si sahihi.|Umesahau nenosiri? Mtumie msimamizi barua pepe kwa|Amesajiliwa|Chini ya mwezi mmoja uliopita|{duration} iliyopita
+th|ยังไม่ได้เลือกประเทศ|แสดงรหัสผ่าน|ซ่อนรหัสผ่าน|ไม่พบบัญชีที่ตรงกับข้อมูลนี้|รหัสผ่านไม่ถูกต้อง|ลืมรหัสผ่านใช่ไหม ส่งอีเมลถึงผู้ดูแลที่|สมัครเมื่อ|ไม่ถึงหนึ่งเดือนที่ผ่านมา|{duration}ที่ผ่านมา
+tr|Ülke seçilmedi|Parolayı göster|Parolayı gizle|Bu bilgilerle eşleşen bir hesap bulunamadı.|Parola yanlış.|Parolanı mı unuttun? Yöneticiye e-posta gönder|Kayıt oldu|Bir aydan kısa süre önce|{duration} önce
+uk|Країну не вибрано|Показати пароль|Приховати пароль|Акаунт із такими даними не знайдено.|Неправильний пароль.|Забули пароль? Напишіть адміністратору на|Зареєстровано|Менше місяця тому|{duration} тому
+ur|کوئی ملک منتخب نہیں|پاس ورڈ دکھائیں|پاس ورڈ چھپائیں|ان معلومات سے کوئی اکاؤنٹ نہیں ملا۔|پاس ورڈ غلط ہے۔|پاس ورڈ بھول گئے؟ منتظم کو ای میل کریں|رجسٹرڈ|ایک ماہ سے کم عرصہ پہلے|{duration} پہلے
+uz|Mamlakat tanlanmagan|Parolni ko‘rsatish|Parolni yashirish|Bu ma’lumotlarga mos hisob topilmadi.|Parol noto‘g‘ri.|Parolni unutdingizmi? Administratorga yozing|Ro‘yxatdan o‘tgan|Bir oydan kam vaqt oldin|{duration} oldin
+vi|Chưa chọn quốc gia|Hiện mật khẩu|Ẩn mật khẩu|Không tìm thấy tài khoản khớp với thông tin này.|Mật khẩu không đúng.|Quên mật khẩu? Hãy gửi email cho quản trị viên tại|Đã đăng ký|Chưa đầy một tháng trước|{duration} trước
+zh|未选择国家或地区|显示密码|隐藏密码|找不到与这些信息匹配的账户。|密码错误。|忘记密码了？请发邮件给管理员|注册时间|不到一个月前|{duration}前
+`;
+
+export const accountDetails = Object.fromEntries(detailRows.trim().split('\n').map((row) => {
+  const [language, ...values] = row.split('|');
+  if (values.length !== detailKeys.length) throw new Error(`Invalid account details: ${language}`);
+  return [language, Object.fromEntries(detailKeys.map((key, index) => [key, values[index]]))];
+}));

@@ -4,9 +4,7 @@
   --site-header-icon-size: 26px;
   --site-header-gap: 12px;
   --site-header-padding-inline: max(16px, calc((100% - var(--content-width)) / 2));
-  --site-header-language-menu-width: 260px;
-  --site-header-sign-in-menu-width: 280px;
-  --site-header-theme-menu-width: 260px;
+  --site-header-dropdown-width: 296px;
   --site-header-center-left: 50vw;
   --site-header-menu-left: 50vw;
   --site-header-menu-top: var(--site-header-height);
@@ -223,69 +221,17 @@
 .site-header__language-menu,
 .site-header__sign-in-menu,
 .site-header__theme-menu {
+  width: var(--site-header-dropdown-width);
   padding: 0 0 12px;
   font-size: var(--content-text-font-size);
   color: var(--color-text);
 }
 
 .site-header__language-menu {
-  width: var(--site-header-language-menu-width);
   max-height: calc(100vh - var(--site-header-menu-top));
   max-height: calc(100dvh - var(--site-header-menu-top));
   overflow-y: auto;
   overscroll-behavior-y: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-scrollbar-thumb) transparent;
-}
-
-/* Keep the menu background visible through the scrollbar track. */
-@supports selector(::-webkit-scrollbar) {
-  .site-header__language-menu {
-    scrollbar-width: auto;
-    scrollbar-color: auto;
-  }
-
-  .site-header__language-menu::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-    background: transparent;
-  }
-
-  .site-header__language-menu::-webkit-scrollbar-track,
-  .site-header__language-menu::-webkit-scrollbar-corner {
-    background: transparent;
-  }
-
-  .site-header__language-menu::-webkit-scrollbar-thumb {
-    min-height: 32px;
-    border-radius: 999px;
-    background: var(--color-scrollbar-thumb);
-  }
-
-  .site-header__language-menu::-webkit-scrollbar-thumb:hover {
-    background: var(--color-scrollbar-thumb-hover);
-  }
-
-  .site-header__language-menu::-webkit-scrollbar-button {
-    display: none;
-    width: 0;
-    height: 0;
-  }
-}
-
-@media (forced-colors: active) {
-  .site-header__language-menu {
-    --color-scrollbar-thumb: ButtonText;
-    --color-scrollbar-thumb-hover: Highlight;
-  }
-}
-
-.site-header__theme-menu {
-  width: var(--site-header-theme-menu-width);
-}
-
-.site-header__sign-in-menu {
-  width: var(--site-header-sign-in-menu-width);
 }
 
 .site-header__language-menu--desktop,
@@ -344,7 +290,7 @@
 .site-header__sign-in-menu button:hover,
 .site-header__sign-in-menu button:focus-visible {
   color: var(--color-text-strong);
-  text-decoration: underline;
+  font-weight: 700;
 }
 
 .site-header__sign-in-menu p {
@@ -455,7 +401,6 @@
     --site-header-icon-size: 24px;
     --site-header-gap: 8px;
     --site-header-padding-inline: 8px;
-    --site-header-sign-in-menu-width: 280px;
   }
 
   .site-header__bar {

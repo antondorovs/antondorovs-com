@@ -226,3 +226,29 @@ export const callingRegions = [
   ['996', 'KG'],
   ['998', 'UZ'],
 ];
+
+const defaultPhoneRegions = { 1: 'US', 7: 'RU', 44: 'GB' };
+const sharedPhoneRegions = {
+  1: [
+    ['AG', /^268/], ['AI', /^264/], ['AS', /^684/], ['BB', /^246/], ['BM', /^441/], ['BS', /^242/],
+    ['CA', /^(?:2(?:04|[23]6|[48]9|5[07]|[67]3)|3(?:06|43|54|6[578]|82)|4(?:03|1[68]|[26]8|3[178]|50|74)|5(?:06|1[49]|48|79|8[147])|6(?:04|[18]3|39|47|72)|7(?:0[59]|42|53|78|8[02])|8(?:[06]7|19|25|7[39])|9(?:0[25]|42))/],
+    ['DM', /^767/], ['DO', /^8[024]9/], ['GD', /^473/], ['GU', /^671/], ['JM', /^(658|876)/],
+    ['KN', /^869/], ['KY', /^345/], ['LC', /^758/], ['MP', /^670/], ['MS', /^664/], ['PR', /^(787|939)/],
+    ['SX', /^721/], ['TC', /^649/], ['TT', /^868/], ['VC', /^784/], ['VG', /^284/], ['VI', /^340/],
+  ],
+  7: [['KZ', /^[067]/], ['RU', /^[3489]/]],
+  44: [['GG', /^1481/], ['IM', /^(1624|74576|7[56]24)/], ['JE', /^1534/]],
+};
+
+export function phoneRegion(digits, selectedCountry) {
+  if (!digits) return selectedCountry;
+  const match = callingRegions.find(([prefix]) => digits.startsWith(prefix));
+  if (!match) return null;
+  const [prefix, countries] = match;
+  const regions = countries.split(' ');
+  const national = digits.slice(prefix.length);
+  const recognized = sharedPhoneRegions[prefix]?.find(([, pattern]) => pattern.test(national))?.[0];
+  if (recognized) return recognized;
+  if (regions.includes(selectedCountry)) return selectedCountry;
+  return defaultPhoneRegions[prefix] ?? (regions.length === 1 ? regions[0] : null);
+}

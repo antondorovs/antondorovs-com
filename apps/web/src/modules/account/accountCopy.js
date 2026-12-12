@@ -3,10 +3,12 @@ const en = {
   account: 'Profile', records: 'My records', menuRecords: 'Records', signOut: 'Sign out', password: 'Password',
   confirmation: 'Repeat password', currentPassword: 'Current password', newPassword: 'New password',
   repeatNewPassword: 'Repeat new password', name: 'Name', nickname: 'Nickname', country: 'Country', email: 'Email', phone: 'Phone',
-  passwordHint: (minimum) => `Use ${minimum}–1024 characters. Latin letters, digits and symbols only.`,
+  namePlaceholder: 'Your name', noCountry: 'No country selected', showPassword: 'Show password', hidePassword: 'Hide password',
+  passwordRecovery: 'Forgot your password? Email the administrator at',
+  registered: 'Registered', lessThanMonth: 'Less than a month ago', ago: '{duration} ago',
   noAccount: 'No account?', alreadyAccount: 'Already have an account?',
   edit: 'Edit', save: 'Save', cancel: 'Cancel', close: 'Close',
-  createdAt: 'Registered', lastLoginAt: 'Last successful sign-in', changePassword: 'Change password',
+  createdAt: 'Registration date', lastLoginAt: 'Last successful sign-in', changePassword: 'Change password',
   passwordChanged: 'Password changed.', passwordRequired: 'Set your own password to use your account.',
   deleteAccount: 'Delete account', deleteWarning: 'This permanently deletes your profile and records.',
   loading: 'Loading…', retry: 'Try again', noRecord: 'No record yet',
@@ -26,7 +28,9 @@ const en = {
     invalidPassword: (minimum) => `Use ${minimum}–1024 Latin letters, digits or symbols, without spaces.`,
     passwordMismatch: 'The passwords do not match.',
     passwordReused: 'Choose a different new password.',
-    invalidLogin: 'The login details are incorrect or the temporary password has expired.',
+    invalidIdentifier: 'Enter a valid nickname, email, or phone number.',
+    accountNotFound: 'No account matches that nickname, email, or phone number.',
+    invalidLogin: 'Incorrect password.',
     invalidCurrentPassword: 'The current password is incorrect.',
     nicknameTaken: 'This nickname is already in use.',
     emailTaken: 'This email is already in use.',
@@ -46,7 +50,9 @@ const ru = {
   account: 'Профиль', records: 'Мои рекорды', menuRecords: 'Рекорды', signOut: 'Выйти', password: 'Пароль',
   confirmation: 'Повтор пароля', currentPassword: 'Текущий пароль', newPassword: 'Новый пароль',
   repeatNewPassword: 'Повтор нового пароля', name: 'Имя', nickname: 'Ник', country: 'Страна', email: 'Почта', phone: 'Телефон',
-  passwordHint: (minimum) => `От ${minimum} до 1024 символов. Латинские буквы, цифры и знаки без пробелов.`,
+  namePlaceholder: 'Ваше имя', noCountry: 'Страна не выбрана', showPassword: 'Показать пароль', hidePassword: 'Скрыть пароль',
+  passwordRecovery: 'Забыли пароль? Напишите администратору на почту',
+  registered: 'Зарегистрирован', lessThanMonth: 'Меньше месяца назад', ago: '{duration} назад',
   noAccount: 'Нет аккаунта?', alreadyAccount: 'Уже есть аккаунт?',
   edit: 'Редактировать', save: 'Сохранить', cancel: 'Отменить', close: 'Закрыть',
   createdAt: 'Дата регистрации', lastLoginAt: 'Последний успешный вход', changePassword: 'Изменить пароль',
@@ -69,7 +75,9 @@ const ru = {
     invalidPassword: (minimum) => `Введите от ${minimum} до 1024 латинских букв, цифр или знаков без пробелов.`,
     passwordMismatch: 'Пароли не совпадают.',
     passwordReused: 'Выберите другой новый пароль.',
-    invalidLogin: 'Данные для входа неверны или срок временного пароля истёк.',
+    invalidIdentifier: 'Введите корректный ник, почту или номер телефона.',
+    accountNotFound: 'Аккаунт с таким ником, почтой или телефоном не найден.',
+    invalidLogin: 'Неверный пароль.',
     invalidCurrentPassword: 'Текущий пароль неверен.',
     nicknameTaken: 'Этот ник уже занят.',
     emailTaken: 'Эта почта уже используется.',
@@ -86,27 +94,29 @@ const ru = {
 
 export async function loadAccountCopy(language, { htmlLang, direction }) {
   if (language === 'ru' || language === 'en') return language === 'ru' ? ru : en;
-  const { translations } = await import('./accountTranslations.js');
+  const { translations, accountDetails } = await import('./accountTranslations.js');
   const localized = translations[language];
   if (!localized) throw new Error(`Missing account translation: ${language}`);
   const { unavailable, invalidInput, invalidCredentials, taken, passwordMismatch, ...labels } = localized;
+  const { accountNotFound, wrongPassword, ...details } = accountDetails[language];
   const fieldErrors = Object.fromEntries(['name', 'nickname', 'country', 'email', 'phone'].map((field) =>
     [`invalid${field[0].toUpperCase()}${field.slice(1)}`, `${labels[field]} · ${invalidInput}`]));
   const duplicateErrors = Object.fromEntries(['nickname', 'email', 'phone'].map((field) =>
     [`${field}Taken`, `${labels[field]} · ${taken}`]));
-  const passwordHint = (minimum) => `${minimum}–1024 · A–Z, a–z, 0–9, !–~`;
   return {
     ...en,
     ...labels,
+    ...details,
     lang: htmlLang,
     direction,
     repeatNewPassword: labels.confirmation,
-    passwordHint,
+    namePlaceholder: labels.name,
     errors: {
-      unavailable, invalidRequest: invalidInput, invalidLogin: invalidCredentials, invalidCurrentPassword: invalidCredentials,
+      unavailable, invalidRequest: invalidInput, invalidIdentifier: invalidInput, accountNotFound,
+      invalidLogin: wrongPassword, invalidCurrentPassword: invalidCredentials,
       ...fieldErrors, ...duplicateErrors, passwordMismatch,
       passwordRequired: labels.passwordRequired,
-      invalidPassword: (minimum) => `${invalidInput} · ${passwordHint(minimum)}`,
+      invalidPassword: (minimum) => `${invalidInput} · ${minimum}–1024 · A–Z, a–z, 0–9, !–~`,
     },
   };
 }
@@ -114,6 +124,30 @@ export async function loadAccountCopy(language, { htmlLang, direction }) {
 export const accountErrorText = (copy, error, minimum = 15) => error === 'invalidPassword'
   ? copy.errors.invalidPassword(minimum)
   : copy.errors[error] ?? copy.errors.unavailable;
-export const accountDate = (copy, value) => new Intl.DateTimeFormat(copy.lang, {
-  dateStyle: 'medium', timeStyle: 'short',
+export const accountDate = (copy, value, timeZone) => new Intl.DateTimeFormat(copy.lang, {
+  dateStyle: 'medium', timeStyle: 'short', timeZone,
 }).format(new Date(value));
+
+export function accountAge(copy, value, today = new Date()) {
+  const created = new Date(value);
+  let months = (today.getUTCFullYear() - created.getUTCFullYear()) * 12 + today.getUTCMonth() - created.getUTCMonth();
+  const lastDay = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() + 1, 0)).getUTCDate();
+  const anniversary = new Date(created);
+  anniversary.setUTCFullYear(today.getUTCFullYear(), today.getUTCMonth(), Math.min(lastDay, created.getUTCDate()));
+  if (anniversary > today) months--;
+  if (months < 1) return copy.lessThanMonth;
+
+  const years = Math.floor(months / 12);
+  const remainder = months % 12;
+  const relative = new Intl.RelativeTimeFormat(copy.lang);
+  if (!years) return relative.format(-months, 'month');
+  if (!remainder) return relative.format(-years, 'year');
+
+  const duration = typeof Intl.DurationFormat === 'function'
+    ? new Intl.DurationFormat(copy.lang, { style: 'long' }).format({ years, months: remainder })
+    : new Intl.ListFormat(copy.lang).format([
+      new Intl.NumberFormat(copy.lang, { style: 'unit', unit: 'year', unitDisplay: 'long' }).format(years),
+      new Intl.NumberFormat(copy.lang, { style: 'unit', unit: 'month', unitDisplay: 'long' }).format(remainder),
+    ]);
+  return copy.ago.replace('{duration}', duration);
+}
