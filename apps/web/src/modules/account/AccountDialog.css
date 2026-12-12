@@ -57,9 +57,13 @@
 .account-field { gap: 4px; }
 .account-field input { box-sizing: border-box; width: 100%; }
 .account-field input::placeholder { color: currentColor; opacity: .55; }
-.account-field input[aria-invalid='true'] { border-color: var(--color-field-error); outline-color: var(--color-field-error); }
+.account-field :is(input:not(.account-phone input), summary)[aria-invalid='true'],
+.account-phone:has(input[aria-invalid='true']) {
+  border-color: var(--color-field-error);
+  outline-color: var(--color-field-error);
+}
 .account-field__control { position: relative; display: block; }
-.account-field input[data-password-field] { padding-right: 42px; }
+.account-field input[data-password-toggle] { padding-right: 42px; }
 .account-field input[data-password-field]::-ms-reveal { display: none; }
 .account-dialog .account-password-toggle {
   position: absolute;
@@ -122,7 +126,7 @@
 .account-phone input { flex: 1; min-inline-size: 0; min-height: 26px; padding: 0; background: transparent; border: 0; }
 .account-phone:focus-within { outline: 2px solid currentColor; }
 .account-phone input:focus-visible { outline: none; }
-.account-error { font-weight: 700; }
+.account-error { color: var(--color-field-error); font-weight: 700; }
 .account-recovery { font-size: .875em; overflow-wrap: anywhere; }
 .account-recovery a { text-decoration: underline; }
 .account-records { list-style: none; margin: 0; padding: 0; }

@@ -75,7 +75,7 @@ export function App() {
       <AnalyticsScripts />
       <LoadErrorBoundary key={game?.key ?? (isPrivacyPolicy ? 'privacy' : 'home')}>
         <Suspense fallback={<LoadingIndicator />}>
-          {isPrivacyPolicy ? <PrivacyPolicyPage showAnalyticsSection={hash === privacyAnalyticsRoute} /> : game ? <GamePage game={game} /> : <HomePage />}
+          {isPrivacyPolicy ? <PrivacyPolicyPage showAnalyticsSection={hash === privacyAnalyticsRoute} /> : game ? <GamePage game={game} /> : <HomePage hash={hash} />}
         </Suspense>
       </LoadErrorBoundary>
       <ConsentBanner />

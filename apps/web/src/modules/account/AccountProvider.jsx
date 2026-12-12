@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { accountRequest } from './accountApi.js';
 
 const AccountContext = createContext(null);
-const guest = { user: null, csrf: null, minimumPasswordLength: 15 };
+const guest = { user: null, csrf: null, minimumPasswordLength: 1 };
 
 export function AccountProvider({ children }) {
   const [session, setSession] = useState(guest);

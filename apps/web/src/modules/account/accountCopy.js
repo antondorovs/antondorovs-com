@@ -17,6 +17,7 @@ const en = {
   roundUnavailable: 'This round is no longer eligible for server saving.',
   roundGuest: 'This round uses a local guest record.',
   errors: {
+    requiredField: 'Fill in this field.',
     unavailable: 'The server is unavailable. Please try again.',
     httpsRequired: 'A secure HTTPS connection is required.',
     invalidOrigin: 'The request could not be verified. Reload the page and try again.',
@@ -65,6 +66,7 @@ const ru = {
   roundUnavailable: 'Эту партию уже нельзя сохранить на сервере.',
   roundGuest: 'Рекорд этой партии хранится в браузере.',
   errors: {
+    requiredField: 'Заполните это поле.',
     unavailable: 'Сервер недоступен. Попробуйте ещё раз.',
     httpsRequired: 'Требуется защищённое HTTPS-соединение.',
     invalidOrigin: 'Не удалось проверить запрос. Обновите страницу и попробуйте ещё раз.',
@@ -113,7 +115,7 @@ export async function loadAccountCopy(language, { htmlLang, direction }) {
     direction,
     repeatNewPassword: labels.confirmation,
     errors: {
-      unavailable, invalidRequest: invalidInput, invalidIdentifier: invalidInput, accountNotFound,
+      unavailable, requiredField: invalidInput, invalidRequest: invalidInput, invalidIdentifier: invalidInput, accountNotFound,
       invalidLogin: wrongPassword, invalidCurrentPassword: invalidCredentials,
       ...fieldErrors, ...duplicateErrors, passwordMismatch,
       passwordRequired: labels.passwordRequired,
@@ -122,7 +124,7 @@ export async function loadAccountCopy(language, { htmlLang, direction }) {
   };
 }
 
-export const accountErrorText = (copy, error, minimum = 15) => error === 'invalidPassword'
+export const accountErrorText = (copy, error, minimum = 1) => error === 'invalidPassword'
   ? copy.errors.invalidPassword(minimum)
   : copy.errors[error] ?? copy.errors.unavailable;
 export const accountDate = (copy, value, timeZone) => new Intl.DateTimeFormat(copy.lang, {

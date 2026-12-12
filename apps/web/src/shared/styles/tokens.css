@@ -11,7 +11,7 @@
   --color-header-bg: rgba(26, 26, 26, 0.96);
   --color-scrollbar-thumb: rgba(255, 255, 255, 0.32);
   --color-scrollbar-thumb-hover: rgba(255, 255, 255, 0.65);
-  --color-field-error: #ff8292;
+  --color-field-error: #EF6372;
   --browser-scrollbar-width: 0px;
   --content-max-width: 992px;
   --content-width: var(--content-max-width);
@@ -37,6 +37,5 @@
   --color-header-bg: rgba(221, 221, 221, 0.92);
   --color-scrollbar-thumb: rgba(0, 0, 0, 0.3);
   --color-scrollbar-thumb-hover: rgba(0, 0, 0, 0.65);
-  --color-field-error: #ad1f36;
   color-scheme: light;
 }

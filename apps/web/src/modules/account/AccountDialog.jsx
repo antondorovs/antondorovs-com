@@ -6,12 +6,32 @@ import { contactEmail } from '../contact/contactDetails.js';
 import { useAccount } from './AccountProvider.jsx';
 import { accountRequest } from './accountApi.js';
 import { accountAge, accountDate, accountErrorText, accountSignInDate } from './accountCopy.js';
-import { CountryField, CountryGlobe, EmailField, Field, NameField, NicknameField, PasswordField, PhoneField, phoneDigits } from './AccountFields.jsx';
+import { CountryField, CountryGlobe, EmailField, Field, NameField, NicknameField, PasswordFields, PhoneField, phoneDigits } from './AccountFields.jsx';
 import { CountryFlag, countryName } from './CountryFlag.jsx';
 import { featuredRecordCategory } from './recordCategories.js';
 import './AccountDialog.css';
 
 const profileFields = ['nickname', 'country', 'name', 'email', 'phone'];
+const inputErrors = {
+  nickname: 'invalidNickname',
+  identifier: 'invalidIdentifier',
+  password: 'invalidPassword',
+  confirmation: 'passwordMismatch',
+  currentPassword: 'invalidCurrentPassword',
+  name: 'invalidName',
+  email: 'invalidEmail',
+  phone: 'invalidPhone',
+};
+const errorFields = {
+  ...Object.fromEntries(Object.entries(inputErrors).map(([field, error]) => [error, field])),
+  invalidCountry: 'country',
+  nicknameTaken: 'nickname',
+  emailTaken: 'email',
+  phoneTaken: 'phone',
+  accountNotFound: 'identifier',
+  invalidLogin: 'password',
+  passwordReused: 'password',
+};
 
 export function AccountDialog({ view, setView, copy, triggerRef }) {
   const { user, csrf } = useAccount();
@@ -65,48 +85,108 @@ function FormError({ copy, error }) {
   return error && <p className="account-error" role="alert">{accountErrorText(copy, error, minimumPasswordLength)}</p>;
 }
 
+function inputError(input) {
+  if (!input?.willValidate || !inputErrors[input.name]) return '';
+  if (input.validity.valueMissing || (input.name === 'identifier' && !input.value.trim())) return 'requiredField';
+  return input.validity.valid ? '' : inputErrors[input.name];
+}
+
+function passwordMatchError({ password, confirmation }) {
+  return password?.value && confirmation?.value && password.value !== confirmation.value ? 'passwordMismatch' : '';
+}
+
+function useFormErrors(copy) {
+  const { minimumPasswordLength } = useAccount();
+  const [fields, setFields] = useState({});
+  const [error, setError] = useState('');
+  const validate = (form) => {
+    setError('');
+    const errors = {};
+    for (const input of form.elements) {
+      const issue = inputError(input);
+      if (issue) errors[input.name] = issue;
+    }
+    if (!errors.password && !errors.confirmation) {
+      const mismatch = passwordMatchError(form.elements);
+      if (mismatch) errors.confirmation = mismatch;
+    }
+    setFields(errors);
+    const first = Object.keys(errors)[0];
+    if (first) form.elements.namedItem(first)?.focus();
+    return !first;
+  };
+  const change = ({ target, currentTarget }) => {
+    const { name } = target;
+    if (!inputErrors[name]) return;
+    const issue = inputError(target);
+    const mismatch = passwordMatchError(currentTarget.elements);
+    setError('');
+    setFields((previous) => {
+      if (name === 'password' && previous.confirmation === 'passwordMismatch') {
+        return { ...previous, password: issue, confirmation: mismatch };
+      }
+      if (!previous[name]) return previous;
+      return { ...previous, [name]: name === 'confirmation' ? issue || mismatch : issue };
+    });
+  };
+  const blur = ({ target }) => {
+    if (target.name !== 'email') return;
+    const issue = inputError(target);
+    if (issue) setFields((previous) => ({ ...previous, email: issue }));
+  };
+  const fail = (code) => {
+    const field = errorFields[code];
+    if (field) setFields({ [field]: code });
+    else setError(code);
+  };
+  const fieldError = (field) => fields[field] ? accountErrorText(copy, fields[field], minimumPasswordLength) : undefined;
+  return { fields, error, validate, change, blur, fail, fieldError, minimumPasswordLength,
+    clear: () => { setFields({}); setError(''); },
+    clearCountry: () => setFields((previous) => ({ ...previous, country: '' })) };
+}
+
 function AuthForm({ screen, setView, copy }) {
   const { mutate } = useAccount();
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState('');
   const [country, setCountry] = useState('');
+  const validation = useFormErrors(copy);
   const registering = screen === 'register';
-  const identifierError = !registering && ['invalidIdentifier', 'accountNotFound'].includes(error);
-  const passwordError = !registering && error === 'invalidLogin';
   const submit = async (event) => {
     event.preventDefault();
-    if (pending) return;
+    if (pending || !validation.validate(event.currentTarget)) return;
     const values = Object.fromEntries(new FormData(event.currentTarget));
     setPending(true);
-    setError('');
     try {
       const { user } = await mutate(registering ? 'register' : 'login', values);
       setView(user.mustChangePassword ? 'password' : null);
     } catch (problem) {
-      setError(problem.message);
+      validation.fail(problem.message);
     } finally {
       setPending(false);
     }
   };
   return (
     <>
-      <form className="account-form ym-disable-submit" onSubmit={submit} aria-busy={pending} onChange={() => setError('')}>
+      <form className="account-form ym-disable-submit" noValidate onSubmit={submit} aria-busy={pending}
+        onChange={validation.change} onBlur={validation.blur}>
         {registering
-          ? <NicknameField copy={copy} data-initial-focus />
+          ? <NicknameField copy={copy} error={validation.fieldError('nickname')} data-initial-focus />
           : <Field name="identifier" label={[copy.nickname, copy.email, copy.phone].join(' / ')}
             autoComplete="username" dir="auto" required spellCheck={false} autoCapitalize="none"
-            aria-invalid={identifierError || undefined} data-initial-focus />}
-        <PasswordField name="password" copy={copy} label={copy.password} required newPassword={registering}
-          aria-invalid={passwordError || undefined} />
+            error={validation.fieldError('identifier')} data-initial-focus />}
+        <PasswordFields copy={copy} newPassword={registering} minimum={registering ? validation.minimumPasswordLength : undefined}
+          password={{ name: 'password', label: copy.password, error: validation.fieldError('password') }}
+          confirmation={registering ? { name: 'confirmation', label: copy.confirmation,
+            error: validation.fieldError('confirmation') } : undefined} />
         {registering && <>
-          <PasswordField name="confirmation" copy={copy} label={copy.confirmation} required newPassword />
-          <NameField copy={copy} />
-          <CountryField value={country} onChange={setCountry} copy={copy} />
-          <EmailField copy={copy} />
-          <PhoneField copy={copy} country={country} />
+          <NameField copy={copy} error={validation.fieldError('name')} />
+          <CountryField value={country} onChange={(value) => { setCountry(value); validation.clearCountry(); }}
+            copy={copy} error={validation.fieldError('country')} />
+          <EmailField copy={copy} error={validation.fieldError('email')} />
+          <PhoneField copy={copy} country={country} error={validation.fieldError('phone')} />
         </>}
-        <FormError copy={copy} error={error} />
-        {passwordError && <p className="account-recovery">{copy.passwordRecovery}{' '}
+        <FormError copy={copy} error={validation.error} />
+        {validation.fields.password === 'invalidLogin' && <p className="account-recovery">{copy.passwordRecovery}{' '}
           <a href={`mailto:${contactEmail}`} dir="ltr">{contactEmail}</a>
         </p>}
         <button type="submit" disabled={pending}>{pending ? copy.loading : copy[screen]}</button>
@@ -182,34 +262,35 @@ function ProfileEditor({ user, copy, onDone }) {
   const current = Object.fromEntries(profileFields.map((field) => [field, field === 'phone' ? phoneDigits(user.phone) : user[field] ?? '']));
   const [draft, setDraft] = useState(current);
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState('');
+  const validation = useFormErrors(copy);
   const input = useRef(null);
   useEffect(() => { input.current?.focus(); }, []);
   const changed = profileFields.filter((field) => draft[field] !== current[field]);
   const update = (field, value) => setDraft((previous) => ({ ...previous, [field]: value }));
-  const fieldProps = (field) => ({ value: draft[field], onChange: (event) => update(field, event.target.value) });
+  const fieldProps = (field) => ({ value: draft[field], error: validation.fieldError(field),
+    onChange: (event) => update(field, event.target.value) });
   const submit = async (event) => {
     event.preventDefault();
-    if (pending) return;
+    if (pending || !validation.validate(event.currentTarget)) return;
     if (!changed.length) {
       onDone();
       return;
     }
     const changes = Object.fromEntries(changed.map((field) => [field, draft[field]]));
     setPending(true);
-    setError('');
     try {
       await mutate('profile', { changes });
       onDone();
     } catch (problem) {
-      setError(problem.message);
+      validation.fail(problem.message);
     } finally {
       setPending(false);
     }
   };
 
   return (
-    <form className="account-form ym-disable-submit" onSubmit={submit} aria-busy={pending} onKeyDown={(event) => {
+    <form className="account-form ym-disable-submit" noValidate onSubmit={submit} aria-busy={pending}
+      onChange={validation.change} onBlur={validation.blur} onKeyDown={(event) => {
       if (event.key !== 'Escape') return;
       event.stopPropagation();
       event.preventDefault();
@@ -217,12 +298,14 @@ function ProfileEditor({ user, copy, onDone }) {
     }}>
       <fieldset disabled={pending}>
         <NicknameField ref={input} copy={copy} {...fieldProps('nickname')} />
-        <CountryField copy={copy} value={draft.country} onChange={(value) => update('country', value)} />
+        <CountryField copy={copy} value={draft.country} error={validation.fieldError('country')}
+          onChange={(value) => { update('country', value); validation.clearCountry(); }} />
         <NameField copy={copy} {...fieldProps('name')} />
         <EmailField copy={copy} {...fieldProps('email')} />
-        <PhoneField copy={copy} country={draft.country} value={draft.phone} onValueChange={(value) => update('phone', value)} />
+        <PhoneField copy={copy} country={draft.country} value={draft.phone} error={validation.fieldError('phone')}
+          onValueChange={(value) => update('phone', value)} />
       </fieldset>
-      <FormError copy={copy} error={error} />
+      <FormError copy={copy} error={validation.error} />
       <div className="account-form__actions">
         <button type="submit" disabled={pending}>{pending ? copy.loading : copy.save}</button>
         <button type="button" disabled={pending} onClick={onDone}>{copy.cancel}</button>
@@ -235,35 +318,36 @@ function DeleteAccount({ copy, onDeleted }) {
   const { mutate } = useAccount();
   const [confirming, setConfirming] = useState(false);
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState('');
+  const validation = useFormErrors(copy);
   const password = useRef(null);
   const action = useRef(null);
   useEffect(() => { if (confirming) password.current?.focus(); }, [confirming]);
   const cancel = () => {
     setConfirming(false);
-    setError('');
+    validation.clear();
     requestAnimationFrame(() => action.current?.focus());
   };
   const submit = async (event) => {
     event.preventDefault();
-    if (pending) return;
+    if (pending || !validation.validate(event.currentTarget)) return;
     const currentPassword = new FormData(event.currentTarget).get('currentPassword');
     setPending(true);
-    setError('');
     try {
       await mutate('deleteAccount', { currentPassword, confirm: true });
       onDeleted();
     } catch (problem) {
-      setError(problem.message);
+      validation.fail(problem.message);
     } finally {
       setPending(false);
     }
   };
   return confirming ? (
-    <form className="account-form account-delete ym-disable-submit" onSubmit={submit} aria-busy={pending}>
+    <form className="account-form account-delete ym-disable-submit" noValidate onSubmit={submit}
+      onChange={validation.change} aria-busy={pending}>
       <p>{copy.deleteWarning}</p>
-      <PasswordField ref={password} name="currentPassword" copy={copy} label={copy.currentPassword} required readOnly={pending} />
-      <FormError copy={copy} error={error} />
+      <PasswordFields copy={copy} password={{ ref: password, name: 'currentPassword', label: copy.currentPassword,
+        readOnly: pending, error: validation.fieldError('currentPassword') }} />
+      <FormError copy={copy} error={validation.error} />
       <div className="account-form__actions">
         <button type="submit" disabled={pending}>{pending ? copy.loading : copy.deleteAccount}</button>
         <button type="button" disabled={pending} onClick={cancel}>{copy.cancel}</button>
@@ -276,31 +360,34 @@ function DeleteAccount({ copy, onDeleted }) {
 function PasswordForm({ copy, forced = false, onSuccess }) {
   const { mutate, user } = useAccount();
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState('');
+  const validation = useFormErrors(copy);
   const submit = async (event) => {
     event.preventDefault();
-    if (pending) return;
+    if (pending || !validation.validate(event.currentTarget)) return;
     const form = event.currentTarget;
     const { password, confirmation } = Object.fromEntries(new FormData(form));
     setPending(true);
-    setError('');
     try {
       await mutate('password', { password, confirmation });
       form.reset();
       onSuccess?.();
     } catch (problem) {
-      setError(problem.message);
+      validation.fail(problem.message);
     } finally {
       setPending(false);
     }
   };
   return (
-    <form className="account-form ym-disable-submit" onSubmit={submit} aria-busy={pending}>
+    <form className="account-form ym-disable-submit" noValidate onSubmit={submit}
+      onChange={validation.change} aria-busy={pending}>
       {forced && <p>{copy.passwordRequired}</p>}
       <input type="hidden" name="username" autoComplete="username" value={user.nickname} />
-      <PasswordField name="password" copy={copy} label={copy.newPassword} required newPassword data-initial-focus={forced || undefined} />
-      <PasswordField name="confirmation" copy={copy} label={copy.repeatNewPassword} required newPassword />
-      <FormError copy={copy} error={error} />
+      <PasswordFields copy={copy} newPassword minimum={validation.minimumPasswordLength}
+        password={{ name: 'password', label: copy.newPassword, 'data-initial-focus': forced || undefined,
+          error: validation.fieldError('password') }}
+        confirmation={{ name: 'confirmation', label: copy.repeatNewPassword,
+          error: validation.fieldError('confirmation') }} />
+      <FormError copy={copy} error={validation.error} />
       <button type="submit" disabled={pending}>{pending ? copy.loading : copy.changePassword}</button>
     </form>
   );

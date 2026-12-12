@@ -102,7 +102,7 @@ const getCenterPlacement = ({ centerElement, controlsElement, signInElement, use
   };
 };
 
-export function Header({ centerLinkKey, variant = 'default' }) {
+export function Header({ centerLinkKey, variant = 'default', sectionDivider = false }) {
   const centerRef = useRef(null);
   const controlsRef = useRef(null);
   const desktopLanguageMenuRef = useRef(null);
@@ -374,7 +374,8 @@ export function Header({ centerLinkKey, variant = 'default' }) {
   };
 
   return (
-    <header ref={headerRef} className={`site-header${isSimple ? ' site-header--simple' : ''}`} id="up">
+    <header ref={headerRef} id="up"
+      className={`site-header${isSimple ? ' site-header--simple' : ''}${sectionDivider ? ' site-header--section' : ''}`}>
       <div className="site-header__bar">
         <div className="site-header__leading">
           {homeItem && (
