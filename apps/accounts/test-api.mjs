@@ -158,7 +158,8 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal((await first('roundFinish', { round: previousRound, score: 8 }, 403,
     { 'X-Account-CSRF': firstCsrf })).error, 'sessionChanged');
   assert.equal((await first('roundFinish', { round: previousRound, score: 8 }, 409)).error, 'roundExpired');
-  assert.deepEqual((await first('records')).records.tanks.solo, tanksRecord);
+  assert.equal((await first('records')).records.tanks, undefined);
+  assert.deepEqual((await loginClients[0]('records')).records.tanks.solo, tanksRecord);
 
   assert.equal((await loginClients[0]('password', { password, confirmation: password }, 422)).error, 'passwordReused');
   await loginClients[0]('password', { password: newPassword, confirmation: newPassword });
