@@ -83,9 +83,9 @@ export function useRoundRecord(game, category) {
     round.progressPending = score;
     try {
       if (await round.started || round.score !== undefined || round.csrf !== activeSession.current) return;
-      const { record } = await accountRequest('roundFinish', {
+      const { record } = await accountRequest('roundProgress', {
         csrf: round.csrf,
-        body: { round: round.token, score, checkpoint: true },
+        body: { round: round.token, score },
         keepalive,
       });
       round.progressSaved = Math.max(round.progressSaved ?? 0, score);
