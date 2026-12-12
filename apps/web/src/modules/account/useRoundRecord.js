@@ -14,7 +14,8 @@ function acquireRound(round) {
 }
 
 export function useRoundRecord(game, category) {
-  const { user, csrf, refresh, status: sessionStatus } = useAccount();
+  const { user, csrf: accountCsrf, refresh, status: sessionStatus } = useAccount();
+  const csrf = category ? accountCsrf : null;
   const activeSession = useRef(csrf);
   activeSession.current = csrf;
   const roundRef = useRef(null);
@@ -121,8 +122,8 @@ export function useRoundRecord(game, category) {
   const status = result?.round.csrf && result.round.csrf !== csrf ? 'expired' : result?.status;
 
   return {
-    start, finish, clear, hasServerRound, ranked, checkingSession: sessionStatus === 'loading',
-    best: user ? currentPersonal?.records?.[category]?.score ?? null : guestBest,
+    start, finish, clear, hasServerRound, ranked, checkingSession: Boolean(category) && sessionStatus === 'loading',
+    best: category && user ? currentPersonal?.records?.[category]?.score ?? null : guestBest,
     bestStatus: ranked ? (currentPersonal?.error ? 'error' : currentPersonal ? 'ready' : 'loading') : 'ready',
     bestError: currentPersonal?.error,
     retryBest: () => {

@@ -79,7 +79,7 @@ export function GamesSection() {
               </span>
               <span className="games-section__title">{getGameTitle(game, copy)}</span>
             </a>
-            {ranking.status === 'ready' && <GameRanking title={getGameTitle(game, copy)}
+            {ranking.status === 'ready' && featuredRecordCategory[game.key] && <GameRanking title={getGameTitle(game, copy)}
               ranks={ranking.leaderboards[game.key][featuredRecordCategory[game.key]]} copy={rankingCopy} />}
           </article>
         ))}
