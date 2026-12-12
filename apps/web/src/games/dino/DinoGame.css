@@ -22,7 +22,6 @@
   flex-shrink: 0;
   overflow: hidden;
   background: #e5a555;
-  border-radius: 12px;
   position: relative;
   container-type: size;
   touch-action: none;
