@@ -9,6 +9,7 @@ export const featuredRecordCategory = {
   'night-circuit': 'standard',
   'ember-court': 'standard',
   'prism-foundry': 'standard',
+  'signal-yard': 'standard',
 };
 
-export const liveRecordGames = new Set(['night-circuit', 'ember-court', 'prism-foundry']);
+export const liveRecordGames = new Set(['night-circuit', 'ember-court', 'prism-foundry', 'signal-yard']);

@@ -139,6 +139,12 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal((await first('records')).records['ember-court'].standard.score, 4);
   assert.equal((await publicClient('leaderboards')).leaderboards['ember-court'].standard[0].score, 4);
 
+  const yard = await start(first, 'signal-yard', 'standard');
+  assert.equal((await first('roundProgress', { round: yard, score: 10 })).record.score, 10);
+  assert.equal((await first('roundFinish', { round: yard, score: 22 })).record.score, 22);
+  assert.equal((await first('records')).records['signal-yard'].standard.score, 22);
+  assert.equal((await publicClient('leaderboards')).leaderboards['signal-yard'].standard[0].score, 22);
+
   const zero = await start(first, 'game-of-life', '42x42');
   assert.equal((await first('roundFinish', { round: zero, score: -1 }, 422)).error, 'invalidScore');
   await first('roundFinish', { round: zero, score: 0 });

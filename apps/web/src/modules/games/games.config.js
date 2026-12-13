@@ -8,6 +8,7 @@ import tanksImage from '../../assets/games/previews/tanks.png';
 import nightCircuitImage from '../../assets/games/previews/night-circuit.png';
 import emberCourtImage from '../../assets/games/previews/ember-court.png';
 import prismFoundryImage from '../../assets/games/previews/prism-foundry.png';
+import signalYardImage from '../../assets/games/previews/signal-yard.png';
 
 const gameImages = {
   dino: dinoImage,
@@ -18,6 +19,7 @@ const gameImages = {
   'night-circuit': nightCircuitImage,
   'ember-court': emberCourtImage,
   'prism-foundry': prismFoundryImage,
+  'signal-yard': signalYardImage,
 };
 
 export const games = gameRoutes.map((game) => ({
