@@ -7,6 +7,7 @@ import snakeUnlimitedImage from '../../assets/games/previews/snake-unlimited.web
 import tanksImage from '../../assets/games/previews/tanks.png';
 import nightCircuitImage from '../../assets/games/previews/night-circuit.png';
 import emberCourtImage from '../../assets/games/previews/ember-court.png';
+import prismFoundryImage from '../../assets/games/previews/prism-foundry.png';
 
 const gameImages = {
   dino: dinoImage,
@@ -16,6 +17,7 @@ const gameImages = {
   tanks: tanksImage,
   'night-circuit': nightCircuitImage,
   'ember-court': emberCourtImage,
+  'prism-foundry': prismFoundryImage,
 };
 
 export const games = gameRoutes.map((game) => ({

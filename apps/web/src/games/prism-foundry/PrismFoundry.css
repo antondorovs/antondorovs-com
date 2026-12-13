@@ -1,0 +1,41 @@
+.prism-foundry {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  height: 100%;
+  gap: 5px;
+  padding: 3px;
+  container-type: size;
+}
+
+.prism-foundry__field {
+  display: block;
+  width: min(100cqw - 6px, (100cqh - 63px) * 204 / 224);
+  height: auto;
+  image-rendering: pixelated;
+  background: #121925;
+}
+
+.prism-foundry__buttons {
+  display: flex;
+  max-width: 100%;
+  gap: 4px;
+}
+
+.game-session .prism-foundry__buttons button {
+  min-width: 44px;
+  padding: 4px;
+}
+
+.prism-foundry__status {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+}
+
+.game-session--prism-foundry:fullscreen .game-session__content {
+  padding-top: 90px;
+}

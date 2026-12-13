@@ -51,6 +51,7 @@ export const gameRoutes = [
     title: 'Ember Court',
     route: '#/games/ember-court',
   },
+  { key: 'prism-foundry', title: 'Prism Foundry', route: '#/games/prism-foundry' },
 ];
 
 export function getGameTitle(game, copy) {

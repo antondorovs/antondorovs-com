@@ -14,12 +14,13 @@ const gameComponents = {
   tanks: lazy(() => import('../../games/tanks/TanksGame.jsx').then((m) => ({ default: m.TanksGame }))),
   'night-circuit': lazy(() => import('../../games/night-circuit/NightCircuit.jsx').then((m) => ({ default: m.NightCircuit }))),
   'ember-court': lazy(() => import('../../games/ember-court/EmberCourt.jsx').then((m) => ({ default: m.EmberCourt }))),
+  'prism-foundry': lazy(() => import('../../games/prism-foundry/PrismFoundry.jsx').then((m) => ({ default: m.PrismFoundry }))),
 };
 
 export function GamePage({ game }) {
   const GameComponent = gameComponents[game.key];
   const title = getGameTitle(game, useSiteCopy());
-  const playable = ['snake', 'dino', 'flappy-bird', 'game-of-life', 'tanks', 'night-circuit', 'ember-court'].includes(game.key);
+  const playable = ['snake', 'dino', 'flappy-bird', 'game-of-life', 'tanks', 'night-circuit', 'ember-court', 'prism-foundry'].includes(game.key);
   const content = (
     <LoadErrorBoundary key={game.key}>
       <Suspense fallback={<LoadingIndicator />}>

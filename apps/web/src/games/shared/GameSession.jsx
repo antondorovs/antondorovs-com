@@ -84,6 +84,7 @@ export function GameSession({ title, gameKey, children }) {
     tanks: copy.tanksControls,
     'night-circuit': copy.nightCircuitControls,
     'ember-court': copy.emberCourtControls,
+    'prism-foundry': copy.prismControls,
   }[gameKey];
   const uiLanguage = contentLanguage === 'ru' ? 'ru' : 'en';
   const panelState = roundOver ? 'over' : started ? 'paused' : 'start';
