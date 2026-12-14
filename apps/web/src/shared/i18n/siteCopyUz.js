@@ -54,7 +54,6 @@ export const uzTranslation = {
   "summary": {
     "ariaLabel": "Professional xulosa",
     "lines": [
-      "Mening shaxsiy portfelim saytiga xush kelibsiz.",
       "Men frontend, backend, veb va mobil ilovalarni qo'lda va avtomatlashtirilgan sinovdan o'tkazishga ixtisoslashgan Full Stack QA Engineerman. Bu yerda siz mening rezyumeimni, ish tajribam, taʼlim, tugallangan kurslarim va aloqa maʼlumotlarim haqidagi maʼlumotlarni topishingiz mumkin.",
       "Siz mening boʻsh vaqtimda texnik tajribalarim doirasida yaratadigan brauzer oʻyinlarini ham oʻynashingiz mumkin. Sayt sizga yoqadi degan umiddaman."
     ]

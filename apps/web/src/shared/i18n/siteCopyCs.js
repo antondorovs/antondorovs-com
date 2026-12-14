@@ -54,7 +54,6 @@ export const csTranslation = {
   "summary": {
     "ariaLabel": "Odborné shrnutí",
     "lines": [
-      "Vítejte na stránkách mého osobního portfolia.",
       "Jsem Full Stack QA Engineer specializující se na manuální a automatické testování frontendových, backendových, webových a mobilních aplikací. Zde naleznete můj životopis, informace o mé praxi, vzdělání, absolvovaných kurzech a mé kontaktní údaje.",
       "Můžete si také zahrát prohlížečové hry, které tvořím ve svém volném čase v rámci svých technických experimentů. Doufám, že se vám stránky budou líbit."
     ]

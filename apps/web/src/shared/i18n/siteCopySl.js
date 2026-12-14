@@ -54,8 +54,7 @@ export const slTranslation = {
   "summary": {
     "ariaLabel": "Strokovni povzetek",
     "lines": [
-      "Dobrodošli na strani mojega osebnega portfelja.",
-      "I am a Full Stack QA Engineer specializing in manual and automated testing of frontend, backend, web, and mobile applications. Here you can find my CV, information about my work experience, education, completed courses, and my contact details.",
+      "Sem inženir za zagotavljanje kakovosti (Full Stack QA Engineer). Ukvarjam se z ročnim in avtomatiziranim testiranjem uporabniških vmesnikov, zalednih sistemov ter spletnih in mobilnih aplikacij. Tu so moj življenjepis, podatki o delovnih izkušnjah, izobrazbi in opravljenih tečajih ter kontaktni podatki.",
       "You can also play browser games that I create in my free time as part of my technical experiments. Upam, da vam je stran všeč."
     ]
   },

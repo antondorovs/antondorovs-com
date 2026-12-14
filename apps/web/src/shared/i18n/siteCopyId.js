@@ -54,7 +54,6 @@ export const idTranslation = {
   "summary": {
     "ariaLabel": "Ringkasan profesional",
     "lines": [
-      "Selamat datang di situs portofolio pribadi saya.",
       "Saya seorang Full Stack QA Engineer yang berspesialisasi dalam pengujian manual dan otomatis pada aplikasi frontend, backend, web, dan seluler. Di sini Anda dapat menemukan CV saya, informasi tentang pengalaman kerja saya, pendidikan, kursus yang telah diselesaikan, dan rincian kontak saya.",
       "Anda juga dapat memainkan permainan browser yang saya buat di waktu luang saya sebagai bagian dari eksperimen teknis saya. Saya harap Anda menikmati situs ini."
     ]

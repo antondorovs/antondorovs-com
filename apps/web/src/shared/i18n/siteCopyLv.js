@@ -54,7 +54,6 @@ export const lvTranslation = {
   "summary": {
     "ariaLabel": "Profesionāls kopsavilkums",
     "lines": [
-      "Laipni lūdzam manā personīgajā portfeļa vietnē.",
       "Esmu Full Stack QA Engineer, kas specializējas manuālā un automatizētā priekšgala, aizmugursistēmas, tīmekļa un mobilo lietojumprogrammu testēšanā. Šeit var atrast manu CV, informāciju par manu darba pieredzi, izglītību, pabeigtajiem kursiem un manu kontaktinformāciju.",
       "Varat arī spēlēt pārlūkprogrammas spēles, kuras es veidoju savā brīvajā laikā kā daļu no saviem tehniskajiem eksperimentiem. Ceru, ka jums patiks vietne."
     ]

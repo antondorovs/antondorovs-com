@@ -60,7 +60,6 @@ export const enCopy = {
   summary: {
     ariaLabel: 'Professional summary',
     lines: [
-      'Welcome to my personal portfolio site.',
       'I am a Full Stack QA Engineer specializing in manual and automated testing of frontend, backend, web, and mobile applications. Here you can find my CV, information about my work experience, education, completed courses, and my contact details.',
       'You can also play browser games that I create in my free time as part of my technical experiments. I hope you enjoy the site.',
     ],

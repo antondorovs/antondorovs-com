@@ -10,7 +10,6 @@ export const jaTranslation = {
   homeBanner: { greeting: '皆さん、こんにちは！' },
   intro: { ariaLabel: 'プロフィール紹介', socialAriaLabel: 'ソーシャルリンク', socialLabels: { telegram: 'Telegramのプロフィール', linkedin: 'LinkedInのプロフィール', x: 'Xのプロフィール', github: 'GitHubのプロフィール', gitlab: 'GitLabのプロフィール' } },
   summary: { ariaLabel: '専門分野の概要', lines: [
-    '私の個人ポートフォリオサイトへようこそ。',
     '私は、フロントエンド、バックエンド、Web、モバイルアプリケーションの手動テストと自動テストを専門とするFull Stack QA Engineerです。このサイトでは、履歴書、職歴、学歴、修了した講座、連絡先をご覧いただけます。',
     '技術的な実験の一環として、余暇に制作しているブラウザゲームも遊べます。このサイトを楽しんでいただければ幸いです。',
   ] },

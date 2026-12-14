@@ -54,7 +54,6 @@ export const nlTranslation = {
   "summary": {
     "ariaLabel": "Professionele samenvatting",
     "lines": [
-      "Welkom op mijn persoonlijke portfoliosite.",
       "Ik ben een Full Stack QA Engineer, gespecialiseerd in het handmatig en geautomatiseerd testen van frontend-, backend-, web- en mobiele applicaties. Hier vindt u mijn CV, informatie over mijn werkervaring, opleiding, gevolgde cursussen en mijn contactgegevens.",
       "Je kunt ook browsergames spelen die ik in mijn vrije tijd maak als onderdeel van mijn technische experimenten. Ik hoop dat je geniet van de site."
     ]

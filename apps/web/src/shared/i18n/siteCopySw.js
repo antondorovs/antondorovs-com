@@ -54,7 +54,6 @@ export const swTranslation = {
   "summary": {
     "ariaLabel": "Muhtasari wa kitaalamu",
     "lines": [
-      "Karibu kwenye tovuti yangu ya kibinafsi ya kwingineko.",
       "Mimi ni Full Stack QA Engineer ninayebobea katika majaribio ya mwongozo na otomatiki ya mazingira ya mbele, mazingira ya nyuma, wavuti, na programu za rununu. Hapa unaweza kupata CV yangu, maelezo kuhusu uzoefu wangu wa kazi, elimu, kozi nilizomaliza, na maelezo yangu ya mawasiliano.",
       "Unaweza pia kucheza michezo ya kivinjari ninayounda wakati wangu wa bure kama sehemu ya majaribio yangu ya kiufundi. Natumaini kufurahia tovuti."
     ]

@@ -13,7 +13,6 @@ export const itTranslation = {
   homeBanner: { greeting: 'Ciao a tutti!' },
   intro: { ariaLabel: 'Breve presentazione', socialAriaLabel: 'Link ai social network', socialLabels: { telegram: 'Profilo Telegram', linkedin: 'Profilo LinkedIn', x: 'Profilo X', github: 'Profilo GitHub', gitlab: 'Profilo GitLab' } },
   summary: { ariaLabel: 'Profilo professionale', lines: [
-    'Benvenuti nel mio sito portfolio personale.',
     'Sono un Full Stack QA Engineer specializzato nel testing manuale e automatizzato di applicazioni frontend, backend, web e mobile. Qui trovate il mio CV, informazioni sulla mia esperienza lavorativa, formazione e corsi completati, oltre ai miei contatti.',
     'Potete anche giocare ai giochi per browser che creo nel tempo libero come parte dei miei esperimenti tecnici. Spero che il sito vi piaccia.',
   ] },

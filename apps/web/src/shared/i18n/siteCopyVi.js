@@ -8,7 +8,7 @@ export const viTranslation = {
   },
   homeBanner: { greeting: 'Xin chào mọi người!' },
   intro: { ariaLabel: 'Giới thiệu cá nhân', socialAriaLabel: 'Liên kết mạng xã hội', socialLabels: { telegram: 'Hồ sơ Telegram', linkedin: 'Hồ sơ LinkedIn', x: 'Hồ sơ X', github: 'Hồ sơ GitHub', gitlab: 'Hồ sơ GitLab' } },
-  summary: { ariaLabel: 'Tóm tắt chuyên môn', lines: ['Chào mừng bạn đến với trang portfolio cá nhân của tôi.', 'Tôi là một Full Stack QA Engineer, chuyên kiểm thử thủ công và tự động cho các ứng dụng frontend, backend, web và di động. Tại đây, bạn có thể tìm thấy CV, thông tin về kinh nghiệm làm việc, học vấn, các khóa học đã hoàn thành và thông tin liên hệ của tôi.', 'Bạn cũng có thể chơi những trò chơi trên trình duyệt mà tôi tạo trong thời gian rảnh để thử nghiệm kỹ thuật. Hy vọng bạn sẽ thích trang web này.'] },
+  summary: { ariaLabel: 'Tóm tắt chuyên môn', lines: ['Tôi là một Full Stack QA Engineer, chuyên kiểm thử thủ công và tự động cho các ứng dụng frontend, backend, web và di động. Tại đây, bạn có thể tìm thấy CV, thông tin về kinh nghiệm làm việc, học vấn, các khóa học đã hoàn thành và thông tin liên hệ của tôi.', 'Bạn cũng có thể chơi những trò chơi trên trình duyệt mà tôi tạo trong thời gian rảnh để thử nghiệm kỹ thuật. Hy vọng bạn sẽ thích trang web này.'] },
   about: { title: 'Giới thiệu', lines: [
     'Tôi có nền tảng kỹ thuật và đã tốt nghiệp Đại học Kỹ thuật Quốc gia Moskva Bauman, với chuyên ngành tập trung vào thiết kế và lập trình thiết bị điện tử.',
     'Trước khi chuyển sang CNTT, tôi làm việc trong một số lĩnh vực kỹ thuật, bao gồm hệ thống máy bay không người lái và thiết bị công nghiệp. Trong một số dự án, tôi còn điều phối công việc của nhóm và đảm nhận các nhiệm vụ kỹ thuật, tổ chức.',

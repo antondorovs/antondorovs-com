@@ -54,7 +54,6 @@ export const skTranslation = {
   "summary": {
     "ariaLabel": "Odborné zhrnutie",
     "lines": [
-      "Vitajte na stránke môjho osobného portfólia.",
       "Som Full Stack QA Engineer, ktorý sa špecializuje na manuálne a automatické testovanie frontendu, backendu, webu a mobilných aplikácií. Tu nájdete môj životopis, informácie o mojej praxi, vzdelaní, absolvovaných kurzoch a moje kontaktné údaje.",
       "Môžete tiež hrať hry v prehliadači, ktoré vytváram vo voľnom čase v rámci svojich technických experimentov. Dúfam, že sa vám stránka bude páčiť."
     ]

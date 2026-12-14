@@ -54,7 +54,6 @@ export const etTranslation = {
   "summary": {
     "ariaLabel": "Professionaalne kokkuvõte",
     "lines": [
-      "Tere tulemast minu isiklikule portfellisaidile.",
       "Olen Full Stack QA Engineer, kes on spetsialiseerunud esi-, tausta-, veebi- ja mobiilirakenduste käsitsi ja automatiseeritud testimisele. Siit leiad minu CV, info minu töökogemuse, hariduse, läbitud kursuste ja minu kontaktandmed.",
       "Samuti saate mängida brauserimänge, mida ma tehniliste katsete raames vabal ajal loon. Loodan, et teile meeldib sait."
     ]

@@ -54,7 +54,6 @@ export const roTranslation = {
   "summary": {
     "ariaLabel": "Rezumat profesional",
     "lines": [
-      "Bine ați venit pe site-ul meu personal de portofoliu.",
       "Sunt un Full Stack QA Engineer specializat în testarea manuală și automată a aplicațiilor frontend, backend, web și mobile. Aici puteți găsi CV-ul meu, informații despre experiența mea de lucru, studii, cursuri finalizate și datele mele de contact.",
       "De asemenea, puteți juca jocuri de browser pe care le creez în timpul meu liber, ca parte a experimentelor mele tehnice. Sper să vă placă site-ul."
     ]

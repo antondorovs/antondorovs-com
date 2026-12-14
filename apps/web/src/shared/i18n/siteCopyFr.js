@@ -49,7 +49,6 @@ export const frCopy = {
   summary: {
     ariaLabel: 'Résumé professionnel',
     lines: [
-      'Bienvenue sur mon site portfolio personnel.',
       'Je suis Full Stack QA Engineer, spécialisé dans les tests manuels et automatisés des applications frontend, backend, web et mobiles. Vous trouverez ici mon CV, des informations sur mon expérience professionnelle, ma formation, les cours que j’ai suivis et mes coordonnées.',
       'Vous pouvez également jouer aux jeux sur navigateur que je crée pendant mon temps libre dans le cadre de mes expérimentations techniques. J’espère que le site vous plaira.',
     ],

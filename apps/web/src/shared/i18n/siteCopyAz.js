@@ -54,7 +54,6 @@ export const azTranslation = {
   "summary": {
     "ariaLabel": "Peşəkar xülasə",
     "lines": [
-      "Şəxsi portfelimə xoş gəlmisiniz.",
       "Mən frontend, backend, web və mobil proqramların əl ilə və avtomatlaşdırılmış testində ixtisaslaşan Full Stack QA Engineerəm. Burada mənim CV, iş təcrübəm, təhsilim, başa çatmış kurslarım və əlaqə məlumatlarımla tanış ola bilərsiniz.",
       "Siz həmçinin texniki təcrübələrimin bir hissəsi kimi boş vaxtımda yaratdığım brauzer oyunlarını da oynaya bilərsiniz. Ümid edirəm ki, saytdan zövq alacaqsınız."
     ]

@@ -49,7 +49,6 @@ export const deCopy = {
   summary: {
     ariaLabel: 'Berufliches Kurzprofil',
     lines: [
-      'Willkommen auf meiner persönlichen Portfolio-Website.',
       'Ich bin Full Stack QA Engineer und auf manuelles sowie automatisiertes Testen von Frontend-, Backend-, Web- und Mobilanwendungen spezialisiert. Hier finden Sie meinen Lebenslauf, Informationen zu meiner Berufserfahrung, Ausbildung, abgeschlossenen Kursen und meine Kontaktdaten.',
       'Außerdem können Sie Browsergames spielen, die ich in meiner Freizeit im Rahmen technischer Experimente entwickle. Ich hoffe, Ihnen gefällt die Website.',
     ],

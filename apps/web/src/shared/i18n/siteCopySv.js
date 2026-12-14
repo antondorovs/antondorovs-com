@@ -54,7 +54,6 @@ export const svTranslation = {
   "summary": {
     "ariaLabel": "Professionell sammanfattning",
     "lines": [
-      "Välkommen till min personliga portföljsida.",
       "Jag är en Full Stack QA Engineer specialiserad på manuell och automatiserad testning av frontend-, backend-, webb- och mobilapplikationer. Här hittar du mitt CV, information om min arbetslivserfarenhet, utbildning, genomförda kurser och mina kontaktuppgifter.",
       "Du kan också spela webbläsarspel som jag skapar på min fritid som en del av mina tekniska experiment. Jag hoppas att du gillar sidan."
     ]

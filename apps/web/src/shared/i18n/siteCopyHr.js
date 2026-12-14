@@ -54,7 +54,6 @@ export const hrTranslation = {
   "summary": {
     "ariaLabel": "Stručni sažetak",
     "lines": [
-      "Dobrodošli na stranicu mog osobnog portfelja.",
       "Ja sam Full Stack QA Engineer specijaliziran za ručno i automatizirano testiranje sučelja, pozadine, weba i mobilnih aplikacija. Ovdje možete pronaći moj životopis, informacije o mom radnom iskustvu, obrazovanju, završenim tečajevima, te moje kontakt podatke.",
       "Također možete igrati igrice preglednika koje stvaram u slobodno vrijeme kao dio svojih tehničkih eksperimenata. Nadam se da ćete uživati ​​u stranici."
     ]

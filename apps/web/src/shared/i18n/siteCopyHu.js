@@ -54,7 +54,6 @@ export const huTranslation = {
   "summary": {
     "ariaLabel": "Szakmai összefoglaló",
     "lines": [
-      "Üdvözlöm személyes portfólióoldalamon.",
       "Full Stack QA Engineer vagyok, aki frontend, backend, web és mobil alkalmazások manuális és automatizált tesztelésére specializálódott. Itt találja az önéletrajzomat, a munkatapasztalataimról, végzettségeimről, elvégzett tanfolyamairól és elérhetőségeimről szóló információkat.",
       "Böngészős játékokkal is játszhat, amelyeket szabadidőmben készítek technikai kísérleteim részeként. Remélem tetszik az oldal."
     ]

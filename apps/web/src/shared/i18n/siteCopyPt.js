@@ -8,7 +8,7 @@ export const ptTranslation = {
   },
   homeBanner: { greeting: 'Olá a todos!' },
   intro: { ariaLabel: 'Breve apresentação', socialAriaLabel: 'Links das redes sociais', socialLabels: { telegram: 'Perfil no Telegram', linkedin: 'Perfil no LinkedIn', x: 'Perfil no X', github: 'Perfil no GitHub', gitlab: 'Perfil no GitLab' } },
-  summary: { ariaLabel: 'Resumo profissional', lines: ['Bem-vindos ao meu site pessoal de portfólio.', 'Sou Full Stack QA Engineer, especializado em testes manuais e automatizados de aplicações frontend, backend, web e móveis. Aqui você encontra meu currículo, informações sobre minha experiência profissional, formação, cursos concluídos e meus contatos.', 'Você também pode jogar os jogos de navegador que crio no tempo livre como parte dos meus experimentos técnicos. Espero que goste do site.'] },
+  summary: { ariaLabel: 'Resumo profissional', lines: ['Sou Full Stack QA Engineer, especializado em testes manuais e automatizados de aplicações frontend, backend, web e móveis. Aqui você encontra meu currículo, informações sobre minha experiência profissional, formação, cursos concluídos e meus contatos.', 'Você também pode jogar os jogos de navegador que crio no tempo livre como parte dos meus experimentos técnicos. Espero que goste do site.'] },
   about: { title: 'Sobre mim', lines: [
     'Tenho formação superior técnica. Na Universidade Técnica Estatal Bauman de Moscou, estudei projeto e programação de dispositivos eletrônicos.',
     'Antes de migrar para TI, trabalhei em diferentes áreas de engenharia, incluindo sistemas aéreos não tripulados e equipamentos industriais. Em alguns projetos, coordenei o trabalho da equipe e assumi responsabilidades técnicas e organizacionais.',

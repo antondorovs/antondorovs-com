@@ -54,7 +54,6 @@ export const fiTranslation = {
   "summary": {
     "ariaLabel": "Ammattimainen yhteenveto",
     "lines": [
-      "Tervetuloa henkilökohtaiselle portfolioni sivustolle.",
       "Olen Full Stack QA Engineer, joka on erikoistunut käyttöliittymä-, tausta-, verkko- ja mobiilisovellusten manuaaliseen ja automaattiseen testaukseen. Täältä löydät CV:ni, tiedot työkokemuksestani, koulutuksestani, suoritetuista kursseistani ja yhteystietoni.",
       "Voit myös pelata selainpelejä, joita luon vapaa-ajallani osana teknisiä kokeilujani. Toivottavasti pidät sivustosta."
     ]

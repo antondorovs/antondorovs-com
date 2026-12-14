@@ -54,7 +54,6 @@ export const sqTranslation = {
   "summary": {
     "ariaLabel": "Përmbledhje profesionale",
     "lines": [
-      "Mirë se vini në faqen time personale të portofolit.",
       "Unë jam një Full Stack QA Engineer i specializuar në testimin manual dhe të automatizuar të aplikacioneve frontend, backend, ueb dhe celular. Këtu mund të gjeni CV-në time, informacione për përvojën time të punës, arsimin, kurset e kryera dhe detajet e kontaktit tim.",
       "Ju gjithashtu mund të luani lojëra shfletuesi që krijoj në kohën time të lirë si pjesë e eksperimenteve të mia teknike. Shpresoj t'ju pëlqejë faqja."
     ]
