@@ -6,7 +6,7 @@ import { ConsentBanner } from '../modules/privacy/ConsentBanner.jsx';
 import { AccountProvider } from '../modules/account/AccountProvider.jsx';
 import { PageScrollbar } from '../shared/ui/PageScrollbar.jsx';
 import { ThemeContext, useThemePreferences } from '../shared/theme/useThemeMode.js';
-import { getGameByRoute, languageCourses, isPrivacyPolicyRoute, privacyAnalyticsRoute } from './routes.js';
+import { getCourseByRoute, getGameByRoute, getPagePath, isPrivacyPolicyRoute, privacyAnalyticsRoute } from './routes.js';
 
 import { useSiteCopy } from '../shared/i18n/LanguageProvider.jsx';
 
@@ -20,8 +20,9 @@ export function App() {
   const theme = useThemePreferences();
   const { feedback } = useSiteCopy().interface;
   const { pathname, hash } = useSiteRoute();
-  const game = getGameByRoute(pathname, hash);
-  const course = languageCourses.find(item => item.route === hash);
+  const path = getPagePath(pathname, hash);
+  const game = getGameByRoute(path);
+  const course = getCourseByRoute(path);
   const isPrivacyPolicy = isPrivacyPolicyRoute(hash);
   const initialAnchorAligned = useRef(false);
 
@@ -104,9 +105,10 @@ function useSiteRoute() {
   useLayoutEffect(() => {
     const update = () => {
       const { pathname, hash, search } = window.location;
-      const target = pathname === '/' && getGameByRoute(pathname, hash)?.route;
-      if (target && target[0] === '/') {
-        window.history.replaceState(window.history.state, '', target + search);
+      if (pathname === '/' && hash) {
+        const path = getPagePath(pathname, hash);
+        const page = getGameByRoute(path) ?? getCourseByRoute(path);
+        if (page) window.history.replaceState(window.history.state, '', page.route + search);
       }
       setUrl(window.location.href);
     };

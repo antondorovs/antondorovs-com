@@ -1,12 +1,11 @@
-export const englishRoute = '#/english';
 export const languageCourses = [
-  { id: 'en', slug: 'english', lang: 'en', route: englishRoute },
-  { id: 'fr', slug: 'french', lang: 'fr', speechLang: 'fr-FR', route: '#/french' },
-  { id: 'sr', slug: 'serbian', lang: 'sr-Latn', speechLang: 'sr-RS', route: '#/serbian' },
-  { id: 'es', slug: 'spanish', lang: 'es', speechLang: 'es-ES', route: '#/spanish' },
-  { id: 'de', slug: 'german', lang: 'de', speechLang: 'de-DE', route: '#/german' },
-  { id: 'zh', slug: 'chinese', lang: 'zh-Hans', speechLang: 'zh-CN', route: '#/chinese' },
-];
+  ['en', 'english'],
+  ['fr', 'french', 'fr-FR'],
+  ['sr', 'serbian', 'sr-RS', 'sr-Latn'],
+  ['es', 'spanish', 'es-ES'],
+  ['de', 'german', 'de-DE'],
+  ['zh', 'chinese', 'zh-CN', 'zh-Hans'],
+].map(([id, slug, speechLang, lang = id]) => ({ id, slug, lang, speechLang, route: `/${slug}` }));
 
 export const navItems = ['home', 'experience', 'about', 'contacts', 'languages', 'games', 'signIn'].map((key) => {
   const scrollToTop = key === 'home' || key === 'signIn';
@@ -31,16 +30,23 @@ export const gameRoutes = [
   ['ember-court', 'Tennis', 'tennis'],
   ['prism-foundry', 'Tetris', 'tetris'],
   ['signal-yard', 'Signal Yard'],
-].map(([key, title, slug]) => ({ key, title, route: slug ? `/games/${slug}` : `#/games/${key}` }));
+].map(([key, title, slug = key]) => ({ key, title, route: `/games/${slug}` }));
 
 export function getGameTitle(game, copy) {
   if (game.key === 'snake') return game.title;
   return copy.games.titles[game.key] ?? game.title;
 }
 
-export function getGameByRoute(pathname, hash) {
-  const path = pathname === '/' ? hash.slice(1) : pathname;
+export function getPagePath(pathname, hash) {
+  return (pathname === '/' ? hash.slice(1) : pathname).replace(/\/$/, '');
+}
+
+export function getGameByRoute(path) {
   return gameRoutes.find(({ key, route }) => route === path || `/games/${key}` === path);
+}
+
+export function getCourseByRoute(path) {
+  return languageCourses.find(({ route }) => route === path);
 }
 
 export function isPrivacyPolicyRoute(hash) {
