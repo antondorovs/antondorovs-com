@@ -1,4 +1,5 @@
 import { lessons } from './lessons.js';
+import { grammarVariants } from './grammarVariants.js';
 
 const labels = {
   'l1-practice': { ru: 'Формы слов и устойчивые выражения', en: 'Word forms and collocations' },
@@ -28,7 +29,7 @@ const pastIds = new Set([
     'map-trail', 'lift', 'balcony', 'queue', 'ferry-ramp',
 ]);
 
-export const topics = lessons.flatMap(lesson => {
+export const coreTopics = lessons.flatMap(lesson => {
   if (lesson.number === 2) {
     const tasks = lesson.series.flatMap(series => series.tasks);
     return [
@@ -54,3 +55,9 @@ export const topics = lessons.flatMap(lesson => {
   }
   return lesson.series.map(series => ({ ...series, title: labels[series.id], writing: lesson.writing }));
 });
+
+export const topics = coreTopics.map(topic => ({
+  ...topic,
+  batchSize: topic.tasks.length,
+  tasks: [...topic.tasks, ...grammarVariants(topic.id)],
+}));

@@ -18,6 +18,7 @@
     "description": "Harjoittele sanastoa ja kielioppia lyhyissä harjoituksissa.",
     "audience": "Harjoitukset on toistaiseksi suunnattu venäjänkielisille.",
     "dailyGoal": "Sanoja päivässä",
+    "autoplay": "Toista ääni oikean vastauksen jälkeen",
     "names": {
       "en": "Englanti",
       "fr": "Ranska",

@@ -41,7 +41,9 @@ publish() {
   local source=$1 target=$2
   pending="$(mktemp "$(dirname "$target")/.site-release.XXXXXXXX")"
   cp -- "$source" "$pending"
-  chmod --reference="$target" "$pending"
+  local permission_source=$target
+  if [[ ! -f "$permission_source" ]]; then permission_source="$destination/index.html"; fi
+  chmod --reference="$permission_source" "$pending"
   mv -fT -- "$pending" "$target"
   pending=''
 }
@@ -49,5 +51,8 @@ publish() {
 for source in "${api_files[@]}"; do
   publish "$source" "$destination/api/$(basename "$source")"
 done
+if [[ -f "$stage/language-credits.html" ]]; then
+  publish "$stage/language-credits.html" "$destination/language-credits.html"
+fi
 publish "$stage/index.html" "$destination/index.html"
 printf 'Published %s\n' "$environment"

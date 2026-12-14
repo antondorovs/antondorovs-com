@@ -6,20 +6,38 @@ if (PHP_SAPI !== 'cli' && realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE
     exit;
 }
 
+function languagePreferences(PDO $db, string $userId): array
+{
+    $row = query($db, 'SELECT daily_word_goal, autoplay FROM language_preferences WHERE user_id = ?', $userId)->fetch(PDO::FETCH_ASSOC);
+    return ['dailyWordGoal' => (int) ($row['daily_word_goal'] ?? 20), 'autoplayWords' => (bool) ($row['autoplay'] ?? 1)];
+}
+
+function saveLanguagePreferences(PDO $db, string $userId, array $body): array
+{
+    $goal = $body['dailyWordGoal'] ?? null;
+    $autoplay = $body['autoplayWords'] ?? null;
+    $hasGoal = array_key_exists('dailyWordGoal', $body);
+    $hasAutoplay = array_key_exists('autoplayWords', $body);
+    if ((!$hasGoal && !$hasAutoplay) || ($hasGoal && !in_array($goal, [10, 20, 50, 100], true))
+        || ($hasAutoplay && !is_bool($autoplay))) {
+        throw new AccountProblem(422, 'invalidRequest');
+    }
+    $autoplay = $autoplay === null ? null : (int) $autoplay;
+    query($db, 'INSERT INTO language_preferences (user_id, daily_word_goal, autoplay) VALUES (?, COALESCE(?, 20), COALESCE(?, 1))
+        ON DUPLICATE KEY UPDATE daily_word_goal = COALESCE(?, daily_word_goal), autoplay = COALESCE(?, autoplay)',
+        $userId, $goal, $autoplay, $goal, $autoplay);
+    return languagePreferences($db, $userId);
+}
+
+// The previous account endpoint stays compatible while the release is being published.
 function dailyWordGoal(PDO $db, string $userId): int
 {
-    return (int) (query($db, 'SELECT daily_word_goal FROM language_preferences WHERE user_id = ?', $userId)->fetchColumn() ?: 20);
+    return languagePreferences($db, $userId)['dailyWordGoal'];
 }
 
 function saveDailyWordGoal(PDO $db, string $userId, array $body): int
 {
-    $goal = $body['dailyWordGoal'] ?? null;
-    if (!in_array($goal, [10, 20, 30, 40, 50], true)) {
-        throw new AccountProblem(422, 'invalidRequest');
-    }
-    query($db, 'INSERT INTO language_preferences (user_id, daily_word_goal) VALUES (?, ?)
-        ON DUPLICATE KEY UPDATE daily_word_goal = VALUES(daily_word_goal)', $userId, $goal);
-    return $goal;
+    return saveLanguagePreferences($db, $userId, $body)['dailyWordGoal'];
 }
 
 function languageProgress(PDO $db, string $userId, array $body): array

@@ -88,7 +88,7 @@ final class AccountApi
             return match ($action) {
                 'logout' => $this->revokeCurrentSession(),
                 'profile' => ['user' => $this->userProfile($this->editProfile($user, $body))],
-                'languageGoal' => ['user' => publicUser($user) + ['dailyWordGoal' => saveDailyWordGoal($this->db, $id, $body)]],
+                'languageGoal' => ['user' => publicUser($user) + saveLanguagePreferences($this->db, $id, $body)],
                 'password' => $this->changePassword($user, $body),
                 'deleteAccount' => $this->deleteAccount($user, $body),
                 'languageProgress' => languageProgress($this->db, $id, $body),
@@ -134,7 +134,7 @@ final class AccountApi
 
     private function userProfile(array $user): array
     {
-        return publicUser($user) + ['dailyWordGoal' => dailyWordGoal($this->db, (string) $user['id'])];
+        return publicUser($user) + languagePreferences($this->db, (string) $user['id']);
     }
 
     private function issueSession(array $user): array

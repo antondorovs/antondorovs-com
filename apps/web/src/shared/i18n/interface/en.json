@@ -18,6 +18,7 @@
     "description": "Practice vocabulary and grammar in short exercises.",
     "audience": "These exercises are currently designed for Russian speakers.",
     "dailyGoal": "Words per day",
+    "autoplay": "Play audio after correct answers",
     "names": {
       "en": "English",
       "fr": "French",

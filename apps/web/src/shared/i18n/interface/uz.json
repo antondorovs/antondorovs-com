@@ -18,6 +18,7 @@
     "description": "Qisqa mashqlarda lug'at va grammatikani mashq qiling.",
     "audience": "Hozircha bu mashqlar rus tilida so‘zlashuvchilar uchun mo‘ljallangan.",
     "dailyGoal": "Kunlik so‘zlar soni",
+    "autoplay": "Toʻgʻri javobdan keyin audioni ijro etish",
     "names": {
       "en": "Inglizcha",
       "fr": "Fransuzcha",

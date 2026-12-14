@@ -18,6 +18,7 @@
     "description": "Jizoeze msamiati na sarufi katika mazoezi mafupi.",
     "audience": "Kwa sasa, mazoezi haya yameandaliwa kwa watu wanaozungumza Kirusi.",
     "dailyGoal": "Maneno kwa siku",
+    "autoplay": "Cheza sauti baada ya jibu sahihi",
     "names": {
       "en": "Kiingereza",
       "fr": "Kifaransa",

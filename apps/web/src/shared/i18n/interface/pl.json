@@ -18,6 +18,7 @@
     "description": "Ćwicz słownictwo i gramatykę w krótkich ćwiczeniach.",
     "audience": "Na razie te ćwiczenia są przeznaczone dla osób mówiących po rosyjsku.",
     "dailyGoal": "Słowa dziennie",
+    "autoplay": "Odtwarzaj dźwięk po poprawnej odpowiedzi",
     "names": {
       "en": "Angielski",
       "fr": "Francuski",

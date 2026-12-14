@@ -89,13 +89,19 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal((await client()('login', { identifier: name, password: 'wrong' }, 401)).error, 'invalidLogin');
   assert.equal((await client()('login', { identifier: 'invalid@address', password }, 422)).error, 'invalidIdentifier');
   assert.equal(user.dailyWordGoal, 20);
-  assert.equal((await first('languageGoal', { dailyWordGoal: 40 })).user.dailyWordGoal, 40);
-  assert.equal((await loginClients[0]('me')).user.dailyWordGoal, 40);
+  assert.equal(user.autoplayWords, true);
+  assert.equal((await first('languageGoal', { dailyWordGoal: 100, autoplayWords: false })).user.dailyWordGoal, 100);
+  const prefs = (await loginClients[0]('me')).user;
+  assert.deepEqual([prefs.dailyWordGoal, prefs.autoplayWords], [100, false]);
+  assert.equal((await first('languageGoal', { dailyWordGoal: 50 })).user.autoplayWords, false);
+  assert.equal((await first('languageGoal', { autoplayWords: true })).user.dailyWordGoal, 50);
   assert.equal((await second('me')).user.dailyWordGoal, 20);
-  for (const invalid of [15, '10', null]) await first('languageGoal', { dailyWordGoal: invalid }, 422);
+  for (const invalid of [15, 30, 40, '10', null]) await first('languageGoal', { dailyWordGoal: invalid }, 422);
+  for (const invalid of [0, 'false', null]) await first('languageGoal', { autoplayWords: invalid }, 422);
+  await first('languageGoal', {}, 422);
   await second('languageGoal', { dailyWordGoal: 10 }, 403, { 'X-Account-CSRF': firstCsrf });
   await publicClient('languageGoal', { dailyWordGoal: 50 }, 401);
-  assert.equal((await first('me')).user.dailyWordGoal, 40);
+  assert.equal((await first('me')).user.dailyWordGoal, 50);
   const languageProgress = (request, attempts = [], language = 'en', full = true) =>
     request('languageProgress', { language, attempts, full });
   const at = Date.now();

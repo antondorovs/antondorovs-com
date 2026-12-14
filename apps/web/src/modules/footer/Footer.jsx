@@ -28,6 +28,7 @@ export function Footer() {
           {copy.footer.notice.privacyPrefix.trim()}{' '}
           <a href={privacyPolicyRoute.route}>{withoutFinalStop(copy.footer.notice.privacyLink)}</a>
         </span>
+        <a href="language-credits.html">Sources</a>
       </p>
 
       <VisitCounter />

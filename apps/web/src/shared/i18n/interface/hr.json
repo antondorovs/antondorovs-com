@@ -18,6 +18,7 @@
     "description": "Vježbajte vokabular i gramatiku u kratkim vježbama.",
     "audience": "Vježbe su zasad namijenjene govornicima ruskoga jezika.",
     "dailyGoal": "Riječi dnevno",
+    "autoplay": "Reproduciraj zvuk nakon točnog odgovora",
     "names": {
       "en": "Engleski",
       "fr": "Francuski",

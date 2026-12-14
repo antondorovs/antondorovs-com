@@ -27,10 +27,6 @@ export default function LanguageTrainers() {
           </a>
         ))}
       </div>
-      <p className="trainer-section__credits">
-        <a href="https://github.com/xenohunter/ankenning">Ankenning</a> (Phil Filippak) ·{' '}
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
-      </p>
     </>
   );
 }

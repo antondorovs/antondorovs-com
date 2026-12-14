@@ -18,6 +18,7 @@
     "description": "Travaillez le vocabulaire et la grammaire avec de courts exercices.",
     "audience": "Pour le moment, ces exercices s’adressent aux russophones.",
     "dailyGoal": "Mots par jour",
+    "autoplay": "Lire l’audio après une bonne réponse",
     "names": {
       "en": "Anglais",
       "fr": "Français",

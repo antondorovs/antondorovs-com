@@ -18,6 +18,7 @@
     "description": "Exersați vocabularul și gramatica în exerciții scurte.",
     "audience": "Deocamdată, aceste exerciții se adresează vorbitorilor de rusă.",
     "dailyGoal": "Cuvinte pe zi",
+    "autoplay": "Redă sunetul după un răspuns corect",
     "names": {
       "en": "Engleză",
       "fr": "Franceză",

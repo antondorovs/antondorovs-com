@@ -63,7 +63,7 @@ function TopicReview({ copy, tasks, answers, lang }) {
   );
 }
 
-export function Grammar({ copy, round, update, submit, topics, translations, lang = 'en' }) {
+export function Grammar({ copy, round, update, submit, topics, translations, onStart, lang = 'en' }) {
   const [showTopics, setShowTopics] = useState(false);
   const topicsId = useId();
   const topic = topics.find(item => item.id === round.seriesId);
@@ -74,7 +74,8 @@ export function Grammar({ copy, round, update, submit, topics, translations, lan
 
   function start(selected) {
     setShowTopics(false);
-    update({ round: startTopic(selected) });
+    if (onStart) onStart(selected);
+    else update({ round: startTopic(selected) });
   }
 
   return (
@@ -106,7 +107,7 @@ export function Grammar({ copy, round, update, submit, topics, translations, lan
         {round.finished ? (
           <>
             <Result title={copy.topicResults} rows={[[copy.firstCorrect, score.firstTry], [copy.withErrors, score.mistakes]]}>
-              <button type="button" onClick={() => start(topic)}>{copy.repeatTopic}</button>
+              <button type="button" onClick={() => start(topic)}>{onStart ? copy.nextGrammarSet : copy.repeatTopic}</button>
               <button type="button" onClick={() => start(randomTopic(topics, topic.id))}>{copy.randomTopic}</button>
             </Result>
             <TopicReview copy={copy} tasks={tasks} answers={round.answers} lang={lang} />

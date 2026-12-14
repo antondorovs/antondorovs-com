@@ -18,6 +18,7 @@
     "description": "Latih kosakata dan tata bahasa lewat latihan singkat.",
     "audience": "Untuk saat ini, latihan ini ditujukan bagi penutur bahasa Rusia.",
     "dailyGoal": "Kata per hari",
+    "autoplay": "Putar audio setelah jawaban benar",
     "names": {
       "en": "Inggris",
       "fr": "Prancis",

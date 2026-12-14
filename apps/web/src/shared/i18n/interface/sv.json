@@ -18,6 +18,7 @@
     "description": "Öva ordförråd och grammatik i korta övningar.",
     "audience": "Övningarna är för närvarande avsedda för rysktalande.",
     "dailyGoal": "Ord per dag",
+    "autoplay": "Spela upp ljud efter rätt svar",
     "names": {
       "en": "Engelska",
       "fr": "Franska",

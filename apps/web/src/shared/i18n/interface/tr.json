@@ -18,6 +18,7 @@
     "description": "Kısa alıştırmalarda kelime ve dil bilgisi pratiği yapın.",
     "audience": "Bu alıştırmalar şimdilik Rusça konuşanlar için hazırlanmıştır.",
     "dailyGoal": "Günlük kelime sayısı",
+    "autoplay": "Doğru yanıttan sonra sesi çal",
     "names": {
       "en": "İngilizce",
       "fr": "Fransızca",

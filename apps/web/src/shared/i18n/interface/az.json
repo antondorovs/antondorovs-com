@@ -18,6 +18,7 @@
     "description": "Qısa məşqlərdə lüğət və qrammatika üzərində məşq edin.",
     "audience": "Hazırda bu məşqlər rus dilində danışanlar üçündür.",
     "dailyGoal": "Gündə söz sayı",
+    "autoplay": "Düzgün cavabdan sonra səsi səsləndir",
     "names": {
       "en": "İngilis",
       "fr": "Fransız",

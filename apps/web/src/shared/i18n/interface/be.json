@@ -18,6 +18,7 @@
     "description": "Practice vocabulary and grammar in short exercises.",
     "audience": "Пакуль гэтыя трэнажоры разлічаны на тых, хто размаўляе па-руску.",
     "dailyGoal": "Слоў на дзень",
+    "autoplay": "Прайграваць гук пасля правільнага адказу",
     "names": {
       "en": "Англійская",
       "fr": "Французская",

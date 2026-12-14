@@ -6,12 +6,12 @@ import { isCorrect, solution } from './answers.js';
 import { advance, checkAnswer, newSeries, randomTopic, restore, topicResult, tryGrammarChoice } from './practice.js';
 import { adjustWordGoal, directions, doneToday, legacyWordAttempts, localDay, rateWordRound, rememberAttempt, restoreWordRound, reviewWeight, startWordRound } from './daily.js';
 import { currentWordStats, mergeStats, recordWordRating } from './wordStats.js';
-import { answerQuestion, grammarScore, grammarWeek, recordGrammarChoice, restoreTopic, startTopic } from './grammarPractice.js';
+import { answerQuestion, grammarScore, grammarWeek, nextGrammarSet, recordGrammarChoice, restoreTopic, startTopic } from './grammarPractice.js';
 import { meanings } from './data/meanings.js';
 import { shuffled, wordChoices } from './choices.js';
 import { wordGroups } from './data/wordGroups.js';
 import { ipa } from './data/pronunciation.js';
-import { topics } from './data/topics.js';
+import { coreTopics as topics, topics as expandedTopics } from './data/topics.js';
 import { translations } from './data/translations.js';
 
 const lesson = lessons.find(item => item.id === 'lesson-2');
@@ -445,4 +445,40 @@ test('grammar history records only the first choice per question on the day it w
   session = { ...session, round };
   session = recordGrammarChoice(session, first, wrong, nextDay);
   assert.deepEqual(grammarWeek(session.history, nextDay).at(-1), { date: nextDay, correct: 1, total: 2, percent: 50 });
+});
+
+test('all 19 English topics have 100 questions and provide ten distinct sets before repeating', () => {
+  assert.equal(expandedTopics.length, 19);
+  for (const topic of expandedTopics) {
+    assert.equal(topic.tasks.length, 100, topic.id);
+    assert.equal(new Set(topic.tasks.map(task => task.prompt)).size, 100, topic.id);
+    for (const task of topic.tasks) {
+      assert.ok(task.translation || translations[task.id], task.id);
+      assert.equal(task.choices.filter(choice => isCorrect(task, choice)).length, 1, task.id);
+    }
+    let session = { round: startTopic(topic), history: {} };
+    const seen = new Set();
+    for (let index = 0; index < 10; index++) {
+      assert.equal(session.round.order.length, 10);
+      const persisted = JSON.parse(JSON.stringify(session));
+      assert.deepEqual(restoreTopic(topic, persisted.round), session.round);
+      for (const id of session.round.order) {
+        assert.ok(!seen.has(id), id);
+        seen.add(id);
+      }
+      session = nextGrammarSet(persisted, topic);
+    }
+    assert.equal(seen.size, 100);
+    assert.equal(session.seen[topic.id], undefined);
+  }
+});
+
+test('switching English topics preserves completed and in-progress sets', () => {
+  const [topic, another] = expandedTopics;
+  const legacy = startTopic(topics[0]);
+  let session = { round: restoreTopic(topic, legacy), history: {} };
+  assert.deepEqual(session.round, legacy);
+  session = nextGrammarSet(session, another);
+  session = nextGrammarSet(session, topic);
+  assert.ok(session.round.order.every(id => !legacy.order.includes(id)));
 });

@@ -18,6 +18,7 @@
     "description": "Oefen woordenschat en grammatica in korte oefeningen.",
     "audience": "Deze oefeningen zijn voorlopig bedoeld voor Russischtaligen.",
     "dailyGoal": "Woorden per dag",
+    "autoplay": "Speel audio af na een goed antwoord",
     "names": {
       "en": "Engels",
       "fr": "Frans",

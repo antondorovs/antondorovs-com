@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { accountRequest } from '../account/accountApi.js';
 import {
   adjustWordGoal, dailyLimit, doneToday, legacyWordAttempts, localDay, rateWordRound,
-  rememberAttempt, restoreWordRound, startWordRound, wordGoals,
+  rememberAttempt, restoreWordRound, startWordRound, supportedWordGoal,
 } from '../english/daily.js';
 
 const read = key => {
@@ -49,7 +49,7 @@ function statistics(history) {
 
 export function useWordPractice({ cards, language, profile, legacy, ordered = false }) {
   const { key: profileKey, csrf } = profile;
-  const goal = wordGoals.includes(profile.goal) ? profile.goal : dailyLimit;
+  const goal = supportedWordGoal(profile.goal) ? profile.goal : dailyLimit;
   const key = 'anton-word-practice:v3:' + language + ':' + profileKey;
   const outbox = key + ':attempt:';
   const [state, setState] = useState(() => load(key, cards, legacy, Boolean(csrf), ordered, goal));

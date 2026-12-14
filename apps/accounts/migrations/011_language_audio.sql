@@ -1,0 +1,2 @@
+ALTER TABLE language_preferences
+  ADD COLUMN autoplay TINYINT UNSIGNED NOT NULL DEFAULT 1;

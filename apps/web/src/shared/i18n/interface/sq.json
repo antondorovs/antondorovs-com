@@ -18,6 +18,7 @@
     "description": "Praktikoni fjalorin dhe gramatikën me ushtrime të shkurtra.",
     "audience": "Për momentin, këto ushtrime janë për personat që flasin rusisht.",
     "dailyGoal": "Fjalë në ditë",
+    "autoplay": "Luaj audion pas përgjigjeve të sakta",
     "names": {
       "en": "Anglisht",
       "fr": "Frëngjisht",

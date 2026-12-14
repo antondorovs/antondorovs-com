@@ -58,7 +58,7 @@ php apps/accounts/manage.php /absolute/site/account-config.php reset-password Pl
 
 Для истории языковых тренажёров примените `009_language_word_attempts.sql` в целевом окружении перед обновлением API.
 
-Для настройки дневной цели примените `010_language_preferences.sql` перед обновлением API.
+Для настройки дневной цели примените `010_language_preferences.sql` перед обновлением API. Для переключателя автоозвучки примените также `011_language_audio.sql`.
 
 ## Схема и правила
 

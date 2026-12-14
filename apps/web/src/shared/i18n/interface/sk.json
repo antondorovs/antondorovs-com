@@ -18,6 +18,7 @@
     "description": "Precvičte si slovnú zásobu a gramatiku v krátkych cvičeniach.",
     "audience": "Cvičenia sú zatiaľ určené pre rusky hovoriacich.",
     "dailyGoal": "Slov za deň",
+    "autoplay": "Prehrať zvuk po správnej odpovedi",
     "names": {
       "en": "Angličtina",
       "fr": "Francúzština",

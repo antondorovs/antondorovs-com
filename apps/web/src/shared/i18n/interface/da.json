@@ -18,6 +18,7 @@
     "description": "Øv ordforråd og grammatik i korte øvelser.",
     "audience": "Øvelserne er foreløbig til russisktalende.",
     "dailyGoal": "Ord om dagen",
+    "autoplay": "Afspil lyd efter korrekte svar",
     "names": {
       "en": "Engelsk",
       "fr": "Fransk",

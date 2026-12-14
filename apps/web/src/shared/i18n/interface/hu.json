@@ -18,6 +18,7 @@
     "description": "Gyakorold a szókincset és a nyelvtant rövid gyakorlatokban.",
     "audience": "A gyakorlatok egyelőre oroszul beszélőknek készültek.",
     "dailyGoal": "Szavak naponta",
+    "autoplay": "Hang lejátszása helyes válasz után",
     "names": {
       "en": "Angol",
       "fr": "Francia",

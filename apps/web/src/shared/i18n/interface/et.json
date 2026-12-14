@@ -18,6 +18,7 @@
     "description": "Harjutage lühiharjutustes sõnavara ja grammatikat.",
     "audience": "Praegu on harjutused mõeldud vene keele kõnelejatele.",
     "dailyGoal": "Sõnu päevas",
+    "autoplay": "Esita heli pärast õiget vastust",
     "names": {
       "en": "Inglise",
       "fr": "Prantsuse",

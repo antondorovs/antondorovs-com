@@ -18,6 +18,7 @@
     "description": "Magsanay ng bokabularyo at gramatika sa maikling pagsasanay.",
     "audience": "Sa ngayon, para sa mga nagsasalita ng Ruso ang mga pagsasanay na ito.",
     "dailyGoal": "Mga salita bawat araw",
+    "autoplay": "I-play ang audio pagkatapos ng tamang sagot",
     "names": {
       "en": "Ingles",
       "fr": "Pranses",

@@ -18,6 +18,7 @@
     "description": "通过简短的练习练习词汇和语法。",
     "audience": "目前，这些练习面向俄语使用者。",
     "dailyGoal": "每日单词数",
+    "autoplay": "答对后播放音频",
     "names": {
       "en": "英语",
       "fr": "法语",

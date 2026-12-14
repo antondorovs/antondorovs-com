@@ -4,10 +4,10 @@ import { useAccount } from '../../modules/account/AccountProvider.jsx';
 import { getEnglishCopy } from '../../modules/english/copy.js';
 import { lessons, vocabulary } from '../../modules/english/data/lessons.js';
 import { localDay } from '../../modules/english/daily.js';
-import { WordSession } from '../../modules/languages/WordSession.jsx';
+import { WordSession, useWordSettings } from '../../modules/languages/WordSession.jsx';
 import { useWordPractice } from '../../modules/languages/useWordPractice.js';
 import { restore } from '../../modules/english/practice.js';
-import { recordGrammarChoice, restoreTopic, startTopic } from '../../modules/english/grammarPractice.js';
+import { nextGrammarSet, recordGrammarChoice, restoreTopic, startTopic } from '../../modules/english/grammarPractice.js';
 import { translations } from '../../modules/english/data/translations.js';
 import { topics } from '../../modules/english/data/topics.js';
 import { PracticeStats } from '../../modules/english/WordStats.jsx';
@@ -64,7 +64,7 @@ function startGrammar(raw, legacyLessonId, guest) {
   const saved = parse(raw ?? (guest ? read('grammar') : null));
   if (saved?.round) {
     const topic = topics.find(item => item.id === saved.round.seriesId) ?? topics[0];
-    return { round: restoreTopic(topic, saved.round), history: saved.history ?? {} };
+    return { round: restoreTopic(topic, saved.round), history: saved.history ?? {}, seen: saved.seen ?? {} };
   }
 
   const lesson = guest && lessons.find(item => item.id === legacyLessonId);
@@ -76,7 +76,7 @@ function startGrammar(raw, legacyLessonId, guest) {
   return { round: startTopic(topic), history: {} };
 }
 
-function Practice({ copy, profile }) {
+function Practice({ copy, profile, openSettings }) {
   const { state, update, unsaved } = useProgress(profile.key + ':practice',
     raw => startSession(raw, profile.guest));
   const grammar = useProgress(profile.key + ':grammar',
@@ -101,12 +101,14 @@ function Practice({ copy, profile }) {
       {(unsaved || words.unsaved || (state.mode !== 'words' && grammar.unsaved)) && <p role="alert">{copy.unsaved}</p>}
       {words.syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
       {state.mode === 'words' && (
-        <WordSession practice={words} language={copy.lang} signedIn={Boolean(profile.csrf)}>
-          {deck => <Words copy={copy} update={words.update} deck={deck} onRate={words.rate} />}
+        <WordSession practice={words} language={copy.lang} openSettings={openSettings} signedIn={Boolean(profile.csrf)}>
+          {deck => <Words copy={copy} update={words.update} deck={deck} onRate={words.rate} autoplay={profile.autoplay} />}
         </WordSession>
       )}
       {state.mode === 'grammar' && (
-        <Grammar copy={copy} topics={topics} translations={translations} round={grammar.state.round} update={grammar.update} submit={submitGrammar} />
+        <Grammar copy={copy} topics={topics} translations={translations} round={grammar.state.round}
+          update={grammar.update} submit={submitGrammar}
+          onStart={topic => grammar.setState(current => nextGrammarSet(current, topic))} />
       )}
       {state.mode === 'stats' && <PracticeStats copy={copy} stats={words.stats} grammarHistory={grammar.state.history} />}
     </main>
@@ -116,15 +118,17 @@ function Practice({ copy, profile }) {
 export default function EnglishPage() {
   const { user, csrf, status } = useAccount();
   const [visitor] = useState(guestId);
+  const { openSettings, settingsDialog } = useWordSettings();
   const profile = user && !user.mustChangePassword
-    ? { key: 'account:' + (user.id ?? user.nickname), guest: false, csrf, goal: user.dailyWordGoal }
-    : { key: 'guest:' + visitor, guest: true, csrf: null };
+    ? { key: 'account:' + (user.id ?? user.nickname), guest: false, csrf, goal: user.dailyWordGoal, autoplay: user.autoplayWords !== false }
+    : { key: 'guest:' + visitor, guest: true, csrf: null, autoplay: true };
   return (
     <>
       <Header activeKey="languages" />
       <div className="site-page-content" dir="ltr" lang="en">
-        {status !== 'loading' && <Practice key={profile.key} profile={profile} copy={getEnglishCopy('en')} />}
+        {status !== 'loading' && <Practice key={profile.key} profile={profile} openSettings={openSettings} copy={getEnglishCopy('en')} />}
       </div>
+      {settingsDialog}
     </>
   );
 }

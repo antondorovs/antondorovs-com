@@ -18,6 +18,7 @@
     "description": "Pratique vocabulário e gramática em exercícios curtos.",
     "audience": "Por enquanto, estes exercícios destinam-se a quem fala russo.",
     "dailyGoal": "Palavras por dia",
+    "autoplay": "Reproduzir áudio após uma resposta correta",
     "names": {
       "en": "Inglês",
       "fr": "Francês",

@@ -18,6 +18,7 @@
     "description": "Praktikuokite žodyną ir gramatiką atlikdami trumpus pratimus.",
     "audience": "Kol kas šie pratimai skirti kalbantiems rusiškai.",
     "dailyGoal": "Žodžių per dieną",
+    "autoplay": "Leisti garsą po teisingo atsakymo",
     "names": {
       "en": "Anglų",
       "fr": "Prancūzų",

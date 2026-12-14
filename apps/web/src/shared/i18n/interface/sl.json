@@ -18,6 +18,7 @@
     "description": "Vadite besedišče in slovnico v kratkih vajah.",
     "audience": "Vaje so za zdaj namenjene rusko govorečim.",
     "dailyGoal": "Besed na dan",
+    "autoplay": "Predvajaj zvok po pravilnem odgovoru",
     "names": {
       "en": "Angleščina",
       "fr": "Francoščina",

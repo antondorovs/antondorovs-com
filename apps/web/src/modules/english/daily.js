@@ -1,7 +1,8 @@
 import { shuffled } from '../../shared/shuffled.js';
 
 export const dailyLimit = 20;
-export const wordGoals = [10, 20, 30, 40, 50];
+export const wordGoals = [10, 20, 50, 100];
+export const supportedWordGoal = goal => wordGoals.includes(goal) || goal === 30 || goal === 40;
 export const directions = ['ru-en', 'en-ru'];
 export const ratingLevels = ['Again', 'Hard', 'Good', 'Easy'];
 
@@ -120,7 +121,7 @@ export function restoreWordRound(saved, cards, day) {
       return questions.length !== directions.length || questions.some(item => item.needed > 1);
     });
   return {
-    day: saved.day, kind: saved.kind, touched, goal: wordGoals.includes(saved.goal) ? saved.goal : dailyLimit, ids: saved.ids, pending: saved.pending,
+    day: saved.day, kind: saved.kind, touched, goal: supportedWordGoal(saved.goal) ? saved.goal : dailyLimit, ids: saved.ids, pending: saved.pending,
     revealed: choices !== null && choices.includes(saved.draft) && saved.revealed === true,
     draft: typeof saved.draft === 'string' ? saved.draft : '',
     wrong: Array.isArray(saved.wrong) ? saved.wrong.filter(choice => choices?.includes(choice)) : [],

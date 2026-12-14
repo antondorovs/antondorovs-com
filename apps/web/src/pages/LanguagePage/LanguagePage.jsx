@@ -9,7 +9,8 @@ import { getEnglishCopy } from '../../modules/english/copy.js';
 import { localDay, ratingLevels } from '../../modules/english/daily.js';
 import { recordGrammarChoice, restoreTopic } from '../../modules/english/grammarPractice.js';
 import { languageWordChoices } from '../../modules/languages/deck.js';
-import { WordSession } from '../../modules/languages/WordSession.jsx';
+import { WordSession, useWordSettings } from '../../modules/languages/WordSession.jsx';
+import { useVocabularyAudio } from '../../modules/languages/useVocabularyAudio.js';
 import { useWordPractice } from '../../modules/languages/useWordPractice.js';
 import { LoadingIndicator } from '../../shared/ui/DeferredContent.jsx';
 import '../EnglishPage/EnglishPage.css';
@@ -37,7 +38,9 @@ const ratings = { Again: 'Снова', Hard: 'Трудно', Good: 'Хорошо
 const courseViews = Object.fromEntries(Object.entries(courseLoaders).map(([id, load]) => [
   id, lazy(async () => {
     const [{ default: entries }, { default: topics }] = await load();
-    const cards = entries.map(([id, term, translation, reading, hint]) => ({ id, term, translation, reading, hint }));
+    const cards = entries.map(([id, term, translation, reading, hint, definition, example, exampleTranslation, ipa, audio]) => ({
+      id, term, translation, reading, hint, definition, example, exampleTranslation, ipa, audio,
+    }));
     const cardsById = new Map(cards.map(card => [card.id, card]));
     return { default: props => <LanguagePractice {...props} cards={cards} cardsById={cardsById} topics={topics} /> };
   }),
@@ -58,40 +61,14 @@ function restore(key, topics) {
   };
 }
 
-function CourseWord({ course, cards, card, item, deck, onAnswer, onRate }) {
-  const [audioError, setAudioError] = useState(false);
+function CourseWord({ course, cards, card, item, deck, onAnswer, onRate, autoplay }) {
+  const playback = useVocabularyAudio({ ...card, lang: course.speechLang, language: course.id });
   const toTarget = item.direction === 'ru-en';
   const answer = toTarget ? card.term : card.translation;
   const targetLang = toTarget ? course.lang : 'ru';
 
-  useEffect(() => {
-    window.speechSynthesis?.getVoices();
-    return () => window.speechSynthesis?.cancel();
-  }, []);
-
-  function pronounce() {
-    const speech = window.speechSynthesis;
-    const lang = course.speechLang;
-    const voice = speech?.getVoices().find(voice => voice.lang === lang)
-      ?? speech?.getVoices().find(voice => voice.lang.split('-')[0] === course.id);
-    if (!voice || !window.SpeechSynthesisUtterance) {
-      setAudioError(true);
-      return;
-    }
-    setAudioError(false);
-    speech.cancel();
-    const utterance = new SpeechSynthesisUtterance(card.term);
-    utterance.lang = lang;
-    utterance.voice = voice;
-    utterance.rate = .85;
-    utterance.onerror = event => {
-      if (!['canceled', 'interrupted'].includes(event.error)) setAudioError(true);
-    };
-    speech.speak(utterance);
-  }
-
   const audio = (
-    <button className="english__speak" type="button" aria-label={copy.pronounce} title={copy.pronounce} onClick={pronounce}>
+    <button className="english__speak" type="button" aria-label={copy.pronounce} title={copy.pronounce} onClick={() => playback.play()}>
       <Icon name="sound" />
     </button>
   );
@@ -113,25 +90,32 @@ function CourseWord({ course, cards, card, item, deck, onAnswer, onRate }) {
         </div>
         {toTarget && card.reading && <p className="english__cue" lang="zh-Latn-pinyin">{card.reading}</p>}
         {!toTarget && card.hint && <p className="english__muted">{card.hint}</p>}
+        {card.ipa && <p className="english__muted" lang="fr">/{card.ipa}/</p>}
+        {card.definition && <p className="english__definition" lang={course.lang}>{card.definition}</p>}
+        {card.example && <p className="english__example" lang={course.lang}>{card.example}</p>}
+        {card.exampleTranslation && <p className="english__muted" lang="ru">{card.exampleTranslation}</p>}
       </div>
       <AnswerChoices columns lang={targetLang} copy={copy}
         createChoices={() => deck.choices ?? languageWordChoices(cards, card, toTarget)}
         wrong={deck.wrong} correct={deck.revealed ? answer : undefined}
-        onAnswer={(choice, choices) => onAnswer(choice, choices, answer)} />
+        onAnswer={(choice, choices) => {
+          onAnswer(choice, choices, answer);
+          if (autoplay && choice === answer) void playback.play(true);
+        }} />
       <div className="english__rating english__reserved" role="group" aria-label={copy.rate}
         aria-hidden={!deck.revealed} inert={!deck.revealed}>
         {ratingLevels.map(level => (
-          <button key={level} type="button" data-rating={level.toLowerCase()} onClick={() => onRate(level)}>
+          <button key={level} type="button" data-rating={level.toLowerCase()} onClick={() => { playback.stop(); onRate(level); }}>
             {ratings[level]}
           </button>
         ))}
       </div>
-      {audioError && <p className="english__muted" role="status">{copy.audioUnavailable}</p>}
+      {playback.audioError && <p className="english__muted" role="status">{playback.audioError === 'word' ? copy.audioUnavailable : copy.contextAudioUnavailable}</p>}
     </section>
   );
 }
 
-function LanguagePractice({ course, cards, cardsById, topics, profile }) {
+function LanguagePractice({ course, cards, cardsById, topics, profile, openSettings }) {
   const key = 'anton-language-practice:v1:' + course.id;
   const [state, setState] = useState(() => restore(key, topics));
   const [unsaved, setUnsaved] = useState(false);
@@ -168,11 +152,11 @@ function LanguagePractice({ course, cards, cardsById, topics, profile }) {
       {(unsaved || words.unsaved) && <p role="alert">{copy.unsaved}</p>}
       {words.syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
       {mode === 'words' && (
-        <WordSession practice={words} language="ru" signedIn={Boolean(profile.csrf)}>
+        <WordSession practice={words} language="ru" openSettings={openSettings} signedIn={Boolean(profile.csrf)}>
           {deck => {
             const item = deck.pending[0];
             return <CourseWord key={item.id + ':' + item.direction} course={course} cards={cards}
-              card={cardsById.get(item.id)} item={item} deck={deck} onAnswer={answerWord} onRate={words.rate} />;
+              card={cardsById.get(item.id)} item={item} deck={deck} onAnswer={answerWord} onRate={words.rate} autoplay={profile.autoplay} />;
           }}
         </WordSession>
       )}
@@ -192,18 +176,20 @@ function LanguagePractice({ course, cards, cardsById, topics, profile }) {
 
 export default function LanguagePage({ course }) {
   const { user, csrf, status } = useAccount();
+  const { openSettings, settingsDialog } = useWordSettings();
   const profile = user && !user.mustChangePassword
-    ? { key: 'account:' + (user.id ?? user.nickname), csrf, goal: user.dailyWordGoal }
-    : { key: 'guest', csrf: null };
+    ? { key: 'account:' + (user.id ?? user.nickname), csrf, goal: user.dailyWordGoal, autoplay: user.autoplayWords !== false }
+    : { key: 'guest', csrf: null, autoplay: true };
   const Practice = courseViews[course.id];
   return (
     <>
       <Header activeKey="languages" />
       <div className="site-page-content" dir="ltr" lang="ru">
         <Suspense fallback={<LoadingIndicator label="Загружаем тренажёр…" />}>
-          {status !== 'loading' && <Practice key={profile.key} course={course} profile={profile} />}
+          {status !== 'loading' && <Practice key={profile.key} course={course} profile={profile} openSettings={openSettings} />}
         </Suspense>
       </div>
+      {settingsDialog}
     </>
   );
 }

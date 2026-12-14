@@ -131,3 +131,10 @@
 .account-recovery a { display: block; inline-size: fit-content; text-decoration: underline; }
 .account-records { list-style: none; margin: 0; padding: 0; }
 .account-records time { display: inline-block; margin-inline-start: 6px; opacity: .78; font-size: .85em; }
+
+.account-language-audio {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 44px;
+}
