@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Подводен свет",
+    "winter": "Зима",
+    "spring": "Пролет",
+    "summer": "Лето",
+    "autumn": "Есен",
+    "mountain": "Планини",
+    "caribbean": "Карипски едрилици",
+    "yachting": "Јахти",
+    "cycling": "Велосипедизам",
+    "motorcycling": "Мотоцикли",
+    "aviation": "Воздухопловство"
+  },
   "trainer": {
-    "nav": "Англиски јазик",
-    "title": "Англиска пракса",
+    "nav": "Англиски",
+    "title": "Вежби по англиски",
     "description": "Вежбајте вокабулар и граматика во кратки вежби.",
-    "open": "Отворен тренер по англиски јазик"
+    "open": "Започни вежба"
   },
   "montenegrin": "црногорски",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Контроли на насока"
   },
   "portfolio": {
-    "follow": "Следете ме",
     "roles": [
       "Full Stack QA Engineer",
       "Прирачник QA Engineer"

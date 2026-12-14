@@ -4,6 +4,8 @@ import { LoadingIndicator, LoadErrorBoundary } from '../shared/ui/DeferredConten
 import { AnalyticsScripts } from '../modules/analytics/AnalyticsScripts.jsx';
 import { ConsentBanner } from '../modules/privacy/ConsentBanner.jsx';
 import { AccountProvider } from '../modules/account/AccountProvider.jsx';
+import { PageScrollbar } from '../shared/ui/PageScrollbar.jsx';
+import { ThemeContext, useThemePreferences } from '../shared/theme/useThemeMode.js';
 import { englishRoute, getGameByRoute, isPrivacyPolicyRoute, privacyAnalyticsRoute } from './routes.js';
 
 import { useSiteCopy } from '../shared/i18n/LanguageProvider.jsx';
@@ -14,6 +16,7 @@ const GamePage = lazy(() => import('../pages/GamePage/GamePage.jsx').then((m) =>
 const PrivacyPolicyPage = lazy(() => import('../pages/PrivacyPolicyPage/PrivacyPolicyPage.jsx').then((m) => ({ default: m.PrivacyPolicyPage })));
 
 export function App() {
+  const theme = useThemePreferences();
   const { feedback } = useSiteCopy().interface;
   const hash = useHashRoute();
   const game = getGameByRoute(hash);
@@ -76,17 +79,20 @@ export function App() {
   }, [game, hash, isPrivacyPolicy]);
 
   return (
-    <AccountProvider>
-      <AnalyticsScripts />
-      <LoadErrorBoundary feedback={feedback} key={game?.key ?? (isPrivacyPolicy ? 'privacy' : isEnglish ? 'english' : 'home')}>
-        <Suspense fallback={<LoadingIndicator label={feedback.loading} />}>
-          {isPrivacyPolicy ? <PrivacyPolicyPage showAnalyticsSection={hash === privacyAnalyticsRoute} />
-            : game ? <GamePage game={game} />
-              : isEnglish ? <EnglishPage /> : <HomePage />}
-        </Suspense>
-      </LoadErrorBoundary>
-      <ConsentBanner />
-    </AccountProvider>
+    <ThemeContext.Provider value={theme}>
+      <AccountProvider>
+        <AnalyticsScripts />
+        <LoadErrorBoundary feedback={feedback} key={game?.key ?? (isPrivacyPolicy ? 'privacy' : isEnglish ? 'english' : 'home')}>
+          <Suspense fallback={<LoadingIndicator label={feedback.loading} />}>
+            {isPrivacyPolicy ? <PrivacyPolicyPage showAnalyticsSection={hash === privacyAnalyticsRoute} />
+              : game ? <GamePage game={game} />
+                : isEnglish ? <EnglishPage /> : <HomePage />}
+          </Suspense>
+        </LoadErrorBoundary>
+        <ConsentBanner />
+        <PageScrollbar />
+      </AccountProvider>
+    </ThemeContext.Provider>
   );
 }
 

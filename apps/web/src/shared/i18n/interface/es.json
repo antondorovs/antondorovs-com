@@ -1,4 +1,17 @@
 {
+  "themeScenes": {
+    "underwater": "Mundo submarino",
+    "winter": "Invierno",
+    "spring": "Primavera",
+    "summer": "Verano",
+    "autumn": "Otoño",
+    "mountain": "Montañas",
+    "caribbean": "Veleros del Caribe",
+    "yachting": "Yates",
+    "cycling": "Ciclismo",
+    "motorcycling": "Motociclismo",
+    "aviation": "Aviación"
+  },
   "trainer": {
     "nav": "Inglés",
     "title": "Práctica de inglés",
@@ -251,7 +264,6 @@
     "controls": "Controles de dirección"
   },
   "portfolio": {
-    "follow": "Sígueme",
     "roles": [
       "Ingeniero de control de calidad completo",
       "Ingeniero de control de calidad manual"

@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Suvosti dunyosi",
+    "winter": "Qish",
+    "spring": "Bahor",
+    "summer": "Yoz",
+    "autumn": "Kuz",
+    "mountain": "Tog‘lar",
+    "caribbean": "Karib yelkanli kemalari",
+    "yachting": "Yaxtalar",
+    "cycling": "Velosport",
+    "motorcycling": "Mototsikllar",
+    "aviation": "Aviatsiya"
+  },
   "trainer": {
-    "nav": "Ingliz",
-    "title": "Ingliz amaliyoti",
+    "nav": "Ingliz tili",
+    "title": "Ingliz tili mashqlari",
     "description": "Qisqa mashqlarda lug'at va grammatikani mashq qiling.",
-    "open": "Ochiq ingliz trener"
+    "open": "Mashqni boshlash"
   },
   "montenegrin": "Chernogoriya",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Yo'nalishni boshqarish"
   },
   "portfolio": {
-    "follow": "Menga ergashing",
     "roles": [
       "Full Stack QA muhandisi",
       "Qo'llanma QA muhandisi"

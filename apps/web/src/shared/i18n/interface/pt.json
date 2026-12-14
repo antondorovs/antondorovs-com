@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Mundo subaquático",
+    "winter": "Inverno",
+    "spring": "Primavera",
+    "summer": "Verão",
+    "autumn": "Outono",
+    "mountain": "Montanhas",
+    "caribbean": "Veleiros do Caribe",
+    "yachting": "Iatismo",
+    "cycling": "Ciclismo",
+    "motorcycling": "Motociclismo",
+    "aviation": "Aviação"
+  },
   "trainer": {
     "nav": "Inglês",
     "title": "Prática de inglês",
     "description": "Pratique vocabulário e gramática em exercícios curtos.",
-    "open": "Treinador de inglês aberto"
+    "open": "Começar a praticar"
   },
   "montenegrin": "Montenegrino",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Controles de direção"
   },
   "portfolio": {
-    "follow": "Siga-me",
     "roles": [
       "Engenheiro de controle de qualidade Full Stack",
       "Engenheiro de controle de qualidade manual"

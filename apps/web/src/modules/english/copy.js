@@ -1,6 +1,6 @@
 const ru = {
   lang: 'ru',
-  heading: 'Английский', words: 'Повторить слова', grammar: 'Грамматика', stats: 'Статистика',
+  heading: 'Тренажёр', words: 'Повторить слова', grammar: 'Грамматика', stats: 'Статистика',
   today: 'За сегодня', pronounce: 'Прослушать слово', audioUnavailable: 'Озвучка недоступна в этом браузере.',
   translate: 'Перевести', hideTranslation: 'Скрыть перевод', rate: 'Оцени сложность',
   chooseTopic: 'Выбрать тему', randomTopic: 'Следующая случайная тема', repeatTopic: 'Повторить тему',
@@ -26,7 +26,7 @@ const ru = {
 
 const en = {
   lang: 'en',
-  heading: 'English', words: 'Review words', grammar: 'Grammar', stats: 'Progress',
+  heading: 'Language Lab', words: 'Review words', grammar: 'Grammar', stats: 'Progress',
   today: 'Today', pronounce: 'Play pronunciation', audioUnavailable: 'Audio is unavailable in this browser.',
   translate: 'Translate', hideTranslation: 'Hide translation', rate: 'Rate the difficulty',
   chooseTopic: 'Choose a topic', randomTopic: 'Random next topic', repeatTopic: 'Repeat this topic',

@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Onderwaterwereld",
+    "winter": "Winter",
+    "spring": "Lente",
+    "summer": "Zomer",
+    "autumn": "Herfst",
+    "mountain": "Bergen",
+    "caribbean": "Caribische zeilschepen",
+    "yachting": "Pleziervaart",
+    "cycling": "Wielrennen",
+    "motorcycling": "Motorrijden",
+    "aviation": "Luchtvaart"
+  },
   "trainer": {
     "nav": "Engels",
-    "title": "Engelse praktijk",
+    "title": "Engelse taaltraining",
     "description": "Oefen woordenschat en grammatica in korte oefeningen.",
-    "open": "Open Engelse trainer"
+    "open": "Begin met oefenen"
   },
   "montenegrin": "Montenegrijns",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Richtingbediening"
   },
   "portfolio": {
-    "follow": "Volg mij",
     "roles": [
       "Full-stack QA-ingenieur",
       "Handmatige QA-ingenieur"

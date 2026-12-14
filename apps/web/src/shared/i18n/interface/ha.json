@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Duniyar ƙarƙashin ruwa",
+    "winter": "Hunturu",
+    "spring": "Bazara",
+    "summer": "Lokacin zafi",
+    "autumn": "Kaka",
+    "mountain": "Tsaunuka",
+    "caribbean": "Jiragen ruwan Caribbean masu tuta",
+    "yachting": "Jiragen ruwan shakatawa",
+    "cycling": "Hawan keke",
+    "motorcycling": "Babura",
+    "aviation": "Sufurin sama"
+  },
   "trainer": {
     "nav": "Turanci",
-    "title": "Turanci aiki",
+    "title": "Atisayen Turanci",
     "description": "Koyi ƙamus da nahawu a cikin gajerun motsa jiki.",
-    "open": "Bude mai horar da Ingilishi"
+    "open": "Fara atisaye"
   },
   "montenegrin": "Montenegrin",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Gudanar da jagora"
   },
   "portfolio": {
-    "follow": "Ku biyo ni",
     "roles": [
       "Injiniyan Cikakkun Stack QA",
       "Injiniyan QA na Manual"

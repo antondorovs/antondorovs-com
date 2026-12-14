@@ -1,9 +1,11 @@
 .home-banner {
-  min-height: 140px;
+  --banner-height: 140px;
+  min-height: var(--banner-height);
   display: flex;
   align-items: center;
   justify-content: center;
-  background-position: center center;
+  /* Keep the lettering inside the crop on wide screens in both themes. */
+  background-position: center min(50%, calc(var(--banner-height) - 12px - 47.4vw));
   background-size: cover;
   background-repeat: no-repeat;
 }
@@ -24,7 +26,7 @@
     font-size: 16px;
   }
   .home-banner {
-    min-height: 160px;
+    --banner-height: 160px;
   }
 }
 
@@ -33,7 +35,7 @@
     font-size: 18px;
   }
   .home-banner {
-    min-height: 180px;
+    --banner-height: 180px;
   }
 }
 
@@ -42,7 +44,7 @@
     font-size: 20px;
   }
   .home-banner {
-    min-height: 220px;
+    --banner-height: 220px;
   }
 }
 
@@ -51,7 +53,7 @@
     font-size: 22px;
   }
   .home-banner {
-    min-height: 260px;
+    --banner-height: 260px;
   }
 }
 
@@ -60,7 +62,7 @@
     font-size: 24px;
   }
   .home-banner {
-    min-height: 300px;
+    --banner-height: 300px;
   }
 }
 
@@ -76,9 +78,57 @@
 }
 [data-theme='light'] .home-banner {
   background-image: url('../../assets/site/quality-dawn.webp');
-  background-position: 76% 70%;
 }
 [data-theme='light'] .home-banner__text {
   color: #253044;
   text-shadow: 0 1px 10px #fff;
+}
+
+[data-scene] .home-banner {
+  /* Keep the lettering aligned with the original 1536 × 1024 banner after cropping. */
+  background-position: center min(50%, calc(var(--banner-height) - 12px - 30.733vw));
+}
+
+[data-scene] .home-banner__text {
+  color: white;
+  text-shadow: 0 1px 4px #17232b, 0 0 12px #17232b;
+}
+
+[data-scene='underwater'] .home-banner { background-image: url('../../assets/site/themes/underwater.webp'); }
+
+[data-scene='winter'] .home-banner { background-image: url('../../assets/site/themes/winter.webp'); }
+
+[data-scene='spring'] .home-banner { background-image: url('../../assets/site/themes/spring.webp'); }
+
+[data-scene='summer'] .home-banner { background-image: url('../../assets/site/themes/summer.webp'); }
+
+[data-scene='autumn'] .home-banner { background-image: url('../../assets/site/themes/autumn.webp'); }
+
+[data-scene='mountain'] .home-banner { background-image: url('../../assets/site/themes/mountain.webp'); }
+
+[data-scene='caribbean'] .home-banner { background-image: url('../../assets/site/themes/caribbean.webp'); }
+
+[data-scene='yachting'] .home-banner { background-image: url('../../assets/site/themes/yachting.webp'); }
+
+[data-scene='cycling'] .home-banner { background-image: url('../../assets/site/themes/cycling.webp'); }
+
+[data-scene='motorcycling'] .home-banner { background-image: url('../../assets/site/themes/motorcycling.webp'); }
+
+[data-scene='aviation'] .home-banner { background-image: url('../../assets/site/themes/aviation.webp'); }
+
+@media (max-width: 800px) {
+  [data-scene] .home-banner {
+    background-position: center min(50%, calc(var(--banner-height) - 12px - 42.192vw));
+  }
+  [data-scene='underwater'] .home-banner { background-image: url('../../assets/site/themes/underwater-compact.webp'); }
+  [data-scene='winter'] .home-banner { background-image: url('../../assets/site/themes/winter-compact.webp'); }
+  [data-scene='spring'] .home-banner { background-image: url('../../assets/site/themes/spring-compact.webp'); }
+  [data-scene='summer'] .home-banner { background-image: url('../../assets/site/themes/summer-compact.webp'); }
+  [data-scene='autumn'] .home-banner { background-image: url('../../assets/site/themes/autumn-compact.webp'); }
+  [data-scene='mountain'] .home-banner { background-image: url('../../assets/site/themes/mountain-compact.webp'); }
+  [data-scene='caribbean'] .home-banner { background-image: url('../../assets/site/themes/caribbean-compact.webp'); }
+  [data-scene='yachting'] .home-banner { background-image: url('../../assets/site/themes/yachting-compact.webp'); }
+  [data-scene='cycling'] .home-banner { background-image: url('../../assets/site/themes/cycling-compact.webp'); }
+  [data-scene='motorcycling'] .home-banner { background-image: url('../../assets/site/themes/motorcycling-compact.webp'); }
+  [data-scene='aviation'] .home-banner { background-image: url('../../assets/site/themes/aviation-compact.webp'); }
 }

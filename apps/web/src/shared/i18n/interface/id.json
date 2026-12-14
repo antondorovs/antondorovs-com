@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Dunia bawah laut",
+    "winter": "Musim dingin",
+    "spring": "Musim semi",
+    "summer": "Musim panas",
+    "autumn": "Musim gugur",
+    "mountain": "Pegunungan",
+    "caribbean": "Kapal layar Karibia",
+    "yachting": "Kapal pesiar",
+    "cycling": "Bersepeda",
+    "motorcycling": "Sepeda motor",
+    "aviation": "Penerbangan"
+  },
   "trainer": {
     "nav": "Bahasa Inggris",
     "title": "Latihan bahasa Inggris",
     "description": "Latih kosakata dan tata bahasa lewat latihan singkat.",
-    "open": "Mulai latihan"
+    "open": "Mulai berlatih"
   },
   "montenegrin": "bahasa Montenegro",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Kontrol arah"
   },
   "portfolio": {
-    "follow": "Ikuti saya",
     "roles": [
       "Insinyur QA Tumpukan Penuh",
       "Insinyur QA Manual"

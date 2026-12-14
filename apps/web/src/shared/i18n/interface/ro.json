@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Lumea subacvatică",
+    "winter": "Iarnă",
+    "spring": "Primăvară",
+    "summer": "Vară",
+    "autumn": "Toamnă",
+    "mountain": "Munți",
+    "caribbean": "Corăbii din Caraibe",
+    "yachting": "Iahturi",
+    "cycling": "Ciclism",
+    "motorcycling": "Motociclism",
+    "aviation": "Aviație"
+  },
   "trainer": {
-    "nav": "engleză",
-    "title": "practica engleza",
+    "nav": "Engleză",
+    "title": "Exerciții de engleză",
     "description": "Exersați vocabularul și gramatica în exerciții scurte.",
-    "open": "Trainer de engleză deschisă"
+    "open": "Începe un exercițiu"
   },
   "montenegrin": "Muntenegru",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Controale de direcție"
   },
   "portfolio": {
-    "follow": "Urmează-mă",
     "roles": [
       "Inginer Full Stack QA",
       "Inginer manual QA"

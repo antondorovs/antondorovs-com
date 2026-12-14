@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Addunyaa bishaan jalaa",
+    "winter": "Bona",
+    "spring": "Arfaasaa",
+    "summer": "Ganna",
+    "autumn": "Birraa",
+    "mountain": "Gaarreen",
+    "caribbean": "Dooniiwwan sharaa Kaaribiyaan",
+    "yachting": "Dooniiwwan bashannanaa",
+    "cycling": "Biskileetii oofuu",
+    "motorcycling": "Mootorsaayikilii",
+    "aviation": "Balalii"
+  },
   "trainer": {
-    "nav": "Afaan Oromoo",
+    "nav": "Afaan Ingilizii",
     "title": "Shaakala Afaan Ingilizii",
     "description": "Shaakala gabaabaa keessatti jechootaa fi caaslugaa shaakali.",
-    "open": "Leenjisaa Afaan Ingiliffaa banaa"
+    "open": "Shaakala jalqabi"
   },
   "montenegrin": "Lammii Montenegroon",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "To’annoo kallattii"
   },
   "portfolio": {
-    "follow": "Na hordofaa",
     "roles": [
       "Injiinara QA Guutuu Tuullaa",
       "Injiinara QA Maanuwaalii"

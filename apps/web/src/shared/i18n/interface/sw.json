@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Ulimwengu wa chini ya maji",
+    "winter": "Majira ya baridi",
+    "spring": "Majira ya kuchipua",
+    "summer": "Majira ya joto",
+    "autumn": "Majira ya kupukutika",
+    "mountain": "Milima",
+    "caribbean": "Meli za matanga za Karibiani",
+    "yachting": "Boti za starehe",
+    "cycling": "Uendeshaji baiskeli",
+    "motorcycling": "Pikipiki",
+    "aviation": "Usafiri wa anga"
+  },
   "trainer": {
     "nav": "Kiingereza",
     "title": "Mazoezi ya Kiingereza",
     "description": "Jizoeze msamiati na sarufi katika mazoezi mafupi.",
-    "open": "Fungua mkufunzi wa Kiingereza"
+    "open": "Anza mazoezi"
   },
   "montenegrin": "Kimontenegro",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Vidhibiti vya mwelekeo"
   },
   "portfolio": {
-    "follow": "Nifuate",
     "roles": [
       "Mhandisi Kamili wa Stack QA",
       "Mhandisi wa Mwongozo wa Q"

@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Bota nënujore",
+    "winter": "Dimër",
+    "spring": "Pranverë",
+    "summer": "Verë",
+    "autumn": "Vjeshtë",
+    "mountain": "Male",
+    "caribbean": "Anije me vela të Karaibeve",
+    "yachting": "Jahte",
+    "cycling": "Çiklizëm",
+    "motorcycling": "Motoçikleta",
+    "aviation": "Aviacion"
+  },
   "trainer": {
     "nav": "Anglisht",
-    "title": "Ushtrime anglishteje",
+    "title": "Ushtrime të anglishtes",
     "description": "Praktikoni fjalorin dhe gramatikën me ushtrime të shkurtra.",
-    "open": "Filloni ushtrimet"
+    "open": "Fillo ushtrimin"
   },
   "montenegrin": "malazeze",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Kontrollet e drejtimit"
   },
   "portfolio": {
-    "follow": "Më ndiqni",
     "roles": [
       "Full Stack QA Engineer",
       "Manuali QA Engineer"

@@ -12,6 +12,7 @@ import { LoadingIndicator, LoadErrorBoundary } from './shared/ui/DeferredContent
 import '@fontsource-variable/inter';
 import './shared/styles/reset.css';
 import './shared/styles/tokens.css';
+import './shared/theme/scenes.css';
 import './shared/styles/globals.css';
 
 import bootstrapLabels from './shared/i18n/bootstrapLabels.json';

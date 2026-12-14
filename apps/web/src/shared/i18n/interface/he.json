@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "העולם התת־ימי",
+    "winter": "חורף",
+    "spring": "אביב",
+    "summer": "קיץ",
+    "autumn": "סתיו",
+    "mountain": "הרים",
+    "caribbean": "ספינות מפרש בקריביים",
+    "yachting": "יאכטות",
+    "cycling": "רכיבה על אופניים",
+    "motorcycling": "אופנועים",
+    "aviation": "תעופה"
+  },
   "trainer": {
     "nav": "אנגלית",
     "title": "תרגול אנגלית",
     "description": "תרגול אוצר מילים ודקדוק בתרגילים קצרים.",
-    "open": "פתח מאמן אנגלית"
+    "open": "התחלת תרגול"
   },
   "montenegrin": "מונטנגרית",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "בקרות כיוון"
   },
   "portfolio": {
-    "follow": "עקוב אחריי",
     "roles": [
       "מהנדס QA מלא",
       "מהנדס QA ידני"

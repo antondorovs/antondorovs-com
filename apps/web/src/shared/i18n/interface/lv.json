@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Zemūdens pasaule",
+    "winter": "Ziema",
+    "spring": "Pavasaris",
+    "summer": "Vasara",
+    "autumn": "Rudens",
+    "mountain": "Kalni",
+    "caribbean": "Karību burinieki",
+    "yachting": "Jahtas",
+    "cycling": "Riteņbraukšana",
+    "motorcycling": "Motocikli",
+    "aviation": "Aviācija"
+  },
   "trainer": {
-    "nav": "angļu valoda",
-    "title": "Angļu prakse",
+    "nav": "Angļu valoda",
+    "title": "Angļu valodas treniņš",
     "description": "Praktizējiet vārdu krājumu un gramatiku īsos vingrinājumos.",
-    "open": "Atvērts angļu valodas treneris"
+    "open": "Sākt vingrinājumu"
   },
   "montenegrin": "Melnkalnes",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Virzienu vadīklas"
   },
   "portfolio": {
-    "follow": "Sekojiet man",
     "roles": [
       "Full Stack QA inženieris",
       "Manuālais kvalitātes nodrošināšanas inženieris"

@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Podmorský svet",
+    "winter": "Zima",
+    "spring": "Jar",
+    "summer": "Leto",
+    "autumn": "Jeseň",
+    "mountain": "Hory",
+    "caribbean": "Karibské plachetnice",
+    "yachting": "Jachting",
+    "cycling": "Cyklistika",
+    "motorcycling": "Motocykle",
+    "aviation": "Letectvo"
+  },
   "trainer": {
-    "nav": "angličtina",
-    "title": "Angličtina prax",
+    "nav": "Angličtina",
+    "title": "Precvičovanie angličtiny",
     "description": "Precvičte si slovnú zásobu a gramatiku v krátkych cvičeniach.",
-    "open": "Otvorený anglický tréner"
+    "open": "Začať precvičovať"
   },
   "montenegrin": "Čiernohorský",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Ovládanie smeru"
   },
   "portfolio": {
-    "follow": "Nasleduj ma",
     "roles": [
       "Full Stack QA Engineer",
       "Manuálny inžinier QA"

@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Undervannsverden",
+    "winter": "Vinter",
+    "spring": "Vår",
+    "summer": "Sommer",
+    "autumn": "Høst",
+    "mountain": "Fjell",
+    "caribbean": "Karibiske seilskuter",
+    "yachting": "Lystseiling",
+    "cycling": "Sykling",
+    "motorcycling": "Motorsykler",
+    "aviation": "Luftfart"
+  },
   "trainer": {
-    "nav": "engelsk",
-    "title": "Engelsk praksis",
+    "nav": "Engelsk",
+    "title": "Engelsktrening",
     "description": "Tren på ordforråd og grammatikk i korte øvelser.",
-    "open": "Åpen engelsk trener"
+    "open": "Start en øvelse"
   },
   "montenegrin": "Montenegrinsk",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Retningskontroller"
   },
   "portfolio": {
-    "follow": "Følg meg",
     "roles": [
       "Full Stack QA Engineer",
       "Manuell QA-ingeniør"

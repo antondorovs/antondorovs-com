@@ -82,7 +82,7 @@
 .site-header__action-button,
 .site-header__center-link,
 .site-header__nav a {
-  min-height: 50px;
+  min-height: var(--site-header-height);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -142,7 +142,7 @@
 
 .site-header__mobile-nav a {
   min-width: 100px;
-  min-height: 50px;
+  min-height: var(--site-header-height);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -169,7 +169,7 @@
 .site-header__language-button,
 .site-header__theme-button {
   width: var(--site-header-icon-button-size);
-  height: var(--site-header-icon-button-size);
+  height: var(--site-header-height);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -203,7 +203,7 @@
 .site-header__menu-button {
   display: none;
   width: var(--site-header-icon-button-size);
-  height: var(--site-header-icon-button-size);
+  height: var(--site-header-height);
   align-items: center;
   justify-content: center;
   color: inherit;
@@ -221,7 +221,8 @@
 .site-header__sign-in-menu,
 .site-header__theme-menu,
 .site-header__mobile-nav {
-  background: var(--color-menu-bg);
+  background: var(--color-header-bg);
+  backdrop-filter: blur(5px);
 }
 
 .site-header__language-menu,
@@ -233,6 +234,7 @@
   color: var(--color-text);
 }
 
+.site-header__theme-menu,
 .site-header__language-menu {
   max-height: calc(100vh - var(--site-header-menu-top));
   max-height: calc(100dvh - var(--site-header-menu-top));
@@ -351,14 +353,16 @@
   background: transparent;
 }
 
-.site-header__menu-option:hover,
-.site-header__menu-option:focus-visible {
+.site-header__menu-option:is(:hover, :focus-visible) {
   color: var(--color-text-strong);
   background-color: var(--color-control-hover);
 }
 
 .site-header__menu-option--active {
   color: var(--color-text-strong);
+}
+
+.site-header__language-menu .site-header__menu-option--active {
   font-weight: 700;
 }
 
@@ -370,6 +374,13 @@
   width: 22px;
   height: 22px;
   flex: 0 0 auto;
+}
+
+.site-header__scene-icon {
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.1em;
+  line-height: 1;
 }
 
 .site-header__theme-menu .site-header__menu-options {
@@ -385,7 +396,6 @@
 
 .site-header__mobile-nav {
   display: none;
-  background: transparent;
 }
 
 @media (width < 1024px) {
@@ -484,6 +494,9 @@
   }
 
   .site-header__mobile-nav {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -569,7 +582,9 @@
   }
 }
 
-.site-header__language-menu { width: min(25rem, 100vw); }
+@media (min-width: 768px) {
+  .site-header__language-menu { width: min(25rem, 100vw); }
+}
 .site-header__language-names { min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
 
 .site-header__icon, .site-header__theme-option-icon { color: var(--color-icon); }

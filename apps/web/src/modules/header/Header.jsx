@@ -10,6 +10,7 @@ import { useLanguage, useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx
 import { languageFlags } from './languageFlags.js';
 import { getLanguageMenuOptions, getLanguageOption } from '../../shared/i18n/languages.js';
 import { useThemeMode } from '../../shared/theme/useThemeMode.js';
+import { themeModes, themeScenes } from '../../shared/theme/themeScenes.js';
 import { useAccount } from '../account/AccountProvider.jsx';
 import { accountErrorText } from '../account/accountCopy.js';
 import './Header.css';
@@ -22,11 +23,10 @@ const themeModeIcons = {
   light: lightIcon,
 };
 
-const themeModes = [
-  { value: 'auto', icon: autoIcon },
-  { value: 'dark', icon: darkIcon },
-  { value: 'light', icon: lightIcon },
-];
+function ThemeIcon({ mode, className }) {
+  if (themeModeIcons[mode]) return <SvgIcon className={className} markup={themeModeIcons[mode]} />;
+  return <span className={`${className} site-header__scene-icon`} aria-hidden="true">{themeScenes[mode].symbol}</span>;
+}
 
 const VIEWPORT_GUTTER = 8;
 const CENTER_COLLISION_GAP = 8;
@@ -636,7 +636,7 @@ function ThemeModeButton({ buttonRef, copy, effectiveTheme, isOpen, themeMode, o
       aria-haspopup="menu"
       onClick={onClick}
     >
-      <SvgIcon className="site-header__icon" markup={themeModeIcons[themeMode]} />
+      <ThemeIcon className="site-header__icon" mode={themeMode} />
     </button>
   );
 }
@@ -645,7 +645,7 @@ function ThemeModeMenu({ className = '', copy, currentMode, menuRef, onSelect, s
   return (
     <div
       ref={menuRef}
-      className={`site-header__theme-menu ${className}`.trim()}
+      className={`site-header__theme-menu site-scrollbar ${className}`.trim()}
       role="menu"
       aria-label={copy.menuLabel}
       style={style}
@@ -656,20 +656,20 @@ function ThemeModeMenu({ className = '', copy, currentMode, menuRef, onSelect, s
 
       <div className="site-header__menu-options">
         {themeModes.map((mode) => {
-          const isActive = mode.value === currentMode;
+          const isActive = mode === currentMode;
 
           return (
             <button
-              key={mode.value}
+              key={mode}
               className={`site-header__menu-option${isActive ? ' site-header__menu-option--active' : ''}`}
               type="button"
               role="menuitemradio"
               aria-checked={isActive}
               aria-current={isActive ? 'true' : undefined}
-              onClick={() => onSelect(mode.value)}
+              onClick={() => onSelect(mode)}
             >
-              <SvgIcon className="site-header__theme-option-icon" markup={mode.icon} />
-              <HeaderLabel text={copy.modes[mode.value]} />
+              <ThemeIcon className="site-header__theme-option-icon" mode={mode} />
+              <HeaderLabel text={copy.modes[mode]} />
             </button>
           );
         })}

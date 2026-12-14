@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Vedenalainen maailma",
+    "winter": "Talvi",
+    "spring": "Kevät",
+    "summer": "Kesä",
+    "autumn": "Syksy",
+    "mountain": "Vuoret",
+    "caribbean": "Karibian purjelaivat",
+    "yachting": "Huvipurjehdus",
+    "cycling": "Pyöräily",
+    "motorcycling": "Moottoripyöräily",
+    "aviation": "Ilmailu"
+  },
   "trainer": {
-    "nav": "englanti",
-    "title": "Englannin käytäntö",
+    "nav": "Englanti",
+    "title": "Englannin harjoitukset",
     "description": "Harjoittele sanastoa ja kielioppia lyhyissä harjoituksissa.",
-    "open": "Avoin englannin kouluttaja"
+    "open": "Aloita harjoittelu"
   },
   "montenegrin": "montenegrolainen",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Suuntaohjaimet"
   },
   "portfolio": {
-    "follow": "Seuraa minua",
     "roles": [
       "Full Stack QA Engineer",
       "Manuaalinen laadunvarmistusinsinööri"

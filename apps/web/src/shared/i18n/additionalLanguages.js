@@ -22,7 +22,7 @@ export const additionalLanguages = [
   { id: 'lv', code: 'LV', nativeName: 'Latviešu', htmlLang: 'lv', direction: 'ltr' },
   { id: 'mk', code: 'MK', nativeName: 'Македонски', htmlLang: 'mk', direction: 'ltr' },
   { id: 'my', code: 'MM', nativeName: 'မြန်မာ', htmlLang: 'my', direction: 'ltr' },
-  { id: 'nb', code: 'NO', nativeName: 'Norsk bokmål', htmlLang: 'nb', direction: 'ltr' },
+  { id: 'nb', code: 'NO', nativeName: 'Norsk', htmlLang: 'nb', direction: 'ltr' },
   { id: 'nl', code: 'NL', nativeName: 'Nederlands', htmlLang: 'nl', direction: 'ltr' },
   { id: 'om', code: 'OM', nativeName: 'Afaan Oromoo', htmlLang: 'om', direction: 'ltr' },
   { id: 'ro', code: 'RO', nativeName: 'Română', htmlLang: 'ro', direction: 'ltr' },

@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Su altı dünyası",
+    "winter": "Kış",
+    "spring": "İlkbahar",
+    "summer": "Yaz",
+    "autumn": "Sonbahar",
+    "mountain": "Dağlar",
+    "caribbean": "Karayip yelkenlileri",
+    "yachting": "Yatçılık",
+    "cycling": "Bisiklet",
+    "motorcycling": "Motosiklet",
+    "aviation": "Havacılık"
+  },
   "trainer": {
     "nav": "İngilizce",
-    "title": "İngilizce pratiği",
+    "title": "İngilizce alıştırmaları",
     "description": "Kısa alıştırmalarda kelime ve dil bilgisi pratiği yapın.",
-    "open": "Açık İngilizce eğitmeni"
+    "open": "Alıştırmaya başla"
   },
   "montenegrin": "Karadağlı",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Yön kontrolleri"
   },
   "portfolio": {
-    "follow": "Beni takip et",
     "roles": [
       "Tam Yığın QA Mühendisi",
       "Manuel QA Mühendisi"

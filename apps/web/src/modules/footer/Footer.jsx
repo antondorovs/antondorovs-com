@@ -24,8 +24,8 @@ export function Footer() {
     <footer className="site-footer">
       <p className="site-footer__notice">
         <span dir="auto">{withoutFinalStop(copy.footer.notice.site)}</span>
-        <span dir="auto">{copy.footer.notice.privacyPrefix.trim()}</span>
         <span dir="auto">
+          {copy.footer.notice.privacyPrefix.trim()}{' '}
           <a href={privacyPolicyRoute.route}>{withoutFinalStop(copy.footer.notice.privacyLink)}</a>
         </span>
       </p>

@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Thế giới dưới nước",
+    "winter": "Mùa đông",
+    "spring": "Mùa xuân",
+    "summer": "Mùa hè",
+    "autumn": "Mùa thu",
+    "mountain": "Núi non",
+    "caribbean": "Thuyền buồm Caribe",
+    "yachting": "Du thuyền",
+    "cycling": "Đạp xe",
+    "motorcycling": "Mô tô",
+    "aviation": "Hàng không"
+  },
   "trainer": {
     "nav": "Tiếng Anh",
-    "title": "luyện tập tiếng anh",
+    "title": "Luyện tiếng Anh",
     "description": "Luyện từ vựng và ngữ pháp trong các bài tập ngắn.",
-    "open": "Mở huấn luyện viên tiếng Anh"
+    "open": "Bắt đầu luyện tập"
   },
   "montenegrin": "người Montenegro",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Điều khiển hướng"
   },
   "portfolio": {
-    "follow": "Theo tôi",
     "roles": [
       "Kỹ sư QA toàn diện",
       "Kỹ sư QA thủ công"

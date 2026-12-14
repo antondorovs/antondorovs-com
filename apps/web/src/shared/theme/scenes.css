@@ -1,0 +1,114 @@
+:root[data-scene] {
+  --color-section-divider: var(--color-border);
+  --color-header-bg: color-mix(in srgb, var(--color-surface) 96%, transparent);
+}
+
+:root[data-scene='underwater'] {
+  --color-bg: #092c37;
+  --color-surface: #124452;
+  --color-text: #b7e0dd;
+  --color-text-strong: #e5faf2;
+  --color-border: #2a5661;
+  --color-control-hover: #1a4d59;
+  --color-icon: #76bfc3;
+}
+
+:root[data-scene='winter'] {
+  --color-bg: #f0f6fb;
+  --color-surface: #deedf6;
+  --color-text: #39546b;
+  --color-text-strong: #203c55;
+  --color-border: #d0e1eb;
+  --color-control-hover: #e0edf6;
+  --color-icon: #47748b;
+}
+
+:root[data-scene='spring'] {
+  --color-bg: #fff6f7;
+  --color-surface: #f7e8eb;
+  --color-text: #644b57;
+  --color-text-strong: #583245;
+  --color-border: #eedade;
+  --color-control-hover: #fae8ed;
+  --color-icon: #98657a;
+}
+
+:root[data-scene='summer'] {
+  --color-bg: #fffbea;
+  --color-surface: #f7efce;
+  --color-text: #5c5831;
+  --color-text-strong: #3e4827;
+  --color-border: #e9dfbb;
+  --color-control-hover: #f6efcc;
+  --color-icon: #7d793c;
+}
+
+:root[data-scene='autumn'] {
+  --color-bg: #fff4e6;
+  --color-surface: #f7e1c9;
+  --color-text: #704432;
+  --color-text-strong: #65331e;
+  --color-border: #ead4bc;
+  --color-control-hover: #f8e2c8;
+  --color-icon: #a05935;
+}
+
+:root[data-scene='mountain'] {
+  --color-bg: #eff4ee;
+  --color-surface: #dfebe1;
+  --color-text: #425b50;
+  --color-text-strong: #273f34;
+  --color-border: #cfded5;
+  --color-control-hover: #dce9e1;
+  --color-icon: #547563;
+}
+
+:root[data-scene='caribbean'] {
+  --color-bg: #192e31;
+  --color-surface: #263e3d;
+  --color-text: #dfd4b4;
+  --color-text-strong: #f7e8bd;
+  --color-border: #455451;
+  --color-control-hover: #344745;
+  --color-icon: #ccb579;
+}
+
+:root[data-scene='yachting'] {
+  --color-bg: #edf7f8;
+  --color-surface: #d9edf0;
+  --color-text: #365966;
+  --color-text-strong: #1a4356;
+  --color-border: #ccdee3;
+  --color-control-hover: #dfedef;
+  --color-icon: #387e91;
+}
+
+:root[data-scene='cycling'] {
+  --color-bg: #f6f5e9;
+  --color-surface: #eae9d5;
+  --color-text: #50583f;
+  --color-text-strong: #353e2f;
+  --color-border: #dadcc8;
+  --color-control-hover: #e9ead7;
+  --color-icon: #69805b;
+}
+
+:root[data-scene='motorcycling'] {
+  --color-bg: #29282c;
+  --color-surface: #383539;
+  --color-text: #e0ccbc;
+  --color-text-strong: #fff0dd;
+  --color-border: #51474a;
+  --color-control-hover: #443c3c;
+  --color-icon: #d09b75;
+}
+
+:root[data-scene='aviation'] {
+  --color-bg: #f3f5fb;
+  --color-surface: #e4e9f5;
+  --color-text: #495875;
+  --color-text-strong: #273b61;
+  --color-border: #d7dfed;
+  --color-control-hover: #e1eafa;
+  --color-icon: #607aa0;
+}

@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Underwater",
+    "winter": "Winter",
+    "spring": "Spring",
+    "summer": "Summer",
+    "autumn": "Autumn",
+    "mountain": "Mountains",
+    "caribbean": "Caribbean sails",
+    "yachting": "Yachting",
+    "cycling": "Cycling",
+    "motorcycling": "Motorcycling",
+    "aviation": "Aviation"
+  },
   "trainer": {
     "nav": "English",
-    "title": "English practice",
+    "title": "English Trainer",
     "description": "Practice vocabulary and grammar in short exercises.",
-    "open": "Open English trainer"
+    "open": "Start practicing"
   },
   "montenegrin": "Montenegrin",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Direction controls"
   },
   "portfolio": {
-    "follow": "follow me",
     "roles": [
       "Full Stack QA Engineer",
       "Manual QA Engineer"

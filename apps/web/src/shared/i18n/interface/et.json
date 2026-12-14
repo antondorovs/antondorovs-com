@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Veealune maailm",
+    "winter": "Talv",
+    "spring": "Kevad",
+    "summer": "Suvi",
+    "autumn": "Sügis",
+    "mountain": "Mäed",
+    "caribbean": "Kariibi purjelaevad",
+    "yachting": "Jahtpurjetamine",
+    "cycling": "Jalgrattasõit",
+    "motorcycling": "Mootorrattad",
+    "aviation": "Lennundus"
+  },
   "trainer": {
-    "nav": "inglise keel",
-    "title": "inglise keele praktika",
+    "nav": "Inglise keel",
+    "title": "Inglise keele harjutused",
     "description": "Harjutage lühiharjutustes sõnavara ja grammatikat.",
-    "open": "Avatud inglise keele treener"
+    "open": "Alusta harjutamist"
   },
   "montenegrin": "Montenegro",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Suuna juhtnupud"
   },
   "portfolio": {
-    "follow": "Jälgi mind",
     "roles": [
       "Full Stack QA insener",
       "Manual QA insener"

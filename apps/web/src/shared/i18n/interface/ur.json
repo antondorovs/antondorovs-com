@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "زیر آب دنیا",
+    "winter": "سردی",
+    "spring": "بہار",
+    "summer": "گرمی",
+    "autumn": "خزاں",
+    "mountain": "پہاڑ",
+    "caribbean": "کیریبین کے بادبانی جہاز",
+    "yachting": "تفریحی کشتیاں",
+    "cycling": "سائیکلنگ",
+    "motorcycling": "موٹر سائیکلیں",
+    "aviation": "ہوابازی"
+  },
   "trainer": {
     "nav": "انگریزی",
     "title": "انگریزی کی مشق",
     "description": "مختصر مشقوں میں الفاظ اور گرامر کی مشق کریں۔",
-    "open": "انگریزی ٹرینر کھولیں۔"
+    "open": "مشق شروع کریں"
   },
   "montenegrin": "مونٹی نیگرین",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "سمت کنٹرولز"
   },
   "portfolio": {
-    "follow": "میرے پیچھے چلو",
     "roles": [
       "مکمل اسٹیک QA انجینئر",
       "دستی QA انجینئر"

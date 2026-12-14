@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "海中世界",
+    "winter": "冬",
+    "spring": "春",
+    "summer": "夏",
+    "autumn": "秋",
+    "mountain": "山岳",
+    "caribbean": "カリブ海の帆船",
+    "yachting": "ヨット",
+    "cycling": "サイクリング",
+    "motorcycling": "オートバイ",
+    "aviation": "航空"
+  },
   "trainer": {
     "nav": "英語",
-    "title": "英語の練習",
+    "title": "英語トレーニング",
     "description": "短い演習で語彙と文法を練習します。",
-    "open": "オープン英語トレーナー"
+    "open": "練習を始める"
   },
   "montenegrin": "モンテネグロ",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "方向制御"
   },
   "portfolio": {
-    "follow": "フォローしてください",
     "roles": [
       "フルスタック QA エンジニア",
       "マニュアル QA エンジニア"

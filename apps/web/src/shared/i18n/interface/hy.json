@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Ստորջրյա աշխարհ",
+    "winter": "Ձմեռ",
+    "spring": "Գարուն",
+    "summer": "Ամառ",
+    "autumn": "Աշուն",
+    "mountain": "Լեռներ",
+    "caribbean": "Կարիբյան առագաստանավեր",
+    "yachting": "Զբոսանավեր",
+    "cycling": "Հեծանվասպորտ",
+    "motorcycling": "Մոտոցիկլներ",
+    "aviation": "Ավիացիա"
+  },
   "trainer": {
     "nav": "Անգլերեն",
-    "title": "Անգլերենի պրակտիկա",
+    "title": "Անգլերենի վարժություններ",
     "description": "Կիրառեք բառապաշարը և քերականությունը կարճ վարժություններում:",
-    "open": "Բաց անգլերենի մարզիչ"
+    "open": "Սկսել վարժանքը"
   },
   "montenegrin": "Չեռնոգորիայի",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Ուղղության վերահսկում"
   },
   "portfolio": {
-    "follow": "Հետևիր ինձ",
     "roles": [
       "Full Stack QA Engineer",
       "Ձեռնարկ QA Engineer"

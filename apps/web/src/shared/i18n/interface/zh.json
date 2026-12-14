@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "海底世界",
+    "winter": "冬季",
+    "spring": "春季",
+    "summer": "夏季",
+    "autumn": "秋季",
+    "mountain": "山岳",
+    "caribbean": "加勒比帆船",
+    "yachting": "游艇",
+    "cycling": "骑行",
+    "motorcycling": "摩托车",
+    "aviation": "航空"
+  },
   "trainer": {
     "nav": "英语",
     "title": "英语练习",
     "description": "通过简短的练习练习词汇和语法。",
-    "open": "开设英语培训师"
+    "open": "开始练习"
   },
   "montenegrin": "黑山",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "方向控制"
   },
   "portfolio": {
-    "follow": "跟我来",
     "roles": [
       "全栈质量保证工程师",
       "手动QA工程师"

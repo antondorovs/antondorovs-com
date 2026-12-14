@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Víz alatti világ",
+    "winter": "Tél",
+    "spring": "Tavasz",
+    "summer": "Nyár",
+    "autumn": "Ősz",
+    "mountain": "Hegyek",
+    "caribbean": "Karibi vitorlások",
+    "yachting": "Jachtozás",
+    "cycling": "Kerékpározás",
+    "motorcycling": "Motorozás",
+    "aviation": "Repülés"
+  },
   "trainer": {
-    "nav": "angolul",
-    "title": "angol gyakorlat",
+    "nav": "Angol",
+    "title": "Angol nyelvi gyakorló",
     "description": "Gyakorold a szókincset és a nyelvtant rövid gyakorlatokban.",
-    "open": "Nyitott angol tréner"
+    "open": "Gyakorlás indítása"
   },
   "montenegrin": "montenegrói",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Irányvezérlők"
   },
   "portfolio": {
-    "follow": "Kövess engem",
     "roles": [
       "Full Stack minőségbiztosítási mérnök",
       "Kézi minőségbiztosítási mérnök"

@@ -8,13 +8,19 @@ export async function loadPageCopy(requestedLanguage) {
     loadSiteCopy(id), loadInterfaceCopy(id),
   ]);
   const { portfolio } = labels;
-  const { intro, experience, footer } = site.copy;
+  const { experience, footer } = site.copy;
   return {
     language: site.language,
     copy: {
       ...site.copy,
+      header: {
+        ...site.copy.header,
+        theme: {
+          ...site.copy.header.theme,
+          modes: { ...site.copy.header.theme.modes, ...labels.themeScenes },
+        },
+      },
       interface: labels,
-      intro: { ...intro, follow: [portfolio.follow + ' ', ...intro.follow.slice(1)] },
       experience: {
         ...experience,
         work: experience.work.map((job, index) => ({ ...job, role: portfolio.roles[index] })),

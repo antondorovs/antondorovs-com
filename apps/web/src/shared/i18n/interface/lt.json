@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Povandeninis pasaulis",
+    "winter": "Žiema",
+    "spring": "Pavasaris",
+    "summer": "Vasara",
+    "autumn": "Ruduo",
+    "mountain": "Kalnai",
+    "caribbean": "Karibų burlaiviai",
+    "yachting": "Buriavimas jachtomis",
+    "cycling": "Dviračių sportas",
+    "motorcycling": "Motociklai",
+    "aviation": "Aviacija"
+  },
   "trainer": {
-    "nav": "anglų kalba",
-    "title": "Anglų praktika",
+    "nav": "Anglų kalba",
+    "title": "Anglų kalbos pratybos",
     "description": "Praktikuokite žodyną ir gramatiką atlikdami trumpus pratimus.",
-    "open": "Atviras anglų kalbos treneris"
+    "open": "Pradėti pratimą"
   },
   "montenegrin": "Juodkalnijos",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Krypties valdikliai"
   },
   "portfolio": {
-    "follow": "Sekite mane",
     "roles": [
       "Full Stack QA inžinierius",
       "Rankinis kokybės užtikrinimo inžinierius"

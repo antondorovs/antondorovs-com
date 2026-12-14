@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Undir sjónum",
+    "winter": "Vetur",
+    "spring": "Vor",
+    "summer": "Sumar",
+    "autumn": "Haust",
+    "mountain": "Fjöll",
+    "caribbean": "Seglskip Karíbahafsins",
+    "yachting": "Skútusiglingar",
+    "cycling": "Hjólreiðar",
+    "motorcycling": "Mótorhjól",
+    "aviation": "Flug"
+  },
   "trainer": {
-    "nav": "ensku",
-    "title": "Æfing á ensku",
+    "nav": "Enska",
+    "title": "Æfingar í ensku",
     "description": "Æfðu orðaforða og málfræði í stuttum æfingum.",
-    "open": "Opinn enska þjálfari"
+    "open": "Hefja æfingu"
   },
   "montenegrin": "Svartfjallaland",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Stýringarstýringar"
   },
   "portfolio": {
-    "follow": "Fylgdu mér",
     "roles": [
       "Full Stack QA verkfræðingur",
       "Handbók QA verkfræðingur"

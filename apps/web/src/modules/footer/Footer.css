@@ -24,6 +24,14 @@
   text-underline-offset: 3px;
 }
 
+@media (max-width: 440px) {
+  .site-footer__notice {
+    width: max-content;
+    max-width: calc(100vw - 20px);
+    font-size: clamp(12px, 3.75vw, 1em);
+  }
+}
+
 .site-footer__environments {
   display: grid;
   gap: 8px;

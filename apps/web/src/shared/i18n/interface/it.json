@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Mondo sottomarino",
+    "winter": "Inverno",
+    "spring": "Primavera",
+    "summer": "Estate",
+    "autumn": "Autunno",
+    "mountain": "Montagna",
+    "caribbean": "Velieri dei Caraibi",
+    "yachting": "Yacht",
+    "cycling": "Ciclismo",
+    "motorcycling": "Motociclismo",
+    "aviation": "Aviazione"
+  },
   "trainer": {
     "nav": "Inglese",
-    "title": "Pratica inglese",
+    "title": "Esercizi di inglese",
     "description": "Esercita il vocabolario e la grammatica in brevi esercizi.",
-    "open": "Formatore di inglese aperto"
+    "open": "Inizia a esercitarti"
   },
   "montenegrin": "Montenegrino",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Controlli di direzione"
   },
   "portfolio": {
-    "follow": "Seguimi",
     "roles": [
       "Ingegnere QA full stack",
       "Ingegnere QA manuale"

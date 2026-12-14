@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Unterwasserwelt",
+    "winter": "Winter",
+    "spring": "Frühling",
+    "summer": "Sommer",
+    "autumn": "Herbst",
+    "mountain": "Berge",
+    "caribbean": "Karibische Segelschiffe",
+    "yachting": "Yachtsport",
+    "cycling": "Radsport",
+    "motorcycling": "Motorräder",
+    "aviation": "Luftfahrt"
+  },
   "trainer": {
     "nav": "Englisch",
     "title": "Englischtrainer",
     "description": "Übe Wortschatz und Grammatik in kurzen Aufgaben.",
-    "open": "Zum Englischtrainer"
+    "open": "Übung starten"
   },
   "montenegrin": "Montenegrinisch",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Richtungssteuerung"
   },
   "portfolio": {
-    "follow": "Folge mir",
     "roles": [
       "Full-Stack-QA-Ingenieur",
       "Manueller QA-Ingenieur"

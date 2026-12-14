@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "바닷속 세계",
+    "winter": "겨울",
+    "spring": "봄",
+    "summer": "여름",
+    "autumn": "가을",
+    "mountain": "산악",
+    "caribbean": "카리브해의 범선",
+    "yachting": "요트",
+    "cycling": "사이클링",
+    "motorcycling": "모터사이클",
+    "aviation": "항공"
+  },
   "trainer": {
     "nav": "영어",
-    "title": "영어연습",
+    "title": "영어 연습",
     "description": "짧은 연습문제로 어휘와 문법을 연습하세요.",
-    "open": "오픈 영어 트레이너"
+    "open": "연습 시작"
   },
   "montenegrin": "몬테네그로",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "방향 제어"
   },
   "portfolio": {
-    "follow": "나를 따르라",
     "roles": [
       "풀스택 QA 엔지니어",
       "수동 QA 엔지니어"

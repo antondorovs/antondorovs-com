@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Sualtı dünya",
+    "winter": "Qış",
+    "spring": "Yaz",
+    "summer": "Yay",
+    "autumn": "Payız",
+    "mountain": "Dağlar",
+    "caribbean": "Karib yelkənliləri",
+    "yachting": "Yaxtalar",
+    "cycling": "Velosiped sürmə",
+    "motorcycling": "Motosikletlər",
+    "aviation": "Aviasiya"
+  },
   "trainer": {
     "nav": "İngilis dili",
-    "title": "İngilis təcrübəsi",
+    "title": "İngilis dili məşqləri",
     "description": "Qısa məşqlərdə lüğət və qrammatika üzərində məşq edin.",
-    "open": "Açıq ingilis dili təlimçisi"
+    "open": "Məşqə başla"
   },
   "montenegrin": "Monteneqro",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "İstiqamətə nəzarət"
   },
   "portfolio": {
-    "follow": "Məni izləyin",
     "roles": [
       "Full Stack QA mühəndisi",
       "Manual QA mühəndisi"

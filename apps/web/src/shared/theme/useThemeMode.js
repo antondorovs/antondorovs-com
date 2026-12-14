@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { themeModes, themeScenes } from './themeScenes.js';
 
 const STORAGE_KEY = 'anton-theme-mode';
-const THEME_MODES = ['auto', 'dark', 'light'];
+export const ThemeContext = createContext(null);
+export const useThemeMode = () => useContext(ThemeContext);
 const FALLBACK_THEME = 'dark';
 
 function getStoredThemeMode() {
@@ -11,7 +13,7 @@ function getStoredThemeMode() {
 
   try {
     const storedMode = window.localStorage.getItem(STORAGE_KEY);
-    return THEME_MODES.includes(storedMode) ? storedMode : null;
+    return themeModes.includes(storedMode) ? storedMode : null;
   } catch {
     return null;
   }
@@ -45,11 +47,6 @@ function resolveSystemTheme() {
   return FALLBACK_THEME;
 }
 
-function getNextThemeMode(mode) {
-  const currentIndex = THEME_MODES.indexOf(mode);
-  return THEME_MODES[(currentIndex + 1) % THEME_MODES.length];
-}
-
 function persistThemeMode(mode) {
   try {
     window.localStorage.setItem(STORAGE_KEY, mode);
@@ -58,19 +55,15 @@ function persistThemeMode(mode) {
   }
 }
 
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  document.documentElement.style.colorScheme = theme;
-}
-
-export function useThemeMode() {
+export function useThemePreferences() {
   const [themeMode, setThemeMode] = useState(getInitialThemeMode);
   const [systemTheme, setSystemTheme] = useState(resolveSystemTheme);
   const hasStoredThemeMode = useRef(getStoredThemeMode() !== null);
-  const effectiveTheme = themeMode === 'auto' ? systemTheme : themeMode;
+  const scene = Object.hasOwn(themeScenes, themeMode) ? themeMode : null;
+  const effectiveTheme = scene ? themeScenes[scene].scheme : themeMode === 'auto' ? systemTheme : themeMode;
 
   const selectThemeMode = (mode) => {
-    if (!THEME_MODES.includes(mode)) {
+    if (!themeModes.includes(mode)) {
       return;
     }
 
@@ -78,9 +71,13 @@ export function useThemeMode() {
     setThemeMode(mode);
   };
 
-  useEffect(() => {
-    applyTheme(effectiveTheme);
-  }, [effectiveTheme]);
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.dataset.theme = effectiveTheme;
+    if (scene) root.dataset.scene = scene;
+    else delete root.dataset.scene;
+    root.style.colorScheme = effectiveTheme;
+  }, [effectiveTheme, scene]);
 
   useEffect(() => {
     if (!hasStoredThemeMode.current && themeMode === 'auto') {
@@ -121,12 +118,9 @@ export function useThemeMode() {
   }, []);
 
   return {
+    scene,
     effectiveTheme,
     themeMode,
     selectThemeMode,
-    toggleThemeMode: () => {
-      hasStoredThemeMode.current = true;
-      setThemeMode((currentMode) => getNextThemeMode(currentMode));
-    },
   };
 }

@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "دنیای زیر آب",
+    "winter": "زمستان",
+    "spring": "بهار",
+    "summer": "تابستان",
+    "autumn": "پاییز",
+    "mountain": "کوهستان",
+    "caribbean": "کشتی‌های بادبانی کارائیب",
+    "yachting": "قایق‌های تفریحی",
+    "cycling": "دوچرخه‌سواری",
+    "motorcycling": "موتورسواری",
+    "aviation": "هوانوردی"
+  },
   "trainer": {
     "nav": "انگلیسی",
-    "title": "تمرین انگلیسی",
+    "title": "تمرین زبان انگلیسی",
     "description": "واژگان و گرامر را در تمرین های کوتاه تمرین کنید.",
-    "open": "مربی زبان انگلیسی باز"
+    "open": "شروع تمرین"
   },
   "montenegrin": "مونته نگرو",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "کنترل های جهت"
   },
   "portfolio": {
-    "follow": "دنبالم کن",
     "roles": [
       "مهندس QA Full Stack",
       "کتابچه راهنمای QA Engineer"

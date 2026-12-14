@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Падводны свет",
+    "winter": "Зіма",
+    "spring": "Вясна",
+    "summer": "Лета",
+    "autumn": "Восень",
+    "mountain": "Горы",
+    "caribbean": "Карыбскія ветразнікі",
+    "yachting": "Яхтынг",
+    "cycling": "Веласпорт",
+    "motorcycling": "Матацыклы",
+    "aviation": "Авіяцыя"
+  },
   "trainer": {
-    "nav": "англійская",
-    "title": "Англійская практыка",
+    "nav": "Англійская",
+    "title": "Трэнажор англійскай мовы",
     "description": "Practice vocabulary and grammar in short exercises.",
-    "open": "Адкрыты трэнажор па ангельскай"
+    "open": "Пачаць занятак"
   },
   "montenegrin": "Чарнагорскі",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Элементы кіравання напрамкам"
   },
   "portfolio": {
-    "follow": "Ідзі за мной",
     "roles": [
       "Full Stack QA інжынер",
       "Кіраўніцтва QA інжынера"

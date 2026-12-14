@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Podvodni svet",
+    "winter": "Zima",
+    "spring": "Pomlad",
+    "summer": "Poletje",
+    "autumn": "Jesen",
+    "mountain": "Gore",
+    "caribbean": "Karibske jadrnice",
+    "yachting": "Jadranje z jahto",
+    "cycling": "Kolesarjenje",
+    "motorcycling": "Motocikli",
+    "aviation": "Letalstvo"
+  },
   "trainer": {
-    "nav": "angleščina",
-    "title": "Angleška praksa",
+    "nav": "Angleščina",
+    "title": "Vaje za angleščino",
     "description": "Vadite besedišče in slovnico v kratkih vajah.",
-    "open": "Odprite angleški trener"
+    "open": "Začni vajo"
   },
   "montenegrin": "črnogorski",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Kontrole smeri"
   },
   "portfolio": {
-    "follow": "Sledi mi",
     "roles": [
       "Full Stack QA inženir",
       "Ročni QA inženir"

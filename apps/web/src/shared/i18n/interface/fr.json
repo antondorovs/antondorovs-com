@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Monde sous-marin",
+    "winter": "Hiver",
+    "spring": "Printemps",
+    "summer": "Été",
+    "autumn": "Automne",
+    "mountain": "Montagne",
+    "caribbean": "Voiliers des Caraïbes",
+    "yachting": "Plaisance",
+    "cycling": "Cyclisme",
+    "motorcycling": "Moto",
+    "aviation": "Aviation"
+  },
   "trainer": {
     "nav": "Anglais",
     "title": "Entraînement en anglais",
     "description": "Travaillez le vocabulaire et la grammaire avec de courts exercices.",
-    "open": "Commencer les exercices"
+    "open": "Commencer un exercice"
   },
   "montenegrin": "Monténégrin",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Commandes de direction"
   },
   "portfolio": {
-    "follow": "Suivez-moi",
     "roles": [
       "Ingénieur QA Full Stack",
       "Ingénieur QA manuel"

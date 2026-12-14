@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Подводный мир",
+    "winter": "Зима",
+    "spring": "Весна",
+    "summer": "Лето",
+    "autumn": "Осень",
+    "mountain": "Горы",
+    "caribbean": "Карибские парусники",
+    "yachting": "Яхтинг",
+    "cycling": "Велоспорт",
+    "motorcycling": "Мотоциклы",
+    "aviation": "Авиация"
+  },
   "trainer": {
     "nav": "Английский",
     "title": "Тренажёр английского",
     "description": "Практикуйте лексику и грамматику в коротких упражнениях.",
-    "open": "Перейти в тренажёр"
+    "open": "Начать занятие"
   },
   "montenegrin": "черногорский",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Управление направлением"
   },
   "portfolio": {
-    "follow": "Подписывайтесь на",
     "roles": [
       "Full Stack QA Engineer",
       "Инженер по ручному тестированию"

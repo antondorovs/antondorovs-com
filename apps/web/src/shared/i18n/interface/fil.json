@@ -1,9 +1,22 @@
 {
+  "themeScenes": {
+    "underwater": "Sa ilalim ng dagat",
+    "winter": "Taglamig",
+    "spring": "Tagsibol",
+    "summer": "Tag-init",
+    "autumn": "Taglagas",
+    "mountain": "Kabundukan",
+    "caribbean": "Mga barkong de-layag ng Caribbean",
+    "yachting": "Mga yate",
+    "cycling": "Pagbibisikleta",
+    "motorcycling": "Mga motorsiklo",
+    "aviation": "Abyasyon"
+  },
   "trainer": {
     "nav": "Ingles",
-    "title": "pagsasanay sa Ingles",
+    "title": "Pagsasanay sa Ingles",
     "description": "Magsanay ng bokabularyo at gramatika sa maikling pagsasanay.",
-    "open": "Buksan ang English trainer"
+    "open": "Simulan ang pagsasanay"
   },
   "montenegrin": "Montenegrin",
   "feedback": {
@@ -251,7 +264,6 @@
     "controls": "Mga kontrol sa direksyon"
   },
   "portfolio": {
-    "follow": "Sumunod ka sa akin",
     "roles": [
       "Full Stack QA Engineer",
       "Manu-manong QA Engineer"
