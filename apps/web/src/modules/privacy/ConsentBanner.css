@@ -197,7 +197,7 @@
 
   .consent-banner__notice-copy {
     max-inline-size: 100%;
-    font-family: system-ui, sans-serif;
+    font-family: var(--font-body);
     font-size: 0.8125rem;
   }
 }

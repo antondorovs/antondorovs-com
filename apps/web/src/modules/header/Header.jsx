@@ -7,6 +7,7 @@ import lightIcon from '../../assets/icons/light.svg?raw';
 import navigationIcon from '../../assets/icons/navigation.svg?raw';
 import { SvgIcon } from '../../shared/icons/SvgIcon.jsx';
 import { useLanguage, useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
+import { languageFlags } from './languageFlags.js';
 import { getLanguageOption } from '../../shared/i18n/languages.js';
 import { useThemeMode } from '../../shared/theme/useThemeMode.js';
 import { useAccount } from '../account/AccountProvider.jsx';
@@ -557,6 +558,10 @@ function HeaderLabel({ text, lang, dir }) {
   );
 }
 
+function LanguageFlag({ language }) {
+  return <img className="site-header__language-flag" src={languageFlags[language.id]} width="24" height="18" alt="" />;
+}
+
 function LanguageButton({ buttonRef, copy, isOpen, language, languageOptions, onClick }) {
   const currentLanguage = languageOptions.find((option) => option.id === language) ?? getLanguageOption(language);
 
@@ -565,12 +570,13 @@ function LanguageButton({ buttonRef, copy, isOpen, language, languageOptions, on
       className="site-header__language-button"
       ref={buttonRef}
       type="button"
+      title={currentLanguage.nativeName}
       aria-label={copy.buttonLabel({ selectedLanguage: `${currentLanguage.code} - ${currentLanguage.nativeName}` })}
       aria-expanded={isOpen}
       aria-haspopup="menu"
       onClick={onClick}
     >
-      <HeaderLabel text={currentLanguage.code} />
+      <LanguageFlag language={currentLanguage} />
     </button>
   );
 }
@@ -602,8 +608,7 @@ function LanguageMenu({ className = '', copy, currentLanguage, languageOptions, 
               aria-current={isActive ? 'true' : undefined}
               onClick={() => onSelect(languageOption.id)}
             >
-              <span className="site-header__language-code">{languageOption.code}</span>
-              <span> - </span>
+              <LanguageFlag language={languageOption} />
               <HeaderLabel text={languageOption.nativeName} lang={languageOption.htmlLang} dir={languageOption.direction} />
             </button>
           );
