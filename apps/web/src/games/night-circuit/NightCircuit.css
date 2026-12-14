@@ -4,6 +4,21 @@
   height: 100%;
   padding: 2px;
   container-type: size;
+  position: relative;
+}
+
+.night-circuit__slow {
+  position: absolute;
+  inset-block-start: .5rem;
+  pointer-events: none;
+}
+
+.night-circuit__slow:not(:empty) {
+  border-radius: var(--ui-radius);
+  padding: .15rem .45rem;
+  background: #172b40;
+  color: #a9edff;
+  font-size: .8rem;
 }
 
 .night-circuit__field {

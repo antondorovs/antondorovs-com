@@ -10,7 +10,7 @@ export function NightCircuit() {
   const canvasRef = useRef(null);
   const raceRef = useRef(null);
   if (!raceRef.current) raceRef.current = createRace();
-  const [{ over, score }, setResult] = useState({ over: false, score: 0 });
+  const [{ over, score, slowSeconds }, setResult] = useState({ over: false, score: 0, slowSeconds: 0 });
   const { running, copy } = useGameSession();
 
   const move = useCallback((offset) => {
@@ -30,7 +30,7 @@ export function NightCircuit() {
   const reset = useCallback(() => {
     const race = createRace();
     raceRef.current = race;
-    setResult({ over: false, score: 0 });
+    setResult({ over: false, score: 0, slowSeconds: 0 });
     const context = canvasRef.current.getContext('2d');
     if (context) drawNightCircuit(context, race);
   }, []);
@@ -51,9 +51,13 @@ export function NightCircuit() {
       const elapsed = previous === undefined ? 0 : Math.min((time - previous) / 1000, 0.04);
       previous = time;
       const priorScore = race.score;
+      const priorSlowSeconds = Math.ceil(race.slowFor);
       advanceRace(race, elapsed);
       drawNightCircuit(context, race);
-      if (race.over || race.score !== priorScore) setResult({ over: race.over, score: race.score });
+      const slowSeconds = Math.ceil(race.slowFor);
+      if (race.over || race.score !== priorScore || slowSeconds !== priorSlowSeconds) {
+        setResult({ over: race.over, score: race.score, slowSeconds });
+      }
       if (!race.over) frame = requestAnimationFrame(animate);
     };
     frame = requestAnimationFrame(animate);
@@ -83,6 +87,9 @@ export function NightCircuit() {
           if (running && event.currentTarget.hasPointerCapture(event.pointerId)) moveToPointer(event);
         }}
       />
+      <span className="night-circuit__slow" role="status">
+        {slowSeconds > 0 && copy.nightCircuitSlow(slowSeconds)}
+      </span>
     </div>
   );
 }

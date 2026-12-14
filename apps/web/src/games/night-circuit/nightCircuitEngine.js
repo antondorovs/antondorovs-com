@@ -12,7 +12,9 @@ const SPAWN_Y = -12;
 const MAX_STAGGER = 24;
 const MIN_SPACING = 100;
 const SPACING_VARIATION = 40;
-const STEERING_SPEED = 340;
+const STEERING_SPEED = 400;
+const SLOW_SECONDS = 4;
+const SLOW_FACTOR = 0.65;
 
 export const laneCenter = (lane) => ROAD_LEFT + (lane + 0.5) * LANE_WIDTH;
 export const trafficX = (item) => laneCenter(item.lane) + (item.offset ?? 0);
@@ -27,6 +29,7 @@ export function createRace() {
     traffic: [],
     score: 0,
     shield: false,
+    slowFor: 0,
     over: false,
   };
 }
@@ -48,16 +51,25 @@ function addTraffic(race, random, overshoot) {
     race.traffic.push({ lane, offset, y, kind: 'car', paint, passed: false });
   }
   if (race.wave % 3 === 0) {
-    const lane = candidates[Math.floor(random() * candidates.length)];
+    const [lane] = candidates.splice(Math.floor(random() * candidates.length), 1);
     const y = SPAWN_Y + overshoot - Math.floor(random() * MAX_STAGGER);
     race.traffic.push({ lane, y, kind: 'battery' });
+  }
+  if (race.wave % 5 === 0 && race.slowFor === 0 && !race.traffic.some(({ kind }) => kind === 'slow')) {
+    const lane = candidates[Math.floor(random() * candidates.length)];
+    const y = SPAWN_Y + overshoot - Math.floor(random() * MAX_STAGGER);
+    race.traffic.push({ lane, y, kind: 'slow' });
   }
 }
 
 export function advanceRace(race, seconds, random = Math.random) {
   if (race.over) return;
-  const speed = Math.min(146, 68 + race.distance / 31);
-  const travel = seconds * speed;
+  const distanceBoost = Math.min(88, race.distance / 27);
+  const scoreBoost = Math.min(52, Math.max(0, race.score - 8) * 2.2);
+  const speed = 98 + distanceBoost + scoreBoost;
+  const slowedSeconds = Math.min(seconds, race.slowFor);
+  const travel = (seconds - slowedSeconds * (1 - SLOW_FACTOR)) * speed;
+  race.slowFor -= slowedSeconds;
   const destination = laneCenter(race.targetLane);
   race.x += Math.sign(destination - race.x) * Math.min(Math.abs(destination - race.x), seconds * STEERING_SPEED);
   race.distance += travel;
@@ -67,10 +79,14 @@ export function advanceRace(race, seconds, random = Math.random) {
     item.y += travel;
     const distanceX = Math.abs(trafficX(item) - race.x);
     const distanceY = Math.abs(item.y - PLAYER_Y);
-    if (item.kind === 'battery') {
+    if (item.kind !== 'car') {
       if (distanceX < 9 && distanceY < 12) {
-        race.shield = true;
-        race.score += 5;
+        if (item.kind === 'battery') {
+          race.shield = true;
+          race.score += 5;
+        } else {
+          race.slowFor = SLOW_SECONDS;
+        }
         item.collected = true;
       }
     } else if (distanceX < CAR_WIDTH - 2 && distanceY < CAR_HEIGHT - 2) {

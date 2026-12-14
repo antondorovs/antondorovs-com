@@ -34,10 +34,20 @@ export function drawNightCircuit(context, race) {
 
   drawScenery(rect, race.distance);
   drawRoad(rect, race.distance);
+  if (race.slowFor > 0) {
+    const offset = Math.floor(race.distance) % 32;
+    for (let top = offset - 32; top < HEIGHT; top += 32) {
+      rect('#3d96dc2e', ROAD_LEFT - 4, top, 6, 18);
+      rect('#3d96dc2e', ROAD_RIGHT - 2, top, 6, 18);
+      rect('#85deff', ROAD_LEFT, top + 2, 1, 12);
+      rect('#85deff', ROAD_RIGHT - 1, top + 2, 1, 12);
+    }
+  }
 
   for (const item of race.traffic) {
     const x = trafficX(item);
     if (item.kind === 'battery') drawBattery(rect, x, item.y);
+    else if (item.kind === 'slow') drawClock(rect, x, item.y);
     else drawCar(rect, x, item.y, TRAFFIC_PAINT[item.paint], false);
   }
   if (race.shield) drawShield(rect, race.x, PLAYER_Y);
@@ -128,6 +138,14 @@ function drawShield(rect, x, y) {
   rect('#5de3e9', x - 7, y + 12, 14, 1);
   rect('#5de3e9', x - 10, y - 9, 1, 18);
   rect('#5de3e9', x + 9, y - 9, 1, 18);
+}
+
+function drawClock(rect, x, y) {
+  rect('#55bdff50', x - 8, y - 8, 16, 16);
+  rect('#287cac', x - 5, y - 5, 10, 10);
+  rect('#a9edff', x - 4, y - 4, 8, 8);
+  rect('#215475', x, y - 3, 1, 4);
+  rect('#215475', x, y, 3, 1);
 }
 
 function drawCar(rect, x, y, [shadow, body, highlight], player) {

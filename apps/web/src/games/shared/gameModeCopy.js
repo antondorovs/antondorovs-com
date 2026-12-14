@@ -10,6 +10,7 @@ const en = {
   flappyControls: ['Space / ↑ / W', 'Click or tap the field to flap'],
   nightCircuitControls: ['← / → or A / D to change lanes', 'Tap or drag across the road to steer', 'Esc to pause'],
   nightCircuitBoard: 'Night Circuit road',
+  nightCircuitSlow: (seconds) => `Slowdown · ${seconds} s`,
   prismBoard: 'Prism Foundry board with a preview of the next piece',
   prismTouch: 'Block controls',
   prismActions: {left: 'Move left', right: 'Move right', rotate: 'Rotate', down: 'Lower', drop: 'Drop'},
@@ -50,7 +51,7 @@ const en = {
       'Reach the waterfall after 10 passes and the gorge after 25.',
     ],
     'game-of-life': 'Create a pattern of living cells and watch it evolve. Open the Game of Life rules below for a detailed explanation.',
-    'night-circuit': 'Dodge traffic as the pace picks up. Every car you pass earns one point. Gold batteries give five points and a shield that absorbs one hit.',
+    'night-circuit': 'Dodge traffic as the pace picks up. Each car you pass earns one point. Gold batteries give five points and a one-hit shield. Blue clocks slow the traffic for four seconds.',
     tanks: [
       'Defend the base across 20 stages. Clear every enemy tank to move on.',
       'Pick up upgrades, shields, bombs, base repairs, and temporary enemy freezes.',
@@ -70,6 +71,7 @@ const ru = {
   flappyControls: ['Пробел / ↑ / W', 'Щелчок или касание поля для взмаха'],
   nightCircuitControls: ['← / → или A / D для смены полосы', 'Коснитесь дороги или проведите пальцем в нужную сторону', 'Esc — пауза'],
   nightCircuitBoard: 'Ночная трасса',
+  nightCircuitSlow: (seconds) => `Замедление · ${seconds} с`,
   prismBoard: 'Поле Prism Foundry с предпросмотром следующей фигуры',
   prismTouch: 'Управление блоками',
   prismActions: {left: 'Влево', right: 'Вправо', rotate: 'Повернуть', down: 'Опустить', drop: 'Сбросить'},
@@ -110,7 +112,7 @@ const ru = {
       'Через 10 пролётов будет водопад, через 25 — ущелье.',
     ],
     'game-of-life': 'Создайте узор из живых клеток и наблюдайте за его развитием. Подробные правила доступны в раскрывающемся блоке Game of Life ниже.',
-    'night-circuit': 'Объезжайте машины, пока трасса набирает скорость. За каждую пройденную машину — одно очко. Золотая батарейка даёт пять очков и защищает от одного столкновения.',
+    'night-circuit': 'Объезжайте машины, пока трасса набирает скорость. За каждую обогнанную машину начисляется одно очко. Золотая батарейка даёт пять очков и защищает от столкновения. Синие часы замедляют движение на четыре секунды.',
     tanks: [
       'Защитите базу на 20 этапах. Чтобы пройти этап, уничтожьте все танки противника.',
       'На поле появляются усиления, щиты, бомбы, ремонт базы и заморозка противников.',
