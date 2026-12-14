@@ -19,8 +19,8 @@ const PrivacyPolicyPage = lazy(() => import('../pages/PrivacyPolicyPage/PrivacyP
 export function App() {
   const theme = useThemePreferences();
   const { feedback } = useSiteCopy().interface;
-  const hash = useHashRoute();
-  const game = getGameByRoute(window.location.pathname, hash);
+  const { pathname, hash } = useSiteRoute();
+  const game = getGameByRoute(pathname, hash);
   const course = languageCourses.find(item => item.route === hash);
   const isPrivacyPolicy = isPrivacyPolicyRoute(hash);
   const initialAnchorAligned = useRef(false);
@@ -98,15 +98,23 @@ export function App() {
   );
 }
 
-function useHashRoute() {
-  const [hash, setHash] = useState(window.location.hash);
+function useSiteRoute() {
+  const [url, setUrl] = useState(window.location.href);
 
-  useEffect(() => {
-    const onHashChange = () => setHash(window.location.hash);
-    window.addEventListener('hashchange', onHashChange);
-
-    return () => window.removeEventListener('hashchange', onHashChange);
+  useLayoutEffect(() => {
+    const update = () => {
+      const { pathname, hash, search } = window.location;
+      const target = pathname === '/' && getGameByRoute(pathname, hash)?.route;
+      if (target && target[0] === '/') {
+        window.history.replaceState(window.history.state, '', target + search);
+      }
+      setUrl(window.location.href);
+    };
+    const events = ['hashchange', 'popstate'];
+    update();
+    events.forEach((event) => window.addEventListener(event, update));
+    return () => events.forEach((event) => window.removeEventListener(event, update));
   }, []);
 
-  return hash;
+  return new URL(url);
 }

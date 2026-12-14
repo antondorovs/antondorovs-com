@@ -291,27 +291,16 @@ export function Header({ centerLinkKey, variant = 'default', activeKey }) {
     }
 
     const targetElement = document.getElementById(targetId);
-
-    if (!targetElement) {
-      document.documentElement.dataset.routeTransition = 'pending';
-      const oldURL = window.location.href;
-      const newURL = home + item.href;
-
-      window.history.pushState(null, '', newURL);
-      window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL, newURL: window.location.href }));
-
-      return;
-    }
-
+    if (!targetElement) document.documentElement.dataset.routeTransition = 'pending';
     const oldURL = window.location.href;
     const newURL = home + item.href;
 
-    if (window.location.href !== new URL(newURL, window.location.origin).href) {
+    if (oldURL !== new URL(newURL, window.location.origin).href) {
       window.history.pushState(null, '', newURL);
       window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL, newURL: window.location.href }));
     }
 
-    targetElement.scrollIntoView({ behavior, block: 'start' });
+    targetElement?.scrollIntoView({ behavior, block: 'start' });
   };
 
   const handleLanguageButtonClick = () => {
