@@ -6,7 +6,7 @@ import gameOfLifeImage from '../../assets/games/previews/game-of-life.webp';
 import snakeUnlimitedImage from '../../assets/games/previews/snake-unlimited.webp';
 import tanksImage from '../../assets/games/previews/tanks.png';
 import nightCircuitImage from '../../assets/games/previews/night-circuit.png';
-import emberCourtImage from '../../assets/games/previews/ember-court.png';
+import emberCourtImage from '../../assets/games/previews/ember-court.webp';
 import prismFoundryImage from '../../assets/games/previews/prism-foundry.png';
 import signalYardImage from '../../assets/games/previews/signal-yard.png';
 
