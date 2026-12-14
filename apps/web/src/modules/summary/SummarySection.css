@@ -11,7 +11,3 @@
 .summary-section__copy p {
   text-align: justify;
 }
-
-.summary-section__copy p:first-child {
-  text-align: center;
-}

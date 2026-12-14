@@ -8,7 +8,7 @@ export const languageCourses = [
   { id: 'zh', slug: 'chinese', lang: 'zh-Hans', speechLang: 'zh-CN', route: '#/chinese' },
 ];
 
-export const navItems = ['home', 'about', 'experience', 'contacts', 'languages', 'games', 'signIn'].map((key) => {
+export const navItems = ['home', 'experience', 'about', 'contacts', 'languages', 'games', 'signIn'].map((key) => {
   const scrollToTop = key === 'home' || key === 'signIn';
   return { key, href: `#${scrollToTop ? 'up' : key}`, scrollToTop };
 });

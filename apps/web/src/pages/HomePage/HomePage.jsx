@@ -22,8 +22,8 @@ export function HomePage() {
           <HomeBanner />
           <IntroSection />
           <SummarySection />
-          <AboutSection />
           <ExperienceSection />
+          <AboutSection />
           <ContactSection />
           <section className="content-section trainer-section" id="languages">
             <span id="english" className="trainer-section__anchor" aria-hidden="true" />
