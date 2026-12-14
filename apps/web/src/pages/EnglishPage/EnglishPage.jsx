@@ -6,8 +6,8 @@ import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { getEnglishCopy } from '../../modules/english/copy.js';
 import { lessons, vocabulary } from '../../modules/english/data/lessons.js';
 import { dailyDeck, localDay, rateAndContinue } from '../../modules/english/daily.js';
-import { newSeries, restore } from '../../modules/english/practice.js';
-import { shuffled } from '../../modules/english/choices.js';
+import { restore } from '../../modules/english/practice.js';
+import { restoreTopic, startTopic } from '../../modules/english/grammarPractice.js';
 import { topics } from '../../modules/english/data/topics.js';
 import { mergeStats, recordWordRating, statsKey } from '../../modules/english/wordStats.js';
 import { WordStats } from '../../modules/english/WordStats.jsx';
@@ -62,20 +62,18 @@ function startSession(raw, guest) {
 
 function startGrammar(raw, legacyLessonId, guest) {
   const saved = parse(raw ?? (guest ? read('grammar') : null));
-  if (saved?.round) return { round: restore({ series: topics }, JSON.stringify(saved)).round };
+  if (saved?.round) {
+    const topic = topics.find(item => item.id === saved.round.seriesId) ?? topics[0];
+    return { round: restoreTopic(topic, saved.round) };
+  }
 
   const lesson = guest && lessons.find(item => item.id === legacyLessonId);
   const previous = lesson ? restore(lesson, read(lesson.id)).round : null;
   const sameTopic = topics.find(topic => topic.id === previous?.seriesId);
-  if (sameTopic && previous.pending.length) {
-    const round = previous.feedback && !previous.feedback.correct
-      ? { ...previous, wrong: [previous.feedback.input], feedback: null }
-      : previous;
-    return { round };
-  }
+  if (sameTopic) return { round: restoreTopic(sameTopic, previous) };
 
   const topic = topics.find(item => item.tasks.some(task => task.id === previous?.pending[0])) ?? topics[0];
-  return { round: newSeries({ ...topic, tasks: shuffled(topic.tasks) }) };
+  return { round: startTopic(topic) };
 }
 
 function GrammarPractice({ copy, legacyLessonId, profile }) {

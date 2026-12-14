@@ -6,6 +6,8 @@ import { isCorrect, solution } from './answers.js';
 import { advance, checkAnswer, newSeries, randomTopic, restore, topicResult, tryGrammarChoice } from './practice.js';
 import { dailyDeck, directions, localDay, rate, rateAndContinue } from './daily.js';
 import { currentWordStats, mergeStats, recordWordRating } from './wordStats.js';
+import { answerQuestion, grammarScore, restoreTopic, startTopic } from './grammarPractice.js';
+import { meanings } from './data/meanings.js';
 import { shuffled, wordChoices } from './choices.js';
 import { wordGroups } from './data/wordGroups.js';
 import { ipa } from './data/pronunciation.js';
@@ -359,4 +361,41 @@ test('word history counts unique words by latest rating per day and keeps first 
   assert.equal(summary.counts.Easy, 1);
   assert.equal(summary.history.at(-2).total, 1);
   assert.equal(summary.history.at(-3).total, 0);
+});
+
+test('every current flashcard has an English meaning line', () => {
+  assert.deepEqual(Object.keys(meanings).sort(), vocabulary.map(card => card.id).sort());
+  assert.ok(Object.values(meanings).every(meaning => /^[A-Z].+\.$/.test(meaning)));
+});
+
+test('grammar navigation restores wrong choices, question order and the count independently', () => {
+  const topic = topics[0];
+  const taskById = new Map(topic.tasks.map(task => [task.id, task]));
+  let round = startTopic(topic);
+  const first = taskById.get(round.order[0]);
+  const mistakes = first.choices.filter(choice => !isCorrect(first, choice));
+  for (const choice of mistakes) round = answerQuestion(round, first, choice);
+  assert.deepEqual(grammarScore(round), { answered: 0, mistakes: 0, firstTry: 0 });
+  round = { ...round, page: 1 };
+  const second = taskById.get(round.order[1]);
+  round = answerQuestion(round, second, second.answers[0]);
+  assert.deepEqual(grammarScore(round), { answered: 1, mistakes: 0, firstTry: 1 });
+  round = restoreTopic(topic, JSON.parse(JSON.stringify(round)));
+  assert.equal(round.page, 1);
+  assert.deepEqual(round.answers[first.id].wrong, mistakes);
+  round = answerQuestion({ ...round, page: 0 }, first, first.answers[0]);
+  assert.deepEqual(grammarScore(round), { answered: 2, mistakes: 1, firstTry: 1 });
+  assert.deepEqual(round.answers[first.id].wrong, mistakes);
+  assert.equal(answerQuestion(round, first, first.answers[0]), round);
+});
+
+test('legacy grammar results keep the score without inventing missing choices', () => {
+  const topic = topics[0];
+  const first = topic.tasks[0];
+  const oldRound = { ...newSeries(topic), firstCorrect: 9, errors: [first.id], pending: [] };
+  const migrated = restoreTopic(topic, oldRound);
+  assert.equal(migrated.finished, true);
+  assert.deepEqual(grammarScore(migrated), { answered: 10, mistakes: 1, firstTry: 9 });
+  assert.deepEqual(migrated.answers[first.id].wrong, []);
+  assert.equal(migrated.answers[first.id].hadError, true);
 });

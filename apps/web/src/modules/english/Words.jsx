@@ -3,6 +3,7 @@ import { Icon } from './PracticeUI.jsx';
 import { ratingLevels } from './daily.js';
 import { vocabulary } from './data/lessons.js';
 import { ipa } from './data/pronunciation.js';
+import { meanings } from './data/meanings.js';
 import { AnswerChoices } from './AnswerChoices.jsx';
 import { wordChoices } from './choices.js';
 
@@ -55,6 +56,7 @@ function WordCard({ card, direction, deck, update, copy, onRate }) {
       title={copy.pronounce} onClick={pronounce}><Icon name="sound" /></button>
   );
   const transcription = card.ipa || ipa[card.id];
+  const meaning = card.meaning || meanings[card.id];
 
   return (
     <>
@@ -65,6 +67,15 @@ function WordCard({ card, direction, deck, update, copy, onRate }) {
           <h2 lang={toEnglish ? 'ru' : 'en'}>{toEnglish ? card.translation : card.term}</h2>
           {!toEnglish && playback}
         </div>
+      </div>
+      <div className="english__word-answer" role="status" aria-hidden={!deck.revealed} inert={!deck.revealed}>
+        {transcription && <p className="english__muted" lang="en">/{transcription}/</p>}
+        <div className="english__term">
+          <p className="english__translation" lang={targetLang}>{answer}</p>
+          {toEnglish && playback}
+        </div>
+        {meaning && <p className="english__definition" lang="en">{meaning}</p>}
+        {card.example && <p className="english__example" lang="en">{card.example}</p>}
       </div>
       <AnswerChoices columns lang={targetLang} copy={copy}
         createChoices={() => deck.choices ?? wordChoices(card, direction)}
@@ -80,15 +91,6 @@ function WordCard({ card, direction, deck, update, copy, onRate }) {
         }} />
       {deck.revealed && (
         <>
-          <div className="english__word-answer" role="status">
-            <div className="english__term">
-              <p className="english__translation" lang={targetLang}>{answer}</p>
-              {toEnglish && playback}
-            </div>
-            {transcription && <p className="english__muted" lang="en">/{transcription}/</p>}
-            {card.image && <img className="english__word-image" src={card.image} alt="" />}
-            {card.example && <p className="english__example" lang="en">{card.example}</p>}
-          </div>
           <div className="english__rating" role="group" aria-label={copy.rate}>
             {ratingLevels.map(level => (
               <button key={level} data-rating={level.toLowerCase()} lang="en"
@@ -100,6 +102,7 @@ function WordCard({ card, direction, deck, update, copy, onRate }) {
                 }}>{level}</button>
             ))}
           </div>
+          {card.image && <img className="english__word-image" src={card.image} alt="" />}
         </>
       )}
       {audioError && <p className="english__muted" role="status">{copy.audioUnavailable}</p>}
