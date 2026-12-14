@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import coverImage from '../../assets/games/previews/snake-unlimited.webp';
 import { useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
 import { useGameKeys, useGamePlay, useGameSession } from '../shared/GameSession.jsx';
+import { GameSoundButton } from '../shared/GameSoundButton.jsx';
+import { useArcadeAudio } from '../shared/useArcadeAudio.js';
 import { createSnake, sampleSnakeRandom, stepSnake, turnSnake, swipeDirection } from './snakeEngine.js';
 import { SNAKE_SPEEDS } from './snakeSettings.js';
 import { BOARD_SIZE, createSnakeBackdrop, drawSnakeGame } from './snakeRenderer.js';
@@ -15,8 +17,10 @@ export function SnakeGame() {
   const pointerRef = useRef(null);
   const backdropRef = useRef(null);
   const [game, setGame] = useState(createSnake);
+  const previousGame = useRef(game);
   const [cover, setCover] = useState(null);
   const { running, copy } = useGameSession();
+  const { muted, toggle, play } = useArcadeAudio('snake');
   const siteCopy = useSiteCopy();
   const turn = useCallback((direction) => setGame((current) => turnSnake(current, direction)), []);
   const onKey = useCallback((key) => turn(DIRECTIONS[key]), [turn]);
@@ -35,6 +39,15 @@ export function SnakeGame() {
     }, SNAKE_SPEEDS.normal);
     return () => window.clearInterval(timer);
   }, [running, game.over]);
+
+  useEffect(() => {
+    const before = previousGame.current;
+    previousGame.current = game;
+    if (game.over && !before.over) play(game.food ? 'crash' : 'win');
+    else if (game.boost && !before.boost) play('coin');
+    else if (game.score > before.score) play('fruit');
+    else if (game.direction && game.direction !== before.direction) play('turn');
+  }, [game, play]);
 
   useEffect(() => {
     const image = new Image();
@@ -60,6 +73,7 @@ export function SnakeGame() {
 
   return (
     <section className="snake-layout">
+      <GameSoundButton muted={muted} onToggle={toggle} />
       <div className="snake-layout__board">
         <div className="snake-field">
           {timedBonus && bonusRemaining > 0 && (

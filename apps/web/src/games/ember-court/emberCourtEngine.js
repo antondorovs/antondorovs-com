@@ -13,7 +13,9 @@ export const RACKET_WIDTH = 34;
 
 const CENTER = WIDTH / 2;
 const SERVE_DELAY = .48;
-const NEXT_MATCH_DELAY = 2.4;
+const GAME_BREAK = 1.35;
+const SET_BREAK = 1.75;
+const MATCH_BREAK = 2;
 const PLAYER_SPEED = 360;
 const MIN_BALL_X = COURT_LEFT + BALL_RADIUS;
 const MAX_BALL_X = COURT_RIGHT - BALL_RADIUS;
@@ -21,27 +23,32 @@ const BONUS_Y = 128;
 const BONUS_LIFETIME = 7;
 const BONUS_KINDS = ['wide', 'slow', 'small', 'fast'];
 const OPPONENTS = [
-  { color: '#ff777e', serve: 126, limit: 166, speed: 34, reaction: .34, error: 29 },
-  { color: '#ffa861', serve: 143, limit: 186, speed: 46, reaction: .30, error: 26 },
-  { color: '#f1d272', serve: 158, limit: 207, speed: 56, reaction: .27, error: 23 },
-  { color: '#71d797', serve: 176, limit: 233, speed: 67, reaction: .23, error: 20 },
-  { color: '#6ed7f1', serve: 195, limit: 260, speed: 79, reaction: .20, error: 17 },
-  { color: '#829bff', serve: 214, limit: 288, speed: 89, reaction: .17, error: 15 },
-  { color: '#c58bff', serve: 230, limit: 315, speed: 97, reaction: .15, error: 13 },
+  { color: '#ff777e', serve: 145, limit: 185, speed: 52, reaction: .29, error: 27 },
+  { color: '#ffa861', serve: 165, limit: 218, speed: 67, reaction: .25, error: 24 },
+  { color: '#f1d272', serve: 188, limit: 252, speed: 84, reaction: .20, error: 20 },
+  { color: '#71d797', serve: 214, limit: 294, speed: 108, reaction: .15, error: 15 },
+  { color: '#6ed7f1', serve: 243, limit: 340, speed: 131, reaction: .12, error: 11 },
+  { color: '#829bff', serve: 280, limit: 402, speed: 166, reaction: .085, error: 8 },
+  { color: '#c58bff', serve: 325, limit: 460, speed: 206, reaction: .05, error: 4 },
 ];
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-export const opponentFor = (wins) => OPPONENTS[Math.min(wins, OPPONENTS.length - 1)];
+export const OPPONENT_COUNT = OPPONENTS.length;
+export const opponentFor = (level) => OPPONENTS[Math.min(level, OPPONENT_COUNT - 1)];
+export const opponentLevel = (match) => clamp(
+  match.startingLevel + match.matchesWon - (match.score.winner === 0 ? 1 : 0), 0, OPPONENT_COUNT - 1,
+);
 export const playerWidth = ({ effect }) => effect?.kind === 'wide' ? 51 : RACKET_WIDTH;
 export const rivalWidth = ({ effect }) => effect?.kind === 'small' ? 23 : RACKET_WIDTH;
 export const clampRacket = (x, width = RACKET_WIDTH) => clamp(x, COURT_LEFT + width / 2, COURT_RIGHT - width / 2);
 
-export function createMatch() {
+export function createMatch(startingLevel = 0) {
   return {
     playerX: CENTER, opponentX: CENTER,
     ball: { x: CENTER, y: OPPONENT_Y + 5, vx: 0, vy: 0 },
     score: createTennisScore(),
     returns: 0, matchesWon: 0,
+    startingLevel: Number.isInteger(startingLevel) ? clamp(startingLevel, 0, OPPONENT_COUNT - 1) : 0,
     lastMatch: null,
     opponentWait: 0, aimOffset: 0,
     bonus: null, bonusesOffered: 0, effect: null,
@@ -114,27 +121,33 @@ function finishRally(match, side) {
   match.bonus = null;
   if (completedSet) match.effect = null;
   match.notice = { result, side };
-  match.serveIn = completedSet ? 1.65 : result === 'game' ? .85 : SERVE_DELAY;
-  if (result !== 'match') return side === 0 ? result : 'opponentPoint';
-
-  match.lastMatch = { side, opponent: match.matchesWon + 1, sets: match.score.sets.slice() };
-  if (side === 1) {
-    match.over = true;
-    return 'loss';
+  match.serveIn = completedSet ? SET_BREAK : result === 'game' ? GAME_BREAK : SERVE_DELAY;
+  if (result !== 'match') {
+    if (side === 0) return result;
+    return result === 'point' ? 'opponentPoint' : `${result}Lost`;
   }
+
+  const finishedLevel = Math.min(match.startingLevel + match.matchesWon, OPPONENT_COUNT - 1);
+  match.lastMatch = { side, opponent: finishedLevel + 1, sets: match.score.sets.slice() };
+  match.serveIn = MATCH_BREAK;
+  if (side === 1) return 'loss';
   match.matchesWon += 1;
-  match.serveIn = NEXT_MATCH_DELAY;
   return 'match';
 }
 
 export function advanceMatch(match, targetX, dt, randomness = Math.random) {
   if (match.over) return null;
+  if (match.score.winner === 1) {
+    match.serveIn = Math.max(0, match.serveIn - dt);
+    match.over = match.serveIn === 0;
+    return null;
+  }
   if (match.effect && (match.effect.remaining -= dt) <= 0) match.effect = null;
   if (match.bonus && (match.bonus.remaining -= dt) <= 0) match.bonus = null;
   if (match.hit && (match.hit.age += dt) >= .26) match.hit = null;
 
   const awaitingNextMatch = match.score.winner === 0;
-  const rules = opponentFor(awaitingNextMatch ? match.matchesWon - 1 : match.matchesWon);
+  const rules = opponentFor(opponentLevel(match));
   const width = playerWidth(match);
   const opponentWidth = rivalWidth(match);
   match.playerX = moveRacket(match.playerX, targetX, PLAYER_SPEED, dt, width);

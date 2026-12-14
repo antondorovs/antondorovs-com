@@ -98,6 +98,98 @@
   text-align: end;
 }
 
+.ember-court__opponents {
+  min-inline-size: 0;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.ember-court__opponents legend {
+  margin: 0 auto 6px;
+  font-weight: 600;
+}
+
+.ember-court__levels {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  max-inline-size: 330px;
+  margin-inline: auto;
+}
+
+.ember-court__levels label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: 38px;
+  cursor: pointer;
+}
+
+.ember-court__levels input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ember-court__levels span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #47717d;
+  border-block-end: 3px solid var(--ember-level);
+  border-radius: 5px;
+  color: #effafb;
+  background: #172b39;
+  font-variant-numeric: tabular-nums;
+}
+
+.ember-court__levels input:checked + span {
+  color: #101c2d;
+  background: var(--ember-level);
+  border-color: var(--ember-level);
+  font-weight: 700;
+}
+
+.ember-court__levels input:focus-visible + span {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.ember-court__surface {
+  position: relative;
+}
+
+.ember-court__intermission {
+  position: absolute;
+  inset: 0;
+  width: fit-content;
+  height: fit-content;
+  max-width: calc(100% - 24px);
+  margin: auto;
+  display: grid;
+  gap: .28rem;
+  padding: .5rem .8rem;
+  border: 1px solid #86d4d7;
+  border-radius: 6px;
+  background: #142631f5;
+  color: #eefafa;
+  text-align: center;
+  box-shadow: 0 5px 18px #08121a80;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.ember-court__intermission span {
+  color: #b4e5eb;
+  font-size: .88em;
+}
+
 .ember-court__field {
   display: block;
   width: 100%;

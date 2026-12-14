@@ -10,6 +10,7 @@ export function getGameModeCopy(strings) {
     yardLives: lives => insertValue(strings.yardLives, lives),
     emberCourt: {
       ...tennis,
+      opponentLabel: tennis.opponent.replace('{value}', '').trim(),
       opponent: number => insertValue(tennis.opponent, number),
       serving: side => tennis.serving[side],
       setResult: (side, score) => insertValue(tennis.setResult[side], score),

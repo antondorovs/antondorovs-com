@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useLanguage, useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
 import './GameOfLife.css';
 import { useGamePlay, useGameSession } from '../shared/GameSession.jsx';
+import { GameSoundButton } from '../shared/GameSoundButton.jsx';
+import { useArcadeAudio } from '../shared/useArcadeAudio.js';
 import { lifeFieldSizes as fieldSizes } from '../../modules/account/recordCategories.js';
 
 const [defaultFieldSize] = fieldSizes;
@@ -156,6 +158,7 @@ export function GameOfLife() {
   const [simulationStarted, setSimulationStarted] = useState(false);
   const [selectedPattern, setSelectedPattern] = useState('');
   const { running, fullscreen, setLifeCategory, startRecordRound } = useGameSession();
+  const { muted, toggle, play } = useArcadeAudio('game-of-life');
   useEffect(() => { setLifeCategory(`${fieldSize}x${fieldSize}`); }, [fieldSize, setLifeCategory]);
   const { contentLanguage } = useLanguage();
   const copy = useSiteCopy();
@@ -180,6 +183,7 @@ export function GameOfLife() {
   }, [grid]);
 
   const changeFieldSize = (nextSize) => {
+    play('cell');
     stopGame();
     setSelectedPattern('');
     setCycleCounter(0);
@@ -192,6 +196,7 @@ export function GameOfLife() {
   };
 
   const toggleCell = (row, col) => {
+    play('cell');
     setGrid((currentGrid) => {
       const updatedGrid = currentGrid.map((line, rowIndex) =>
         line.map((cell, colIndex) => (rowIndex === row && colIndex === col ? Number(!cell) : cell)),
@@ -213,6 +218,7 @@ export function GameOfLife() {
   };
 
   const randomizeGrid = () => {
+    play('pattern');
     stopGame();
     setSelectedPattern('');
     setCycleCounter(0);
@@ -225,6 +231,7 @@ export function GameOfLife() {
   const applyPattern = (patternKey) => {
     const pattern = patterns[patternKey];
     if (!pattern) return;
+    play('pattern');
     stopGame();
     setCycleCounter(0);
     setStatus('');
@@ -241,6 +248,7 @@ export function GameOfLife() {
   };
 
   const startGame = () => {
+    play('start');
     startRecordRound(`${fieldSize}x${fieldSize}`);
     initialGridRef.current = gridRef.current.map((row) => [...row]);
     setCycleCounter(0);
@@ -263,12 +271,14 @@ export function GameOfLife() {
     intervalRef.current = window.setInterval(() => {
       const currentGrid = gridRef.current;
       if (!currentGrid.flat().some(Boolean)) {
+        play('end');
         setStatus('allCellsDead');
         stopGame();
         return;
       }
 
       const updatedGrid = nextGeneration(currentGrid);
+      play('cycle');
       gridRef.current = updatedGrid;
       setCycleCounter((current) => current + 1);
       setGrid(updatedGrid);
@@ -277,7 +287,7 @@ export function GameOfLife() {
       window.clearInterval(intervalRef.current);
       intervalRef.current = null;
     };
-  }, [running, simulationStarted, cycleTime]);
+  }, [running, simulationStarted, cycleTime, play]);
 
   const stopGame = () => {
     setSimulationStarted(false);
@@ -289,6 +299,7 @@ export function GameOfLife() {
 
   return (
     <section className="life-game" aria-label={copy.games.life.ariaLabel} style={{ '--life-default-size': defaultFieldSize }}>
+      <GameSoundButton muted={muted} onToggle={toggle} />
       <details className="life-game__help">
         <summary>
           <span>{patternCopy.summary}</span>
@@ -345,7 +356,7 @@ export function GameOfLife() {
         <button type="button" onClick={startGame} disabled={simulationStarted}>
           {copy.games.life.actions.start}
         </button>
-        <button type="button" onClick={clearGrid} disabled={simulationStarted}>
+        <button type="button" onClick={() => { play('clear'); clearGrid(); }} disabled={simulationStarted}>
           {copy.games.life.actions.clear}
         </button>
       </div>

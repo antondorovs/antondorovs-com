@@ -26,6 +26,17 @@ const CUES = {
     { wave: 'triangle', from: 780, delay: 0.06, length: 0.075, gain: 0.09 },
     { wave: 'triangle', from: 1040, delay: 0.12, length: 0.12, gain: 0.09 },
   ],
+  respawn: [{ wave: 'triangle', from: 224, to: 460, length: 0.18, gain: 0.1 }],
+  stage: [
+    { wave: 'triangle', from: 392, length: 0.1, gain: 0.09 },
+    { wave: 'triangle', from: 523, delay: 0.095, length: 0.13, gain: 0.09 },
+    { wave: 'triangle', from: 659, delay: 0.19, length: 0.19, gain: 0.09 },
+  ],
+  victory: [
+    { wave: 'triangle', from: 523, length: 0.15, gain: 0.09 },
+    { wave: 'triangle', from: 659, delay: 0.115, length: 0.16, gain: 0.09 },
+    { wave: 'triangle', from: 784, delay: 0.23, length: 0.25, gain: 0.1 },
+  ],
 };
 
 const MOTORS = {

@@ -63,7 +63,8 @@ export function GameSession({ title, gameKey, children }) {
   const [fullscreenError, setFullscreenError] = useState(false);
   const [lifeCategory, setLifeCategory] = useState(`${lifeFieldSizes[0]}x${lifeFieldSizes[0]}`);
   const [toolbarActions, setToolbarActions] = useState(null);
-  const hasSound = gameKey === 'dino' || gameKey === 'flappy-bird' || gameKey === 'tanks' || gameKey === 'ember-court';
+  const [startOptionsTarget, setStartOptionsTarget] = useState(null);
+  const soundUnlockRef = useRef(null);
   const sessionRef = useRef(null);
   const fieldRef = useRef(null);
   const playButtonRef = useRef(null);
@@ -213,6 +214,7 @@ export function GameSession({ title, gameKey, children }) {
 
   const play = (initialKey) => {
     if (!canPlay) return;
+    soundUnlockRef.current?.();
     if ((!started || roundOver) && gameKey !== 'game-of-life') record.start();
     if (roundOver) {
       if (gameKey === 'game-of-life') record.clear();
@@ -277,7 +279,7 @@ export function GameSession({ title, gameKey, children }) {
           <span>{bestLabel}: <strong>{shownBest}</strong></span>
           <span>{scoreLabel}: <strong>{score}</strong></span>
         </div>}
-        <div className="game-session__actions" lang={uiLanguage} ref={hasSound ? setToolbarActions : null}>
+        <div className="game-session__actions" lang={uiLanguage} ref={setToolbarActions}>
           <GameIconButton buttonRef={playButtonRef} onActivate={togglePause} onPause={() => setPaused(true)}
             disabled={!canPlay} label={running ? copy.pause : playLabel} icon={running ? pauseIcon : playIcon} />
           {document.fullscreenEnabled && <GameIconButton
@@ -289,6 +291,7 @@ export function GameSession({ title, gameKey, children }) {
       {fullscreenError && <p className="game-session__error" role="status" lang={uiLanguage}>{copy.fullscreenError}</p>}
       <div className="game-session__content" ref={fieldRef} tabIndex={-1} aria-label={title}>
         <GameSessionContext.Provider value={{ running, fullscreen, copy, fieldRef, playHandlerRef, finishHandlerRef, setRound, toolbarActions,
+          soundUnlockRef, startOptionsTarget,
           setLifeCategory, startRecordRound: record.start }}>
           <div className="game-session__game" inert={!running ? true : undefined}>{children}</div>
         </GameSessionContext.Provider>
@@ -310,6 +313,7 @@ export function GameSession({ title, gameKey, children }) {
                 {controls.map((line) => <p key={line}>{line}</p>)}
               </div>
             </>}
+            {panelState === 'start' && gameKey === 'ember-court' && <div ref={setStartOptionsTarget} />}
             {panelState === 'start' && <div className="game-session__result">
               <p>{bestLabel}: <strong>{bestScore}</strong></p>
               <p className="game-session__start-hint">{record.checkingSession ? accountCopy.loading : copy.startHint}</p>

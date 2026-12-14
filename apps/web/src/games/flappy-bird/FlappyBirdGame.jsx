@@ -136,20 +136,26 @@ export function FlappyBirdGame() {
       if (flight.over) effects.length = 0;
       paint();
       if (flight.score !== previousScore) setScore(flight.score);
-      if (flight.passedPairs !== previousPasses) setPassedPairs(flight.passedPairs);
+      if (flight.passedPairs !== previousPasses) {
+        audio.play('pass');
+        setPassedPairs(flight.passedPairs);
+      }
       if (flight.spareLives !== previousSpareLives) setSpareLives(flight.spareLives);
       const merging = flight.featherMergeTime > 0;
+      if (merging && !wasMerging) audio.play('streak');
       if (flight.featherStreak !== previousStreak || merging !== wasMerging) {
         setFeathers({ streak: flight.featherStreak, merging });
       }
-      if (flight.over) setOver(true);
+      if (flight.over) {
+        audio.play('crash');
+        setOver(true);
+      }
       else frame = requestAnimationFrame(update);
     };
 
     frame = requestAnimationFrame(update);
     return () => {
       cancelAnimationFrame(frame);
-      audio.silence();
     };
   }, [audio, paint, running]);
 

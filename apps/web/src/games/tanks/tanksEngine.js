@@ -628,6 +628,7 @@ export function stepTanksGame(game, input, seconds = SIMULATION_STEP) {
     if (game.respawnIn <= 0 && !occupied(game, x, y)) {
       game.player = makePlayer(game.playerStart);
       game.shield = game.settings.respawnShield;
+      game.sounds.add('respawn');
     }
   }
   if (game.player) {
@@ -646,6 +647,7 @@ export function stepTanksGame(game, input, seconds = SIMULATION_STEP) {
   moveShells(game, seconds);
   if (!game.over && game.stage && game.enemiesToSpawn === 0 && !game.enemies.length) {
     game.stageClearedAt = game.clock;
+    game.sounds.add('stage');
     game.shells = [];
     game.bonus = null;
   }
@@ -656,6 +658,7 @@ function advanceStage(game) {
   if (stageIndex === TANKS_STAGES.length) {
     game.victory = true;
     game.over = true;
+    game.sounds.add('victory');
     return;
   }
   const next = createTanksGame({ stageIndex, settings: game.settings, random: game.random });

@@ -18,7 +18,7 @@ import pterosaurDown from '../../assets/games/dino/sunset-pterosaur-down.png';
 import { useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
 import { useGameKeys, useGamePlay, useGameSession } from '../shared/GameSession.jsx';
 import { GameSoundButton } from '../shared/GameSoundButton.jsx';
-import { createDinoAudio, readDinoMute, saveDinoMute } from './dinoAudio.js';
+import { useArcadeAudio } from '../shared/useArcadeAudio.js';
 import { preloadHitMasks, spritesCollide } from './dinoCollision.js';
 import { createDinoCourse, obstacleTravel, stepDinoCourse } from './dinoCourse.js';
 import {
@@ -102,19 +102,17 @@ export function DinoGame() {
   const [isGameOver, setIsGameOver] = useState(false);
   const [round, setRound] = useState(0);
   const [obstacles, setObstacles] = useState([]);
-  const [muted, setMuted] = useState(readDinoMute);
-  const [audio] = useState(createDinoAudio);
+  const { muted, toggle, play } = useArcadeAudio('dino');
   const copy = useSiteCopy();
   const { running, fieldRef, copy: gameCopy } = useGameSession();
-  const soundActive = running && !isGameOver && !muted;
   const pose = isJumping ? 'jump' : crouchControls.length > 0 ? 'crouch' : 'run';
   const beginJump = useCallback(() => {
     if (jumpMotion.current) return;
     const openingSpeed = startSpeed.current ?? dinoStartingSpeed(stageRef.current.clientWidth);
     jumpMotion.current = startDinoJump(dinoRunningSpeed(courseRef.current.frame, openingSpeed));
-    if (!muted) audio.unlock();
+    play('jump');
     setIsJumping(true);
-  }, [audio, muted]);
+  }, [play]);
   const jump = useCallback(() => {
     if (running && !isGameOver) beginJump();
   }, [beginJump, isGameOver, running]);
@@ -157,18 +155,6 @@ export function DinoGame() {
     else jump();
   }, [holdCrouch, jump]);
   useGameKeys(handleKey, KEYS);
-
-  useEffect(() => audio.dispose, [audio]);
-
-  useEffect(() => {
-    if (!soundActive) return undefined;
-    audio.setActive(true);
-    return () => audio.setActive(false);
-  }, [audio, soundActive]);
-
-  useEffect(() => {
-    if (isJumping) audio.jump();
-  }, [audio, isJumping]);
 
   useEffect(() => {
     preloadHitMasks([
@@ -220,6 +206,7 @@ export function DinoGame() {
         if (jumpMotion.current && !stepDinoJump(jumpMotion.current)) {
           jumpMotion.current = null;
           setIsJumping(false);
+          play('land');
         }
       }
       const dino = dinoRef.current;
@@ -240,6 +227,7 @@ export function DinoGame() {
       const obstacles = stage.querySelectorAll('.dino-game__obstacle');
       const collision = [...obstacles].some(obstacle => spritesCollide(dino, dinoRect, obstacle));
       if (collision) {
+        play('crash');
         setIsGameOver(true);
         return;
       }
@@ -249,7 +237,10 @@ export function DinoGame() {
         obstacleTravel(obstacle, course) < stageWidth + obstacle.lead + obstacle.width
       ));
       const passed = active.length - remainingObstacles.length;
-      if (passed) setScore(current => current + passed);
+      if (passed) {
+        play('pass');
+        setScore(current => current + passed);
+      }
       if (spawned || passed) {
         activeObstacles.current = remainingObstacles;
         setObstacles(remainingObstacles);
@@ -258,7 +249,7 @@ export function DinoGame() {
     };
     frame = requestAnimationFrame(update);
     return () => cancelAnimationFrame(frame);
-  }, [running, isGameOver, round]);
+  }, [running, isGameOver, round, play]);
 
   const restartGame = useCallback(() => {
     courseRef.current = createDinoCourse();
@@ -280,10 +271,7 @@ export function DinoGame() {
   useGamePlay(startGame, isGameOver, score, restartGame);
 
   const toggleSound = () => {
-    const nextMuted = !muted;
-    if (nextMuted) audio.setActive(false);
-    saveDinoMute(nextMuted);
-    setMuted(nextMuted);
+    toggle();
     if (running) fieldRef.current?.focus({ preventScroll: true });
   };
 

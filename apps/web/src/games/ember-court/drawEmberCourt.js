@@ -1,6 +1,6 @@
 import {
   BALL_RADIUS, BONUS_RADIUS, COURT_LEFT, COURT_RIGHT, HEIGHT, NET_Y, OPPONENT_Y, PLAYER_Y, WIDTH,
-  opponentFor, playerWidth, rivalWidth,
+  opponentFor, opponentLevel, playerWidth, rivalWidth,
 } from './emberCourtEngine.js';
 
 const CENTER = WIDTH / 2;
@@ -165,8 +165,7 @@ export function createCourtPainter(canvas) {
     },
     paint(match) {
       ctx.drawImage(surface, 0, 0, WIDTH, HEIGHT);
-      const previousOpponent = match.score.winner === 0 ? match.matchesWon - 1 : match.matchesWon;
-      const color = opponentFor(previousOpponent).color;
+      const color = opponentFor(opponentLevel(match)).color;
       racket(ctx, match.opponentX, OPPONENT_Y, rivalWidth(match), color);
       racket(ctx, match.playerX, PLAYER_Y, playerWidth(match), PLAYER_COLOR);
       if (match.bonus) drawBonus(ctx, match.bonus);

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useGameKeys, useGamePlay, useGameSession } from '../shared/GameSession.jsx';
 import { GameSoundButton } from '../shared/GameSoundButton.jsx';
 import { createCourtAudio, readCourtMute, saveCourtMute } from './emberCourtAudio.js';
-import { advanceMatch, createMatch, HEIGHT, opponentFor, WIDTH } from './emberCourtEngine.js';
+import { advanceMatch, createMatch, HEIGHT, OPPONENT_COUNT, opponentFor, opponentLevel, WIDTH } from './emberCourtEngine.js';
 import { isTiebreak, servingSide, visiblePoints } from './emberCourtScore.js';
 import { createCourtPainter } from './drawEmberCourt.js';
 import './EmberCourt.css';
@@ -14,29 +15,33 @@ const STEP = 1 / 120;
 const quietEvents = new Set(['hit', 'rail']);
 
 function matchStatus(match) {
-  const { score, returns, matchesWon, over, notice, effect, bonus, lastMatch } = match;
+  const { score, returns, over, notice, effect, bonus, lastMatch } = match;
   return {
-    returns, matchesWon, over, notice, lastMatch,
+    returns, over, notice, lastMatch,
     points: [visiblePoints(score, 0), visiblePoints(score, 1)],
     games: score.games,
     sets: score.sets.slice(),
     lastSet: score.lastSet,
     server: score.winner === null ? servingSide(score) : null,
     tiebreak: isTiebreak(score),
-    opponent: score.winner === 0 ? matchesWon : matchesWon + 1,
+    opponent: opponentLevel(match) + 1,
     effect: effect ? { kind: effect.kind, seconds: Math.ceil(effect.remaining) } : null,
     offered: bonus?.kind,
   };
 }
 
-function Scoreboard({ status, text }) {
-  const { notice, opponent, server, points, games, sets, lastSet, tiebreak, effect, offered } = status;
-  const deuce = !tiebreak && points[0] === 40 && points[1] === 40;
+function matchMessage({ notice, server, points, sets, lastSet, tiebreak }, text) {
+  if (notice?.result === 'match') return text.matchResult(notice.side, sets.join('–'));
+  if (notice?.result === 'set' && lastSet) return text.setResult(notice.side, lastSet.join('–'));
+  if (notice?.result === 'game') return notice.side === 0 ? text.gameWon : text.gameLost;
   let message = text.serving(server);
+  const deuce = !tiebreak && points[0] === 40 && points[1] === 40;
   if (tiebreak || deuce) message = `${tiebreak ? text.tiebreak : text.deuce} · ${message}`;
-  if (notice?.result === 'game') message = notice.side === 0 ? text.gameWon : text.gameLost;
-  if (notice?.result === 'set' && lastSet) message = text.setResult(notice.side, lastSet.join('–'));
-  if (notice?.result === 'match') message = text.matchResult(notice.side, sets.join('–'));
+  return message;
+}
+
+function Scoreboard({ status, text, breakMessage }) {
+  const { opponent, server, points, games, sets, effect, offered } = status;
 
   return (
     <div className="ember-court__score" style={{ '--ember-opponent': opponentFor(opponent - 1).color }}>
@@ -59,12 +64,29 @@ function Scoreboard({ status, text }) {
         </tbody>
       </table>
       <div className="ember-court__status">
-        <span role="status">{message}</span>
+        <span role="status">{breakMessage || matchMessage(status, text)}</span>
         {(effect || offered) && <span className="ember-court__bonus">
           {text.bonuses[effect?.kind ?? offered]}{effect && ` · ${effect.seconds}${text.seconds}`}
         </span>}
       </div>
     </div>
+  );
+}
+
+function OpponentPicker({ selected, choose, text }) {
+  return (
+    <fieldset className="ember-court__opponents">
+      <legend>{text.opponentLabel}</legend>
+      <div className="ember-court__levels">
+        {Array.from({ length: OPPONENT_COUNT }, (_, level) => (
+          <label key={level} style={{ '--ember-level': opponentFor(level).color }}>
+            <input type="radio" name="ember-court-opponent" checked={selected === level}
+              aria-label={text.opponent(level + 1)} onChange={() => choose(level)} />
+            <span aria-hidden="true">{level + 1}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }
 
@@ -76,28 +98,34 @@ export function EmberCourt() {
   const held = useRef(new Set());
   const pointer = useRef(null);
   const [status, setStatus] = useState(() => matchStatus(match.current));
+  const startingLevel = useRef(0);
   const [muted, setMuted] = useState(readCourtMute);
   const muteRef = useRef(muted);
   const [audio] = useState(createCourtAudio);
-  const { running, copy, fieldRef } = useGameSession();
+  const { running, copy, fieldRef, startOptionsTarget } = useGameSession();
 
   const press = useCallback(key => held.current.add(key), []);
   const reset = useCallback(() => {
-    match.current = createMatch();
+    match.current = createMatch(startingLevel.current);
     held.current.clear();
     pointer.current = null;
     audio.stop();
     setStatus(matchStatus(match.current));
     painter.current?.paint(match.current);
   }, [audio]);
+  const chooseOpponent = (level) => {
+    startingLevel.current = level;
+    reset();
+  };
   const play = useCallback(key => {
     if (!muteRef.current) audio.unlock();
     if (KEYS.includes(key)) press(key);
   }, [audio, press]);
   useGameKeys(press, KEYS);
   const lastMatch = status.lastMatch;
+  const text = copy.emberCourt;
   const resultMessage = lastMatch
-    ? `${copy.emberCourt.matchResult(lastMatch.side, lastMatch.sets.join('–'))} · ${copy.emberCourt.opponent(lastMatch.opponent)}`
+    ? `${text.matchResult(lastMatch.side, lastMatch.sets.join('–'))} · ${text.opponent(lastMatch.opponent)}`
     : null;
   useGamePlay(play, status.over, status.returns, reset, false, resultMessage);
 
@@ -167,7 +195,7 @@ export function EmberCourt() {
         accumulator -= STEP;
       }
       painter.current?.paint(game);
-      if (changed || bonusBefore !== game.bonus || secondsBefore !== Math.ceil(game.effect?.remaining ?? 0)) {
+      if (changed || game.over || bonusBefore !== game.bonus || secondsBefore !== Math.ceil(game.effect?.remaining ?? 0)) {
         setStatus(matchStatus(game));
       }
       if (!game.over) frame = requestAnimationFrame(loop);
@@ -194,21 +222,38 @@ export function EmberCourt() {
     if (running) fieldRef.current?.focus({ preventScroll: true });
   };
 
+  const betweenGames = status.notice && status.notice.result !== 'point' && !status.over;
+  const games = status.notice?.result === 'game' ? status.games : status.lastSet;
+  const breakScore = betweenGames && games
+    ? `${text.games} ${games.join('–')} · ${text.sets} ${status.sets.join('–')}`
+    : null;
+  const breakMessage = breakScore ? matchMessage(status, text) : null;
+
   return (
     <div className="ember-court">
       <GameSoundButton muted={muted} onToggle={toggleSound} />
+      {startOptionsTarget && createPortal(
+        <OpponentPicker selected={startingLevel.current} choose={chooseOpponent} text={text} />,
+        startOptionsTarget,
+      )}
       <div className="ember-court__layout">
-        <Scoreboard status={status} text={copy.emberCourt} />
-        <canvas ref={canvas} className="ember-court__field" width={WIDTH} height={HEIGHT} aria-label={copy.emberCourtBoard}
-          onPointerDown={(event) => {
-            if (!running || !event.isPrimary || event.button !== 0) return;
-            event.currentTarget.setPointerCapture(event.pointerId);
-            aim(event);
-          }}
-          onPointerMove={(event) => {
-            if (running && event.currentTarget.hasPointerCapture(event.pointerId)) aim(event);
-          }}
-        />
+        <Scoreboard status={status} text={text} breakMessage={breakScore && `${breakMessage} · ${breakScore}`} />
+        <div className="ember-court__surface">
+          <canvas ref={canvas} className="ember-court__field" width={WIDTH} height={HEIGHT} aria-label={copy.emberCourtBoard}
+            onPointerDown={(event) => {
+              if (!running || !event.isPrimary || event.button !== 0) return;
+              event.currentTarget.setPointerCapture(event.pointerId);
+              aim(event);
+            }}
+            onPointerMove={(event) => {
+              if (running && event.currentTarget.hasPointerCapture(event.pointerId)) aim(event);
+            }}
+          />
+          {breakScore && <div className="ember-court__intermission" aria-hidden="true">
+            <strong>{breakMessage}</strong>
+            <span>{breakScore}</span>
+          </div>}
+        </div>
       </div>
     </div>
   );

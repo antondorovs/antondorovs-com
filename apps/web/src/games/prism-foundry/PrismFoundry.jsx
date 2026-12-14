@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useGameKeys, useGamePlay, useGameSession } from '../shared/GameSession.jsx';
+import { GameSoundButton } from '../shared/GameSoundButton.jsx';
+import { useArcadeAudio } from '../shared/useArcadeAudio.js';
 import { createFoundry, stepFoundry } from './prismEngine.js';
 import { drawPrism, HEIGHT, WIDTH } from './drawPrism.js';
 import './PrismFoundry.css';
@@ -18,6 +20,7 @@ export function PrismFoundry() {
   const elapsed = useRef(0);
   const [round, setRound] = useState({ score: 0, over: false, lines: 0 });
   const { running, copy } = useGameSession();
+  const { muted, toggle, play } = useArcadeAudio('prism-foundry');
 
   const draw = useCallback(() => {
     const context = canvas.current?.getContext('2d');
@@ -27,12 +30,17 @@ export function PrismFoundry() {
     const old = game.current;
     const next = stepFoundry(old, action);
     game.current = next;
-    if (next.piece !== old.piece && next.board !== old.board) elapsed.current = 0;
+    const placed = next.board !== old.board;
+    if (placed) elapsed.current = 0;
+    if (next.over && !old.over) play('crash');
+    else if (next.lines > old.lines) play(next.chain > 1 ? 'chain' : 'clear');
+    else if (placed) play('place');
+    else if (action === 'rotate' && next.piece !== old.piece) play('rotate');
     if (next.score !== old.score || next.over !== old.over) {
       setRound({ score: next.score, over: next.over, lines: next.lines });
     }
     draw();
-  }, [draw]);
+  }, [draw, play]);
   const reset = useCallback(() => {
     game.current = createFoundry();
     elapsed.current = 0;
@@ -68,6 +76,7 @@ export function PrismFoundry() {
 
   return (
     <div className="prism-foundry">
+      <GameSoundButton muted={muted} onToggle={toggle} />
       <canvas ref={canvas} width={WIDTH} height={HEIGHT} aria-label={copy.prismBoard}
         className="prism-foundry__field" />
       <div className="prism-foundry__buttons" role="group" aria-label={copy.prismTouch}>

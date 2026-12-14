@@ -4,6 +4,12 @@ const MUTE_KEY = 'anton-game-muted:flappy-bird';
 
 const CUES = {
   flap: [{ wave: 'triangle', from: 280, to: 520, duration: 0.075, volume: 0.085 }],
+  pass: [{ wave: 'sine', from: 660, to: 820, duration: 0.068, volume: 0.065 }],
+  streak: [
+    { wave: 'sine', from: 780, duration: 0.12, volume: 0.075 },
+    { wave: 'triangle', from: 1180, delay: 0.08, duration: 0.14, volume: 0.09 },
+  ],
+  crash: [{ wave: 'triangle', from: 172, to: 54, duration: 0.18, volume: 0.13 }],
   feather: [
     { wave: 'sine', from: 880, duration: 0.07, volume: 0.13 },
     { wave: 'sine', from: 1320, delay: 0.055, duration: 0.11, volume: 0.1 },
@@ -128,7 +134,6 @@ export function createFlappyAudio(muted) {
   return {
     prepare,
     play,
-    silence,
     setAmbienceRegion(region) {
       ambienceRegion = region;
       if (region) syncAmbience();
