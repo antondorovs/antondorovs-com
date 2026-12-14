@@ -13,10 +13,9 @@
     "aviation": "Repülés"
   },
   "trainer": {
-    "nav": "Angol",
-    "title": "Angol nyelvi gyakorló",
-    "description": "Gyakorold a szókincset és a nyelvtant rövid gyakorlatokban.",
-    "open": "Gyakorlás indítása"
+    "nav": "Nyelvek",
+    "title": "Nyelvgyakorlás",
+    "description": "Gyakorold a szókincset és a nyelvtant rövid gyakorlatokban."
   },
   "montenegrin": "montenegrói",
   "feedback": {

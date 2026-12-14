@@ -13,10 +13,9 @@
     "aviation": "Letectvo"
   },
   "trainer": {
-    "nav": "Angličtina",
-    "title": "Precvičovanie angličtiny",
-    "description": "Precvičte si slovnú zásobu a gramatiku v krátkych cvičeniach.",
-    "open": "Začať precvičovať"
+    "nav": "Jazyky",
+    "title": "Jazykové cvičenia",
+    "description": "Precvičte si slovnú zásobu a gramatiku v krátkych cvičeniach."
   },
   "montenegrin": "Čiernohorský",
   "feedback": {

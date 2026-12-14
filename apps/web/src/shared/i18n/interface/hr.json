@@ -13,10 +13,9 @@
     "aviation": "Zrakoplovstvo"
   },
   "trainer": {
-    "nav": "Engleski",
-    "title": "Vježbe iz engleskog",
-    "description": "Vježbajte vokabular i gramatiku u kratkim vježbama.",
-    "open": "Započni vježbu"
+    "nav": "Jezici",
+    "title": "Jezične vježbe",
+    "description": "Vježbajte vokabular i gramatiku u kratkim vježbama."
   },
   "montenegrin": "crnogorski",
   "feedback": {

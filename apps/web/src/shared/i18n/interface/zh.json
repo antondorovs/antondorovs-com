@@ -13,10 +13,9 @@
     "aviation": "航空"
   },
   "trainer": {
-    "nav": "英语",
-    "title": "英语练习",
-    "description": "通过简短的练习练习词汇和语法。",
-    "open": "开始练习"
+    "nav": "语言",
+    "title": "语言练习",
+    "description": "通过简短的练习练习词汇和语法。"
   },
   "montenegrin": "黑山",
   "feedback": {

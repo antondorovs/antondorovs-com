@@ -13,10 +13,9 @@
     "aviation": "Abyasyon"
   },
   "trainer": {
-    "nav": "Ingles",
-    "title": "Pagsasanay sa Ingles",
-    "description": "Magsanay ng bokabularyo at gramatika sa maikling pagsasanay.",
-    "open": "Simulan ang pagsasanay"
+    "nav": "Mga wika",
+    "title": "Pagsasanay sa wika",
+    "description": "Magsanay ng bokabularyo at gramatika sa maikling pagsasanay."
   },
   "montenegrin": "Montenegrin",
   "feedback": {

@@ -13,10 +13,9 @@
     "aviation": "Aviacija"
   },
   "trainer": {
-    "nav": "Anglų kalba",
-    "title": "Anglų kalbos pratybos",
-    "description": "Praktikuokite žodyną ir gramatiką atlikdami trumpus pratimus.",
-    "open": "Pradėti pratimą"
+    "nav": "Kalbos",
+    "title": "Kalbų pratimai",
+    "description": "Praktikuokite žodyną ir gramatiką atlikdami trumpus pratimus."
   },
   "montenegrin": "Juodkalnijos",
   "feedback": {

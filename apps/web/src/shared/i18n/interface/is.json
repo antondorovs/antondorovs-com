@@ -13,10 +13,9 @@
     "aviation": "Flug"
   },
   "trainer": {
-    "nav": "Enska",
-    "title": "Æfingar í ensku",
-    "description": "Æfðu orðaforða og málfræði í stuttum æfingum.",
-    "open": "Hefja æfingu"
+    "nav": "Tungumál",
+    "title": "Tungumálaæfingar",
+    "description": "Æfðu orðaforða og málfræði í stuttum æfingum."
   },
   "montenegrin": "Svartfjallaland",
   "feedback": {

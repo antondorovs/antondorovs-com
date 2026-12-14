@@ -1,0 +1,68 @@
+import { grammarTopic } from '../grammarTopics.js';
+
+export default [
+  grammarTopic("articles", "Артикли, род и число",
+    "Определённые артикли el, la, los, las согласуются с существительным. Неопределённые un, una, unos, unas представляют новый или неспецифический предмет.", [
+      ["___ mesa de la cocina es grande.","Кухонный стол большой.","La","El | Las | Los","Mesa женского рода, единственного числа."],
+      ["Busco ___ farmacia, cualquiera.","Я ищу любую аптеку.","una","un | unos | unas","Farmacia женского рода. Нужен неопределённый артикль единственного числа."],
+      ["___ libros que compraste están aquí.","Книги, которые ты купил, здесь.","Los","Las | El | La","Libros — мужской род, множественное число."],
+      ["Las ventanas son ___.","Окна белые.","blancas","blanco | blanca | blancos","Ventanas требует женского рода и множественного числа."],
+      ["Es un problema ___.","Это серьёзная проблема.","serio","seria | serias | serios","Problema мужского рода, несмотря на -a в конце."],
+  ]),
+  grammarTopic("ser-estar-hay", "Ser, estar и hay",
+    "Ser выражает идентичность и происхождение. Estar передаёт состояние и местонахождение людей и предметов. Hay сообщает о наличии кого-то или чего-то.", [
+      ["Mi hermana ___ médica.","Моя сестра врач.","es","está | hay | son","Профессия выражается через ser."],
+      ["La estación ___ cerca de aquí.","Вокзал недалеко отсюда.","está","es | hay | están","Для местонахождения здания используется estar."],
+      ["En mi barrio ___ dos parques.","В моём районе есть два парка.","hay","son | está | ha","Чтобы сообщить о существовании парков, используется hay."],
+      ["Hoy ___ cansados después del viaje.","Сегодня мы устали после поездки.","estamos","somos | hay | estás","Временное состояние передаётся estar. Для nosotros форма estamos."],
+      ["Yo ___ de Perú.","Я из Перу.","soy","estoy | hay | es","Происхождение выражается через ser. Для yo нужна форма soy."],
+  ]),
+  grammarTopic("present", "Настоящее время",
+    "В presente окончания зависят от групп -ar, -er, -ir и лица. У некоторых глаголов, например poder и querer, меняется корневая гласная.", [
+      ["Nosotros ___ español todos los días.","Мы каждый день говорим по-испански.","hablamos","hablan | hablo | habláis","У hablar в форме nosotros окончание -amos."],
+      ["Yo ___ café por la mañana.","Я пью кофе по утрам.","bebo","bebes | bebe | beben","Bebo — форма beber для yo."],
+      ["Ellas ___ en Madrid.","Они живут в Мадриде.","viven","vive | vivimos | vives","Viven — форма vivir для ellas."],
+      ["¿Tú ___ venir mañana?","Ты можешь прийти завтра?","puedes","podo | puede | pueden","В форме tú корневая o в poder превращается в ue."],
+      ["Mi hermano ___ aprender alemán.","Мой брат хочет выучить немецкий.","quiere","quieres | queremos | quieren","Mi hermano требует третьего лица единственного числа — quiere."],
+  ]),
+  grammarTopic("pronouns", "Местоимения дополнения и gustar",
+    "Lo, la, los и las заменяют прямые дополнения. Me, te, le, nos, os и les могут обозначать адресата или того, кому что-то нравится. У gustar форма согласуется с тем, что нравится.", [
+      ["¿Has visto mi mochila? Sí, ___ he visto.","Ты видел мой рюкзак? Да, я его видел.","la","lo | los | les","Mochila женского рода. Прямое дополнение заменяется на la."],
+      ["A Pablo ___ gustan los gatos.","Пабло нравятся кошки.","le","lo | la | les","Пабло — тот, кому они нравятся. Нужна форма le."],
+      ["Me ___ estas canciones.","Мне нравятся эти песни.","gustan","gusta | gusto | gustas","Canciones во множественном числе, поэтому gustan."],
+      ["Nos ___ viajar en tren.","Нам нравится ездить поездом.","gusta","gustan | gustamos | gustáis","Инфинитив viajar требует единственного числа — gusta."],
+      ["Invité a las dos vecinas. ___ invité ayer.","Я пригласил обеих соседок. Я пригласил их вчера.","Las","Los | La | Lo","Для прямого дополнения женского рода во множественном числе используется las."],
+  ]),
+  grammarTopic("past", "Pretérito indefinido и imperfecto",
+    "Indefinido описывает отдельное завершённое событие. Imperfecto передаёт обстоятельства, привычки или действие, которое уже шло.", [
+      ["Ayer ___ a Ana a las cinco.","Вчера я увидел Ану в пять.","vi","veo | veré | veíamos","Завершённое событие выражено формой vi."],
+      ["De niña, Julia ___ al parque cada domingo.","В детстве Хулия ходила в парк каждое воскресенье.","iba","fuiste | irá | va","Для регулярного прошлого используется imperfecto. У ir нужная форма — iba."],
+      ["___ frío cuando salimos.","Когда мы вышли, было холодно.","Hacía","Haré | Hacíamos | Hacen","Погода даёт фон. В таком обороте используется третье лицо hacía."],
+      ["El año pasado Marta ___ un coche.","В прошлом году Марта купила машину.","compró","compramos | comprará | compras","Говорим о завершившейся покупке, форма для Marta — compró."],
+      ["Mientras yo ___, sonó el teléfono.","Пока я читал, зазвонил телефон.","leía","leíste | leeré | leo","Чтение уже продолжалось в момент звонка, нужен imperfecto."],
+  ]),
+  grammarTopic("future", "Ближайшее и простое будущее",
+    "Ir a + инфинитив выражает намерение или ближайшее будущее. Futuro simple строится с окончаниями -é, -ás, -á, -emos, -éis, -án. У tener и hacer основы tendr- и har-.", [
+      ["Mañana voy ___ estudiar.","Завтра я собираюсь заниматься.","a","de | por | en","Перифраз будущего требует a между ir и инфинитивом."],
+      ["Nosotros vamos a ___ temprano.","Мы собираемся уйти рано.","salir","salimos | saliendo | saldrá","После vamos a ставится инфинитив."],
+      ["El próximo año yo ___ más tiempo.","В следующем году у меня будет больше времени.","tendré","tendrá | tendrán | tendremos","Для yo в будущем нужна основа tendr- и окончание -é."],
+      ["¿Qué ___ tú mañana?","Что ты будешь делать завтра?","harás","haré | haremos | harán","Для tú будущее от hacer — harás."],
+      ["Ellos ___ pronto.","Они скоро вернутся.","volverán","volveremos | volverá | volverás","Для ellos в futuro simple окончание -án."],
+  ]),
+  grammarTopic("por-para", "Предлоги por и para",
+    "Para часто обозначает цель, адресата или срок. Por используется для причины, пути, обмена и благодарности за что-либо.", [
+      ["Este regalo es ___ ti.","Этот подарок для тебя.","para","por | desde | entre","Para указывает на получателя."],
+      ["Gracias ___ tu ayuda.","Спасибо за твою помощь.","por","para | a | hacia","В благодарности за что-либо используется por."],
+      ["Mañana pasaremos ___ el centro.","Завтра мы проедем через центр.","por","para | de | sin","Por показывает, по какому пути или через какое место."],
+      ["Tengo que terminarlo ___ el lunes.","Я должна закончить это к понедельнику.","para","por | sobre | con","Para con fecha указывает на срок."],
+      ["Estudio español ___ hablar con mis vecinos.","Я учу испанский, чтобы разговаривать с соседями.","para","por | tras | salvo","Цель действия выражена para + инфинитивом."],
+  ]),
+  grammarTopic("subjunctive", "Вводный subjuntivo",
+    "Subjuntivo используется в придаточных с выражением желания, сомнения или необходимости. После quiero que, dudo que и es importante que выбор формы зависит от подлежащего придаточного.", [
+      ["Quiero que tú ___ mañana.","Я хочу, чтобы ты завтра пришёл.","vengas","vienes | vengo | vienen","После quiero que нужна форма subjuntivo. Для tú это vengas."],
+      ["Es importante que ustedes ___ a tiempo.","Важно, чтобы вы пришли вовремя.","lleguen","llegan | llegamos | llega","В выражении необходимости используется subjuntivo. Для ustedes нужна форма lleguen."],
+      ["Dudo que ella ___ la respuesta.","Я сомневаюсь, что она знает ответ.","sepa","sabe | sabes | sabemos","Dudo que выражает сомнение и требует subjuntivo."],
+      ["Espero que todos ___ bien.","Надеюсь, у всех всё хорошо.","estén","están | estamos | estás","После espero que здесь нужно estén для todos."],
+      ["Te pido que me ___ la verdad.","Я прошу тебя сказать мне правду.","digas","dices | digo | dicen","Просьба с pedir que требует subjuntivo, форма для tú — digas."],
+  ]),
+];

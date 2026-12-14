@@ -13,10 +13,9 @@
     "aviation": "Aviación"
   },
   "trainer": {
-    "nav": "Inglés",
-    "title": "Práctica de inglés",
-    "description": "Practica vocabulario y gramática con ejercicios breves.",
-    "open": "Empezar a practicar"
+    "nav": "Idiomas",
+    "title": "Entrenadores de idiomas",
+    "description": "Practica vocabulario y gramática con ejercicios breves."
   },
   "montenegrin": "montenegrino",
   "feedback": {

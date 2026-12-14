@@ -13,10 +13,9 @@
     "aviation": "Lennundus"
   },
   "trainer": {
-    "nav": "Inglise keel",
-    "title": "Inglise keele harjutused",
-    "description": "Harjutage lühiharjutustes sõnavara ja grammatikat.",
-    "open": "Alusta harjutamist"
+    "nav": "Keeled",
+    "title": "Keeleharjutused",
+    "description": "Harjutage lühiharjutustes sõnavara ja grammatikat."
   },
   "montenegrin": "Montenegro",
   "feedback": {

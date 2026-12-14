@@ -8,6 +8,7 @@ import { lessons, vocabulary } from '../../modules/english/data/lessons.js';
 import { dailyDeck, localDay, rateAndContinue } from '../../modules/english/daily.js';
 import { restore } from '../../modules/english/practice.js';
 import { recordGrammarChoice, restoreTopic, startTopic } from '../../modules/english/grammarPractice.js';
+import { translations } from '../../modules/english/data/translations.js';
 import { topics } from '../../modules/english/data/topics.js';
 import { mergeStats, recordWordRating, statsKey } from '../../modules/english/wordStats.js';
 import { PracticeStats } from '../../modules/english/WordStats.jsx';
@@ -179,7 +180,7 @@ function Practice({ copy, profile }) {
       {(unsaved || (state.mode !== 'words' && grammar.unsaved)) && <p role="alert">{copy.unsaved}</p>}
       {state.mode === 'words' && <Words copy={copy} update={update} deck={state.deck} onRate={rateWord} />}
       {state.mode === 'grammar' && (
-        <Grammar copy={copy} round={grammar.state.round} update={grammar.update} submit={submitGrammar} />
+        <Grammar copy={copy} topics={topics} translations={translations} round={grammar.state.round} update={grammar.update} submit={submitGrammar} />
       )}
       {state.mode === 'stats' && (
         <>
@@ -200,7 +201,7 @@ export default function EnglishPage() {
     : { key: 'guest:' + visitor, guest: true, csrf: null };
   return (
     <>
-      <Header activeKey="english" />
+      <Header activeKey="languages" />
       <div className="site-page-content" dir="ltr" lang={language === 'ru' ? 'ru' : 'en'}>
         {status !== 'loading' && <Practice key={profile.key} profile={profile} copy={getEnglishCopy(language)} />}
       </div>

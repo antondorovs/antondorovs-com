@@ -13,10 +13,9 @@
     "aviation": "Letalstvo"
   },
   "trainer": {
-    "nav": "Angleščina",
-    "title": "Vaje za angleščino",
-    "description": "Vadite besedišče in slovnico v kratkih vajah.",
-    "open": "Začni vajo"
+    "nav": "Jeziki",
+    "title": "Jezikovne vaje",
+    "description": "Vadite besedišče in slovnico v kratkih vajah."
   },
   "montenegrin": "črnogorski",
   "feedback": {

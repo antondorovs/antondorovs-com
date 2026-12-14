@@ -13,10 +13,9 @@
     "aviation": "Hàng không"
   },
   "trainer": {
-    "nav": "Tiếng Anh",
-    "title": "Luyện tiếng Anh",
-    "description": "Luyện từ vựng và ngữ pháp trong các bài tập ngắn.",
-    "open": "Bắt đầu luyện tập"
+    "nav": "Ngôn ngữ",
+    "title": "Luyện tập ngôn ngữ",
+    "description": "Luyện từ vựng và ngữ pháp trong các bài tập ngắn."
   },
   "montenegrin": "người Montenegro",
   "feedback": {

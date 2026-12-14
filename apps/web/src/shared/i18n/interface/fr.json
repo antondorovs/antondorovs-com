@@ -13,10 +13,9 @@
     "aviation": "Aviation"
   },
   "trainer": {
-    "nav": "Anglais",
-    "title": "Entraînement en anglais",
-    "description": "Travaillez le vocabulaire et la grammaire avec de courts exercices.",
-    "open": "Commencer un exercice"
+    "nav": "Langues",
+    "title": "Entraînement aux langues",
+    "description": "Travaillez le vocabulaire et la grammaire avec de courts exercices."
   },
   "montenegrin": "Monténégrin",
   "feedback": {

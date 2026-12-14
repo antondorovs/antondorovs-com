@@ -13,10 +13,9 @@
     "aviation": "Aviasiya"
   },
   "trainer": {
-    "nav": "İngilis dili",
-    "title": "İngilis dili məşqləri",
-    "description": "Qısa məşqlərdə lüğət və qrammatika üzərində məşq edin.",
-    "open": "Məşqə başla"
+    "nav": "Dillər",
+    "title": "Dil məşqləri",
+    "description": "Qısa məşqlərdə lüğət və qrammatika üzərində məşq edin."
   },
   "montenegrin": "Monteneqro",
   "feedback": {

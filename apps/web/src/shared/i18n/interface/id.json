@@ -13,10 +13,9 @@
     "aviation": "Penerbangan"
   },
   "trainer": {
-    "nav": "Bahasa Inggris",
-    "title": "Latihan bahasa Inggris",
-    "description": "Latih kosakata dan tata bahasa lewat latihan singkat.",
-    "open": "Mulai berlatih"
+    "nav": "Bahasa",
+    "title": "Latihan bahasa",
+    "description": "Latih kosakata dan tata bahasa lewat latihan singkat."
   },
   "montenegrin": "bahasa Montenegro",
   "feedback": {

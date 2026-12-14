@@ -13,10 +13,9 @@
     "aviation": "Aviatsiya"
   },
   "trainer": {
-    "nav": "Ingliz tili",
-    "title": "Ingliz tili mashqlari",
-    "description": "Qisqa mashqlarda lug'at va grammatikani mashq qiling.",
-    "open": "Mashqni boshlash"
+    "nav": "Tillar",
+    "title": "Til mashqlari",
+    "description": "Qisqa mashqlarda lug'at va grammatikani mashq qiling."
   },
   "montenegrin": "Chernogoriya",
   "feedback": {

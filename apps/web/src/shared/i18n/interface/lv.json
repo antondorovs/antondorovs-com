@@ -13,10 +13,9 @@
     "aviation": "Aviācija"
   },
   "trainer": {
-    "nav": "Angļu valoda",
-    "title": "Angļu valodas treniņš",
-    "description": "Praktizējiet vārdu krājumu un gramatiku īsos vingrinājumos.",
-    "open": "Sākt vingrinājumu"
+    "nav": "Valodas",
+    "title": "Valodu vingrinājumi",
+    "description": "Praktizējiet vārdu krājumu un gramatiku īsos vingrinājumos."
   },
   "montenegrin": "Melnkalnes",
   "feedback": {

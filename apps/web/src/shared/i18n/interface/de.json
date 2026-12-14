@@ -13,10 +13,9 @@
     "aviation": "Luftfahrt"
   },
   "trainer": {
-    "nav": "Englisch",
-    "title": "Englischtrainer",
-    "description": "Übe Wortschatz und Grammatik in kurzen Aufgaben.",
-    "open": "Übung starten"
+    "nav": "Sprachen",
+    "title": "Sprachtrainer",
+    "description": "Übe Wortschatz und Grammatik in kurzen Aufgaben."
   },
   "montenegrin": "Montenegrinisch",
   "feedback": {

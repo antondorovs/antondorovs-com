@@ -13,10 +13,9 @@
     "aviation": "Havacılık"
   },
   "trainer": {
-    "nav": "İngilizce",
-    "title": "İngilizce alıştırmaları",
-    "description": "Kısa alıştırmalarda kelime ve dil bilgisi pratiği yapın.",
-    "open": "Alıştırmaya başla"
+    "nav": "Diller",
+    "title": "Dil alıştırmaları",
+    "description": "Kısa alıştırmalarda kelime ve dil bilgisi pratiği yapın."
   },
   "montenegrin": "Karadağlı",
   "feedback": {

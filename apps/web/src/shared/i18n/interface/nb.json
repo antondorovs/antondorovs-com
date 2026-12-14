@@ -13,10 +13,9 @@
     "aviation": "Luftfart"
   },
   "trainer": {
-    "nav": "Engelsk",
-    "title": "Engelsktrening",
-    "description": "Tren på ordforråd og grammatikk i korte øvelser.",
-    "open": "Start en øvelse"
+    "nav": "Språk",
+    "title": "Språktrening",
+    "description": "Tren på ordforråd og grammatikk i korte øvelser."
   },
   "montenegrin": "Montenegrinsk",
   "feedback": {

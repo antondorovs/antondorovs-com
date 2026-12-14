@@ -1,11 +1,19 @@
 export const englishRoute = '#/english';
+export const languageCourses = [
+  { id: 'en', slug: 'english', lang: 'en', route: englishRoute },
+  { id: 'fr', slug: 'french', lang: 'fr', speechLang: 'fr-FR', route: '#/french' },
+  { id: 'sr', slug: 'serbian', lang: 'sr-Latn', speechLang: 'sr-RS', route: '#/serbian' },
+  { id: 'es', slug: 'spanish', lang: 'es', speechLang: 'es-ES', route: '#/spanish' },
+  { id: 'de', slug: 'german', lang: 'de', speechLang: 'de-DE', route: '#/german' },
+  { id: 'zh', slug: 'chinese', lang: 'zh-Hans', speechLang: 'zh-CN', route: '#/chinese' },
+];
 
 export const navItems = [
   { key: 'home', href: '#up', scrollToTop: true },
   { key: 'about', href: '#about' },
   { key: 'experience', href: '#experience' },
   { key: 'contacts', href: '#contacts' },
-  { key: 'english', href: '#english' },
+  { key: 'languages', href: '#languages' },
   { key: 'games', href: '#games' },
   { key: 'signIn', href: '#up', scrollToTop: true },
 ];

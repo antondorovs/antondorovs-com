@@ -13,10 +13,9 @@
     "aviation": "항공"
   },
   "trainer": {
-    "nav": "영어",
-    "title": "영어 연습",
-    "description": "짧은 연습문제로 어휘와 문법을 연습하세요.",
-    "open": "연습 시작"
+    "nav": "언어",
+    "title": "언어 연습",
+    "description": "짧은 연습문제로 어휘와 문법을 연습하세요."
   },
   "montenegrin": "몬테네그로",
   "feedback": {

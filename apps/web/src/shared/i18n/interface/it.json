@@ -13,10 +13,9 @@
     "aviation": "Aviazione"
   },
   "trainer": {
-    "nav": "Inglese",
-    "title": "Esercizi di inglese",
-    "description": "Esercita il vocabolario e la grammatica in brevi esercizi.",
-    "open": "Inizia a esercitarti"
+    "nav": "Lingue",
+    "title": "Esercizi di lingua",
+    "description": "Esercita il vocabolario e la grammatica in brevi esercizi."
   },
   "montenegrin": "Montenegrino",
   "feedback": {

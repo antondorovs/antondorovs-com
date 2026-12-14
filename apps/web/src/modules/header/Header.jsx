@@ -376,7 +376,7 @@ export function Header({ centerLinkKey, variant = 'default', activeKey }) {
   const links = menuItems.map((item) => (
     <a key={item.key} href={item.href} onClick={(event) => handleNavClick(event, item)}
       aria-current={activeKey === item.key ? 'page' : undefined}>
-      <HeaderLabel text={item.key === 'english' ? copy.interface.trainer.nav : copy.nav[item.key]} />
+      <HeaderLabel text={item.key === 'languages' ? copy.interface.trainer.nav : copy.nav[item.key]} />
     </a>
   ));
 

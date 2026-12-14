@@ -13,10 +13,9 @@
     "aviation": "Ilmailu"
   },
   "trainer": {
-    "nav": "Englanti",
-    "title": "Englannin harjoitukset",
-    "description": "Harjoittele sanastoa ja kielioppia lyhyissä harjoituksissa.",
-    "open": "Aloita harjoittelu"
+    "nav": "Kielet",
+    "title": "Kieliharjoittelu",
+    "description": "Harjoittele sanastoa ja kielioppia lyhyissä harjoituksissa."
   },
   "montenegrin": "montenegrolainen",
   "feedback": {

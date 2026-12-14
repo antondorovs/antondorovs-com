@@ -13,10 +13,9 @@
     "aviation": "Авіяцыя"
   },
   "trainer": {
-    "nav": "Англійская",
-    "title": "Трэнажор англійскай мовы",
-    "description": "Practice vocabulary and grammar in short exercises.",
-    "open": "Пачаць занятак"
+    "nav": "Мовы",
+    "title": "Моўныя трэнажоры",
+    "description": "Practice vocabulary and grammar in short exercises."
   },
   "montenegrin": "Чарнагорскі",
   "feedback": {

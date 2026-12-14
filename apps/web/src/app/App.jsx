@@ -6,12 +6,13 @@ import { ConsentBanner } from '../modules/privacy/ConsentBanner.jsx';
 import { AccountProvider } from '../modules/account/AccountProvider.jsx';
 import { PageScrollbar } from '../shared/ui/PageScrollbar.jsx';
 import { ThemeContext, useThemePreferences } from '../shared/theme/useThemeMode.js';
-import { englishRoute, getGameByRoute, isPrivacyPolicyRoute, privacyAnalyticsRoute } from './routes.js';
+import { getGameByRoute, languageCourses, isPrivacyPolicyRoute, privacyAnalyticsRoute } from './routes.js';
 
 import { useSiteCopy } from '../shared/i18n/LanguageProvider.jsx';
 
 const ROUTE_TRANSITION_DURATION_MS = 300;
 const EnglishPage = lazy(() => import('../pages/EnglishPage/EnglishPage.jsx'));
+const LanguagePage = lazy(() => import('../pages/LanguagePage/LanguagePage.jsx'));
 const GamePage = lazy(() => import('../pages/GamePage/GamePage.jsx').then((m) => ({ default: m.GamePage })));
 const PrivacyPolicyPage = lazy(() => import('../pages/PrivacyPolicyPage/PrivacyPolicyPage.jsx').then((m) => ({ default: m.PrivacyPolicyPage })));
 
@@ -20,7 +21,7 @@ export function App() {
   const { feedback } = useSiteCopy().interface;
   const hash = useHashRoute();
   const game = getGameByRoute(hash);
-  const isEnglish = hash === englishRoute;
+  const course = languageCourses.find(item => item.route === hash);
   const isPrivacyPolicy = isPrivacyPolicyRoute(hash);
   const initialAnchorAligned = useRef(false);
 
@@ -34,10 +35,10 @@ export function App() {
   }, [game, hash, isPrivacyPolicy]);
 
   useEffect(() => {
-    if (game || isEnglish) {
+    if (game || course) {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }
-  }, [game, isEnglish]);
+  }, [game, course]);
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -82,11 +83,12 @@ export function App() {
     <ThemeContext.Provider value={theme}>
       <AccountProvider>
         <AnalyticsScripts />
-        <LoadErrorBoundary feedback={feedback} key={game?.key ?? (isPrivacyPolicy ? 'privacy' : isEnglish ? 'english' : 'home')}>
+        <LoadErrorBoundary feedback={feedback} key={game?.key ?? (isPrivacyPolicy ? 'privacy' : course?.slug ?? 'home')}>
           <Suspense fallback={<LoadingIndicator label={feedback.loading} />}>
             {isPrivacyPolicy ? <PrivacyPolicyPage showAnalyticsSection={hash === privacyAnalyticsRoute} />
               : game ? <GamePage game={game} />
-                : isEnglish ? <EnglishPage /> : <HomePage />}
+                : course?.id === 'en' ? <EnglishPage />
+                  : course ? <LanguagePage course={course} /> : <HomePage />}
           </Suspense>
         </LoadErrorBoundary>
         <ConsentBanner />

@@ -13,10 +13,9 @@
     "aviation": "Usafiri wa anga"
   },
   "trainer": {
-    "nav": "Kiingereza",
-    "title": "Mazoezi ya Kiingereza",
-    "description": "Jizoeze msamiati na sarufi katika mazoezi mafupi.",
-    "open": "Anza mazoezi"
+    "nav": "Lugha",
+    "title": "Mazoezi ya lugha",
+    "description": "Jizoeze msamiati na sarufi katika mazoezi mafupi."
   },
   "montenegrin": "Kimontenegro",
   "feedback": {

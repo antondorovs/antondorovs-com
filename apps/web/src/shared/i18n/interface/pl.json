@@ -13,10 +13,9 @@
     "aviation": "Lotnictwo"
   },
   "trainer": {
-    "nav": "Angielski",
-    "title": "Trening angielskiego",
-    "description": "Ćwicz słownictwo i gramatykę w krótkich ćwiczeniach.",
-    "open": "Zacznij ćwiczyć"
+    "nav": "Języki",
+    "title": "Ćwiczenia językowe",
+    "description": "Ćwicz słownictwo i gramatykę w krótkich ćwiczeniach."
   },
   "montenegrin": "Czarnogórski",
   "feedback": {

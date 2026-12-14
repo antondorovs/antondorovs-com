@@ -3,7 +3,7 @@ import { localDay, ratingLevels } from './daily.js';
 import { grammarWeek } from './grammarPractice.js';
 import { currentWordStats } from './wordStats.js';
 
-export function PracticeStats({ copy, stats, grammarHistory }) {
+export function PracticeStats({ copy, stats, grammarHistory, ratingLabels }) {
   const [day, setDay] = useState(localDay);
   useEffect(() => {
     const refresh = () => setDay(localDay());
@@ -18,20 +18,20 @@ export function PracticeStats({ copy, stats, grammarHistory }) {
   const formatDate = date => format.format(new Date(date + 'T12:00:00Z'));
   return (
     <>
-      <WordStats copy={copy} stats={stats} day={day} formatDate={formatDate} />
+      <WordStats copy={copy} ratingLabels={ratingLabels} stats={stats} day={day} formatDate={formatDate} />
       <GrammarStats copy={copy} history={grammarWeek(grammarHistory, day)} formatDate={formatDate} />
     </>
   );
 }
 
-function WordStats({ copy, stats, day, formatDate }) {
+function WordStats({ copy, stats, day, formatDate, ratingLabels }) {
   const { counts, history, learned, today } = currentWordStats(stats, day);
   return (
     <section className="english__panel english__stats">
       <h2>{copy.today}</h2>
       <dl className="english__counts">
         {ratingLevels.map(level => (
-          <div key={level} data-rating={level.toLowerCase()}><dt lang="en">{level}</dt><dd>{counts[level]}</dd></div>
+          <div key={level} data-rating={level.toLowerCase()}><dt lang={ratingLabels ? copy.lang : "en"}>{ratingLabels?.[level] ?? level}</dt><dd>{counts[level]}</dd></div>
         ))}
       </dl>
       <p className="english__muted">{copy.countByLastRating}</p>

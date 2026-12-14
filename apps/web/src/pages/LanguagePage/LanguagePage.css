@@ -1,0 +1,28 @@
+.language-course {
+  gap: 14px;
+}
+
+.language-course__heading, .language-course__source {
+  text-align: center;
+}
+
+.language-course__heading h1 {
+  margin-block: 6px;
+  font-size: clamp(1.75rem, 4vw, 2.65rem);
+  color: var(--color-text-strong);
+}
+
+.language-course__heading a,
+.language-course__source a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.language-course__source { line-height: 1.5; }
+
+.language-course__rule {
+  margin-block: 0 16px;
+  padding: 8px 0;
+}
+
+.language-course__rule p { margin-block: 8px 3px; }

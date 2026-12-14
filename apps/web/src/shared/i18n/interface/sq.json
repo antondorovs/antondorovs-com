@@ -13,10 +13,9 @@
     "aviation": "Aviacion"
   },
   "trainer": {
-    "nav": "Anglisht",
-    "title": "Ushtrime të anglishtes",
-    "description": "Praktikoni fjalorin dhe gramatikën me ushtrime të shkurtra.",
-    "open": "Fillo ushtrimin"
+    "nav": "Gjuhët",
+    "title": "Ushtrime gjuhësore",
+    "description": "Praktikoni fjalorin dhe gramatikën me ushtrime të shkurtra."
   },
   "montenegrin": "malazeze",
   "feedback": {

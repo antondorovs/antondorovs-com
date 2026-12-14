@@ -13,10 +13,9 @@
     "aviation": "Balalii"
   },
   "trainer": {
-    "nav": "Afaan Ingilizii",
-    "title": "Shaakala Afaan Ingilizii",
-    "description": "Shaakala gabaabaa keessatti jechootaa fi caaslugaa shaakali.",
-    "open": "Shaakala jalqabi"
+    "nav": "Afaanota",
+    "title": "Shaakala afaanotaa",
+    "description": "Shaakala gabaabaa keessatti jechootaa fi caaslugaa shaakali."
   },
   "montenegrin": "Lammii Montenegroon",
   "feedback": {

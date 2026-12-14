@@ -4,19 +4,17 @@ import { randomTopic } from './practice.js';
 import { grammarScore, startTopic } from './grammarPractice.js';
 import { Icon, Result } from './PracticeUI.jsx';
 import { AnswerChoices } from './AnswerChoices.jsx';
-import { topics } from './data/topics.js';
-import { translations } from './data/translations.js';
 
-function Question({ task, copy, answer, submit }) {
+function Question({ task, copy, answer, submit, lang, translations }) {
   const [translated, setTranslated] = useState(false);
   const translationId = useId();
-  const [prompt, ...glosses] = translations[task.id];
+  const [prompt, ...glosses] = translations?.[task.id] ?? [task.translation];
   const translate = choice => glosses[task.choices.indexOf(choice)] ?? glosses[0] ?? prompt;
 
   return (
     <>
       <div className="english__prompt">
-        <p className="english__sentence" lang="en">{task.prompt}</p>
+        <p className="english__sentence" lang={lang}>{task.prompt}</p>
         <button className="english__translate" type="button" aria-expanded={translated}
           aria-controls={translationId} aria-label={translated ? copy.hideTranslation : copy.translate}
           title={translated ? copy.hideTranslation : copy.translate}
@@ -24,20 +22,20 @@ function Question({ task, copy, answer, submit }) {
           <span aria-hidden="true">A / Я</span>
         </button>
       </div>
-      {task.cue && <p className="english__cue" lang="en">({task.cue})</p>}
+      {task.cue && <p className="english__cue" lang={lang}>({task.cue})</p>}
       <p id={translationId} hidden={!translated} className="english__prompt-translation" lang="ru">{prompt}</p>
-      <AnswerChoices lang="en" copy={copy} createChoices={() => answer.choices}
+      <AnswerChoices lang={lang} copy={copy} createChoices={() => answer.choices}
         wrong={answer.wrong} correct={answer.solved ? task.answers[0] : undefined}
-        translate={translated ? translate : undefined} onAnswer={submit} />
+        translate={translated && glosses.length ? translate : undefined} onAnswer={submit} />
       <div role="status" className="english__reason english__reserved" aria-hidden={!answer.solved}>
-        <p className="english__sentence" lang="en">{solution(task)}</p>
+        <p className="english__sentence" lang={lang}>{solution(task)}</p>
         <p lang="ru">{task.reason}</p>
       </div>
     </>
   );
 }
 
-function TopicReview({ copy, tasks, answers }) {
+function TopicReview({ copy, tasks, answers, lang }) {
   return (
     <details className="english__review">
       <summary>{copy.reviewQuestions}</summary>
@@ -50,12 +48,12 @@ function TopicReview({ copy, tasks, answers }) {
               <strong data-result={mistakes ? 'mistake' : 'correct'}>
                 {mistakes ? copy.withErrors : copy.firstCorrect}
               </strong>
-              <p lang="en">{task.prompt}</p>
+              <p lang={lang}>{task.prompt}</p>
               {answer.wrong.length > 0 && (
-                <p>{copy.wrongChoices} <span lang="en">{answer.wrong.join(' · ')}</span></p>
+                <p>{copy.wrongChoices} <span lang={lang}>{answer.wrong.join(' · ')}</span></p>
               )}
               {answer.hadError && !answer.wrong.length && <p className="english__muted">{copy.olderAttempt}</p>}
-              <p>{copy.correctAnswer} <strong lang="en">{solution(task)}</strong></p>
+              <p>{copy.correctAnswer} <strong lang={lang}>{solution(task)}</strong></p>
               <p className="english__muted" lang="ru">{task.reason}</p>
             </li>
           );
@@ -65,7 +63,7 @@ function TopicReview({ copy, tasks, answers }) {
   );
 }
 
-export function Grammar({ copy, round, update, submit }) {
+export function Grammar({ copy, round, update, submit, topics, translations, lang = 'en' }) {
   const [showTopics, setShowTopics] = useState(false);
   const topicsId = useId();
   const topic = topics.find(item => item.id === round.seriesId);
@@ -99,13 +97,19 @@ export function Grammar({ copy, round, update, submit }) {
             ))}
           </ul>
         </div>
+        {topic.rule && (
+          <details className="english__review language-course__rule">
+            <summary>Правило</summary>
+            <p>{topic.rule}</p>
+          </details>
+        )}
         {round.finished ? (
           <>
             <Result title={copy.topicResults} rows={[[copy.firstCorrect, score.firstTry], [copy.withErrors, score.mistakes]]}>
               <button type="button" onClick={() => start(topic)}>{copy.repeatTopic}</button>
               <button type="button" onClick={() => start(randomTopic(topics, topic.id))}>{copy.randomTopic}</button>
             </Result>
-            <TopicReview copy={copy} tasks={tasks} answers={round.answers} />
+            <TopicReview copy={copy} tasks={tasks} answers={round.answers} lang={lang} />
           </>
         ) : (
           <>
@@ -119,7 +123,7 @@ export function Grammar({ copy, round, update, submit }) {
               <button type="button" aria-label={copy.nextQuestion} title={copy.nextQuestion}
                 disabled={round.page === tasks.length - 1} onClick={() => move(round.page + 1)}><Icon name="forward" /></button>
             </nav>
-            <Question key={task.id} task={task} copy={copy} answer={round.answers[task.id]}
+            <Question key={task.id} task={task} copy={copy} answer={round.answers[task.id]} lang={lang} translations={translations}
               submit={choice => submit(task, choice)} />
           </>
         )}

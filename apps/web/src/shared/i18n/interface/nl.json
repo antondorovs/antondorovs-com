@@ -13,10 +13,9 @@
     "aviation": "Luchtvaart"
   },
   "trainer": {
-    "nav": "Engels",
-    "title": "Engelse taaltraining",
-    "description": "Oefen woordenschat en grammatica in korte oefeningen.",
-    "open": "Begin met oefenen"
+    "nav": "Talen",
+    "title": "Taaloefeningen",
+    "description": "Oefen woordenschat en grammatica in korte oefeningen."
   },
   "montenegrin": "Montenegrijns",
   "feedback": {

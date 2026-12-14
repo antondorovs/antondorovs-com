@@ -251,14 +251,6 @@ main {
           }
         }
 
-.trainer-section { text-align: center; gap: .8rem; }
-.trainer-section p { margin-inline: auto; }
-.trainer-section__card {
-  width: min(100%, 32rem);
-  padding: 14px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--ui-radius);
-}
 :where(button:not(.life-game__cell), summary, [role='button'], .site-header a),
 .games-section__title {
   border-radius: var(--ui-radius);

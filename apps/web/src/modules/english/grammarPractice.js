@@ -1,5 +1,5 @@
 import { isCorrect } from './answers.js';
-import { shuffled } from './choices.js';
+import { shuffled } from '../../shared/shuffled.js';
 import { daysAfter } from './daily.js';
 
 export function startTopic(topic) {

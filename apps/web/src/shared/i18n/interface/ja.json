@@ -13,10 +13,9 @@
     "aviation": "航空"
   },
   "trainer": {
-    "nav": "英語",
-    "title": "英語トレーニング",
-    "description": "短い演習で語彙と文法を練習します。",
-    "open": "練習を始める"
+    "nav": "言語",
+    "title": "語学トレーニング",
+    "description": "短い演習で語彙と文法を練習します。"
   },
   "montenegrin": "モンテネグロ",
   "feedback": {

@@ -13,10 +13,9 @@
     "aviation": "Aviație"
   },
   "trainer": {
-    "nav": "Engleză",
-    "title": "Exerciții de engleză",
-    "description": "Exersați vocabularul și gramatica în exerciții scurte.",
-    "open": "Începe un exercițiu"
+    "nav": "Limbi",
+    "title": "Exerciții de limbă",
+    "description": "Exersați vocabularul și gramatica în exerciții scurte."
   },
   "montenegrin": "Muntenegru",
   "feedback": {

@@ -1,4 +1,4 @@
-import { shuffled } from './choices.js';
+import { shuffled } from '../../shared/shuffled.js';
 
 const dailyLimit = 50;
 export const directions = ['ru-en', 'en-ru'];
@@ -57,9 +57,9 @@ function restoreToday(saved, available, count) {
   };
 }
 
-export function dailyDeck(cards, day, saved) {
+export function dailyDeck(cards, day, saved, { ordered = false, limit = dailyLimit } = {}) {
   const available = new Set(cards.map(card => card.id));
-  const count = Math.min(available.size, dailyLimit);
+  const count = Math.min(available.size, limit);
   const schedule = restoreSchedule(available, saved);
   if (saved?.version === 2 && saved.pending?.length) {
     const session = restoreToday(saved, available, count);
@@ -74,7 +74,8 @@ export function dailyDeck(cards, day, saved) {
     if (!schedule[id]) return 2;
     return schedule[id].due <= day ? 1 : 3;
   };
-  const ids = shuffled(available).sort((a, b) => priority(a) - priority(b)
+  const candidates = ordered ? [...available] : shuffled(available);
+  const ids = candidates.sort((a, b) => priority(a) - priority(b)
     || (schedule[a]?.due ?? '').localeCompare(schedule[b]?.due ?? '')).slice(0, count);
   const pending = shuffled(ids.flatMap(id =>
     directions.map(direction => ({ id, direction, repeat: false }))));
