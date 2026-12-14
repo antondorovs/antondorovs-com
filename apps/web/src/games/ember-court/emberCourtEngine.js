@@ -42,6 +42,7 @@ export function createMatch() {
     ball: { x: CENTER, y: OPPONENT_Y + 5, vx: 0, vy: 0 },
     score: createTennisScore(),
     returns: 0, matchesWon: 0,
+    lastMatch: null,
     opponentWait: 0, aimOffset: 0,
     bonus: null, bonusesOffered: 0, effect: null,
     serveIn: SERVE_DELAY, hit: null, notice: null, over: false,
@@ -116,6 +117,7 @@ function finishRally(match, side) {
   match.serveIn = completedSet ? 1.65 : result === 'game' ? .85 : SERVE_DELAY;
   if (result !== 'match') return side === 0 ? result : 'opponentPoint';
 
+  match.lastMatch = { side, opponent: match.matchesWon + 1, sets: match.score.sets.slice() };
   if (side === 1) {
     match.over = true;
     return 'loss';

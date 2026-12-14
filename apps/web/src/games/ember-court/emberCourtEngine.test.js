@@ -62,6 +62,7 @@ test('a 3–3 short set has a seven-point tiebreak with the standard service rot
 
 test('a match takes two sets and the run ends only when that match is lost', () => {
   const match = createMatch();
+  match.matchesWon = 1;
   match.returns = 6;
   for (let i = 0; i < 32; i++) {
     assert.equal(match.over, false);
@@ -70,6 +71,7 @@ test('a match takes two sets and the run ends only when that match is lost', () 
   }
   assert.equal(match.over, true);
   assert.deepEqual(match.score.sets, [0, 2]);
+  assert.deepEqual(match.lastMatch, { side: 1, opponent: 2, sets: [0, 2] });
   assert.equal(match.returns, 6);
   const frozen = structuredClone(match);
   advanceMatch(match, CENTER, TICK, FIXED_RANDOM);
@@ -139,10 +141,13 @@ test('winning a match preserves returns, swaps the opening service and accelerat
   assert.equal(match.matchesWon, 1);
   assert.equal(match.score.winner, 0);
   assert.deepEqual(match.score.sets, [2, 0]);
+  assert.deepEqual(match.lastMatch, { side: 0, opponent: 1, sets: [2, 0] });
   while (match.serveIn > 0) advanceMatch(match, CENTER, TICK, FIXED_RANDOM);
   assert.equal(match.returns, 9);
   assert.equal(match.ball.vy, -opponentFor(1).serve);
   assert.deepEqual(match.score.sets, [0, 0]);
+  assert.deepEqual(match.lastMatch, { side: 0, opponent: 1, sets: [2, 0] });
+  assert.equal(createMatch().lastMatch, null);
   assert.notEqual(opponentFor(0).color, opponentFor(6).color);
   assert.equal(opponentFor(30), opponentFor(6));
 });
