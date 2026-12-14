@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Header } from '../../modules/header/Header.jsx';
 import { useAccount } from '../../modules/account/AccountProvider.jsx';
-import { accountRequest } from '../../modules/account/accountApi.js';
 import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { getEnglishCopy } from '../../modules/english/copy.js';
 import { lessons, vocabulary } from '../../modules/english/data/lessons.js';
-import { dailyDeck, localDay, rateAndContinue } from '../../modules/english/daily.js';
+import { localDay } from '../../modules/english/daily.js';
+import { WordSession } from '../../modules/languages/WordSession.jsx';
+import { useWordPractice } from '../../modules/languages/useWordPractice.js';
 import { restore } from '../../modules/english/practice.js';
 import { recordGrammarChoice, restoreTopic, startTopic } from '../../modules/english/grammarPractice.js';
 import { translations } from '../../modules/english/data/translations.js';
 import { topics } from '../../modules/english/data/topics.js';
-import { mergeStats, recordWordRating, statsKey } from '../../modules/english/wordStats.js';
 import { PracticeStats } from '../../modules/english/WordStats.jsx';
 import { Words } from '../../modules/english/Words.jsx';
 import { Grammar } from '../../modules/english/Grammar.jsx';
@@ -55,9 +55,9 @@ function startSession(raw, guest) {
   return {
     mode: ['words', 'grammar', 'stats'].includes(saved?.mode) ? saved.mode : 'words',
     legacyLessonId: saved?.legacyLessonId ?? saved?.lessonId,
-    deck: dailyDeck(vocabulary, localDay(), saved?.deck),
-    stats: mergeStats(saved?.stats),
-    pendingRatings: saved?.pendingRatings ?? {},
+    deck: saved?.deck,
+    stats: saved?.stats,
+    pendingRatings: saved?.pendingRatings,
   };
 }
 
@@ -77,94 +77,16 @@ function startGrammar(raw, legacyLessonId, guest) {
   return { round: startTopic(topic), history: {} };
 }
 
-function useStatsSync(csrf, mode, pendingRatings, setState) {
-  const [failed, setFailed] = useState(false);
-  const [retry, setRetry] = useState(0);
-
-  useEffect(() => {
-    if (!csrf) return;
-    const again = () => setRetry(value => value + 1);
-    const timer = window.setInterval(again, 30000);
-    window.addEventListener('online', again);
-    return () => {
-      window.clearInterval(timer);
-      window.removeEventListener('online', again);
-    };
-  }, [csrf]);
-
-  useEffect(() => {
-    if (!csrf || mode !== 'stats') return;
-    const controller = new AbortController();
-    accountRequest('englishStats', { csrf, signal: controller.signal }).then(({ ratings, learned }) => {
-      if (controller.signal.aborted) return;
-      setState(current => ({ ...current, stats: mergeStats(current.stats, ratings, learned) }));
-      setFailed(false);
-    }).catch(() => {
-      if (!controller.signal.aborted) setFailed(true);
-    });
-    return () => controller.abort();
-  }, [csrf, mode, retry, setState]);
-
-  useEffect(() => {
-    const ratings = Object.values(pendingRatings).slice(0, 50);
-    if (!csrf || !ratings.length) return;
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => {
-      accountRequest('englishRatings', { csrf, body: { ratings }, signal: controller.signal, keepalive: true })
-        .then(() => {
-          if (controller.signal.aborted) return;
-          setState(current => {
-            const remaining = { ...current.pendingRatings };
-            for (const entry of ratings) {
-              const key = statsKey(entry);
-              if (remaining[key]?.at === entry.at) delete remaining[key];
-            }
-            return { ...current, pendingRatings: remaining };
-          });
-          setFailed(false);
-        }).catch(() => {
-          if (!controller.signal.aborted) setFailed(true);
-        });
-    }, 400);
-    return () => {
-      window.clearTimeout(timer);
-      controller.abort();
-    };
-  }, [csrf, pendingRatings, retry, setState]);
-
-  return failed;
-}
-
 function Practice({ copy, profile }) {
-  const { state, update, setState, unsaved } = useProgress(profile.key + ':practice',
+  const { state, update, unsaved } = useProgress(profile.key + ':practice',
     raw => startSession(raw, profile.guest));
   const grammar = useProgress(profile.key + ':grammar',
     raw => startGrammar(raw, state.legacyLessonId, profile.guest));
-  const syncFailed = useStatsSync(profile.csrf, state.mode, state.pendingRatings, setState);
+  const words = useWordPractice({ cards: vocabulary, language: 'en', profile, legacy: state });
 
   function submitGrammar(task, choice) {
     const day = localDay();
     grammar.setState(current => recordGrammarChoice(current, task, choice, day));
-  }
-
-  function rateWord(level) {
-    const at = Date.now();
-    const day = localDay(new Date(at));
-    setState(current => {
-      const deck = current.deck;
-      if (!deck.revealed) return current;
-      const id = deck.pending[0].id;
-      const mastered = (level === 'Good' || level === 'Easy') && !deck.pending.slice(1).some(card => card.id === id);
-      const entry = { id, day, level, at, mastered };
-      const key = statsKey(entry);
-      if (current.pendingRatings[key]?.mastered) entry.mastered = true;
-      return {
-        ...current,
-        deck: rateAndContinue(vocabulary, deck, level, day),
-        stats: recordWordRating(current.stats, entry),
-        pendingRatings: profile.csrf ? { ...current.pendingRatings, [key]: entry } : current.pendingRatings,
-      };
-    });
   }
 
   return (
@@ -177,17 +99,17 @@ function Practice({ copy, profile }) {
           </button>
         ))}
       </div>
-      {(unsaved || (state.mode !== 'words' && grammar.unsaved)) && <p role="alert">{copy.unsaved}</p>}
-      {state.mode === 'words' && <Words copy={copy} update={update} deck={state.deck} onRate={rateWord} />}
+      {(unsaved || words.unsaved || (state.mode !== 'words' && grammar.unsaved)) && <p role="alert">{copy.unsaved}</p>}
+      {words.syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
+      {state.mode === 'words' && (
+        <WordSession practice={words} language={copy.lang}>
+          {deck => <Words copy={copy} update={words.update} deck={deck} onRate={words.rate} />}
+        </WordSession>
+      )}
       {state.mode === 'grammar' && (
         <Grammar copy={copy} topics={topics} translations={translations} round={grammar.state.round} update={grammar.update} submit={submitGrammar} />
       )}
-      {state.mode === 'stats' && (
-        <>
-          {syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
-          <PracticeStats copy={copy} stats={state.stats} grammarHistory={grammar.state.history} />
-        </>
-      )}
+      {state.mode === 'stats' && <PracticeStats copy={copy} stats={words.stats} grammarHistory={grammar.state.history} />}
     </main>
   );
 }

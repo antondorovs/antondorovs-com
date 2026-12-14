@@ -4,7 +4,7 @@ import test from 'node:test';
 import { lessons, vocabulary, taskCount } from './data/lessons.js';
 import { isCorrect, solution } from './answers.js';
 import { advance, checkAnswer, newSeries, randomTopic, restore, topicResult, tryGrammarChoice } from './practice.js';
-import { dailyDeck, directions, localDay, rate, rateAndContinue } from './daily.js';
+import { directions, doneToday, legacyWordAttempts, localDay, rateWordRound, rememberAttempt, restoreWordRound, reviewWeight, startWordRound } from './daily.js';
 import { currentWordStats, mergeStats, recordWordRating } from './wordStats.js';
 import { answerQuestion, grammarScore, grammarWeek, recordGrammarChoice, restoreTopic, startTopic } from './grammarPractice.js';
 import { meanings } from './data/meanings.js';
@@ -169,83 +169,94 @@ test('present and future contractions match their full forms', () => {
   }
 });
 
+
 const nextDay = '2026-12-15';
 const today = '2026-12-14';
-const review = (deck, grade, draft = 'answer') => rate({ ...deck, revealed: true, draft }, grade);
+const pass = (deck, grade = 'Good', day = today) => rateWordRound({ ...deck, revealed: true }, grade, day);
+const sample = vocabulary.slice(0, 60);
 
-test('the daily deck has 50 cards in each direction and preserves the shuffled order on reload', () => {
+test('one lesson contains 20 words with two directions and finishes after 40 first-time passes', () => {
   assert.equal(localDay(new Date(2026, 11, 14, 0, 1)), today);
-  const deck = dailyDeck(vocabulary, today);
-  assert.equal(deck.ids.length, 50);
-  assert.equal(deck.pending.length, 100);
+  let deck = startWordRound(sample, {}, today, 'daily', true);
+  assert.deepEqual(deck.ids, sample.slice(0, 20).map(card => card.id));
+  assert.equal(deck.pending.length, 40);
   for (const direction of directions) {
-    const shown = deck.pending.filter(item => item.direction === direction).map(item => item.id);
-    assert.deepEqual(shown.sort(), [...deck.ids].sort());
+    assert.deepEqual(deck.pending.filter(item => item.direction === direction).map(item => item.id).sort(),
+      [...deck.ids].sort());
   }
-  assert.notDeepEqual(deck.pending.map(item => item.direction), [...deck.pending].map(item => item.direction).sort());
-  const answered = { ...deck, revealed: true, draft: 'a choice' };
-  assert.deepEqual(dailyDeck(vocabulary, today, JSON.parse(JSON.stringify(answered))), answered);
+  for (let approach = 0; approach < 40; approach++) deck = pass(deck, approach % 2 ? 'Good' : 'Easy');
+  assert.deepEqual(deck.pending, []);
+  assert.deepEqual(pass(deck).pending, []);
+  assert.deepEqual(restoreWordRound({ ...deck, dismissed: true }, sample, today)?.pending, []);
+  assert.equal(restoreWordRound(deck, sample, nextDay), null);
 });
 
-test('Again repeats soon and resets the interval, Hard goes to the end', () => {
-  const deck = dailyDeck(vocabulary, today);
+test('the retry order is weighted and three negative ratings require four successful passes in that direction', () => {
+  let deck = startWordRound(sample, {}, today);
   const [first] = deck.pending;
-  assert.equal(rate(deck, 'Good'), deck);
-  const again = review({ ...deck, schedule: { [first.id]: { interval: 4, due: today } } }, 'Again');
-  assert.deepEqual(again.pending[3], { ...first, repeat: true });
-  assert.equal(again.schedule[first.id].interval, 0);
-  assert.equal(again.pending.length, 100);
-  const hard = review(deck, 'Hard');
-  assert.deepEqual(hard.pending.at(-1), { ...first, repeat: true });
-  assert.equal(hard.pending.length, 100);
-  assert.deepEqual(dailyDeck(vocabulary, today, JSON.parse(JSON.stringify(hard))), hard);
-  assert.deepEqual(dailyDeck(vocabulary, nextDay, hard).pending, hard.pending);
-});
+  const isFirst = item => item.id === first.id && item.direction === first.direction;
+  assert.equal(rateWordRound(deck, 'Good', today), deck);
+  const position = (level, counts, roll) => rateWordRound(
+    { ...deck, revealed: true }, level, today, { counts }, () => roll,
+  ).pending.findIndex(isFirst);
+  const fresh = [0, 0, 0, 0];
+  assert.ok(position('Again', fresh, .5) < position('Hard', fresh, .5));
+  assert.ok(position('Hard', [0, 20, 0, 0], .5) < position('Again', fresh, .5));
+  assert.ok(position('Hard', fresh, .15) < position('Again', fresh, .9));
+  assert.ok(position('Hard', fresh, .5) < deck.pending.length - 1);
 
-test('both directions pass at Good or Easy and Easy gives a longer interval', () => {
-  const cards = [{ id: 'identify' }, { id: 'manage' }];
-  let deck = dailyDeck(cards, today);
-  while (deck.pending.length) {
-    const id = deck.pending[0].id;
-    const wasLastDirection = deck.pending.filter(item => item.id === id).length === 1;
-    deck = review(deck, id === 'manage' || !wasLastDirection ? 'Easy' : 'Good');
-    assert.equal(Boolean(deck.schedule[id]), wasLastDirection);
-    if (deck.pending.length) assert.deepEqual(dailyDeck(cards, today, JSON.parse(JSON.stringify(deck))), deck);
+  const moveFirst = round => ({
+    ...round, pending: [round.pending.find(isFirst), ...round.pending.filter(item => !isFirst(item))],
+  });
+  for (const level of ['Again', 'Hard', 'Again']) deck = pass(moveFirst(deck), level);
+  assert.equal(deck.pending.find(isFirst).needed, 4);
+  for (let needed = 3; needed > 0; needed--) {
+    deck = pass(moveFirst(deck), 'Easy');
+    assert.equal(deck.pending.find(isFirst).needed, needed);
   }
-  assert.deepEqual(deck.schedule.identify, { interval: 1, due: nextDay });
-  assert.deepEqual(deck.schedule.manage, { interval: 3, due: '2026-12-17' });
-  const due = dailyDeck(vocabulary, nextDay, deck);
-  assert.equal(due.ids[0], 'identify');
-  assert.ok(!due.ids.includes('manage'));
+  deck = pass(moveFirst(deck));
+  assert.ok(!deck.pending.some(isFirst));
 });
 
-test('intervals grow across days and the quota uses earliest upcoming words after due and new words', () => {
-  const cards = [{ id: 'identify' }, { id: 'manage' }];
-  let deck = dailyDeck(cards, today, { version: 2, schedule: {
-    identify: { due: today, interval: 2 }, manage: { due: '2026-12-20', interval: 5 },
-  } });
-  while (deck.pending.length) {
-    deck = review(deck, deck.pending[0].id === 'identify' ? 'Good' : 'Easy');
-  }
-  assert.equal(deck.schedule.identify.interval, 4);
-  assert.equal(deck.schedule.manage.interval, 15);
-  const scheduled = vocabulary.map(card => [card.id, { due: '2027-01-01', interval: 15 }]);
-  const almostEmpty = dailyDeck(vocabulary, today, { version: 2, schedule: {
-    ...Object.fromEntries(scheduled), manage: { due: '2026-12-15', interval: 1 },
-  } });
-  assert.equal(almostEmpty.ids[0], 'manage');
-  assert.equal(almostEmpty.ids.length, 50);
+test('all past ratings affect the weight, recent difficulties matter, and repeated Easy still has a chance', () => {
+  const balance = reviewWeight({ counts: [7, 10, 10, 7] }, today);
+  assert.equal(balance, reviewWeight({ counts: [0, 0, 0, 0] }, today));
+  assert.ok(reviewWeight({ counts: [9, 1, 0, 0] }, today) > reviewWeight({ counts: [1, 9, 0, 0] }, today));
+  assert.ok(reviewWeight({ counts: [0, 0, 9, 1] }, today) > reviewWeight({ counts: [0, 0, 1, 9] }, today));
+  assert.ok(reviewWeight({ counts: [0, 0, 0, 700] }, today) > 0);
+  assert.ok(reviewWeight({ counts: [1, 0, 1, 1], againDay: today }, nextDay) > balance);
+  const first = rememberAttempt({}, { id: 'name', day: today, level: 'Again', at: 1, mastered: false });
+  const later = rememberAttempt({ name: first }, { id: 'name', day: today, level: 'Easy', at: 2, mastered: true });
+  assert.deepEqual(later.counts, [1, 0, 0, 1]);
+  assert.equal(later.againDay, today);
 });
 
-test('migration preserves legacy difficult and learned words and repairs a corrupt queue', () => {
-  const saved = {
-    ratings: { manage: 'Medium', identify: 'Hard' }, history: { complicated: today, unknown: today },
-  };
-  const deck = dailyDeck(vocabulary, today, saved);
-  assert.deepEqual(new Set(deck.ids.slice(0, 2)), new Set(['manage', 'identify']));
-  assert.equal(deck.schedule.complicated.due, '2026-12-17');
-  assert.ok(!deck.ids.includes('complicated'));
-  assert.equal(dailyDeck(vocabulary, today, { ...deck, ids: {} }).pending.length, 100);
+test('the daily goal persists, additional rounds exclude today’s words, and replay includes all of them', () => {
+  const ids = sample.slice(0, 20).map(card => card.id);
+  const studied = day => Object.fromEntries(ids.map(id => [id, { counts: [0, 0, 2, 0], lastDone: day }]));
+  const history = studied(today);
+  assert.deepEqual(startWordRound(sample, history, today).pending, []);
+  const newRound = startWordRound(sample, history, today, 'new', true);
+  assert.equal(newRound.pending.length, 40);
+  assert.ok(newRound.ids.every(id => !ids.includes(id)));
+  for (const id of newRound.ids) history[id] = { counts: [0, 0, 2, 0], lastDone: today };
+  assert.equal(doneToday(history, today).length, 40);
+  const replay = startWordRound(sample, history, today, 'review');
+  assert.deepEqual([...replay.ids].sort(), doneToday(history, today).sort());
+  assert.equal(replay.pending.length, 80);
+  const tomorrow = startWordRound(sample, history, nextDay, 'daily', true);
+  assert.equal(tomorrow.pending.length, 40);
+  assert.equal(tomorrow.ids.filter(id => history[id]).length, 10);
+});
+
+test('legacy ratings, known words and queued repeats seed personalized practice', () => {
+  const [one, two, three] = sample.map(card => card.id);
+  const events = legacyWordAttempts(sample, {
+    stats: { learned: { [one]: today }, ratings: { latest: { id: two, day: today, level: 'Again', at: Date.now() } } },
+    deck: { day: today, pending: [{ id: three, repeat: true }, { id: 'not-in-deck', repeat: true }] },
+  });
+  assert.deepEqual(events.map(({ id, level, mastered }) => [id, level, mastered]).sort(),
+    [[one, 'Good', true], [two, 'Again', false], [three, 'Hard', false]].sort());
 });
 
 test('every vocabulary entry has an IPA transcription', () => {
@@ -304,29 +315,18 @@ test('wrong grammar choices stay disabled without exposing the answer, then coun
 });
 
 test('word review can restore an unanswered card with two failed guesses in the original order', () => {
-  const deck = dailyDeck(vocabulary, today);
+  const deck = startWordRound(vocabulary, {}, today);
   const { id, direction } = deck.pending[0];
   const card = vocabulary.find(word => word.id === id);
   const answer = direction === 'en-ru' ? card.translation : card.term;
   const choices = wordChoices(card, direction);
   const wrong = choices.filter(option => option !== answer).slice(0, 2);
   const session = { ...deck, choices, wrong };
-  assert.deepEqual(dailyDeck(vocabulary, today, JSON.parse(JSON.stringify(session))), session);
-  assert.equal(rate(session, 'Good'), session);
-  const passed = review(session, 'Good', answer);
+  assert.deepEqual(restoreWordRound(JSON.parse(JSON.stringify(session)), vocabulary, today), session);
+  assert.equal(rateWordRound(session, 'Good', today), session);
+  const passed = pass(session);
   assert.deepEqual(passed.wrong, []);
   assert.equal(passed.choices, null);
-});
-
-test('words continue into the next set and give fresh words priority over early reviews', () => {
-  let deck = dailyDeck(vocabulary, today);
-  const initial = new Set(deck.ids);
-  for (let count = 0; count < 100; count++) {
-    deck = rateAndContinue(vocabulary, { ...deck, revealed: true }, 'Good', today);
-  }
-  assert.equal(deck.pending.length, 100);
-  assert.equal(deck.ids.length, 50);
-  assert.ok(deck.ids.every(id => !initial.has(id)));
 });
 
 test('the topic ends after ten questions with first-try results and can start again', () => {

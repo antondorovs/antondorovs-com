@@ -56,6 +56,8 @@ php apps/accounts/manage.php /absolute/site/account-config.php reset-password Pl
 
 Для Signal Yard примените `008_signal_yard_records.sql` до обновления API в каждом окружении.
 
+Для истории языковых тренажёров примените `009_language_word_attempts.sql` в целевом окружении перед обновлением API.
+
 ## Схема и правила
 
 | Таблица | Назначение |
@@ -64,6 +66,7 @@ php apps/accounts/manage.php /absolute/site/account-config.php reset-password Pl
 | `sessions` | Хеш случайного токена, пользователь, сроки и дата отзыва |
 | `game_rounds` | Хеш идентификатора партии, исходная сессия, игра, категория, срок и принятый счёт |
 | `dino_records`, `snake_records`, `flappy_bird_records`, `game_of_life_records`, `tanks_records`, `night_circuit_records`, `ember_court_records`, `prism_foundry_records`, `signal_yard_records` | По одному лучшему результату на пользователя и категорию с датой установки |
+| `language_word_attempts` | Оценки слов по аккаунту и языку с ключом попытки для повторной отправки без дублей |
 | `account_rate_limits`, `password_reset_audit`, `advs_account_migrations` | Краткосрочные счётчики запросов, аудит сбросов и версии миграций |
 
 - Ник приводится к нижнему регистру для поиска и проверки уникальности. Почта обрезается по краям и целиком приводится к нижнему регистру. Поддерживаются ASCII-адреса. Точки, плюсы и правила отдельных почтовых провайдеров сохраняются. Телефон должен включать код страны, ввод с `00` преобразуется в `+`, пробелы, скобки, точки и дефисы удаляются. Пустые необязательные значения хранятся как NULL.

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/account-lib.php';
 require __DIR__ . '/game-records-lib.php';
+require __DIR__ . '/language-progress-lib.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: private, no-store');
@@ -68,6 +69,8 @@ final class AccountApi
         if (in_array($action, ['roundStart', 'roundProgress', 'roundFinish'], true)) {
             $scope = $action === 'roundProgress' ? 'roundFinish' : $action;
             limitAccountAction($this->db, $this->config, $scope, $id, 60, 60);
+        } elseif ($action === 'languageProgress') {
+            limitAccountAction($this->db, $this->config, $action, $id, 120, 60);
         } elseif (in_array($action, ['profile', 'password', 'deleteAccount'], true)) {
             limitAccountAction($this->db, $this->config, 'profile', $id, 20, 600);
         }
@@ -87,6 +90,7 @@ final class AccountApi
                 'profile' => ['user' => publicUser($this->editProfile($user, $body))],
                 'password' => $this->changePassword($user, $body),
                 'deleteAccount' => $this->deleteAccount($user, $body),
+                'languageProgress' => languageProgress($this->db, $id, $body),
                 'roundStart' => createGameRound($this->db, $this->sessionHash, $body),
                 'roundFinish', 'roundProgress' => submitGameRound($this->db, $this->sessionHash, $id, $body, $action === 'roundProgress'),
             };
@@ -337,6 +341,7 @@ try {
     $methods = [
         'me' => 'GET', 'records' => 'GET', 'leaderboards' => 'GET', 'login' => 'POST', 'register' => 'POST',
         'logout' => 'POST', 'profile' => 'POST', 'password' => 'POST', 'deleteAccount' => 'POST',
+        'languageProgress' => 'POST',
         'roundStart' => 'POST', 'roundProgress' => 'POST', 'roundFinish' => 'POST',
     ];
     $action = $_GET['action'] ?? '';

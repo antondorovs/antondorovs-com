@@ -433,3 +433,18 @@
   .english { padding-inline: 10px; --space: 12px; }
   .english__modes svg { display: none; }
 }
+
+.english__word-progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: .9em;
+}
+
+.english__word-progress progress {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+  accent-color: var(--english-green);
+}

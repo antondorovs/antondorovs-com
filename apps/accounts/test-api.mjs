@@ -88,6 +88,25 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal((await client()('login', { identifier: `Noacct-${suffix}`, password }, 401)).error, 'accountNotFound');
   assert.equal((await client()('login', { identifier: name, password: 'wrong' }, 401)).error, 'invalidLogin');
   assert.equal((await client()('login', { identifier: 'invalid@address', password }, 422)).error, 'invalidIdentifier');
+  const languageProgress = (request, attempts = [], language = 'en', full = true) =>
+    request('languageProgress', { language, attempts, full });
+  const at = Date.now();
+  const day = new Date(at).toISOString().slice(0, 10);
+  const [difficult, passed] = ['Again', 'Easy'].map((level, index) => ({
+    key: nonce(), id: 'work', day, level, at: at + index, mastered: index === 1,
+  }));
+  const stats = await languageProgress(first, [difficult, passed, difficult], 'en', false);
+  assert.deepEqual(stats.history.work, {
+    counts: [1, 0, 0, 1], againDay: day, hardDay: null, firstDone: day, lastDone: day,
+    last: { day, level: 'Easy', at: at + 1 },
+  });
+  assert.deepEqual(await languageProgress(loginClients[0]), stats);
+  assert.deepEqual(await languageProgress(second), { history: {} });
+  assert.deepEqual(await languageProgress(first, [], 'fr'), { history: {} });
+  const rollback = { ...difficult, key: nonce(), id: 'rollback' };
+  await first('languageProgress', { language: 'en', attempts: [rollback, { ...difficult, day: '2026-02-31' }], full: false }, 422);
+  assert.deepEqual(await languageProgress(first), stats);
+  assert.equal((await publicClient('languageProgress', { language: 'en', full: true, attempts: [] }, 401)).error, 'signedOut');
   assert.equal((await publicClient('records', undefined, 401)).error, 'signedOut');
   assert.equal((await second('records', undefined, 403, { 'X-Account-CSRF': firstCsrf })).error, 'sessionChanged');
   assert.equal((await second('profile', { field: 'name', value: 'unauthorized' }, 403, { 'X-Account-CSRF': firstCsrf })).error, 'sessionChanged');

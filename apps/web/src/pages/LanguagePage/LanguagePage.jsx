@@ -1,14 +1,16 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Header } from '../../modules/header/Header.jsx';
+import { useAccount } from '../../modules/account/AccountProvider.jsx';
 import { AnswerChoices } from '../../modules/english/AnswerChoices.jsx';
 import { Grammar } from '../../modules/english/Grammar.jsx';
 import { Icon } from '../../modules/english/PracticeUI.jsx';
 import { PracticeStats } from '../../modules/english/WordStats.jsx';
 import { getEnglishCopy } from '../../modules/english/copy.js';
-import { dailyDeck, localDay, rate, ratingLevels } from '../../modules/english/daily.js';
+import { localDay, ratingLevels } from '../../modules/english/daily.js';
 import { recordGrammarChoice, restoreTopic } from '../../modules/english/grammarPractice.js';
-import { mergeStats, recordWordRating } from '../../modules/english/wordStats.js';
 import { languageWordChoices } from '../../modules/languages/deck.js';
+import { WordSession } from '../../modules/languages/WordSession.jsx';
+import { useWordPractice } from '../../modules/languages/useWordPractice.js';
 import { LoadingIndicator } from '../../shared/ui/DeferredContent.jsx';
 import '../EnglishPage/EnglishPage.css';
 import './LanguagePage.css';
@@ -26,11 +28,10 @@ const labels = {
 };
 const formatNumber = new Intl.NumberFormat('ru-RU');
 const modes = ['words', 'grammar', 'stats'];
-const sessionOptions = { ordered: true, limit: 16 };
 const copy = {
   ...getEnglishCopy('ru'),
   words: 'Слова',
-  learnedDefinition: 'Слово считается освоенным после оценок «Хорошо» или «Легко» в обоих направлениях.',
+  learnedDefinition: 'Слово засчитывается после всех успешных повторений в обоих направлениях.',
 };
 const ratings = { Again: 'Снова', Hard: 'Трудно', Good: 'Хорошо', Easy: 'Легко' };
 
@@ -43,14 +44,14 @@ const courseViews = Object.fromEntries(Object.entries(courseLoaders).map(([id, l
   }),
 ]));
 
-function restore(key, cards, topics) {
+function restore(key, topics) {
   let saved;
   try { saved = JSON.parse(localStorage.getItem(key)); } catch { /* start a new session */ }
   const topic = topics.find(topic => topic.id === saved?.grammar?.round?.seriesId) ?? topics[0];
   return {
     mode: modes.includes(saved?.mode) ? saved.mode : 'words',
-    deck: dailyDeck(cards, localDay(), saved?.deck, sessionOptions),
-    stats: mergeStats(saved?.stats),
+    deck: saved?.deck,
+    stats: saved?.stats,
     grammar: {
       round: restoreTopic(topic, saved?.grammar?.round),
       history: saved?.grammar?.history ?? {},
@@ -131,12 +132,12 @@ function CourseWord({ course, cards, card, item, deck, onAnswer, onRate }) {
   );
 }
 
-function LanguagePractice({ course, cards, cardsById, topics }) {
+function LanguagePractice({ course, cards, cardsById, topics, profile }) {
   const key = 'anton-language-practice:v1:' + course.id;
-  const [state, setState] = useState(() => restore(key, cards, topics));
+  const [state, setState] = useState(() => restore(key, topics));
   const [unsaved, setUnsaved] = useState(false);
-  const { deck, mode, grammar, stats } = state;
-  const item = deck.pending[0];
+  const { mode, grammar } = state;
+  const words = useWordPractice({ cards, language: course.id, profile, legacy: profile.csrf ? null : state, ordered: true });
 
   useEffect(() => {
     try {
@@ -148,29 +149,10 @@ function LanguagePractice({ course, cards, cardsById, topics }) {
   }, [key, state]);
 
   function answerWord(choice, choices, answer) {
-    setState(current => {
-      if (current.deck !== deck || deck.revealed || deck.wrong.includes(choice)) return current;
-      const solved = choice === answer;
-      return {
-        ...current,
-        deck: { ...deck, choices, revealed: solved, draft: solved ? choice : '', wrong: solved ? deck.wrong : [...deck.wrong, choice] },
-      };
-    });
-  }
-
-  function rateWord(level) {
-    const at = Date.now();
-    const day = localDay(new Date(at));
-    setState(current => {
-      if (current.deck !== deck || !deck.revealed) return current;
-      const rated = rate({ ...deck, day }, level);
-      const mastered = !rated.pending.some(card => card.id === item.id);
-      return {
-        ...current,
-        deck: rated.pending.length ? rated : dailyDeck(cards, day, rated, sessionOptions),
-        stats: recordWordRating(current.stats, { id: item.id, day, level, at, mastered }),
-      };
-    });
+    const deck = words.round;
+    if (deck.revealed || deck.wrong.includes(choice)) return;
+    const solved = choice === answer;
+    words.update({ deck: { ...deck, choices, revealed: solved, draft: solved ? choice : '', wrong: solved ? deck.wrong : [...deck.wrong, choice] } });
   }
 
   return (
@@ -188,10 +170,16 @@ function LanguagePractice({ course, cards, cardsById, topics }) {
           </button>
         ))}
       </div>
-      {unsaved && <p role="alert">{copy.unsaved}</p>}
+      {(unsaved || words.unsaved) && <p role="alert">{copy.unsaved}</p>}
+      {words.syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
       {mode === 'words' && (
-        <CourseWord key={item.id + ':' + item.direction} course={course} cards={cards}
-          card={cardsById.get(item.id)} item={item} deck={deck} onAnswer={answerWord} onRate={rateWord} />
+        <WordSession practice={words} language="ru">
+          {deck => {
+            const item = deck.pending[0];
+            return <CourseWord key={item.id + ':' + item.direction} course={course} cards={cards}
+              card={cardsById.get(item.id)} item={item} deck={deck} onAnswer={answerWord} onRate={words.rate} />;
+          }}
+        </WordSession>
       )}
       {mode === 'grammar' && (
         <Grammar copy={copy} topics={topics} lang={course.lang} round={grammar.round}
@@ -201,25 +189,29 @@ function LanguagePractice({ course, cards, cardsById, topics }) {
           }))} />
       )}
       {mode === 'stats' && (
-        <PracticeStats copy={copy} stats={stats} grammarHistory={grammar.history} ratingLabels={ratings} />
+        <PracticeStats copy={copy} stats={words.stats} grammarHistory={grammar.history} ratingLabels={ratings} />
       )}
       <p className="english__muted language-course__source">
         Словарь адаптирован из <a href={'https://xenohunter.github.io/ankenning/decks/' + course.slug + '-for-russian-speakers/'}>Ankenning</a> (Phil Filippak).{' '}
         <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-        <br />Прогресс сохраняется в этом браузере.
+        <br />{profile.csrf ? 'Оценки слов сохраняются в аккаунте.' : 'Прогресс сохраняется в этом браузере.'}
       </p>
     </main>
   );
 }
 
 export default function LanguagePage({ course }) {
+  const { user, csrf, status } = useAccount();
+  const profile = user && !user.mustChangePassword
+    ? { key: 'account:' + (user.id ?? user.nickname), csrf }
+    : { key: 'guest', csrf: null };
   const Practice = courseViews[course.id];
   return (
     <>
       <Header activeKey="languages" />
       <div className="site-page-content" dir="ltr" lang="ru">
         <Suspense fallback={<LoadingIndicator label="Загружаем тренажёр…" />}>
-          <Practice key={course.id} course={course} />
+          {status !== 'loading' && <Practice key={profile.key} course={course} profile={profile} />}
         </Suspense>
       </div>
     </>
