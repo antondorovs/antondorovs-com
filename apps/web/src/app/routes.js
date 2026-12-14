@@ -33,7 +33,7 @@ export const gameRoutes = [
   ['game-of-life', 'Game of Life'],
   ['tanks', 'Battle City'],
   ['night-circuit', 'Night Circuit'],
-  ['ember-court', 'Ember Court'],
+  ['ember-court', 'Tennis'],
   ['prism-foundry', 'Tetris'],
   ['signal-yard', 'Signal Yard'],
 ].map(([key, title]) => ({ key, title, route: `#/games/${key}` }));

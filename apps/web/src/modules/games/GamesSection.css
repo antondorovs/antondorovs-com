@@ -92,12 +92,9 @@
   color: var(--color-text-strong);
 }
 
-.games-section__link--tetris {
+.games-section__link--tetris .games-section__media {
   position: relative;
   container-type: inline-size;
-  grid-template-rows: auto;
-  gap: 0;
-  margin-bottom: 10px;
 }
 
 .games-section__cover-title {
