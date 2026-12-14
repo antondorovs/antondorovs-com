@@ -53,7 +53,7 @@ export function WordSession({ practice, copy, signedIn, openSettings, children }
   const completed = total - new Set(round.pending.map(item => item.id)).size;
   return (
     <>
-      <div className="english__word-progress">
+      <div className="english__word-progress english__progress-row">
         <span className="english__muted" aria-live="polite">{copy.wordProgress(completed, total)}</span>
         <span className="english__muted">{copy.wordsToday(todayCount)}</span>
       </div>

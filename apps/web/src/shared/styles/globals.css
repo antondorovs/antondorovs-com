@@ -112,7 +112,7 @@ a {
   cursor: pointer;
 }
 
-a:hover,
+a:hover:not(.site-header__mobile-nav a),
 a:focus-visible {
   color: var(--color-text-strong);
 }
@@ -269,7 +269,7 @@ main {
     .site-header nav a,
     .site-header__home-link,
     .site-header__center-link
-  ):hover:not(:where(.english [aria-pressed='true'], .english [aria-current='true'])),
+  ):hover:not(:where(.english [aria-pressed='true'], .english [aria-current='true'], .app-dropdown button, .english__rule summary, .site-header button[aria-expanded], .site-header__sign-in-menu button, .site-header__menu-option, .site-header__mobile-nav a)),
   .games-section__link:hover .games-section__title {
     background-color: var(--color-control-hover);
     color: var(--color-text-strong);

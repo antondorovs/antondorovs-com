@@ -192,11 +192,9 @@
   font: inherit;
 }
 
-.site-header__language-button:hover,
 .site-header__language-button:focus-visible,
-.site-header__action-button:hover,
+.site-header__action-button:hover:not([aria-expanded]),
 .site-header__action-button:focus-visible,
-.site-header__theme-button:hover,
 .site-header__theme-button:focus-visible {
   color: var(--color-text-strong);
   background-color: var(--color-control-hover);
@@ -303,7 +301,6 @@
   cursor: pointer;
 }
 
-.site-header__sign-in-menu button:hover,
 .site-header__sign-in-menu button:focus-visible {
   color: var(--color-text-strong);
   background-color: var(--color-control-hover);
@@ -361,7 +358,7 @@
   background: transparent;
 }
 
-.site-header__menu-option:is(:hover, :focus-visible) {
+.site-header__menu-option:focus-visible {
   color: var(--color-text-strong);
   background-color: var(--color-control-hover);
 }

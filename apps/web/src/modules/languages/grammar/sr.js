@@ -1,7 +1,9 @@
 import { grammarTopic } from '../grammarTopics.js';
+import { expandTopics } from './variants.js';
+import { serbianVariants } from './srVariants.js';
 
-export default [
-  grammarTopic("present", "Настоящее время и глагол biti",
+export default expandTopics([
+  grammarTopic("present", "Настоящее время и глагол «быть»",
     "Краткие формы biti в настоящем: sam, si, je, smo, ste, su. У смысловых глаголов форма зависит от лица, поэтому личное местоимение часто опускается.", [
       ["Ja ___ iz Srbije.","Я из Сербии.","sam","si | smo | su","Для ja нужна краткая форма sam."],
       ["Mi ___ sada kod kuće.","Мы сейчас дома.","smo","sam | ste | su","Форма biti для mi — smo."],
@@ -49,7 +51,7 @@ export default [
       ["Dobro jutro, ___!","Доброе утро, профессор!","profesore","profesor | profesora | profesorom","При обращении используется звательный падеж."],
       ["Dođi ovamo, ___!","Подойди сюда, друг!","prijatelju","prijatelj | prijatelja | prijateljem","У prijatelj звательная форма — prijatelju."],
   ]),
-  grammarTopic("perfect", "Прошедшее время · perfekat",
+  grammarTopic("perfect", "Прошедшее время",
     "Перфект строится из настоящей формы biti и причастия на -o, -la, -lo, -li, -le или -la. Причастие согласуется с подлежащим.", [
       ["Juče ___ čitala knjigu.","Вчера я читала книгу.","sam","si | smo | su","Сам говорящий использует форму sam. Čitala показывает женский род."],
       ["Ana je juče ___.","Ана вчера работала.","radila","radio | radili | radile","Подлежащее Ana требует причастия женского рода radila."],
@@ -57,7 +59,7 @@ export default [
       ["Petar je ___ doma.","Петар пришёл домой.","došao","došla | došli | došle","Для подлежащего мужского рода в единственном числе нужна форма došao."],
       ["One su ___ novine.","Они читали газету.","čitale","čitao | čitala | čitali","One соответствует женскому роду множественного числа, поэтому čitale."],
   ]),
-  grammarTopic("future", "Будущее время · futur I",
+  grammarTopic("future", "Будущее время",
     "Будущее образуется с ću, ćeš, će, ćemo, ćete, će и инфинитивом. Если форма hteti стоит после глагола на -ti, они пишутся слитно: radiću. С глаголом на -ći пишется раздельно: doći ću.", [
       ["Sutra ___ raditi od kuće.","Завтра я буду работать из дома.","ću","ćeš | ćemo | ćete","Для первого лица единственного числа используется ću."],
       ["Marija ___ pisati večeras.","Мария будет писать сегодня вечером.","će","ću | ćeš | ćemo","В третьем лице единственного числа нужна форма će."],
@@ -73,7 +75,7 @@ export default [
       ["On ___ razume pitanje.","Он не понимает вопрос.","ne","li | sam | se","С razume частица ne пишется отдельно."],
       ["Ja sutra ___ raditi.","Я завтра не буду работать.","neću","ne ću | nećeš | nećemo","Отрицательная форма будущего первого лица — neću."],
   ]),
-  grammarTopic("aspect", "Вид и конструкция da",
+  grammarTopic("aspect", "Вид глагола и конструкция с союзом",
     "Несовершенный вид описывает процесс или привычку, совершенный — достижение результата. После mogu, želim и moram широко используется da с личной формой глагола.", [
       ["Volim da ___ knjige.","Я люблю читать книги.","čitam","čitaš | čitamo | čitate","После da при подлежащем ja нужна форма čitam."],
       ["Moraš da ___ ovaj zadatak do večeras.","Ты должен закончить это задание к вечеру.","završiš","završim | završimo | završite","Нужен результат к сроку. Završiš — форма совершенного završiti для ti."],
@@ -81,4 +83,4 @@ export default [
       ["Juče sam ___ celu knjigu do kraja.","Вчера я дочитал всю книгу до конца.","pročitao","pročitala sam | pročitamo | pročitati","Pročitati обозначает достижение результата. После sam здесь нужно причастие прочитал."],
       ["Ona želi da ___ ranije.","Она хочет прийти раньше.","dođe","dođem | dođeš | dođu","В конструкции da + настоящее время подлежащее ona требует dođe."],
   ]),
-];
+], serbianVariants);

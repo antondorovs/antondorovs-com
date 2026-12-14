@@ -90,11 +90,16 @@ export function restoreTopic(topic, saved) {
 
   const size = topic.batchSize ?? topic.tasks.length;
   if (saved.version === 2) {
-    if (!Array.isArray(saved.order) || saved.order.length !== size
-      || !sameQuestions(saved.order, saved.order)) return startTopic(topic);
+    if (!Array.isArray(saved.order) || !sameQuestions(saved.order, saved.order)) return startTopic(topic);
+    const upgrading = saved.order.length === topic.previousBatchSize && saved.order.length < size;
+    if (saved.order.length !== size && !upgrading) return startTopic(topic);
     const catalog = new Map(topic.tasks.map(task => [task.id, task]));
     const tasks = saved.order.map(id => catalog.get(id));
     if (tasks.some(task => !task)) return startTopic(topic);
+    if (upgrading) {
+      const included = new Set(saved.order);
+      tasks.push(...shuffled(topic.tasks.filter(task => !included.has(task.id))).slice(0, size - tasks.length));
+    }
     const fresh = buildRound(topic, tasks);
     for (const task of tasks) {
       const previous = saved.answers?.[task.id];
@@ -110,9 +115,9 @@ export function restoreTopic(topic, saved) {
     }
     return {
       ...fresh,
-      order: saved.order,
-      page: Number.isInteger(saved.page) && saved.page >= 0 && saved.page < saved.order.length ? saved.page : 0,
-      finished: saved.finished === true && grammarScore(fresh).answered === saved.order.length,
+      page: upgrading && saved.finished === true ? saved.order.length
+        : Number.isInteger(saved.page) && saved.page >= 0 && saved.page < saved.order.length ? saved.page : 0,
+      finished: saved.finished === true && grammarScore(fresh).answered === size,
     };
   }
 

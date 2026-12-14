@@ -82,13 +82,13 @@ export function Grammar({ copy, round, update, submit, topics, translations, onS
       <section className="english__panel english__grammar">
         <div className="english__topic">
           <DropdownChoices label={copy.chooseTopic} value={topic.id}
-            options={topics.map(item => ({ id: item.id, label: grammarTitle(item, courseId, copy.lang) }))}
+            options={topics.map(item => ({ id: item.id, label: grammarTitle(item, courseId) }))}
             onChange={id => {
               if (id !== topic.id) start(topics.find(item => item.id === id));
             }} />
         </div>
         {topic.rule && (
-          <details className="english__review language-course__rule">
+          <details className="english__rule">
             <summary>{copy.rule}</summary>
             <p lang="ru">{topic.rule}</p>
           </details>
@@ -106,14 +106,14 @@ export function Grammar({ copy, round, update, submit, topics, translations, onS
             <nav className="english__question-nav" aria-label={copy.questionNav}>
               <button type="button" aria-label={copy.previousQuestion} title={copy.previousQuestion}
                 disabled={round.page === 0} onClick={() => move(round.page - 1)}><Icon name="back" /></button>
-              <p aria-live="polite">
-                <strong>{copy.questionNumber(round.page + 1, tasks.length)}</strong>
-                <span>{copy.answeredCount(score.answered, tasks.length)}</span>
+              <p className="english__progress-row" aria-live="polite">
+                <span className="english__muted">{copy.questionNumber(round.page + 1, tasks.length)}</span>
+                <span className="english__muted">{copy.answeredCount(score.answered, tasks.length)}</span>
               </p>
               <button type="button" aria-label={copy.nextQuestion} title={copy.nextQuestion}
                 disabled={round.page === tasks.length - 1} onClick={() => move(round.page + 1)}><Icon name="forward" /></button>
             </nav>
-            <Question key={task.id} task={task} copy={copy} answer={round.answers[task.id]} lang={lang} translations={translations}
+            <Question key={topic.id + ':' + task.id} task={task} copy={copy} answer={round.answers[task.id]} lang={lang} translations={translations}
               submit={choice => submit(task, choice)} />
           </>
         )}

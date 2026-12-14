@@ -38,7 +38,8 @@
   padding: 4px 8px;
 }
 .account-dialog button { cursor: pointer; }
-.account-dialog button:not(:disabled):is(:hover, :focus-visible),
+.account-dialog button:not(:disabled, .app-dropdown button):hover,
+.account-dialog button:focus-visible,
 .account-profile__password summary:is(:hover, :focus-visible) { color: var(--color-text-strong); background-color: var(--color-control-hover); }
 .account-dialog .account-dialog__close {
   display: grid;

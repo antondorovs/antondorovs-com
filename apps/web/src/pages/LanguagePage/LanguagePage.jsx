@@ -8,7 +8,7 @@ import { Icon, SoundButton } from '../../modules/english/PracticeUI.jsx';
 import { PracticeStats } from '../../modules/english/WordStats.jsx';
 import { getTrainerCopy } from '../../modules/english/copy.js';
 import { localDay, ratingLevels } from '../../modules/english/daily.js';
-import { recordGrammarChoice, restoreTopic } from '../../modules/english/grammarPractice.js';
+import { nextGrammarSet, recordGrammarChoice, restoreTopic } from '../../modules/english/grammarPractice.js';
 import { languageWordChoices } from '../../modules/languages/deck.js';
 import { WordSession, useWordSettings } from '../../modules/languages/WordSession.jsx';
 import { useVocabularyAudio } from '../../modules/languages/useVocabularyAudio.js';
@@ -49,6 +49,7 @@ function restore(key, topics) {
     grammar: {
       round: restoreTopic(topic, saved?.grammar?.round),
       history: saved?.grammar?.history ?? {},
+      seen: saved?.grammar?.seen ?? {},
     },
   };
 }
@@ -154,6 +155,9 @@ function LanguagePractice({ course, cards, cardsById, topics, profile, openSetti
       )}
       {mode === 'grammar' && (
         <Grammar copy={copy} topics={topics} lang={course.lang} courseId={course.id} round={grammar.round}
+          onStart={topics[0].batchSize ? topic => setState(current => ({
+            ...current, grammar: nextGrammarSet(current.grammar, topic),
+          })) : undefined}
           update={patch => setState(current => ({ ...current, grammar: { ...current.grammar, ...patch } }))}
           submit={(task, choice) => setState(current => ({
             ...current, grammar: recordGrammarChoice(current.grammar, task, choice, localDay()),

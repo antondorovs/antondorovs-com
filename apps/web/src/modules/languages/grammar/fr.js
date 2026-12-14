@@ -1,6 +1,8 @@
 import { grammarTopic } from '../grammarTopics.js';
+import { expandTopics } from './variants.js';
+import { frenchVariants } from './frVariants.js';
 
-export default [
+export default expandTopics([
   grammarTopic("articles", "Артикли и род",
     "Le и la указывают на род, les — на множественное число. Перед гласной или немым h le и la превращаются в l’. Un и une представляют предмет впервые, а du, de la и de l’ обозначают неопределённое количество.", [
       ["Je cherche ___ boulangerie, n’importe laquelle.","Я ищу какую-нибудь булочную.","une","un | des | du","Boulangerie — существительное женского рода. Речь о любой булочной."],
@@ -41,7 +43,7 @@ export default [
       ["Elles sont ___ tôt.","Они ушли рано.","parties","parti | partie | partis","Partir употребляется с être, поэтому требуется женский род и множественное число."],
       ["Vous ___ fini le travail ?","Вы закончили работу?","avez","êtes | avons | sont","Finir образует прошедшее время с avoir."],
   ]),
-  grammarTopic("imparfait", "Imparfait и события в прошлом",
+  grammarTopic("imparfait", "Незавершённое прошедшее время",
     "Imparfait описывает привычку, состояние или фон. Passé composé отмечает завершённые события. Основа imparfait обычно берётся от формы nous настоящего времени без -ons.", [
       ["Enfant, je ___ au parc tous les jours.","В детстве я каждый день играл в парке.","jouais","jouions | jouait | jouerai","Привычка в прошлом требует imparfait. Для je у jouer форма jouais."],
       ["Il ___ froid quand nous sommes sortis.","Было холодно, когда мы вышли.","faisait","faisaient | faisons | feront","Погода — фон событий. Il fait в imparfait превращается в il faisait."],
@@ -57,7 +59,7 @@ export default [
       ["L’année prochaine, elle ___ à Paris.","В следующем году она будет в Париже.","sera","serai | seront | serez","Futur simple от être с elle — sera."],
       ["Plus tard, ils ___ plus de temps.","Позже у них будет больше времени.","auront","aura | aurons | aurez","Avoir с ils в futur simple — auront."],
   ]),
-  grammarTopic("pronouns", "Дополнения le, la, les, lui и leur",
+  grammarTopic("pronouns", "Местоимения прямого и косвенного дополнения",
     "Прямое дополнение можно заменить le, la или les, а «кому» — lui или leur. Перед обычной личной формой глагола местоимение идёт перед глаголом.", [
       ["Tu connais Paul ? Oui, je ___ connais.","Ты знаешь Поля? Да, я его знаю.","le","lui | leur | la","Connaître требует прямого дополнения. Paul заменяется на le."],
       ["Tu parles à Anna ? Oui, je ___ parle.","Ты говоришь с Анной? Да, я с ней говорю.","lui","la | le | leur","Parler à une personne требует косвенного местоимения lui."],
@@ -81,4 +83,4 @@ export default [
       ["C’est le projet ___ elle parle.","Это проект, о котором она говорит.","dont","que | qui | où","On parle de quelque chose. Dont заменяет оборот с de."],
       ["Le jour ___ je suis arrivé, il pleuvait.","В день, когда я приехал, шёл дождь.","où","que | dont | qui","Le jour où обозначает момент, когда что-то случилось."],
   ]),
-];
+], frenchVariants);

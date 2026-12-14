@@ -195,8 +195,6 @@
 }
 
 .english__question-nav button { padding: 0; }
-.english__question-nav p { font-size: .88em; }
-.english__question-nav span { display: block; color: var(--muted); }
 
 .english__prompt {
   display: flex;
@@ -314,6 +312,14 @@
   margin-top: 20px;
 }
 
+.english__rule { margin-block: 0 16px; }
+.english__rule summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 400;
+}
+.english__rule p { margin-block: 6px 0; font-weight: 400; }
+
 .english__review { margin-top: 20px; }
 
 .english__review summary {
@@ -410,7 +416,7 @@
   .english__modes svg { display: none; }
 }
 
-.english__word-progress {
+.english__progress-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
   align-items: center;
@@ -418,12 +424,12 @@
   font-size: .9em;
 }
 
-.english__word-progress > :first-child {
+.english__progress-row > :first-child {
   grid-column: 2;
   text-align: center;
 }
 
-.english__word-progress > :last-child {
+.english__progress-row > :last-child {
   grid-column: 3;
   text-align: right;
 }
