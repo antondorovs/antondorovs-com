@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "ถนนไนท์เซอร์กิต",
     "nightCircuitSlow": "การชะลอตัว · {value} วิ",
-    "prismName": "Kaktetris",
-    "prismBoard": "บอร์ด Kaktetris พร้อมตัวอย่างผลงานชิ้นต่อไป",
+    "prismBoard": "บอร์ด Tetris พร้อมตัวอย่างผลงานชิ้นต่อไป",
     "prismTouch": "การควบคุมบล็อก",
     "prismActions": {
       "left": "เลื่อนไปทางซ้าย",

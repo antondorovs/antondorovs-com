@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Rruga e qarkut të natës",
     "nightCircuitSlow": "Ngadalësim · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "Pllaka Kaktetris me një pamje paraprake të pjesës tjetër",
+    "prismBoard": "Pllaka Tetris me një pamje paraprake të pjesës tjetër",
     "prismTouch": "Blloko kontrollet",
     "prismActions": {
       "left": "Lëviz majtas",

@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Ночная трасса",
     "nightCircuitSlow": "Замедление · {value} с",
-    "prismName": "Кактетрис",
-    "prismBoard": "Поле Кактетрис с предпросмотром следующей фигуры",
+    "prismBoard": "Поле Tetris с предпросмотром следующей фигуры",
     "prismTouch": "Управление блоками",
     "prismActions": {
       "left": "Влево",

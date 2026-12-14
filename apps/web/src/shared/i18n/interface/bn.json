@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "নাইট সার্কিট রোড",
     "nightCircuitSlow": "স্লোডাউন · {value} সে",
-    "prismName": "Kaktetris",
-    "prismBoard": "পরবর্তী অংশের একটি পূর্বরূপ সহ Kaktetris বোর্ড",
+    "prismBoard": "পরবর্তী অংশের একটি পূর্বরূপ সহ Tetris বোর্ড",
     "prismTouch": "ব্লক নিয়ন্ত্রণ",
     "prismActions": {
       "left": "বামে সরান",

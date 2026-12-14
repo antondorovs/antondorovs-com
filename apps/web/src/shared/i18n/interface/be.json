@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Начная акружная дарога",
     "nightCircuitSlow": "Запаволенне · {value} с",
-    "prismName": "Kaktetris",
-    "prismBoard": "Дошка Kaktetris з папярэднім праглядам наступнай часткі",
+    "prismBoard": "Дошка Tetris з папярэднім праглядам наступнай часткі",
     "prismTouch": "Блок кіравання",
     "prismActions": {
       "left": "Рух налева",

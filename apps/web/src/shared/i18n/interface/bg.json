@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Нощен кръгов път",
     "nightCircuitSlow": "Забавяне · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "Kaktetris дъска с визуализация на следващото парче",
+    "prismBoard": "Tetris дъска с визуализация на следващото парче",
     "prismTouch": "Блок контроли",
     "prismActions": {
       "left": "Преместете се наляво",

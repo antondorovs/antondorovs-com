@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Circuito notturno",
     "nightCircuitSlow": "Rallentamento · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "Scheda Kaktetris con un'anteprima del pezzo successivo",
+    "prismBoard": "Scheda Tetris con un'anteprima del pezzo successivo",
     "prismTouch": "Blocca i controlli",
     "prismActions": {
       "left": "Spostati a sinistra",

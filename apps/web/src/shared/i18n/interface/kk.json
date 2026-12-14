@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Түнгі айналма жол",
     "nightCircuitSlow": "Баяулау · {value} с",
-    "prismName": "Kaktetris",
-    "prismBoard": "Келесі бөліктің алдын ала қарауы бар Kaktetris тақтасы",
+    "prismBoard": "Келесі бөліктің алдын ала қарауы бар Tetris тақтасы",
     "prismTouch": "Басқару элементтерін блоктау",
     "prismActions": {
       "left": "Солға жылжытыңыз",

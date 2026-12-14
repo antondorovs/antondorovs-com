@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Night Circuit tie",
     "nightCircuitSlow": "Hidastus · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "Kaktetris -levy, jossa on esikatselu seuraavasta kappaleesta",
+    "prismBoard": "Tetris -levy, jossa on esikatselu seuraavasta kappaleesta",
     "prismTouch": "Estä ohjaimet",
     "prismActions": {
       "left": "Siirrä vasemmalle",

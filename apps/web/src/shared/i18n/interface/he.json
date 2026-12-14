@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "כביש מעגל לילה",
     "nightCircuitSlow": "האטה · {value} ש",
-    "prismName": "Kaktetris",
-    "prismBoard": "לוח Kaktetris עם תצוגה מקדימה של היצירה הבאה",
+    "prismBoard": "לוח Tetris עם תצוגה מקדימה של היצירה הבאה",
     "prismTouch": "פקדים לחסום",
     "prismActions": {
       "left": "זז שמאלה",

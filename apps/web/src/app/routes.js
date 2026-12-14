@@ -34,13 +34,12 @@ export const gameRoutes = [
   ['tanks', 'Battle City'],
   ['night-circuit', 'Night Circuit'],
   ['ember-court', 'Ember Court'],
-  ['prism-foundry', 'Kaktetris'],
+  ['prism-foundry', 'Tetris'],
   ['signal-yard', 'Signal Yard'],
 ].map(([key, title]) => ({ key, title, route: `#/games/${key}` }));
 
 export function getGameTitle(game, copy) {
   if (game.key === 'snake') return game.title;
-  if (game.key === 'prism-foundry') return copy.interface?.game?.prismName ?? game.title;
   return copy.games.titles[game.key] ?? game.title;
 }
 

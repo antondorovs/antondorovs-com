@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "نائٹ سرکٹ روڈ",
     "nightCircuitSlow": "سست روی · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "اگلے ٹکڑے کے پیش نظارہ کے ساتھ Kaktetris بورڈ",
+    "prismBoard": "اگلے ٹکڑے کے پیش نظارہ کے ساتھ Tetris بورڈ",
     "prismTouch": "بلاک کنٹرولز",
     "prismActions": {
       "left": "بائیں منتقل کریں۔",

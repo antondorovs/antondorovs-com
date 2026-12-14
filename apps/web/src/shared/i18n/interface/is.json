@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Night Circuit vegur",
     "nightCircuitSlow": "Hægari · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "Kaktetris borð með forsýningu á næsta verki",
+    "prismBoard": "Tetris borð með forsýningu á næsta verki",
     "prismTouch": "Loka stýringar",
     "prismActions": {
       "left": "Færðu til vinstri",

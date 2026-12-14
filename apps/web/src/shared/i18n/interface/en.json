@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Night Circuit road",
     "nightCircuitSlow": "Slowdown · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "Kaktetris board with a preview of the next piece",
+    "prismBoard": "Tetris board with a preview of the next piece",
     "prismTouch": "Block controls",
     "prismActions": {
       "left": "Move left",

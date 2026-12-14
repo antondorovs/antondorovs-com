@@ -9,13 +9,13 @@ const PANEL_WIDTH = 72;
 export const WIDTH = PANEL_LEFT + PANEL_WIDTH + 8;
 export const HEIGHT = TOP * 2 + ROWS * SIZE;
 const COLORS = [
-  ['#347f91', '#5be1d1', '#a4ffe7'],
-  ['#5b53a7', '#a18aff', '#d0bdff'],
-  ['#8d506e', '#f88eaa', '#ffd0db'],
-  ['#996635', '#ffbc68', '#fff0a1'],
-  ['#3e7371', '#8bdc80', '#d2ffa6'],
-  ['#456ea6', '#78b5ff', '#c5e8ff'],
-  ['#84667d', '#e8a4ec', '#f9d6fb'],
+  ['#346f9d', '#5bc9fa', '#b5ecff'], // I
+  ['#a38228', '#f2cf4b', '#fff2a1'], // O
+  ['#863892', '#d85bf0', '#f4b6ff'], // T
+  ['#407a35', '#71d75a', '#bbf9a6'], // S
+  ['#a2373e', '#f45a58', '#ffaaa8'], // Z
+  ['#293e91', '#426ae8', '#90a9ff'], // J
+  ['#a3592d', '#f69b3c', '#ffd194'], // L
 ];
 
 export function drawPrism(context, game) {

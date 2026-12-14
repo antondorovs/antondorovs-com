@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "ღამის წრიული გზა",
     "nightCircuitSlow": "შენელება · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "Kaktetris დაფა შემდეგი ნაწილის გადახედვით",
+    "prismBoard": "Tetris დაფა შემდეგი ნაწილის გადახედვით",
     "prismTouch": "კონტროლის დაბლოკვა",
     "prismActions": {
       "left": "მარცხნივ გადაადგილება",

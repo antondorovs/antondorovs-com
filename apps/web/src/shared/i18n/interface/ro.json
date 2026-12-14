@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Drumul Circuit de noapte",
     "nightCircuitSlow": "Încetinire · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "Placă Kaktetris cu o previzualizare a piesei următoare",
+    "prismBoard": "Placă Tetris cu o previzualizare a piesei următoare",
     "prismTouch": "Blocați controalele",
     "prismActions": {
       "left": "Deplasați-vă la stânga",

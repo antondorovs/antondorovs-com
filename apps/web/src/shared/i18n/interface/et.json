@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Öine ringrada",
     "nightCircuitSlow": "Aeglustumine · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "Kaktetris tahvel järgmise tüki eelvaatega",
+    "prismBoard": "Tetris tahvel järgmise tüki eelvaatega",
     "prismTouch": "Blokeeri juhtnupud",
     "prismActions": {
       "left": "Liigu vasakule",

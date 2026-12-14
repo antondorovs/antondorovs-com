@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Nachtrundstraße",
     "nightCircuitSlow": "Verlangsamung · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "Kaktetris-Board mit einer Vorschau auf das nächste Stück",
+    "prismBoard": "Tetris-Board mit einer Vorschau auf das nächste Stück",
     "prismTouch": "Steuerelemente blockieren",
     "prismActions": {
       "left": "Bewegen Sie sich nach links",

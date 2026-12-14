@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Daan ng Night Circuit",
     "nightCircuitSlow": "Paghina · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "Kaktetris board na may preview ng susunod na piraso",
+    "prismBoard": "Tetris board na may preview ng susunod na piraso",
     "prismTouch": "I-block ang mga kontrol",
     "prismActions": {
       "left": "Lumipat pakaliwa",

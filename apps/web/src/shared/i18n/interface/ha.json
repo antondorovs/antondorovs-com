@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Hanyar Dare",
     "nightCircuitSlow": "Sannu a hankali · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "Kaktetris allon tare da samfoti na yanki na gaba",
+    "prismBoard": "Tetris allon tare da samfoti na yanki na gaba",
     "prismTouch": "Abubuwan toshewa",
     "prismActions": {
       "left": "Matsa hagu",

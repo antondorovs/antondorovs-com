@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Estrada do Circuito Noturno",
     "nightCircuitSlow": "Desaceleração · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "Quadro Kaktetris com prévia da próxima peça",
+    "prismBoard": "Quadro Tetris com prévia da próxima peça",
     "prismTouch": "Bloquear controles",
     "prismActions": {
       "left": "Mover para a esquerda",

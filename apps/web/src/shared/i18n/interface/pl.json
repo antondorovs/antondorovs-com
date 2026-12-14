@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Droga Nocnego Obwodu",
     "nightCircuitSlow": "Spowolnienie · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "Tablica Kaktetris z podglądem kolejnej sztuki",
+    "prismBoard": "Tablica Tetris z podglądem kolejnej sztuki",
     "prismTouch": "Blokuj kontrole",
     "prismActions": {
       "left": "Przesuń w lewo",

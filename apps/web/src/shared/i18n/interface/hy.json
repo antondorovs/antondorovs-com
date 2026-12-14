@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Գիշերային շրջանի ճանապարհ",
     "nightCircuitSlow": "Դանդաղեցում · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "Kaktetris տախտակ հաջորդ կտորի նախադիտմամբ",
+    "prismBoard": "Tetris տախտակ հաջորդ կտորի նախադիտմամբ",
     "prismTouch": "Արգելափակել հսկիչները",
     "prismActions": {
       "left": "Շարժվեք ձախ",

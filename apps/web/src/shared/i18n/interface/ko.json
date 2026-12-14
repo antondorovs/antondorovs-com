@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "나이트 서킷 로드",
     "nightCircuitSlow": "감속 · {value}초",
-    "prismName": "Kaktetris",
-    "prismBoard": "다음 작품의 미리보기가 포함된 Kaktetris 보드",
+    "prismBoard": "다음 작품의 미리보기가 포함된 Tetris 보드",
     "prismTouch": "블록 컨트롤",
     "prismActions": {
       "left": "왼쪽으로 이동",

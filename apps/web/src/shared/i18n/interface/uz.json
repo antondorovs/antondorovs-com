@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Tungi aylanish yo'li",
     "nightCircuitSlow": "Sekinlashuv · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "Keyingi qismni oldindan ko'rish bilan Kaktetris taxtasi",
+    "prismBoard": "Keyingi qismni oldindan ko'rish bilan Tetris taxtasi",
     "prismTouch": "Blok boshqaruvlari",
     "prismActions": {
       "left": "Chapga siljiting",

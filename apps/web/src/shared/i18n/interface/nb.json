@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Night Circuit vei",
     "nightCircuitSlow": "Nedgang · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "Kaktetris board med forhåndsvisning av neste stykke",
+    "prismBoard": "Tetris board med forhåndsvisning av neste stykke",
     "prismTouch": "Blokker kontroller",
     "prismActions": {
       "left": "Flytt til venstre",

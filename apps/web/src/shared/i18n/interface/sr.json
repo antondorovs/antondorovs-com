@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "Пут ноћног кола",
     "nightCircuitSlow": "Успоравање · {value} с",
-    "prismName": "Kaktetris",
-    "prismBoard": "Kaktetris табла са прегледом следећег дела",
+    "prismBoard": "Tetris табла са прегледом следећег дела",
     "prismTouch": "Блокирајте контроле",
     "prismActions": {
       "left": "Помери лево",

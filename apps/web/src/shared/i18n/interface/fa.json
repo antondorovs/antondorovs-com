@@ -132,8 +132,7 @@
     ],
     "nightCircuitBoard": "جاده مدار شب",
     "nightCircuitSlow": "کاهش سرعت · {value} s",
-    "prismName": "Kaktetris",
-    "prismBoard": "تابلو Kaktetris با پیش نمایش قطعه بعدی",
+    "prismBoard": "تابلو Tetris با پیش نمایش قطعه بعدی",
     "prismTouch": "کنترل‌ها را مسدود کنید",
     "prismActions": {
       "left": "به سمت چپ حرکت کنید",
