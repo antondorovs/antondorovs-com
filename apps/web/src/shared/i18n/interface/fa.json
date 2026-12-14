@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "جاده مدار شب",
     "nightCircuitSlow": "کاهش سرعت · {value} s",
-    "prismBoard": "تابلو Prism Foundry با پیش نمایش قطعه بعدی",
+    "prismName": "Kaktetris",
+    "prismBoard": "تابلو Kaktetris با پیش نمایش قطعه بعدی",
     "prismTouch": "کنترل‌ها را مسدود کنید",
     "prismActions": {
       "left": "به سمت چپ حرکت کنید",

@@ -1,10 +1,13 @@
 import { COLUMNS, ROWS, landingRow } from './prismEngine.js';
 
-export const WIDTH = 204;
-export const HEIGHT = 224;
-const SIZE = 13;
-const LEFT = 13;
-const TOP = 21;
+const SIZE = 16;
+const LEFT = 12;
+const TOP = 8;
+const BOARD_RIGHT = LEFT + COLUMNS * SIZE;
+const PANEL_LEFT = BOARD_RIGHT + 16;
+const PANEL_WIDTH = 72;
+export const WIDTH = PANEL_LEFT + PANEL_WIDTH + 8;
+export const HEIGHT = TOP * 2 + ROWS * SIZE;
 const COLORS = [
   ['#347f91', '#5be1d1', '#a4ffe7'],
   ['#5b53a7', '#a18aff', '#d0bdff'],
@@ -12,6 +15,7 @@ const COLORS = [
   ['#996635', '#ffbc68', '#fff0a1'],
   ['#3e7371', '#8bdc80', '#d2ffa6'],
   ['#456ea6', '#78b5ff', '#c5e8ff'],
+  ['#84667d', '#e8a4ec', '#f9d6fb'],
 ];
 
 export function drawPrism(context, game) {
@@ -20,14 +24,15 @@ export function drawPrism(context, game) {
     context.fillRect(x, y, w, h);
   };
   rect('#121925', 0, 0, WIDTH, HEIGHT);
-  rect('#1a2638', 5, 7, 123, 210);
+  rect('#1a2638', 4, 3, BOARD_RIGHT + 5, HEIGHT - 6);
   rect('#394b60', LEFT - 3, TOP - 3, COLUMNS * SIZE + 6, ROWS * SIZE + 6);
   rect('#172331', LEFT, TOP, COLUMNS * SIZE, ROWS * SIZE);
   for (let x = 1; x < COLUMNS; x += 1) rect('#253449', LEFT + x * SIZE, TOP, 1, ROWS * SIZE);
   for (let y = 1; y < ROWS; y += 1) rect('#253449', LEFT, TOP + y * SIZE, COLUMNS * SIZE, 1);
-  for (let y = 23; y < 202; y += 13) {
-    rect('#568d9a', 7, y, 2, 4);
-    rect('#31485c', 122, y, 2, 4);
+  for (let row = 0; row < ROWS; row += 1) {
+    const y = TOP + row * SIZE + 3;
+    rect('#568d9a', 6, y, 2, 4);
+    rect('#31485c', BOARD_RIGHT + 5, y, 2, 4);
   }
 
   const block = (x, y, color, ghost = false) => {
@@ -58,21 +63,25 @@ export function drawPrism(context, game) {
     }
   }
 
-  rect('#27364a', 136, 27, 59, 58);
-  rect('#172531', 139, 30, 53, 52);
-  for (const [x, y] of game.next.cells) block(145 + x * SIZE, 37 + y * SIZE, game.next.kind + 1);
-  rect('#26354b', 136, 94, 59, 108);
-  rect('#172531', 139, 97, 53, 102);
+  rect('#27364a', PANEL_LEFT, 18, PANEL_WIDTH, 64);
+  rect('#172531', PANEL_LEFT + 3, 21, PANEL_WIDTH - 6, 58);
+  const xs = game.next.cells.map(([x]) => x);
+  const ys = game.next.cells.map(([, y]) => y);
+  const previewX = PANEL_LEFT + PANEL_WIDTH / 2 - (Math.min(...xs) + Math.max(...xs) + 1) * SIZE / 2;
+  const previewY = 50 - (Math.min(...ys) + Math.max(...ys) + 1) * SIZE / 2;
+  for (const [x, y] of game.next.cells) block(previewX + x * SIZE, previewY + y * SIZE, game.next.kind + 1);
+  rect('#26354b', PANEL_LEFT, 92, PANEL_WIDTH, 116);
+  rect('#172531', PANEL_LEFT + 3, 95, PANEL_WIDTH - 6, 110);
   for (let i = 0; i < 5; i += 1) {
-    rect(i < game.chain ? '#ffe6a7' : '#3b5966', 146 + i * 9, 107, 6, 7);
+    rect(i < game.chain ? '#ffe6a7' : '#3b5966', PANEL_LEFT + 12 + i * 10, 107, 6, 7);
   }
   for (let i = 0; i < 7; i += 1) {
-    const x = 144 + (i % 2) * 28;
+    const x = PANEL_LEFT + 13 + (i % 2) * 28;
     const y = 122 + i * 9;
     rect('#304b61', x, y, 14, 2);
     rect('#486d80', x, y, 4 + Math.min(game.lines, 10), 2);
   }
   context.fillStyle = '#b9d6e1';
   context.font = '8px "Inter Variable", sans-serif';
-  context.fillText(String(game.lines).padStart(2, '0'), 146, 192);
+  context.fillText(String(game.lines).padStart(2, '0'), PANEL_LEFT + 13, 192);
 }

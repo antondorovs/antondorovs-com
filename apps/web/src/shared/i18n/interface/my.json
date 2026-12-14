@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "ညဥ့်ပတ်လမ်း",
     "nightCircuitSlow": "နှေးကွေးခြင်း · {value} s",
-    "prismBoard": "နောက်အပိုင်းကို အစမ်းကြည့်ခြင်းဖြင့် Prism Foundry board",
+    "prismName": "Kaktetris",
+    "prismBoard": "နောက်အပိုင်းကို အစမ်းကြည့်ခြင်းဖြင့် Kaktetris board",
     "prismTouch": "ပိတ်ဆို့ထိန်းချုပ်မှုများ",
     "prismActions": {
       "left": "ဘယ်ဘက်သို့ ရွှေ့ပါ။",

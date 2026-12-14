@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Night Circuit vej",
     "nightCircuitSlow": "Nedkørsel · {value} s",
-    "prismBoard": "Prism Foundry board med en forhåndsvisning af det næste stykke",
+    "prismName": "Kaktetris",
+    "prismBoard": "Kaktetris board med en forhåndsvisning af det næste stykke",
     "prismTouch": "Bloker kontroller",
     "prismActions": {
       "left": "Flyt til venstre",

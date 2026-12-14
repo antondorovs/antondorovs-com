@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Gece Devresi yolu",
     "nightCircuitSlow": "Yavaşlama · {value} s",
-    "prismBoard": "Bir sonraki parçanın ön izlemesini içeren Prism Foundry panosu",
+    "prismName": "Kaktetris",
+    "prismBoard": "Bir sonraki parçanın ön izlemesini içeren Kaktetris panosu",
     "prismTouch": "Kontrolleri engelle",
     "prismActions": {
       "left": "Sola taşı",

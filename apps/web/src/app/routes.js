@@ -27,47 +27,20 @@ export const privacyAnalyticsSectionId = 'visit-counts-cookies-and-analytics';
 export const privacyAnalyticsRoute = `${privacyPolicyRoute.route}#${privacyAnalyticsSectionId}`;
 
 export const gameRoutes = [
-  {
-    key: 'dino',
-    title: 'Dino',
-    route: '#/games/dino',
-  },
-  {
-    key: 'snake',
-    title: 'Snake Unlimited',
-    route: '#/games/snake',
-  },
-  {
-    key: 'flappy-bird',
-    title: 'Flappy Bird',
-    route: '#/games/flappy-bird',
-  },
-  {
-    key: 'game-of-life',
-    title: 'Game of Life',
-    route: '#/games/game-of-life',
-  },
-  {
-    key: 'tanks',
-    title: 'Battle City',
-    route: '#/games/tanks',
-  },
-  {
-    key: 'night-circuit',
-    title: 'Night Circuit',
-    route: '#/games/night-circuit',
-  },
-  {
-    key: 'ember-court',
-    title: 'Ember Court',
-    route: '#/games/ember-court',
-  },
-  { key: 'prism-foundry', title: 'Prism Foundry', route: '#/games/prism-foundry' },
-  { key: 'signal-yard', title: 'Signal Yard', route: '#/games/signal-yard' },
-];
+  ['dino', 'Dino'],
+  ['snake', 'Snake Unlimited'],
+  ['flappy-bird', 'Flappy Bird'],
+  ['game-of-life', 'Game of Life'],
+  ['tanks', 'Battle City'],
+  ['night-circuit', 'Night Circuit'],
+  ['ember-court', 'Ember Court'],
+  ['prism-foundry', 'Kaktetris'],
+  ['signal-yard', 'Signal Yard'],
+].map(([key, title]) => ({ key, title, route: `#/games/${key}` }));
 
 export function getGameTitle(game, copy) {
   if (game.key === 'snake') return game.title;
+  if (game.key === 'prism-foundry') return copy.interface?.game?.prismName ?? game.title;
   return copy.games.titles[game.key] ?? game.title;
 }
 

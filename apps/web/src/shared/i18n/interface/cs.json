@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Silnice nočního okruhu",
     "nightCircuitSlow": "Zpomalení · {value} s",
-    "prismBoard": "Prism Foundry deska s náhledem dalšího kusu",
+    "prismName": "Kaktetris",
+    "prismBoard": "Kaktetris deska s náhledem dalšího kusu",
     "prismTouch": "Blokové ovládání",
     "prismActions": {
       "left": "Přesuňte se doleva",

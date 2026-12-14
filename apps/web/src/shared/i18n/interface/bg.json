@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Нощен кръгов път",
     "nightCircuitSlow": "Забавяне · {value} s",
-    "prismBoard": "Prism Foundry дъска с визуализация на следващото парче",
+    "prismName": "Kaktetris",
+    "prismBoard": "Kaktetris дъска с визуализация на следващото парче",
     "prismTouch": "Блок контроли",
     "prismActions": {
       "left": "Преместете се наляво",

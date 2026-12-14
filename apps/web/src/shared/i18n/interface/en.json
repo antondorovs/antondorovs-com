@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Night Circuit road",
     "nightCircuitSlow": "Slowdown · {value} s",
-    "prismBoard": "Prism Foundry board with a preview of the next piece",
+    "prismName": "Kaktetris",
+    "prismBoard": "Kaktetris board with a preview of the next piece",
     "prismTouch": "Block controls",
     "prismActions": {
       "left": "Move left",

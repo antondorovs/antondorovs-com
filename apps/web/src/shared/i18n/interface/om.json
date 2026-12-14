@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Daandii Halkanii Sarkiyuutii",
     "nightCircuitSlow": "Suuta · {value} s",
-    "prismBoard": "Boordii Prism Foundry kan dursee ilaaluu kutaa itti aanuu wajjin",
+    "prismName": "Kaktetris",
+    "prismBoard": "Boordii Kaktetris kan dursee ilaaluu kutaa itti aanuu wajjin",
     "prismTouch": "To'annoo ugguraa",
     "prismActions": {
       "left": "Gara bitaatti socho'aa",

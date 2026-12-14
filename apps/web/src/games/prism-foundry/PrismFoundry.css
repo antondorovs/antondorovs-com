@@ -11,7 +11,7 @@
 
 .prism-foundry__field {
   display: block;
-  width: min(100cqw - 6px, (100cqh - 63px) * 204 / 224);
+  width: min(100cqw - 6px, (100cqh - 53px) * var(--prism-aspect));
   height: auto;
   image-rendering: pixelated;
   background: #121925;

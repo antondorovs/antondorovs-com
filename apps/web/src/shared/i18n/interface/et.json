@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Öine ringrada",
     "nightCircuitSlow": "Aeglustumine · {value} s",
-    "prismBoard": "Prism Foundry tahvel järgmise tüki eelvaatega",
+    "prismName": "Kaktetris",
+    "prismBoard": "Kaktetris tahvel järgmise tüki eelvaatega",
     "prismTouch": "Blokeeri juhtnupud",
     "prismActions": {
       "left": "Liigu vasakule",

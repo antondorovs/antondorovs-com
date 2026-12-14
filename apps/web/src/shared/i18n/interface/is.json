@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Night Circuit vegur",
     "nightCircuitSlow": "Hægari · {value} s",
-    "prismBoard": "Prism Foundry borð með forsýningu á næsta verki",
+    "prismName": "Kaktetris",
+    "prismBoard": "Kaktetris borð með forsýningu á næsta verki",
     "prismTouch": "Loka stýringar",
     "prismActions": {
       "left": "Færðu til vinstri",

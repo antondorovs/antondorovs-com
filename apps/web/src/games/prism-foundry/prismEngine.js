@@ -1,26 +1,41 @@
-export const COLUMNS = 8;
-export const ROWS = 14;
+export const COLUMNS = 10;
+export const ROWS = 20;
 
 const PIECES = [
-  [[0, 0], [0, 1]],
-  [[0, 0], [0, 1], [1, 1]],
-  [[0, 1], [1, 1], [1, 0]],
-  [[0, 0], [1, 0], [2, 0]],
-  [[0, 0], [1, 0], [2, 0], [2, 1], [2, 2]],
-  [[0, 0], [0, 1], [1, 1], [2, 1], [2, 0]],
+  [[0, 1], [1, 1], [2, 1], [3, 1]], // I
+  [[0, 0], [1, 0], [0, 1], [1, 1]], // O
+  [[1, 0], [0, 1], [1, 1], [2, 1]], // T
+  [[1, 0], [2, 0], [0, 1], [1, 1]], // S
+  [[0, 0], [1, 0], [1, 1], [2, 1]], // Z
+  [[0, 0], [0, 1], [1, 1], [2, 1]], // J
+  [[2, 0], [0, 1], [1, 1], [2, 1]], // L
 ];
+
+export const fallInterval = (lines) => Math.max(300, 950 - Math.floor(lines / 8) * 60);
 
 function spawn(kind) {
   const cells = PIECES[kind];
   const width = Math.max(...cells.map(([x]) => x)) + 1;
-  return { kind, cells, x: Math.floor((COLUMNS - width) / 2), y: 0 };
+  return { kind, cells, x: Math.floor((COLUMNS - width) / 2), y: kind === 0 ? -1 : 0 };
+}
+
+function drawPiece(bag, random) {
+  if (bag.length === 0) {
+    bag = PIECES.map((_, kind) => kind);
+    for (let index = bag.length - 1; index > 0; index--) {
+      const other = Math.floor(random() * (index + 1));
+      [bag[index], bag[other]] = [bag[other], bag[index]];
+    }
+  }
+  return [spawn(bag[0]), bag.slice(1)];
 }
 
 export function createFoundry(random = Math.random) {
+  const [piece, remaining] = drawPiece([], random);
+  const [next, bag] = drawPiece(remaining, random);
   return {
     board: Array.from({ length: ROWS }, () => Array(COLUMNS).fill(0)),
-    piece: spawn(Math.floor(random() * PIECES.length)),
-    next: spawn(Math.floor(random() * PIECES.length)),
+    piece, next, bag,
     score: 0,
     lines: 0,
     chain: 0,
@@ -69,9 +84,9 @@ function settlePiece(game, random) {
   const board = game.board.map(row => [...row]);
   for (const [x, y] of piece.cells) board[y + piece.y][x + piece.x] = piece.kind + 1;
   const result = clearAndSettle(board);
-  const next = spawn(Math.floor(random() * PIECES.length));
+  const [next, bag] = drawPiece(game.bag, random);
   return {
-    ...game, board: result.board, piece: game.next, next,
+    ...game, board: result.board, piece: game.next, next, bag,
     score: Math.min(1000000, game.score + 2 + result.bonus),
     lines: game.lines + result.lines, chain: result.chain,
     over: !fits(result.board, game.next),
@@ -85,10 +100,11 @@ export function stepFoundry(game, action, random = Math.random) {
     return settlePiece({ ...game, piece: { ...piece, y: landingRow(board, piece) } }, random);
   }
   if (action === 'rotate') {
-    const bottom = Math.max(...piece.cells.map(([, y]) => y));
-    const cells = piece.cells.map(([x, y]) => [bottom - y, x]);
-    for (const shift of [0, -1, 1, -2, 2]) {
-      const rotated = { ...piece, cells, x: piece.x + shift };
+    if (piece.kind === 1) return game;
+    const edge = piece.kind === 0 ? 3 : 2;
+    const cells = piece.cells.map(([x, y]) => [edge - y, x]);
+    for (const [dx, dy] of [[0, 0], [-1, 0], [1, 0], [-2, 0], [2, 0], [0, 1], [0, -1], [0, -2]]) {
+      const rotated = { ...piece, cells, x: piece.x + dx, y: piece.y + dy };
       if (fits(board, rotated)) return { ...game, piece: rotated };
     }
     return game;

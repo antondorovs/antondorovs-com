@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Nočna krožna cesta",
     "nightCircuitSlow": "Upočasnitev · {value} s",
-    "prismBoard": "Plošča Prism Foundry s predogledom naslednjega dela",
+    "prismName": "Kaktetris",
+    "prismBoard": "Plošča Kaktetris s predogledom naslednjega dela",
     "prismTouch": "Kontrole blokov",
     "prismActions": {
       "left": "Premakni se levo",

@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Naktinis žiedinis kelias",
     "nightCircuitSlow": "Sulėtėjimas · {value} s",
-    "prismBoard": "Prism Foundry lenta su kito kūrinio peržiūra",
+    "prismName": "Kaktetris",
+    "prismBoard": "Kaktetris lenta su kito kūrinio peržiūra",
     "prismTouch": "Blokų valdikliai",
     "prismActions": {
       "left": "Pereiti į kairę",

@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "طريق الدائرة الليلية",
     "nightCircuitSlow": "التباطؤ · {value} ثانية",
-    "prismBoard": "لوحة Prism Foundry مع معاينة للقطعة التالية",
+    "prismName": "Kaktetris",
+    "prismBoard": "لوحة Kaktetris مع معاينة للقطعة التالية",
     "prismTouch": "ضوابط الكتلة",
     "prismActions": {
       "left": "تحرك لليسار",

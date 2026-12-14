@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Jalan Sirkuit Malam",
     "nightCircuitSlow": "Perlambatan · {value} dtk",
-    "prismBoard": "Papan Prism Foundry dengan pratinjau bagian berikutnya",
+    "prismName": "Kaktetris",
+    "prismBoard": "Papan Kaktetris dengan pratinjau bagian berikutnya",
     "prismTouch": "Kontrol blok",
     "prismActions": {
       "left": "Pindah ke kiri",

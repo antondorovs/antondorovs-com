@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "ถนนไนท์เซอร์กิต",
     "nightCircuitSlow": "การชะลอตัว · {value} วิ",
-    "prismBoard": "บอร์ด Prism Foundry พร้อมตัวอย่างผลงานชิ้นต่อไป",
+    "prismName": "Kaktetris",
+    "prismBoard": "บอร์ด Kaktetris พร้อมตัวอย่างผลงานชิ้นต่อไป",
     "prismTouch": "การควบคุมบล็อก",
     "prismActions": {
       "left": "เลื่อนไปทางซ้าย",

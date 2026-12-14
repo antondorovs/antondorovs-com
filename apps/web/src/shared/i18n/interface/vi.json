@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Đường vòng đêm",
     "nightCircuitSlow": "Chậm lại · {value} giây",
-    "prismBoard": "Bảng Prism Foundry với bản xem trước của tác phẩm tiếp theo",
+    "prismName": "Kaktetris",
+    "prismBoard": "Bảng Kaktetris với bản xem trước của tác phẩm tiếp theo",
     "prismTouch": "Chặn điều khiển",
     "prismActions": {
       "left": "Di chuyển sang trái",

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useGameKeys, useGamePlay, useGameSession } from '../shared/GameSession.jsx';
 import { GameSoundButton } from '../shared/GameSoundButton.jsx';
 import { useArcadeAudio } from '../shared/useArcadeAudio.js';
-import { createFoundry, stepFoundry } from './prismEngine.js';
+import { createFoundry, fallInterval, stepFoundry } from './prismEngine.js';
 import { drawPrism, HEIGHT, WIDTH } from './drawPrism.js';
 import './PrismFoundry.css';
 
@@ -63,7 +63,7 @@ export function PrismFoundry() {
     const tick = (now) => {
       elapsed.current += before === undefined ? 0 : Math.min(now - before, 100);
       before = now;
-      const interval = Math.max(190, 740 - game.current.lines * 24);
+      const interval = fallInterval(game.current.lines);
       if (elapsed.current >= interval) {
         elapsed.current %= interval;
         act('down');
@@ -75,7 +75,7 @@ export function PrismFoundry() {
   }, [act, draw, running]);
 
   return (
-    <div className="prism-foundry">
+    <div className="prism-foundry" style={{ '--prism-aspect': WIDTH / HEIGHT }}>
       <GameSoundButton muted={muted} onToggle={toggle} />
       <canvas ref={canvas} width={WIDTH} height={HEIGHT} aria-label={copy.prismBoard}
         className="prism-foundry__field" />

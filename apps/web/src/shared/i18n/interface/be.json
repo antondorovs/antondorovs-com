@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Начная акружная дарога",
     "nightCircuitSlow": "Запаволенне · {value} с",
-    "prismBoard": "Дошка Prism Foundry з папярэднім праглядам наступнай часткі",
+    "prismName": "Kaktetris",
+    "prismBoard": "Дошка Kaktetris з папярэднім праглядам наступнай часткі",
     "prismTouch": "Блок кіравання",
     "prismActions": {
       "left": "Рух налева",

@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Gecə dairəsi yolu",
     "nightCircuitSlow": "Yavaşlama · {value} s",
-    "prismBoard": "Növbəti parçanın önizləməsi ilə Prism Foundry lövhəsi",
+    "prismName": "Kaktetris",
+    "prismBoard": "Növbəti parçanın önizləməsi ilə Kaktetris lövhəsi",
     "prismTouch": "Blok nəzarətləri",
     "prismActions": {
       "left": "Sola keçin",

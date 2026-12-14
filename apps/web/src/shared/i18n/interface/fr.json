@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Route du circuit nocturne",
     "nightCircuitSlow": "Ralentissement · {value} s",
-    "prismBoard": "Tableau Prism Foundry avec un aperçu de la pièce suivante",
+    "prismName": "Kaktetris",
+    "prismBoard": "Tableau Kaktetris avec un aperçu de la pièce suivante",
     "prismTouch": "Bloquer les contrôles",
     "prismActions": {
       "left": "Déplacer vers la gauche",

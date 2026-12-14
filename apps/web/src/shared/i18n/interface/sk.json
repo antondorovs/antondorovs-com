@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Cesta nočného okruhu",
     "nightCircuitSlow": "Spomalenie · {value} s",
-    "prismBoard": "Prism Foundry doska s náhľadom na ďalší kus",
+    "prismName": "Kaktetris",
+    "prismBoard": "Kaktetris doska s náhľadom na ďalší kus",
     "prismTouch": "Blokové ovládacie prvky",
     "prismActions": {
       "left": "Presuňte sa doľava",

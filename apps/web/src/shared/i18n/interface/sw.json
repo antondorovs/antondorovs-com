@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Barabara ya Mzunguko wa Usiku",
     "nightCircuitSlow": "Polepole · {value} s",
-    "prismBoard": "Ubao wa Prism Foundry wenye hakikisho la kipande kinachofuata",
+    "prismName": "Kaktetris",
+    "prismBoard": "Ubao wa Kaktetris wenye hakikisho la kipande kinachofuata",
     "prismTouch": "Vidhibiti vya kuzuia",
     "prismActions": {
       "left": "Sogeza kushoto",

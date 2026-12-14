@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "夜间环路",
     "nightCircuitSlow": "减速 · {value} 秒",
-    "prismBoard": "Prism Foundry 板以及下一件作品的预览",
+    "prismName": "Kaktetris",
+    "prismBoard": "Kaktetris 板以及下一件作品的预览",
     "prismTouch": "块控制",
     "prismActions": {
       "left": "向左移动",

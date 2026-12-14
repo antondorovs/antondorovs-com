@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Night Circuit tie",
     "nightCircuitSlow": "Hidastus · {value} s",
-    "prismBoard": "Prism Foundry -levy, jossa on esikatselu seuraavasta kappaleesta",
+    "prismName": "Kaktetris",
+    "prismBoard": "Kaktetris -levy, jossa on esikatselu seuraavasta kappaleesta",
     "prismTouch": "Estä ohjaimet",
     "prismActions": {
       "left": "Siirrä vasemmalle",

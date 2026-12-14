@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Night Circuit Road",
     "nightCircuitSlow": "Lassulás · {value} s",
-    "prismBoard": "Prism Foundry tábla a következő darab előnézetével",
+    "prismName": "Kaktetris",
+    "prismBoard": "Kaktetris tábla a következő darab előnézetével",
     "prismTouch": "Blokkvezérlők",
     "prismActions": {
       "left": "Mozgás balra",

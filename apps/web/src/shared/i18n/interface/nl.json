@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Nachtcircuitweg",
     "nightCircuitSlow": "Vertraging · {value} s",
-    "prismBoard": "Prism Foundry bord met een preview van het volgende stuk",
+    "prismName": "Kaktetris",
+    "prismBoard": "Kaktetris bord met een preview van het volgende stuk",
     "prismTouch": "Blokkeer controles",
     "prismActions": {
       "left": "Ga naar links",

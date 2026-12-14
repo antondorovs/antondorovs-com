@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Drumul Circuit de noapte",
     "nightCircuitSlow": "Încetinire · {value} s",
-    "prismBoard": "Placă Prism Foundry cu o previzualizare a piesei următoare",
+    "prismName": "Kaktetris",
+    "prismBoard": "Placă Kaktetris cu o previzualizare a piesei următoare",
     "prismTouch": "Blocați controalele",
     "prismActions": {
       "left": "Deplasați-vă la stânga",

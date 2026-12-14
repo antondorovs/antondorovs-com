@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "नाइट सर्किट रोड",
     "nightCircuitSlow": "धीमी गति · {value} एस",
-    "prismBoard": "अगले टुकड़े के पूर्वावलोकन के साथ प्रिज्म फाउंड्री बोर्ड",
+    "prismName": "Kaktetris",
+    "prismBoard": "अगले टुकड़े के पूर्वावलोकन के साथ Kaktetris बोर्ड",
     "prismTouch": "ब्लॉक नियंत्रण",
     "prismActions": {
       "left": "बाएँ ले जाएँ",

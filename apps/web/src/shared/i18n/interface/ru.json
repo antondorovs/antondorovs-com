@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Ночная трасса",
     "nightCircuitSlow": "Замедление · {value} с",
-    "prismBoard": "Поле Prism Foundry с предпросмотром следующей фигуры",
+    "prismName": "Кактетрис",
+    "prismBoard": "Поле Кактетрис с предпросмотром следующей фигуры",
     "prismTouch": "Управление блоками",
     "prismActions": {
       "left": "Влево",

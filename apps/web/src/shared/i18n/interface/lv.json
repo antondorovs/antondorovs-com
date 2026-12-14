@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Nakts apļa ceļš",
     "nightCircuitSlow": "Palēnināšanās · {value} s",
-    "prismBoard": "Prism Foundry dēlis ar nākamā gabala priekšskatījumu",
+    "prismName": "Kaktetris",
+    "prismBoard": "Kaktetris dēlis ar nākamā gabala priekšskatījumu",
     "prismTouch": "Bloku vadīklas",
     "prismActions": {
       "left": "Pārvietojieties pa kreisi",

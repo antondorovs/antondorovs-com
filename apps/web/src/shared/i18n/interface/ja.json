@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "夜のサーキットロード",
     "nightCircuitSlow": "速度低下 · {value} 秒",
-    "prismBoard": "次の作品のプレビューを含む Prism Foundry ボード",
+    "prismName": "Kaktetris",
+    "prismBoard": "次の作品のプレビューを含む Kaktetris ボード",
     "prismTouch": "ブロックコントロール",
     "prismActions": {
       "left": "左に移動",

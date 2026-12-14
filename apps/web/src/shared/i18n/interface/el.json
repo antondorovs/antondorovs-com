@@ -132,7 +132,8 @@
     ],
     "nightCircuitBoard": "Δρόμος κυκλώματος νύχτας",
     "nightCircuitSlow": "Επιβράδυνση · {value} s",
-    "prismBoard": "Πίνακας Prism Foundry με προεπισκόπηση του επόμενου κομματιού",
+    "prismName": "Kaktetris",
+    "prismBoard": "Πίνακας Kaktetris με προεπισκόπηση του επόμενου κομματιού",
     "prismTouch": "Αποκλεισμός χειριστηρίων",
     "prismActions": {
       "left": "Μετακίνηση αριστερά",
