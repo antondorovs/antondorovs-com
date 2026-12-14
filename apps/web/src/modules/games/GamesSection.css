@@ -92,6 +92,32 @@
   color: var(--color-text-strong);
 }
 
+.games-section__link--tetris {
+  position: relative;
+  container-type: inline-size;
+  grid-template-rows: auto;
+  gap: 0;
+  margin-bottom: 10px;
+}
+
+.games-section__cover-title {
+  position: absolute;
+  top: 12%;
+  left: 4%;
+  font: 900 min(7.2cqi, 40px) / 1 'Inter Variable', sans-serif;
+  letter-spacing: .015em;
+  white-space: nowrap;
+  text-shadow: .035em .045em currentColor, .075em .12em #161c45, .12em .16em #070b22;
+  pointer-events: none;
+}
+
+.games-section__cover-title span:nth-child(1) { color: #5bc9fa; }
+.games-section__cover-title span:nth-child(2) { color: #ffe46b; }
+.games-section__cover-title span:nth-child(3) { color: #ff7c70; }
+.games-section__cover-title span:nth-child(4) { color: #90ec64; }
+.games-section__cover-title span:nth-child(5) { color: #89a9ff; }
+.games-section__cover-title span:nth-child(6) { color: #e98cf7; }
+
 @media (min-width: 480px) {
   .games-section__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));

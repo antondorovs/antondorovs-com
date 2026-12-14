@@ -64,26 +64,28 @@ export function GamesSection() {
         </div>
       )}
       <div className="games-section__list">
-        {games.map((game) => (
-          <article className="games-section__card" key={game.route}>
-            <a className="games-section__link" href={game.route}>
-              <span className="games-section__media" aria-hidden="true">
-                <img
-                  className="games-section__image"
-                  src={game.image}
-                  alt=""
-                  width="960"
-                  height="540"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </span>
-              <span className="games-section__title">{getGameTitle(game, copy)}</span>
-            </a>
-            {ranking.status === 'ready' && featuredRecordCategory[game.key] && <GameRanking title={getGameTitle(game, copy)}
-              ranks={ranking.leaderboards[game.key][featuredRecordCategory[game.key]]} copy={rankingCopy} />}
-          </article>
-        ))}
+        {games.map((game) => {
+          const title = getGameTitle(game, copy);
+          const coverTitle = game.key === 'prism-foundry';
+          return (
+            <article className="games-section__card" key={game.route}>
+              <a className={coverTitle ? 'games-section__link games-section__link--tetris' : 'games-section__link'}
+                href={game.route} aria-label={coverTitle ? title : undefined}>
+                <span className="games-section__media" aria-hidden="true">
+                  <img className="games-section__image" src={game.image} alt="" width="960" height="540"
+                    loading="lazy" decoding="async" />
+                </span>
+                {coverTitle
+                  ? <span className="games-section__cover-title" aria-hidden="true">
+                      {[...title.toUpperCase()].map((letter, index) => <span key={index}>{letter}</span>)}
+                    </span>
+                  : <span className="games-section__title">{title}</span>}
+              </a>
+              {ranking.status === 'ready' && featuredRecordCategory[game.key] && <GameRanking title={title}
+                ranks={ranking.leaderboards[game.key][featuredRecordCategory[game.key]]} copy={rankingCopy} />}
+            </article>
+          );
+        })}
       </div>
     </section>
   );
