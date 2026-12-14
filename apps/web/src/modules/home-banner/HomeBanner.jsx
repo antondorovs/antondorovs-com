@@ -9,7 +9,6 @@ export function HomeBanner() {
       <p className="home-banner__text" dir="auto">
         {copy.homeBanner.greeting}
       </p>
-      <span className="home-banner__motto" lang="en">In quality we trust</span>
     </section>
   );
 }

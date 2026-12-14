@@ -417,23 +417,6 @@
 .english__accuracy-value { text-align: right; }
 .english__accuracy-value small { display: block; color: var(--muted); }
 
-@media (hover: hover) and (pointer: fine) {
-  .english button:enabled:hover {
-    color: var(--color-text-strong);
-    border-color: currentColor;
-    background: var(--color-surface);
-  }
-
-  .english .primary:enabled:hover {
-    background: var(--color-text);
-    color: var(--color-bg);
-  }
-
-  .english__rating button:enabled:hover {
-    border-color: var(--rating-color);
-    box-shadow: inset 0 0 0 1px var(--rating-color);
-  }
-}
 
 @media (max-width: 560px) {
   .english { padding-block: 18px; }

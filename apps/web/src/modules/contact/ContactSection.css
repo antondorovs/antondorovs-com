@@ -18,7 +18,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--ui-control-padding);
-  border: var(--section-divider-height) solid currentColor;
+  border: var(--section-divider-height) solid var(--color-border);
   border-radius: var(--ui-radius);
   overflow-wrap: anywhere;
   text-align: center;

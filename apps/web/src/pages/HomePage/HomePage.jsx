@@ -8,6 +8,7 @@ import { GamesSection } from '../../modules/games/GamesSection.jsx';
 import { ContactSection } from '../../modules/contact/ContactSection.jsx';
 import { Footer } from '../../modules/footer/Footer.jsx';
 
+import trainerCover from '../../assets/site/english-practice.webp';
 import { englishRoute } from '../../app/routes.js';
 import { useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
 
@@ -28,7 +29,12 @@ export function HomePage() {
             <span className="content-section__divider" aria-hidden="true" />
             <h2>{trainer.title}</h2>
             <p dir="auto">{trainer.description}</p>
-            <a href={englishRoute} className="trainer-section__link">{trainer.open} <span aria-hidden="true">→</span></a>
+            <a href={englishRoute} className="games-section__link trainer-section__card">
+              <span className="games-section__media">
+                <img className="games-section__image" src={trainerCover} width="960" height="540" loading="lazy" alt="" />
+              </span>
+              <span className="games-section__title">{trainer.open}</span>
+            </a>
           </section>
           <GamesSection />
         </main>

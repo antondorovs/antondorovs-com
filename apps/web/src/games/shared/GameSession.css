@@ -64,9 +64,6 @@
   height: 22px;
 }
 
-.game-session button.game-session__icon:hover:not(:disabled) {
-  background: var(--color-surface);
-}
 
 .game-session button:disabled {
   opacity: .3;

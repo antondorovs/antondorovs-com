@@ -13,7 +13,7 @@
   max-height: min(80vh, 720px);
   overflow: visible;
   padding: 18px;
-  border: 1px solid var(--color-text);
+  border: 1px solid var(--color-border);
   border-radius: var(--ui-radius);
   background: var(--color-surface);
   color: var(--color-text);
@@ -33,7 +33,7 @@
 .consent-banner__status,
 .consent-banner__feedback-card {
   padding: 10px 12px;
-  border: 1px solid var(--color-text);
+  border: 1px solid var(--color-border);
   border-radius: var(--ui-radius);
   background: var(--color-bg);
   color: var(--color-text-strong);
@@ -101,7 +101,7 @@
   inset-inline-start: 0;
   width: 100%;
   padding: 10px;
-  border: 1px solid var(--color-text);
+  border: 1px solid var(--color-border);
   border-radius: var(--ui-radius);
   background: var(--color-bg);
   color: var(--color-text-strong);
@@ -115,7 +115,7 @@
 .consent-banner__actions button, .consent-banner__close, .consent-banner__save {
   min-height: var(--ui-control-min-height);
   padding: var(--ui-control-padding);
-  border: 1px solid var(--color-text);
+  border: 1px solid var(--color-border);
   border-radius: var(--ui-radius);
   background: var(--color-bg);
   color: var(--color-text-strong);
@@ -132,16 +132,11 @@
 .consent-banner__save { justify-self: start; }
 .consent-banner__close { padding: 0; }
 .consent-banner__actions > .consent-banner__accept {
-  border-color: var(--color-text-strong);
+  border-color: var(--color-border);
   background: var(--color-text-strong);
   color: var(--color-bg);
   font-weight: 700;
 }
-.consent-banner__actions > .consent-banner__accept:hover {
-  background: var(--color-text);
-  color: var(--color-bg);
-}
-.consent-banner__actions button:hover, .consent-banner__close:hover, .consent-banner__save:hover { background: var(--color-border); }
 
 .consent-banner__content--notice {
   display: grid;
@@ -180,9 +175,6 @@
   background: transparent;
 }
 
-.consent-banner__content--notice .consent-banner__close:hover {
-  background: var(--color-border);
-}
 
 .consent-banner__details {
   text-decoration: underline;

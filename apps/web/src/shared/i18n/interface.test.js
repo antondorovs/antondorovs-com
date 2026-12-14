@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { getGameModeCopy } from '../../games/shared/gameModeCopy.js';
-import { languageOptions, resolveBrowserLanguage } from './languages.js';
+import { getLanguageMenuOptions, languageOptions, resolveBrowserLanguage } from './languages.js';
 
 test('each advertised browser locale resolves to its site language', () => {
   for (const option of languageOptions) assert.equal(resolveBrowserLanguage(option.htmlLang), option.id);
@@ -28,5 +28,19 @@ test('every interface dictionary covers the English labels and retains dynamic g
     const game = getGameModeCopy(labels.game);
     assert.ok(game.emberCourt.matchResult(1, '4–3').includes('4–3'), id);
     assert.ok(game.yardSwitch(2).includes('2'), id);
+  }
+});
+
+test('language picker sorts translated names in each locale and avoids repeating the selected name', async () => {
+  for (const option of languageOptions) {
+    const { montenegrin } = JSON.parse(await readFile(new URL(`./interface/${option.id}.json`, import.meta.url), 'utf8'));
+    const menu = getLanguageMenuOptions(option.id, languageOptions, montenegrin);
+    const locale = option.id === 'me' ? 'sr-Latn' : option.htmlLang;
+    const collator = new Intl.Collator(locale, { sensitivity: 'base' });
+    const names = menu.map(item => item.localizedName);
+    assert.deepEqual(names, names.toSorted(collator.compare), option.id);
+    assert.equal(menu.find(item => item.id === option.id).showNative, false);
+    if (option.id === 'ru') assert.equal(menu.find(item => item.id === 'en').localizedName, 'Английский');
+    if (option.id === 'en') assert.equal(menu.find(item => item.id === 'ru').localizedName, 'Russian');
   }
 });

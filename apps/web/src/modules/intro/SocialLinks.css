@@ -12,6 +12,7 @@
 }
 
 .social-links__icon {
+  color: var(--color-icon);
   width: 26px;
   height: 26px;
   transition: color 160ms ease, transform 160ms ease;

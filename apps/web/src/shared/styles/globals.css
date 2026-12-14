@@ -78,7 +78,6 @@ a {
 a:hover,
 a:focus-visible {
   color: var(--color-text-strong);
-  font-weight: 700;
 }
 
 main {
@@ -217,16 +216,18 @@ main {
 
 .trainer-section { text-align: center; gap: .8rem; }
 .trainer-section p { margin-inline: auto; }
-.trainer-section__link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .6rem;
-  padding: .45rem 1rem;
+.trainer-section__card {
+  width: min(100%, 32rem);
+  padding: 14px;
   border: 1px solid var(--color-border);
   border-radius: var(--ui-radius);
 }
-.trainer-section__link:is(:hover, :focus-visible) {
-  background-color: var(--color-surface);
-  font-weight: inherit;
+.trainer-section__card .games-section__title { padding-inline: .8rem; border-radius: var(--ui-radius); }
+
+@media (hover: hover) {
+  :root :is(button:enabled:not(.life-game__cell), summary, [role='button']:not([aria-disabled='true']), .contact-section__email, .experience-section__cv-links a, .site-footer__env-links a, .site-header nav a, .site-header__home-link, .site-header__center-link):hover,
+  .games-section__link:hover .games-section__title {
+    background-color: var(--color-control-hover);
+    color: var(--color-text-strong);
+  }
 }

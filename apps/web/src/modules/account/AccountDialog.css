@@ -40,7 +40,7 @@
 .account-dialog button { cursor: pointer; }
 .account-dialog button:not(:disabled):is(:hover, :focus-visible),
 .account-profile__password summary:is(:hover, :focus-visible),
-.account-country summary:is(:hover, :focus-visible) { color: var(--color-text-strong); background-color: color-mix(in srgb, currentColor 9%, transparent); }
+.account-country summary:is(:hover, :focus-visible) { color: var(--color-text-strong); background-color: var(--color-control-hover); }
 .account-dialog .account-dialog__close {
   display: grid;
   place-items: center;
@@ -50,7 +50,7 @@
   padding: 0;
 }
 .account-dialog button:disabled { opacity: .65; cursor: wait; }
-.account-dialog button:focus-visible, .account-field input:focus-visible { outline: 2px solid currentColor; }
+.account-dialog button:focus-visible, .account-field input:focus-visible { outline: 2px solid var(--color-border); }
 .account-dialog__switch { display: grid; justify-items: center; gap: 6px; margin-block-start: 14px; text-align: center; }
 .account-form, .account-field, .account-profile, .account-form fieldset { display: grid; gap: 8px; }
 .account-form fieldset { min-inline-size: 0; border: 0; }
@@ -124,7 +124,7 @@
 }
 .account-phone { display: flex; align-items: center; gap: 6px; }
 .account-phone input { flex: 1; min-inline-size: 0; min-height: 26px; padding: 0; background: transparent; border: 0; }
-.account-phone:focus-within { outline: 2px solid currentColor; }
+.account-phone:focus-within { outline: 2px solid var(--color-border); }
 .account-phone input:focus-visible { outline: none; }
 .account-error { color: var(--color-field-error); font-weight: 700; }
 .account-recovery { font-size: .875em; overflow-wrap: anywhere; }

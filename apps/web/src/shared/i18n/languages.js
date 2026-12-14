@@ -81,3 +81,16 @@ function matchBrowserLanguage(browserLanguage) {
   if (primaryLanguage === 'tl') return 'fil';
   return isLanguageId(primaryLanguage) ? primaryLanguage : undefined;
 }
+
+export function getLanguageMenuOptions(currentLanguage, options, montenegrin) {
+  const locale = currentLanguage === 'me' ? 'sr-Latn' : getLanguageOption(currentLanguage).htmlLang;
+  const names = new Intl.DisplayNames(locale, { type: 'language', fallback: 'none' });
+  const sort = new Intl.Collator(locale, { sensitivity: 'base' });
+  return options.map(option => {
+    const name = option.id === 'me' ? montenegrin : names.of(option.id) ?? option.nativeName;
+    const localizedName = name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
+    const showNative = option.id !== currentLanguage &&
+      localizedName.localeCompare(option.nativeName, locale, { sensitivity: 'accent' }) !== 0;
+    return { ...option, localizedName, showNative };
+  }).sort((a, b) => sort.compare(a.localizedName, b.localizedName) || sort.compare(a.nativeName, b.nativeName));
+}

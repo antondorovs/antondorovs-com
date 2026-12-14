@@ -2,7 +2,7 @@
   min-height: var(--ui-control-min-height);
   max-inline-size: 100%;
   padding: var(--ui-control-padding);
-  border: var(--section-divider-height) solid currentColor;
+  border: var(--section-divider-height) solid var(--color-border);
   border-radius: var(--ui-radius);
   background: transparent;
   color: var(--color-text);
@@ -15,5 +15,5 @@
 .privacy-action-button:hover,
 .privacy-action-button:focus-visible {
   color: var(--color-text-strong);
-  background-color: color-mix(in srgb, currentColor 9%, transparent);
+  background-color: var(--color-control-hover);
 }

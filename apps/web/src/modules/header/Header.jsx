@@ -8,7 +8,7 @@ import navigationIcon from '../../assets/icons/navigation.svg?raw';
 import { SvgIcon } from '../../shared/icons/SvgIcon.jsx';
 import { useLanguage, useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
 import { languageFlags } from './languageFlags.js';
-import { getLanguageOption } from '../../shared/i18n/languages.js';
+import { getLanguageMenuOptions, getLanguageOption } from '../../shared/i18n/languages.js';
 import { useThemeMode } from '../../shared/theme/useThemeMode.js';
 import { useAccount } from '../account/AccountProvider.jsx';
 import { accountErrorText } from '../account/accountCopy.js';
@@ -583,8 +583,7 @@ function LanguageButton({ buttonRef, copy, isOpen, language, languageOptions, on
 
 function LanguageMenu({ className = '', copy, currentLanguage, languageOptions, menuRef, onSelect, style }) {
   const { copy: siteCopy } = useLanguage();
-  const locale = currentLanguage === 'me' ? 'sr-Latn' : getLanguageOption(currentLanguage).htmlLang;
-  const names = new Intl.DisplayNames(locale, { type: 'language', fallback: 'none' });
+  const menuOptions = getLanguageMenuOptions(currentLanguage, languageOptions, siteCopy.interface.montenegrin);
   return (
     <div
       ref={menuRef}
@@ -598,7 +597,7 @@ function LanguageMenu({ className = '', copy, currentLanguage, languageOptions, 
       </div>
 
       <div className="site-header__menu-options">
-        {languageOptions.map((languageOption) => {
+        {menuOptions.map((languageOption) => {
           const isActive = languageOption.id === currentLanguage;
 
           return (
@@ -613,9 +612,8 @@ function LanguageMenu({ className = '', copy, currentLanguage, languageOptions, 
             >
               <LanguageFlag language={languageOption} />
               <span className="site-header__language-names">
-                <bdi lang={languageOption.htmlLang}>{languageOption.nativeName}</bdi>
-                {' — '}
-                <bdi>{languageOption.id === 'me' ? siteCopy.interface.montenegrin : names.of(languageOption.id) ?? languageOption.nativeName}</bdi>
+                <bdi>{languageOption.localizedName}</bdi>
+                {languageOption.showNative && <> — <bdi lang={languageOption.htmlLang}>{languageOption.nativeName}</bdi></>}
               </span>
             </button>
           );
