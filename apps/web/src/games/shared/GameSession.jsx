@@ -88,7 +88,7 @@ export function GameSession({ title, gameKey, children }) {
     'signal-yard': copy.yardControls,
   }[gameKey];
   const panelState = roundOver ? 'over' : started ? 'paused' : 'start';
-  const endMessage = (gameOver && resultMessage) || (won ? copy.tanksVictory : copy.gameOver);
+  const endMessage = resultMessage || (won ? copy.tanksVictory : copy.gameOver);
   const showPanel = !running;
   const description = copy.descriptions[gameKey];
   const category = gameKey === 'game-of-life' ? lifeCategory : featuredRecordCategory[gameKey];
@@ -218,7 +218,7 @@ export function GameSession({ title, gameKey, children }) {
       if (gameKey === 'game-of-life') record.clear();
       finishHandlerRef.current?.();
       setFinishedRound(false);
-      setRound((current) => ({ ...current, over: false, won: false, score: 0 }));
+      setRound((current) => ({ ...current, over: false, won: false, score: 0, resultMessage: null }));
     } else {
       playHandlerRef.current?.(initialKey);
     }
@@ -246,7 +246,7 @@ export function GameSession({ title, gameKey, children }) {
     setStarted(false);
     setActive(false);
     setPaused(true);
-    setRound((current) => ({ ...current, over: false, won: false, score: 0 }));
+    setRound((current) => ({ ...current, over: false, won: false, score: 0, resultMessage: null }));
   };
   const toggleFullscreen = async () => {
     setPaused(true);

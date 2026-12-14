@@ -14,9 +14,9 @@ const STEP = 1 / 120;
 const quietEvents = new Set(['hit', 'rail']);
 
 function matchStatus(match) {
-  const { score, returns, matchesWon, over, notice, effect, bonus } = match;
+  const { score, returns, matchesWon, over, notice, effect, bonus, lastMatch } = match;
   return {
-    returns, matchesWon, over, notice,
+    returns, matchesWon, over, notice, lastMatch,
     points: [visiblePoints(score, 0), visiblePoints(score, 1)],
     games: score.games,
     sets: score.sets.slice(),
@@ -95,7 +95,10 @@ export function EmberCourt() {
     if (KEYS.includes(key)) press(key);
   }, [audio, press]);
   useGameKeys(press, KEYS);
-  const resultMessage = status.over ? copy.emberCourt.matchResult(1, status.sets.join('–')) : null;
+  const lastMatch = status.lastMatch;
+  const resultMessage = lastMatch
+    ? `${copy.emberCourt.matchResult(lastMatch.side, lastMatch.sets.join('–'))} · ${copy.emberCourt.opponent(lastMatch.opponent)}`
+    : null;
   useGamePlay(play, status.over, status.returns, reset, false, resultMessage);
 
   useLayoutEffect(() => {
