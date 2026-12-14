@@ -42,6 +42,24 @@ test('low-speed cacti stay single, then groups unlock by type and stop after two
   }), [['large', 3], ['large', 3], ['small', 3]]);
 });
 
+test('larger walkers preserve the cactus slots and leave the full gap after their visible width', () => {
+  const course = createDinoCourse();
+  const rolls = [.8, .5, 0, 0];
+  const walkers = nextObstacle(course, 7, () => rolls.shift());
+  assert.deepEqual(
+    [walkers.kind, walkers.count, walkers.walkerWidth, walkers.width, walkers.gap],
+    ['large', 2, 44, 69, 422],
+  );
+
+  const startNextAfter = walkers.lead + walkers.width + walkers.gap;
+  let next = null;
+  while (obstacleTravel(walkers, course) < startNextAfter - 7) {
+    assert.equal(stepDinoCourse(course, 7, MIN_RANDOM), null);
+  }
+  while (!next) next = stepDinoCourse(course, 7, MIN_RANDOM);
+  assert.ok(obstacleTravel(walkers, course) > startNextAfter);
+});
+
 test('pterosaurs unlock at speed 8.5 and use their own flight speed', () => {
   const course = createDinoCourse();
   assert.equal(nextObstacle(course, 8.499, MAX_RANDOM).kind, 'large');

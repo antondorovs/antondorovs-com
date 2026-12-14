@@ -11,7 +11,6 @@
 }
 
 .dino-game {
-  --dino-world-duration: 3s;
   --dino-sky-cycle: 120s;
   height: 100%;
   display: flex;
@@ -23,6 +22,7 @@
 }
 
 .dino-game__stage {
+  --dino-crouch-height: 26px;
   width: min(800px, 100%);
   height: 180px;
   flex-shrink: 0;
@@ -67,7 +67,7 @@
 .dino-game__dino--crouch {
   left: 8px;
   width: 52px;
-  height: 26px;
+  height: var(--dino-crouch-height);
   background-image: var(--dino-frame, var(--dino-crouch-one));
   animation: dino-crouch-run .25s step-end infinite;
 }
@@ -131,27 +131,30 @@
 }
 
 .dino-game__walker {
-  height: 30px;
+  flex: 0 0 var(--dino-walker-width);
+  height: 40px;
   background-image: var(--dino-frame, var(--dino-walk-one));
   animation: dino-walk .42s step-end infinite;
 }
 
 .dino-game__walker--plated {
-  height: 28px;
+  height: 36px;
 }
 
 .dino-game__pterosaur {
+  --dino-flight-offset: 0px;
   height: 40px;
+  margin-bottom: calc(var(--dino-crouch-height) + 4px + var(--dino-flight-offset));
   background-image: var(--dino-frame, var(--dino-pterosaur-up));
   animation: dino-pterosaur-flap .333s step-end infinite;
 }
 
 .dino-game__pterosaur--middle {
-  transform: translateY(-25px);
+  --dino-flight-offset: 10px;
 }
 
 .dino-game__pterosaur--high {
-  transform: translateY(-50px);
+  --dino-flight-offset: 20px;
 }
 
 .dino-game__scenery,
@@ -164,7 +167,6 @@
 }
 
 .dino-game__scenery {
-
   animation: dino-sky-clock var(--dino-sky-cycle) linear infinite;
 }
 
@@ -224,12 +226,10 @@
 
 .dino-game__ground {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: calc(200% + 160px);
+  inset: auto 0 0;
   height: 29px;
-  background: #d98a47 url('../../assets/games/dino/sunset-track.webp') left bottom / 50% 100% repeat-x;
-  animation: ground-move var(--dino-world-duration) infinite linear;
+  background: #d98a47 url('../../assets/games/dino/sunset-track.webp') left bottom / calc(100% + 80px) 100% repeat-x;
+  background-position-x: calc(0px - var(--dino-travel-ground, 0px));
 }
 
 .dino-game__trail {
@@ -318,15 +318,6 @@
   }
 }
 
-@keyframes ground-move {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @keyframes dino-run {
   0% {
     --dino-frame: var(--dino-run-one);
@@ -364,13 +355,7 @@
 }
 
 @media (max-height: 450px) {
-  @property --dino-night-blend {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 0;
-}
-
-.dino-game {
+  .dino-game {
     gap: 4px;
     padding-top: 4px;
   }
