@@ -268,7 +268,7 @@ export function Header({ centerLinkKey, variant = 'default', activeKey }) {
   const handleNavClick = (event, item) => {
     closeMenu();
 
-    if (!item.href.startsWith('#') || item.href.startsWith('#/')) {
+    if (window.location.pathname !== '/' || !item.href.startsWith('#') || item.href.startsWith('#/')) {
       return;
     }
 
@@ -276,10 +276,11 @@ export function Header({ centerLinkKey, variant = 'default', activeKey }) {
     const targetId = item.href.slice(1);
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const behavior = prefersReducedMotion ? 'auto' : 'smooth';
+    const home = `/${window.location.search}`;
 
     if (item.scrollToTop || targetId === 'up') {
       const oldURL = window.location.href;
-      window.history.pushState(null, '', `${window.location.pathname}${window.location.search}`);
+      window.history.pushState(null, '', home);
       window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL, newURL: window.location.href }));
 
       window.requestAnimationFrame(() => {
@@ -294,7 +295,7 @@ export function Header({ centerLinkKey, variant = 'default', activeKey }) {
     if (!targetElement) {
       document.documentElement.dataset.routeTransition = 'pending';
       const oldURL = window.location.href;
-      const newURL = `${window.location.pathname}${window.location.search}${item.href}`;
+      const newURL = home + item.href;
 
       window.history.pushState(null, '', newURL);
       window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL, newURL: window.location.href }));
@@ -303,7 +304,7 @@ export function Header({ centerLinkKey, variant = 'default', activeKey }) {
     }
 
     const oldURL = window.location.href;
-    const newURL = `${window.location.pathname}${window.location.search}${item.href}`;
+    const newURL = home + item.href;
 
     if (window.location.href !== new URL(newURL, window.location.origin).href) {
       window.history.pushState(null, '', newURL);
@@ -387,7 +388,7 @@ export function Header({ centerLinkKey, variant = 'default', activeKey }) {
           {homeItem && (
             <a
               className="site-header__home-link"
-              href={homeItem.href}
+              href={`/${homeItem.href}`}
               onClick={(event) => handleNavClick(event, homeItem)}
             >
               <HeaderLabel text={copy.nav[homeItem.key]} />
@@ -418,7 +419,7 @@ export function Header({ centerLinkKey, variant = 'default', activeKey }) {
           {centerItem && (
             <a
               className="site-header__center-link"
-              href={centerItem.href}
+              href={`/${centerItem.href}`}
               onClick={(event) => handleNavClick(event, centerItem)}
             >
               <HeaderLabel text={copy.nav[centerItem.key]} />

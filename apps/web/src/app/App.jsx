@@ -20,7 +20,7 @@ export function App() {
   const theme = useThemePreferences();
   const { feedback } = useSiteCopy().interface;
   const hash = useHashRoute();
-  const game = getGameByRoute(hash);
+  const game = getGameByRoute(window.location.pathname, hash);
   const course = languageCourses.find(item => item.route === hash);
   const isPrivacyPolicy = isPrivacyPolicyRoute(hash);
   const initialAnchorAligned = useRef(false);

@@ -77,7 +77,7 @@ export function ConsentBanner() {
           </button>
           <div className="consent-banner__notice-copy">
             <p id="cookie-notice-text">{copy.notice}</p>
-            <a className="consent-banner__details" href={privacyAnalyticsRoute} onClick={reopenAnalyticsSection}>{copy.details}</a>
+            <a className="consent-banner__details" href={`/${privacyAnalyticsRoute}`} onClick={reopenAnalyticsSection}>{copy.details}</a>
           </div>
           <button type="button" className="privacy-action-button" onClick={dismissNotice}>{copy.dismiss}</button>
         </div>

@@ -8,15 +8,10 @@ export const languageCourses = [
   { id: 'zh', slug: 'chinese', lang: 'zh-Hans', speechLang: 'zh-CN', route: '#/chinese' },
 ];
 
-export const navItems = [
-  { key: 'home', href: '#up', scrollToTop: true },
-  { key: 'about', href: '#about' },
-  { key: 'experience', href: '#experience' },
-  { key: 'contacts', href: '#contacts' },
-  { key: 'languages', href: '#languages' },
-  { key: 'games', href: '#games' },
-  { key: 'signIn', href: '#up', scrollToTop: true },
-];
+export const navItems = ['home', 'about', 'experience', 'contacts', 'languages', 'games', 'signIn'].map((key) => {
+  const scrollToTop = key === 'home' || key === 'signIn';
+  return { key, href: `#${scrollToTop ? 'up' : key}`, scrollToTop };
+});
 
 export const privacyPolicyRoute = {
   key: 'privacy-policy',
@@ -33,18 +28,19 @@ export const gameRoutes = [
   ['game-of-life', 'Game of Life'],
   ['tanks', 'Battle City'],
   ['night-circuit', 'Night Circuit'],
-  ['ember-court', 'Tennis'],
-  ['prism-foundry', 'Tetris'],
+  ['ember-court', 'Tennis', 'tennis'],
+  ['prism-foundry', 'Tetris', 'tetris'],
   ['signal-yard', 'Signal Yard'],
-].map(([key, title]) => ({ key, title, route: `#/games/${key}` }));
+].map(([key, title, slug]) => ({ key, title, route: slug ? `/games/${slug}` : `#/games/${key}` }));
 
 export function getGameTitle(game, copy) {
   if (game.key === 'snake') return game.title;
   return copy.games.titles[game.key] ?? game.title;
 }
 
-export function getGameByRoute(hash) {
-  return gameRoutes.find((game) => game.route === hash);
+export function getGameByRoute(pathname, hash) {
+  const path = pathname === '/' ? hash.slice(1) : pathname;
+  return gameRoutes.find(({ key, route }) => route === path || `/games/${key}` === path);
 }
 
 export function isPrivacyPolicyRoute(hash) {
