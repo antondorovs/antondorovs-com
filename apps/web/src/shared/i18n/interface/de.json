@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Sprachen",
     "title": "Sprachtrainer",
-    "description": "Übe Wortschatz und Grammatik in kurzen Aufgaben."
+    "description": "Übe Wortschatz und Grammatik in kurzen Aufgaben.",
+    "dailyGoal": "Wörter pro Tag",
+    "names": {
+      "en": "Englisch",
+      "fr": "Französisch",
+      "sr": "Serbisch",
+      "es": "Spanisch",
+      "de": "Deutsch",
+      "zh": "Chinesisch"
+    }
   },
   "montenegrin": "Montenegrinisch",
   "feedback": {

@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Afaanota",
     "title": "Shaakala afaanotaa",
-    "description": "Shaakala gabaabaa keessatti jechootaa fi caaslugaa shaakali."
+    "description": "Shaakala gabaabaa keessatti jechootaa fi caaslugaa shaakali.",
+    "dailyGoal": "Baay’ina jechootaa guyyaatti",
+    "names": {
+      "en": "Afaan Ingilizii",
+      "fr": "Afaan Faransaayii",
+      "sr": "Afaan Serbiya",
+      "es": "Afaan Ispeen",
+      "de": "Afaan Jarmanii",
+      "zh": "Afaan Chaayinaa"
+    }
   },
   "montenegrin": "Lammii Montenegroon",
   "feedback": {

@@ -679,6 +679,7 @@ function ThemeModeMenu({ className = '', copy, currentMode, menuRef, onSelect, s
 }
 
 function AccountMenu({ className, copy, menuRef, style, onOpen, signingOut, signOut, error }) {
+  const { trainer } = useSiteCopy().interface;
   useLayoutEffect(() => {
     const menu = menuRef.current;
     if (menu.getClientRects().length) menu.querySelector('button')?.focus();
@@ -694,8 +695,9 @@ function AccountMenu({ className, copy, menuRef, style, onOpen, signingOut, sign
       lang={copy.lang}
       dir={copy.direction}
     >
-      <button type="button" onClick={() => onOpen('account')}>{copy.account}</button>
-      <button type="button" onClick={() => onOpen('records')}>{copy.menuRecords}</button>
+      {[['account', copy.account], ['languages', trainer.nav], ['records', copy.menuRecords]].map(([view, label]) => (
+        <button key={view} type="button" onClick={() => onOpen(view)}>{label}</button>
+      ))}
       <button type="button" disabled={signingOut} onClick={signOut}>{signingOut ? copy.loading : copy.signOut}</button>
       {error && <p role="alert">{accountErrorText(copy, error)}</p>}
     </div>

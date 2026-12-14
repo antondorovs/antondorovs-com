@@ -88,6 +88,14 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal((await client()('login', { identifier: `Noacct-${suffix}`, password }, 401)).error, 'accountNotFound');
   assert.equal((await client()('login', { identifier: name, password: 'wrong' }, 401)).error, 'invalidLogin');
   assert.equal((await client()('login', { identifier: 'invalid@address', password }, 422)).error, 'invalidIdentifier');
+  assert.equal(user.dailyWordGoal, 20);
+  assert.equal((await first('languageGoal', { dailyWordGoal: 40 })).user.dailyWordGoal, 40);
+  assert.equal((await loginClients[0]('me')).user.dailyWordGoal, 40);
+  assert.equal((await second('me')).user.dailyWordGoal, 20);
+  for (const invalid of [15, '10', null]) await first('languageGoal', { dailyWordGoal: invalid }, 422);
+  await second('languageGoal', { dailyWordGoal: 10 }, 403, { 'X-Account-CSRF': firstCsrf });
+  await publicClient('languageGoal', { dailyWordGoal: 50 }, 401);
+  assert.equal((await first('me')).user.dailyWordGoal, 40);
   const languageProgress = (request, attempts = [], language = 'en', full = true) =>
     request('languageProgress', { language, attempts, full });
   const at = Date.now();

@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Mga wika",
     "title": "Pagsasanay sa wika",
-    "description": "Magsanay ng bokabularyo at gramatika sa maikling pagsasanay."
+    "description": "Magsanay ng bokabularyo at gramatika sa maikling pagsasanay.",
+    "dailyGoal": "Mga salita bawat araw",
+    "names": {
+      "en": "Ingles",
+      "fr": "Pranses",
+      "sr": "Wikang Serbiano",
+      "es": "Espanyol",
+      "de": "Aleman",
+      "zh": "Tsino"
+    }
   },
   "montenegrin": "Montenegrin",
   "feedback": {

@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Ngôn ngữ",
     "title": "Luyện tập ngôn ngữ",
-    "description": "Luyện từ vựng và ngữ pháp trong các bài tập ngắn."
+    "description": "Luyện từ vựng và ngữ pháp trong các bài tập ngắn.",
+    "dailyGoal": "Số từ mỗi ngày",
+    "names": {
+      "en": "Tiếng Anh",
+      "fr": "Tiếng Pháp",
+      "sr": "Tiếng Serbia",
+      "es": "Tiếng Tây Ban Nha",
+      "de": "Tiếng Đức",
+      "zh": "Tiếng Trung"
+    }
   },
   "montenegrin": "người Montenegro",
   "feedback": {

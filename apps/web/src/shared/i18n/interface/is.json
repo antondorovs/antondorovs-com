@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Tungumál",
     "title": "Tungumálaæfingar",
-    "description": "Æfðu orðaforða og málfræði í stuttum æfingum."
+    "description": "Æfðu orðaforða og málfræði í stuttum æfingum.",
+    "dailyGoal": "Orð á dag",
+    "names": {
+      "en": "Enska",
+      "fr": "Franska",
+      "sr": "Serbneska",
+      "es": "Spænska",
+      "de": "Þýska",
+      "zh": "Kínverska"
+    }
   },
   "montenegrin": "Svartfjallaland",
   "feedback": {

@@ -1,0 +1,5 @@
+CREATE TABLE language_preferences (
+  user_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+  daily_word_goal TINYINT UNSIGNED NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Gjuhët",
     "title": "Ushtrime gjuhësore",
-    "description": "Praktikoni fjalorin dhe gramatikën me ushtrime të shkurtra."
+    "description": "Praktikoni fjalorin dhe gramatikën me ushtrime të shkurtra.",
+    "dailyGoal": "Fjalë në ditë",
+    "names": {
+      "en": "Anglisht",
+      "fr": "Frëngjisht",
+      "sr": "Serbisht",
+      "es": "Spanjisht",
+      "de": "Gjermanisht",
+      "zh": "Kinezisht"
+    }
   },
   "montenegrin": "malazeze",
   "feedback": {

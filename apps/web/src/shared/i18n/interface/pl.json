@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Języki",
     "title": "Ćwiczenia językowe",
-    "description": "Ćwicz słownictwo i gramatykę w krótkich ćwiczeniach."
+    "description": "Ćwicz słownictwo i gramatykę w krótkich ćwiczeniach.",
+    "dailyGoal": "Słowa dziennie",
+    "names": {
+      "en": "Angielski",
+      "fr": "Francuski",
+      "sr": "Serbski",
+      "es": "Hiszpański",
+      "de": "Niemiecki",
+      "zh": "Chiński"
+    }
   },
   "montenegrin": "Czarnogórski",
   "feedback": {

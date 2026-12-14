@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Languages",
     "title": "Language trainers",
-    "description": "Practice vocabulary and grammar in short exercises."
+    "description": "Practice vocabulary and grammar in short exercises.",
+    "dailyGoal": "Words per day",
+    "names": {
+      "en": "English",
+      "fr": "French",
+      "sr": "Serbian",
+      "es": "Spanish",
+      "de": "German",
+      "zh": "Chinese"
+    }
   },
   "montenegrin": "Montenegrin",
   "feedback": {

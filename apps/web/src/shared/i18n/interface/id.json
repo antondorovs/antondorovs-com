@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Bahasa",
     "title": "Latihan bahasa",
-    "description": "Latih kosakata dan tata bahasa lewat latihan singkat."
+    "description": "Latih kosakata dan tata bahasa lewat latihan singkat.",
+    "dailyGoal": "Kata per hari",
+    "names": {
+      "en": "Inggris",
+      "fr": "Prancis",
+      "sr": "Serbia",
+      "es": "Spanyol",
+      "de": "Jerman",
+      "zh": "Tionghoa"
+    }
   },
   "montenegrin": "bahasa Montenegro",
   "feedback": {

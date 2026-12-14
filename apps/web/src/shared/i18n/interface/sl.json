@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Jeziki",
     "title": "Jezikovne vaje",
-    "description": "Vadite besedišče in slovnico v kratkih vajah."
+    "description": "Vadite besedišče in slovnico v kratkih vajah.",
+    "dailyGoal": "Besed na dan",
+    "names": {
+      "en": "Angleščina",
+      "fr": "Francoščina",
+      "sr": "Srbščina",
+      "es": "Španščina",
+      "de": "Nemščina",
+      "zh": "Kitajščina"
+    }
   },
   "montenegrin": "črnogorski",
   "feedback": {

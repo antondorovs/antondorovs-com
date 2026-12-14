@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Limbi",
     "title": "Exerciții de limbă",
-    "description": "Exersați vocabularul și gramatica în exerciții scurte."
+    "description": "Exersați vocabularul și gramatica în exerciții scurte.",
+    "dailyGoal": "Cuvinte pe zi",
+    "names": {
+      "en": "Engleză",
+      "fr": "Franceză",
+      "sr": "Sârbă",
+      "es": "Spaniolă",
+      "de": "Germană",
+      "zh": "Chineză"
+    }
   },
   "montenegrin": "Muntenegru",
   "feedback": {

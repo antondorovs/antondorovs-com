@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Harsuna",
     "title": "Atisayen harsuna",
-    "description": "Koyi ƙamus da nahawu a cikin gajerun motsa jiki."
+    "description": "Koyi ƙamus da nahawu a cikin gajerun motsa jiki.",
+    "dailyGoal": "Yawan kalmomi a rana",
+    "names": {
+      "en": "Turanci",
+      "fr": "Faransanci",
+      "sr": "Sabiyan",
+      "es": "Sifaniyanci",
+      "de": "Jamusanci",
+      "zh": "Harshen Sinanci"
+    }
   },
   "montenegrin": "Montenegrin",
   "feedback": {

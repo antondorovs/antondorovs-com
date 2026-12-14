@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Talen",
     "title": "Taaloefeningen",
-    "description": "Oefen woordenschat en grammatica in korte oefeningen."
+    "description": "Oefen woordenschat en grammatica in korte oefeningen.",
+    "dailyGoal": "Woorden per dag",
+    "names": {
+      "en": "Engels",
+      "fr": "Frans",
+      "sr": "Servisch",
+      "es": "Spaans",
+      "de": "Duits",
+      "zh": "Chinees"
+    }
   },
   "montenegrin": "Montenegrijns",
   "feedback": {

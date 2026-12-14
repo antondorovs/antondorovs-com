@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Språk",
     "title": "Språkövningar",
-    "description": "Öva ordförråd och grammatik i korta övningar."
+    "description": "Öva ordförråd och grammatik i korta övningar.",
+    "dailyGoal": "Ord per dag",
+    "names": {
+      "en": "Engelska",
+      "fr": "Franska",
+      "sr": "Serbiska",
+      "es": "Spanska",
+      "de": "Tyska",
+      "zh": "Kinesiska"
+    }
   },
   "montenegrin": "montenegrinsk",
   "feedback": {

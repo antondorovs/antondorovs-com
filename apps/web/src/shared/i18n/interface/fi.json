@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Kielet",
     "title": "Kieliharjoittelu",
-    "description": "Harjoittele sanastoa ja kielioppia lyhyissä harjoituksissa."
+    "description": "Harjoittele sanastoa ja kielioppia lyhyissä harjoituksissa.",
+    "dailyGoal": "Sanoja päivässä",
+    "names": {
+      "en": "Englanti",
+      "fr": "Ranska",
+      "sr": "Serbia",
+      "es": "Espanja",
+      "de": "Saksa",
+      "zh": "Kiina"
+    }
   },
   "montenegrin": "montenegrolainen",
   "feedback": {

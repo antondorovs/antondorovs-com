@@ -71,7 +71,7 @@ final class AccountApi
             limitAccountAction($this->db, $this->config, $scope, $id, 60, 60);
         } elseif ($action === 'languageProgress') {
             limitAccountAction($this->db, $this->config, $action, $id, 120, 60);
-        } elseif (in_array($action, ['profile', 'password', 'deleteAccount'], true)) {
+        } elseif (in_array($action, ['profile', 'password', 'deleteAccount', 'languageGoal'], true)) {
             limitAccountAction($this->db, $this->config, 'profile', $id, 20, 600);
         }
 
@@ -87,7 +87,8 @@ final class AccountApi
             }
             return match ($action) {
                 'logout' => $this->revokeCurrentSession(),
-                'profile' => ['user' => publicUser($this->editProfile($user, $body))],
+                'profile' => ['user' => $this->userProfile($this->editProfile($user, $body))],
+                'languageGoal' => ['user' => publicUser($user) + ['dailyWordGoal' => saveDailyWordGoal($this->db, $id, $body)]],
                 'password' => $this->changePassword($user, $body),
                 'deleteAccount' => $this->deleteAccount($user, $body),
                 'languageProgress' => languageProgress($this->db, $id, $body),
@@ -123,12 +124,17 @@ final class AccountApi
     {
         $profile = $user['must_change_password']
             ? ['nickname' => $user['nickname'], 'mustChangePassword' => true]
-            : publicUser($user);
+            : $this->userProfile($user);
         return [
             'user' => $profile,
             'csrf' => $this->csrf($token),
             'minimumPasswordLength' => $this->minimumPasswordLength,
         ];
+    }
+
+    private function userProfile(array $user): array
+    {
+        return publicUser($user) + ['dailyWordGoal' => dailyWordGoal($this->db, (string) $user['id'])];
     }
 
     private function issueSession(array $user): array
@@ -341,7 +347,7 @@ try {
     $methods = [
         'me' => 'GET', 'records' => 'GET', 'leaderboards' => 'GET', 'login' => 'POST', 'register' => 'POST',
         'logout' => 'POST', 'profile' => 'POST', 'password' => 'POST', 'deleteAccount' => 'POST',
-        'languageProgress' => 'POST',
+        'languageProgress' => 'POST', 'languageGoal' => 'POST',
         'roundStart' => 'POST', 'roundProgress' => 'POST', 'roundFinish' => 'POST',
     ];
     $action = $_GET['action'] ?? '';

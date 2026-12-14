@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Lugha",
     "title": "Mazoezi ya lugha",
-    "description": "Jizoeze msamiati na sarufi katika mazoezi mafupi."
+    "description": "Jizoeze msamiati na sarufi katika mazoezi mafupi.",
+    "dailyGoal": "Maneno kwa siku",
+    "names": {
+      "en": "Kiingereza",
+      "fr": "Kifaransa",
+      "sr": "Kiserbia",
+      "es": "Kihispania",
+      "de": "Kijerumani",
+      "zh": "Kichina"
+    }
   },
   "montenegrin": "Kimontenegro",
   "feedback": {

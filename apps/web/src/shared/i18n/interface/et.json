@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Keeled",
     "title": "Keeleharjutused",
-    "description": "Harjutage lühiharjutustes sõnavara ja grammatikat."
+    "description": "Harjutage lühiharjutustes sõnavara ja grammatikat.",
+    "dailyGoal": "Sõnu päevas",
+    "names": {
+      "en": "Inglise",
+      "fr": "Prantsuse",
+      "sr": "Serbia",
+      "es": "Hispaania",
+      "de": "Saksa",
+      "zh": "Hiina"
+    }
   },
   "montenegrin": "Montenegro",
   "feedback": {

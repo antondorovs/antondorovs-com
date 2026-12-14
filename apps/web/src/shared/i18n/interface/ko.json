@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "언어",
     "title": "언어 연습",
-    "description": "짧은 연습문제로 어휘와 문법을 연습하세요."
+    "description": "짧은 연습문제로 어휘와 문법을 연습하세요.",
+    "dailyGoal": "하루 단어 수",
+    "names": {
+      "en": "영어",
+      "fr": "프랑스어",
+      "sr": "세르비아어",
+      "es": "스페인어",
+      "de": "독일어",
+      "zh": "중국어"
+    }
   },
   "montenegrin": "몬테네그로",
   "feedback": {

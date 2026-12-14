@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Jazyky",
     "title": "Jazykové cvičenia",
-    "description": "Precvičte si slovnú zásobu a gramatiku v krátkych cvičeniach."
+    "description": "Precvičte si slovnú zásobu a gramatiku v krátkych cvičeniach.",
+    "dailyGoal": "Slov za deň",
+    "names": {
+      "en": "Angličtina",
+      "fr": "Francúzština",
+      "sr": "Srbčina",
+      "es": "Španielčina",
+      "de": "Nemčina",
+      "zh": "Čínština"
+    }
   },
   "montenegrin": "Čiernohorský",
   "feedback": {

@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Valodas",
     "title": "Valodu vingrinājumi",
-    "description": "Praktizējiet vārdu krājumu un gramatiku īsos vingrinājumos."
+    "description": "Praktizējiet vārdu krājumu un gramatiku īsos vingrinājumos.",
+    "dailyGoal": "Vārdu skaits dienā",
+    "names": {
+      "en": "Angļu",
+      "fr": "Franču",
+      "sr": "Serbu",
+      "es": "Spāņu",
+      "de": "Vācu",
+      "zh": "Ķīniešu"
+    }
   },
   "montenegrin": "Melnkalnes",
   "feedback": {

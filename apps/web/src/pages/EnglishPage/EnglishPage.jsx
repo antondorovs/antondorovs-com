@@ -119,7 +119,7 @@ export default function EnglishPage() {
   const { user, csrf, status } = useAccount();
   const [visitor] = useState(guestId);
   const profile = user && !user.mustChangePassword
-    ? { key: 'account:' + (user.id ?? user.nickname), guest: false, csrf }
+    ? { key: 'account:' + (user.id ?? user.nickname), guest: false, csrf, goal: user.dailyWordGoal }
     : { key: 'guest:' + visitor, guest: true, csrf: null };
   return (
     <>

@@ -5,6 +5,9 @@
 
 .trainer-section p { margin-inline: auto; }
 
+.trainer-section .trainer-section__credits { font-size: .85em; }
+.trainer-section__credits a { text-decoration: underline; }
+
 .trainer-section__anchor {
   position: absolute;
   top: 0;

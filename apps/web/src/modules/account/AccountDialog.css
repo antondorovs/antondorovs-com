@@ -28,7 +28,7 @@
   gap: 8px;
 }
 .account-dialog__heading { justify-content: space-between; margin-block-end: 16px; }
-.account-dialog button, .account-field input, .account-country summary, .account-phone {
+.account-dialog button, .account-field input, .account-field select, .account-country summary, .account-phone {
   min-height: 36px;
   color: inherit;
   background: var(--color-bg, transparent);
@@ -50,7 +50,7 @@
   padding: 0;
 }
 .account-dialog button:disabled { opacity: .65; cursor: wait; }
-.account-dialog button:focus-visible, .account-field input:focus-visible { outline: 2px solid var(--color-border); }
+.account-dialog button:focus-visible, .account-field input:focus-visible, .account-field select:focus-visible { outline: 2px solid var(--color-border); }
 .account-dialog__switch { display: grid; justify-items: center; gap: 6px; margin-block-start: 14px; text-align: center; }
 .account-form, .account-field, .account-profile, .account-form fieldset { display: grid; gap: 8px; }
 .account-form fieldset { min-inline-size: 0; border: 0; }

@@ -4,6 +4,7 @@ import { gameRoutes, getGameTitle } from '../../app/routes.js';
 import { useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
 import { contactEmail } from '../contact/contactDetails.js';
 import { useAccount } from './AccountProvider.jsx';
+import { LanguageSettings } from './LanguageSettings.jsx';
 import { accountRequest } from './accountApi.js';
 import { accountAge, accountDate, accountErrorText, accountSignInDate } from './accountCopy.js';
 import { CountryField, CountryGlobe, EmailField, Field, NameField, NicknameField, PasswordFields, PhoneField, phoneDigits } from './AccountFields.jsx';
@@ -35,13 +36,14 @@ const errorFields = {
 
 export function AccountDialog({ view, setView, copy, triggerRef }) {
   const { user, csrf } = useAccount();
+  const { trainer } = useSiteCopy().interface;
   const dialog = useRef(null);
   const titleId = useId();
   const [passwordChanged, setPasswordChanged] = useState(false);
   const close = () => setView(null);
   const screen = user?.mustChangePassword ? 'password'
-    : user ? (view === 'records' ? view : 'account') : (view === 'register' ? view : 'signIn');
-  const title = { password: copy.changePassword, register: copy.registration }[screen] ?? copy[screen];
+    : user ? (['records', 'languages'].includes(view) ? view : 'account') : (view === 'register' ? view : 'signIn');
+  const title = { password: copy.changePassword, register: copy.registration, languages: trainer.nav }[screen] ?? copy[screen];
 
   useEffect(() => {
     const element = dialog.current;
@@ -74,6 +76,7 @@ export function AccountDialog({ view, setView, copy, triggerRef }) {
         setPasswordChanged(true);
         setView('account');
       }} />}
+      {screen === 'languages' && <LanguageSettings key={csrf} copy={copy} onDone={close} />}
       {screen === 'records' && <PersonalRecords key={csrf} copy={copy} csrf={csrf} />}
     </dialog>,
     document.body,

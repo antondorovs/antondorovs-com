@@ -6,6 +6,22 @@ if (PHP_SAPI !== 'cli' && realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE
     exit;
 }
 
+function dailyWordGoal(PDO $db, string $userId): int
+{
+    return (int) (query($db, 'SELECT daily_word_goal FROM language_preferences WHERE user_id = ?', $userId)->fetchColumn() ?: 20);
+}
+
+function saveDailyWordGoal(PDO $db, string $userId, array $body): int
+{
+    $goal = $body['dailyWordGoal'] ?? null;
+    if (!in_array($goal, [10, 20, 30, 40, 50], true)) {
+        throw new AccountProblem(422, 'invalidRequest');
+    }
+    query($db, 'INSERT INTO language_preferences (user_id, daily_word_goal) VALUES (?, ?)
+        ON DUPLICATE KEY UPDATE daily_word_goal = VALUES(daily_word_goal)', $userId, $goal);
+    return $goal;
+}
+
 function languageProgress(PDO $db, string $userId, array $body): array
 {
     $language = $body['language'] ?? null;

@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Diller",
     "title": "Dil alıştırmaları",
-    "description": "Kısa alıştırmalarda kelime ve dil bilgisi pratiği yapın."
+    "description": "Kısa alıştırmalarda kelime ve dil bilgisi pratiği yapın.",
+    "dailyGoal": "Günlük kelime sayısı",
+    "names": {
+      "en": "İngilizce",
+      "fr": "Fransızca",
+      "sr": "Sırpça",
+      "es": "İspanyolca",
+      "de": "Almanca",
+      "zh": "Çince"
+    }
   },
   "montenegrin": "Karadağlı",
   "feedback": {

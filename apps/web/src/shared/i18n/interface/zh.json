@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "语言",
     "title": "语言练习",
-    "description": "通过简短的练习练习词汇和语法。"
+    "description": "通过简短的练习练习词汇和语法。",
+    "dailyGoal": "每日单词数",
+    "names": {
+      "en": "英语",
+      "fr": "法语",
+      "sr": "塞尔维亚语",
+      "es": "西班牙语",
+      "de": "德语",
+      "zh": "中文"
+    }
   },
   "montenegrin": "黑山",
   "feedback": {

@@ -4,7 +4,7 @@ import test from 'node:test';
 import { lessons, vocabulary, taskCount } from './data/lessons.js';
 import { isCorrect, solution } from './answers.js';
 import { advance, checkAnswer, newSeries, randomTopic, restore, topicResult, tryGrammarChoice } from './practice.js';
-import { directions, doneToday, legacyWordAttempts, localDay, rateWordRound, rememberAttempt, restoreWordRound, reviewWeight, startWordRound } from './daily.js';
+import { adjustWordGoal, directions, doneToday, legacyWordAttempts, localDay, rateWordRound, rememberAttempt, restoreWordRound, reviewWeight, startWordRound } from './daily.js';
 import { currentWordStats, mergeStats, recordWordRating } from './wordStats.js';
 import { answerQuestion, grammarScore, grammarWeek, recordGrammarChoice, restoreTopic, startTopic } from './grammarPractice.js';
 import { meanings } from './data/meanings.js';
@@ -187,7 +187,7 @@ test('one lesson contains 20 words with two directions and finishes after 40 fir
   for (let approach = 0; approach < 40; approach++) deck = pass(deck, approach % 2 ? 'Good' : 'Easy');
   assert.deepEqual(deck.pending, []);
   assert.deepEqual(pass(deck).pending, []);
-  assert.deepEqual(restoreWordRound({ ...deck, dismissed: true }, sample, today)?.pending, []);
+  assert.deepEqual(restoreWordRound(deck, sample, today)?.pending, []);
   assert.equal(restoreWordRound(deck, sample, nextDay), null);
 });
 
@@ -247,6 +247,24 @@ test('the daily goal persists, additional rounds exclude today’s words, and re
   const tomorrow = startWordRound(sample, history, nextDay, 'daily', true);
   assert.equal(tomorrow.pending.length, 40);
   assert.equal(tomorrow.ids.filter(id => history[id]).length, 10);
+});
+
+test('a changed account goal resizes new questions and keeps in-progress words and existing credit', () => {
+  const original = startWordRound(sample, {}, today, 'daily', true, 30);
+  assert.equal(original.pending.length, 60);
+  const attempted = pass(original, 'Hard');
+  const started = original.pending[0];
+  const smaller = adjustWordGoal(attempted, sample, {}, today, 10, true);
+  assert.equal(smaller.ids.length, 10);
+  assert.ok(smaller.pending.some(item => item.id === started.id && item.direction === started.direction && item.needed === 2));
+  const bigger = adjustWordGoal(smaller, sample, {}, today, 50, true);
+  assert.equal(bigger.pending.length, 100);
+  assert.ok(smaller.ids.every(id => bigger.ids.includes(id)));
+  const history = Object.fromEntries(original.ids.map(id => [id, { counts: [0, 0, 2, 0], lastDone: today }]));
+  const finished = { ...original, pending: [] };
+  assert.deepEqual(adjustWordGoal(finished, sample, history, today, 20, true).pending, []);
+  assert.equal(adjustWordGoal(finished, sample, history, today, 50, true).pending.length, 40);
+  assert.equal(startWordRound(sample, history, today, 'new', true, 10).ids.length, 10);
 });
 
 test('legacy ratings, known words and queued repeats seed personalized practice', () => {

@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Kalbos",
     "title": "Kalbų pratimai",
-    "description": "Praktikuokite žodyną ir gramatiką atlikdami trumpus pratimus."
+    "description": "Praktikuokite žodyną ir gramatiką atlikdami trumpus pratimus.",
+    "dailyGoal": "Žodžių per dieną",
+    "names": {
+      "en": "Anglų",
+      "fr": "Prancūzų",
+      "sr": "Serbų",
+      "es": "Ispanų",
+      "de": "Vokiečių",
+      "zh": "Kinų"
+    }
   },
   "montenegrin": "Juodkalnijos",
   "feedback": {

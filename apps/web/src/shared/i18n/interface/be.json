@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Мовы",
     "title": "Моўныя трэнажоры",
-    "description": "Practice vocabulary and grammar in short exercises."
+    "description": "Practice vocabulary and grammar in short exercises.",
+    "dailyGoal": "Слоў на дзень",
+    "names": {
+      "en": "Англійская",
+      "fr": "Французская",
+      "sr": "Сербская",
+      "es": "Іспанская",
+      "de": "Нямецкая",
+      "zh": "Кітайская"
+    }
   },
   "montenegrin": "Чарнагорскі",
   "feedback": {

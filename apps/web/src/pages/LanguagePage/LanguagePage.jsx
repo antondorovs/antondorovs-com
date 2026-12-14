@@ -26,7 +26,6 @@ const courseLoaders = {
 const labels = {
   fr: 'Французский', sr: 'Сербский · латиница', es: 'Испанский', de: 'Немецкий', zh: 'Китайский',
 };
-const formatNumber = new Intl.NumberFormat('ru-RU');
 const modes = ['words', 'grammar', 'stats'];
 const copy = {
   ...getEnglishCopy('ru'),
@@ -157,11 +156,7 @@ function LanguagePractice({ course, cards, cardsById, topics, profile }) {
 
   return (
     <main className="content-section english language-course">
-      <header className="language-course__heading">
-        <a href="#languages">← Языковые тренажёры</a>
-        <h1>{labels[course.id]}</h1>
-        <p>Карточек с русским переводом: {formatNumber.format(cards.length)}</p>
-      </header>
+      <h1 className="visually-hidden-counter">{labels[course.id]}</h1>
       <div className="english__modes" role="group" aria-label="Режим занятия">
         {modes.map(option => (
           <button key={option} type="button" aria-pressed={mode === option}
@@ -192,9 +187,7 @@ function LanguagePractice({ course, cards, cardsById, topics, profile }) {
         <PracticeStats copy={copy} stats={words.stats} grammarHistory={grammar.history} ratingLabels={ratings} />
       )}
       <p className="english__muted language-course__source">
-        Словарь адаптирован из <a href={'https://xenohunter.github.io/ankenning/decks/' + course.slug + '-for-russian-speakers/'}>Ankenning</a> (Phil Filippak).{' '}
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-        <br />{profile.csrf ? 'Оценки слов сохраняются в аккаунте.' : 'Прогресс сохраняется в этом браузере.'}
+        {profile.csrf ? 'Оценки слов сохраняются в аккаунте.' : 'Прогресс сохраняется в этом браузере.'}
       </p>
     </main>
   );
@@ -203,7 +196,7 @@ function LanguagePractice({ course, cards, cardsById, topics, profile }) {
 export default function LanguagePage({ course }) {
   const { user, csrf, status } = useAccount();
   const profile = user && !user.mustChangePassword
-    ? { key: 'account:' + (user.id ?? user.nickname), csrf }
+    ? { key: 'account:' + (user.id ?? user.nickname), csrf, goal: user.dailyWordGoal }
     : { key: 'guest', csrf: null };
   const Practice = courseViews[course.id];
   return (

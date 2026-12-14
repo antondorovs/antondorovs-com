@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Tillar",
     "title": "Til mashqlari",
-    "description": "Qisqa mashqlarda lug'at va grammatikani mashq qiling."
+    "description": "Qisqa mashqlarda lug'at va grammatikani mashq qiling.",
+    "dailyGoal": "Kunlik so‘zlar soni",
+    "names": {
+      "en": "Inglizcha",
+      "fr": "Fransuzcha",
+      "sr": "Serbcha",
+      "es": "Ispancha",
+      "de": "Nemischa",
+      "zh": "Xitoy"
+    }
   },
   "montenegrin": "Chernogoriya",
   "feedback": {

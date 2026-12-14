@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Lingue",
     "title": "Esercizi di lingua",
-    "description": "Esercita il vocabolario e la grammatica in brevi esercizi."
+    "description": "Esercita il vocabolario e la grammatica in brevi esercizi.",
+    "dailyGoal": "Parole al giorno",
+    "names": {
+      "en": "Inglese",
+      "fr": "Francese",
+      "sr": "Serbo",
+      "es": "Spagnolo",
+      "de": "Tedesco",
+      "zh": "Cinese"
+    }
   },
   "montenegrin": "Montenegrino",
   "feedback": {

@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Jezici",
     "title": "Jezičke vježbe",
-    "description": "Vježbajte vokabular i gramatiku kroz kratke zadatke."
+    "description": "Vježbajte vokabular i gramatiku kroz kratke zadatke.",
+    "dailyGoal": "Riječi dnevno",
+    "names": {
+      "en": "Engleski",
+      "fr": "Francuski",
+      "sr": "Srpski",
+      "es": "Španski",
+      "de": "Njemački",
+      "zh": "Kineski"
+    }
   },
   "montenegrin": "crnogorski",
   "feedback": {

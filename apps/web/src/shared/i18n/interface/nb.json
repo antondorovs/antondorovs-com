@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Språk",
     "title": "Språktrening",
-    "description": "Tren på ordforråd og grammatikk i korte øvelser."
+    "description": "Tren på ordforråd og grammatikk i korte øvelser.",
+    "dailyGoal": "Ord per dag",
+    "names": {
+      "en": "Engelsk",
+      "fr": "Fransk",
+      "sr": "Serbisk",
+      "es": "Spansk",
+      "de": "Tysk",
+      "zh": "Kinesisk"
+    }
   },
   "montenegrin": "Montenegrinsk",
   "feedback": {

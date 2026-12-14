@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Dillər",
     "title": "Dil məşqləri",
-    "description": "Qısa məşqlərdə lüğət və qrammatika üzərində məşq edin."
+    "description": "Qısa məşqlərdə lüğət və qrammatika üzərində məşq edin.",
+    "dailyGoal": "Gündə söz sayı",
+    "names": {
+      "en": "İngilis",
+      "fr": "Fransız",
+      "sr": "Serb",
+      "es": "İspan",
+      "de": "Alman",
+      "zh": "Çin"
+    }
   },
   "montenegrin": "Monteneqro",
   "feedback": {

@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Sprog",
     "title": "Sprogtræning",
-    "description": "Øv ordforråd og grammatik i korte øvelser."
+    "description": "Øv ordforråd og grammatik i korte øvelser.",
+    "dailyGoal": "Ord om dagen",
+    "names": {
+      "en": "Engelsk",
+      "fr": "Fransk",
+      "sr": "Serbisk",
+      "es": "Spansk",
+      "de": "Tysk",
+      "zh": "Kinesisk"
+    }
   },
   "montenegrin": "montenegrinsk",
   "feedback": {

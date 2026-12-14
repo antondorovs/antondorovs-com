@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { accountRequest } from '../account/accountApi.js';
 import {
-  dailyLimit, doneToday, legacyWordAttempts, localDay, rateWordRound,
-  rememberAttempt, restoreWordRound, startWordRound,
+  adjustWordGoal, dailyLimit, doneToday, legacyWordAttempts, localDay, rateWordRound,
+  rememberAttempt, restoreWordRound, startWordRound, wordGoals,
 } from '../english/daily.js';
 
 const read = key => {
@@ -16,7 +16,7 @@ function withAttempts(history, attempts) {
   return merged;
 }
 
-function load(key, cards, legacy, account, ordered) {
+function load(key, cards, legacy, account, ordered, goal) {
   const saved = read(key);
   const outbox = key + ':attempt:';
   const events = saved ? [] : legacyWordAttempts(cards, legacy);
@@ -33,7 +33,7 @@ function load(key, cards, legacy, account, ordered) {
   const restored = restoreWordRound(saved?.round, cards, day);
   return {
     history, pending,
-    round: restored ?? (account ? null : startWordRound(cards, history, day, 'daily', ordered)),
+    round: restored ?? (account ? null : startWordRound(cards, history, day, 'daily', ordered, goal)),
   };
 }
 
@@ -49,9 +49,10 @@ function statistics(history) {
 
 export function useWordPractice({ cards, language, profile, legacy, ordered = false }) {
   const { key: profileKey, csrf } = profile;
+  const goal = wordGoals.includes(profile.goal) ? profile.goal : dailyLimit;
   const key = 'anton-word-practice:v3:' + language + ':' + profileKey;
   const outbox = key + ':attempt:';
-  const [state, setState] = useState(() => load(key, cards, legacy, Boolean(csrf), ordered));
+  const [state, setState] = useState(() => load(key, cards, legacy, Boolean(csrf), ordered, goal));
   const [unsaved, setUnsaved] = useState(false);
   const [syncFailed, setSyncFailed] = useState(false);
   const [day, setDay] = useState(localDay);
@@ -109,7 +110,7 @@ export function useWordPractice({ cards, language, profile, legacy, ordered = fa
         setState(current => {
           const remaining = current.pending.filter(item => !accepted.has(item.key));
           const nextHistory = full ? history : { ...current.history, ...history };
-          const round = current.round ?? startWordRound(cards, withAttempts(nextHistory, remaining), localDay(), 'daily', ordered);
+          const round = current.round ?? startWordRound(cards, withAttempts(nextHistory, remaining), localDay(), 'daily', ordered, goal);
           return { history: nextHistory, pending: remaining, round };
         });
         setSyncedRefresh(refresh);
@@ -118,7 +119,7 @@ export function useWordPractice({ cards, language, profile, legacy, ordered = fa
         if (controller.signal.aborted) return;
         setSyncFailed(true);
         setState(current => current.round ? current : {
-          ...current, round: startWordRound(cards, withAttempts(current.history, current.pending), localDay(), 'daily', ordered),
+          ...current, round: startWordRound(cards, withAttempts(current.history, current.pending), localDay(), 'daily', ordered, goal),
         });
       }
     }, full && !pending.length ? 0 : 650);
@@ -126,16 +127,20 @@ export function useWordPractice({ cards, language, profile, legacy, ordered = fa
       controller.abort();
       window.clearTimeout(timer);
     };
-  }, [cards, csrf, language, ordered, outbox, pending, refresh, syncedRefresh]);
+  }, [cards, csrf, goal, language, ordered, outbox, pending, refresh, syncedRefresh]);
 
   useEffect(() => {
     setState(current => {
-      if (!current.round || current.round.day === day || current.round.pending.length) return current;
-      return {
-        ...current, round: startWordRound(cards, withAttempts(current.history, current.pending), day, 'daily', ordered),
-      };
+      const currentRound = current.round;
+      if (!currentRound) return current;
+      const rollover = currentRound.day !== day && !currentRound.pending.length;
+      if (!rollover && currentRound.goal === goal) return current;
+      const history = withAttempts(current.history, current.pending);
+      const round = rollover ? startWordRound(cards, history, day, 'daily', ordered, goal)
+        : adjustWordGoal(currentRound, cards, history, day, goal, ordered);
+      return round === currentRound ? current : { ...current, round };
     });
-  }, [cards, day, ordered]);
+  }, [cards, day, goal, ordered]);
 
   const history = useMemo(() => withAttempts(state.history, pending), [state.history, pending]);
   const round = state.round;
@@ -167,17 +172,13 @@ export function useWordPractice({ cards, language, profile, legacy, ordered = fa
     setDay(today);
     setState(current => {
       if (current.round?.pending.length) return current;
-      const deck = startWordRound(cards, withAttempts(current.history, current.pending), today, kind, ordered);
+      const deck = startWordRound(cards, withAttempts(current.history, current.pending), today, kind, ordered, goal);
       return deck.ids.length ? { ...current, round: deck } : current;
     });
   }
 
-  function finishForToday() {
-    if (round) update({ deck: { ...round, dismissed: true } });
-  }
-
   return {
-    round, todayCount: today.length, additional: Math.max(0, Math.min(dailyLimit, cards.length - today.length)),
-    stats: statistics(history), syncFailed, unsaved, update, rate, start, finishForToday,
+    round, todayCount: today.length, additional: Math.max(0, Math.min(goal, cards.length - today.length)),
+    stats: statistics(history), syncFailed, unsaved, update, rate, start,
   };
 }

@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Idiomas",
     "title": "Treino de idiomas",
-    "description": "Pratique vocabulário e gramática em exercícios curtos."
+    "description": "Pratique vocabulário e gramática em exercícios curtos.",
+    "dailyGoal": "Palavras por dia",
+    "names": {
+      "en": "Inglês",
+      "fr": "Francês",
+      "sr": "Sérvio",
+      "es": "Espanhol",
+      "de": "Alemão",
+      "zh": "Chinês"
+    }
   },
   "montenegrin": "Montenegrino",
   "feedback": {

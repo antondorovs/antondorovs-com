@@ -15,7 +15,16 @@
   "trainer": {
     "nav": "Nyelvek",
     "title": "Nyelvgyakorlás",
-    "description": "Gyakorold a szókincset és a nyelvtant rövid gyakorlatokban."
+    "description": "Gyakorold a szókincset és a nyelvtant rövid gyakorlatokban.",
+    "dailyGoal": "Szavak naponta",
+    "names": {
+      "en": "Angol",
+      "fr": "Francia",
+      "sr": "Szerb",
+      "es": "Spanyol",
+      "de": "Német",
+      "zh": "Kínai"
+    }
   },
   "montenegrin": "montenegrói",
   "feedback": {
