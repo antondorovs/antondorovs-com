@@ -158,10 +158,14 @@
     "emberCourtBoard": "エンバーコートテニスコート",
     "emberCourtControls": [
       "← / → または A / D でラケットを移動します",
+      "スペースキーでサーブまたはスコアを確認",
       "コート上をドラッグしてタッチスクリーン上を移動します",
       "Esc で一時停止"
     ],
     "emberCourt": {
+      "serve": "サーブ",
+      "rematch": "再戦",
+      "nextOpponent": "次の相手",
       "board": "テニスのスコア",
       "player": "あなた",
       "opponent": "ライバル {value}",

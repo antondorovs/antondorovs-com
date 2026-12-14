@@ -3,12 +3,16 @@ import { createPortal } from 'react-dom';
 import { useGameKeys, useGamePlay, useGameSession } from '../shared/GameSession.jsx';
 import { GameSoundButton } from '../shared/GameSoundButton.jsx';
 import { createCourtAudio, readCourtMute, saveCourtMute } from './emberCourtAudio.js';
-import { advanceMatch, createMatch, HEIGHT, OPPONENT_COUNT, opponentFor, opponentLevel, WIDTH } from './emberCourtEngine.js';
+import {
+  advanceMatch, confirmCourtScore, continueCourtMatch, createMatch, HEIGHT, OPPONENT_COUNT,
+  opponentFor, opponentLevel, serveCourtBall, waitingForPlayerServe, WIDTH,
+} from './emberCourtEngine.js';
 import { isTiebreak, servingSide, visiblePoints } from './emberCourtScore.js';
 import { createCourtPainter } from './drawEmberCourt.js';
 import './EmberCourt.css';
 
 const KEYS = ['arrowleft', 'arrowright', 'a', 'd'];
+const COURT_KEYS = [...KEYS, ' '];
 const LEFT = ['arrowleft', 'a'];
 const RIGHT = ['arrowright', 'd'];
 const STEP = 1 / 120;
@@ -18,6 +22,7 @@ function matchStatus(match) {
   const { score, returns, over, notice, effect, bonus, lastMatch } = match;
   return {
     returns, over, notice, lastMatch,
+    canServe: waitingForPlayerServe(match),
     points: [visiblePoints(score, 0), visiblePoints(score, 1)],
     games: score.games,
     sets: score.sets.slice(),
@@ -121,7 +126,29 @@ export function EmberCourt() {
     if (!muteRef.current) audio.unlock();
     if (KEYS.includes(key)) press(key);
   }, [audio, press]);
-  useGameKeys(press, KEYS);
+  const activate = useCallback(() => {
+    const game = match.current;
+    const confirmed = confirmCourtScore(game);
+    if (!confirmed && !serveCourtBall(game)) return;
+    if (!confirmed && !muteRef.current) audio.play('serve');
+    setStatus(matchStatus(game));
+    painter.current?.paint(game);
+  }, [audio]);
+  const handleKey = useCallback((key, event) => {
+    if (key !== ' ') press(key);
+    else if (!event.repeat) activate();
+  }, [activate, press]);
+  useGameKeys(handleKey, COURT_KEYS);
+
+  const continueMatch = (nextOpponent) => {
+    if (!continueCourtMatch(match.current, nextOpponent)) return;
+    held.current.clear();
+    pointer.current = null;
+    if (!muteRef.current) audio.play('nextMatch');
+    setStatus(matchStatus(match.current));
+    painter.current?.paint(match.current);
+    fieldRef.current?.focus({ preventScroll: true });
+  };
   const lastMatch = status.lastMatch;
   const text = copy.emberCourt;
   const resultMessage = lastMatch
@@ -228,6 +255,11 @@ export function EmberCourt() {
     ? `${text.games} ${games.join('–')} · ${text.sets} ${status.sets.join('–')}`
     : null;
   const breakMessage = breakScore ? matchMessage(status, text) : null;
+  const matchWon = status.notice?.result === 'match' && status.notice.side === 0;
+  const acknowledge = () => {
+    activate();
+    fieldRef.current?.focus({ preventScroll: true });
+  };
 
   return (
     <div className="ember-court">
@@ -249,10 +281,23 @@ export function EmberCourt() {
               if (running && event.currentTarget.hasPointerCapture(event.pointerId)) aim(event);
             }}
           />
-          {breakScore && <div className="ember-court__intermission" aria-hidden="true">
+          {breakScore && <div className="ember-court__intermission">
             <strong>{breakMessage}</strong>
             <span>{breakScore}</span>
+            {running && (matchWon
+              ? <div className="ember-court__intermission-actions">
+                  <button type="button" onClick={() => continueMatch(false)}>{text.rematch}</button>
+                  {status.opponent < OPPONENT_COUNT && (
+                    <button type="button" onClick={() => continueMatch(true)}>{text.nextOpponent}</button>
+                  )}
+                </div>
+              : status.notice.result !== 'match' && (
+                <button type="button" aria-keyshortcuts="Space" onClick={acknowledge}>OK</button>
+              ))}
           </div>}
+          {running && status.canServe && (
+            <button type="button" className="ember-court__serve" aria-keyshortcuts="Space" onClick={acknowledge}>{text.serve}</button>
+          )}
         </div>
       </div>
     </div>

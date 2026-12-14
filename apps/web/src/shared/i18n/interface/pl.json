@@ -158,10 +158,14 @@
     "emberCourtBoard": "Kort tenisowy Ember Court",
     "emberCourtControls": [
       "← / → lub A / D, aby przesunąć rakietę",
+      "Spacja, aby zaserwować lub zatwierdzić wynik",
       "Przeciągnij po boisku, aby poruszać się po ekranie dotykowym",
       "Esc, aby wstrzymać"
     ],
     "emberCourt": {
+      "serve": "Serwuj",
+      "rematch": "Rewanż",
+      "nextOpponent": "Następny rywal",
       "board": "Wynik w tenisie",
       "player": "Ty",
       "opponent": "Rywal {value}",

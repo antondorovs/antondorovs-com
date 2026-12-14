@@ -158,10 +158,14 @@
     "emberCourtBoard": "Ember Court tennis court",
     "emberCourtControls": [
       "← / → o A / D para ilipat ang raketa",
+      "Pindutin ang Space para mag-serve o kumpirmahin ang iskor",
       "I-drag sa kabila ng court upang lumipat sa isang touchscreen",
       "Esc para i-pause"
     ],
     "emberCourt": {
+      "serve": "Mag-serve",
+      "rematch": "Laban ulit",
+      "nextOpponent": "Susunod na kalaban",
       "board": "Puntos sa tennis",
       "player": "Ikaw",
       "opponent": "Karibal {value}",

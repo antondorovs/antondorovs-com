@@ -158,10 +158,14 @@
     "emberCourtBoard": "Teniško igrišče Ember Court",
     "emberCourtControls": [
       "← / → ali A / D za premikanje loparja",
+      "Preslednica za servis ali potrditev izida",
       "Povlecite čez igrišče za premikanje po zaslonu na dotik",
       "Esc za premor"
     ],
     "emberCourt": {
+      "serve": "Serviraj",
+      "rematch": "Povratni dvoboj",
+      "nextOpponent": "Naslednji nasprotnik",
       "board": "Teniški rezultat",
       "player": "Ti",
       "opponent": "Tekmec {value}",

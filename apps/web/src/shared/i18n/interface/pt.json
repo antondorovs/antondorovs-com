@@ -158,10 +158,14 @@
     "emberCourtBoard": "Quadra de tênis Ember Court",
     "emberCourtControls": [
       "← / → ou A / D para mover a raquete",
+      "Pressione Espaço para sacar ou confirmar o placar",
       "Arraste pela quadra para se mover em uma tela sensível ao toque",
       "Esc para pausar"
     ],
     "emberCourt": {
+      "serve": "Sacar",
+      "rematch": "Revanche",
+      "nextOpponent": "Próximo adversário",
       "board": "Pontuação de tênis",
       "player": "Você",
       "opponent": "Rival {value}",

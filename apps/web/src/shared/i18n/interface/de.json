@@ -158,10 +158,14 @@
     "emberCourtBoard": "Tennisplatz Ember Court",
     "emberCourtControls": [
       "← / → oder A / D, um den Schläger zu bewegen",
+      "Leertaste zum Aufschlagen oder Bestätigen des Spielstands",
       "Ziehen Sie über das Spielfeld, um sich auf einem Touchscreen zu bewegen",
       "Esc zum Anhalten"
     ],
     "emberCourt": {
+      "serve": "Aufschlag",
+      "rematch": "Revanche",
+      "nextOpponent": "Nächster Gegner",
       "board": "Tennis-Ergebnis",
       "player": "Du",
       "opponent": "Rivale {value}",

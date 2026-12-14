@@ -158,10 +158,14 @@
     "emberCourtBoard": "Ember Court tennisvöllur",
     "emberCourtControls": [
       "← / → eða A / D til að færa gauraganginn",
+      "Ýttu á bilslá til að gefa upp eða staðfesta stöðuna",
       "Dragðu yfir völlinn til að fara á snertiskjá",
       "Esc til að gera hlé"
     ],
     "emberCourt": {
+      "serve": "Gefa upp",
+      "rematch": "Endurleikur",
+      "nextOpponent": "Næsti andstæðingur",
       "board": "Tennis stig",
       "player": "Þú",
       "opponent": "Keppinautur {value}",

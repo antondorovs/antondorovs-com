@@ -158,10 +158,14 @@
     "emberCourtBoard": "Ember Court tennis korti",
     "emberCourtControls": [
       "Raketani siljitish uchun ← / → yoki A / D ni bosing",
+      "To‘pni uzatish yoki hisobni tasdiqlash uchun bo‘sh joy tugmasini bosing",
       "Sensorli ekranda harakatlanish uchun maydon bo‘ylab harakatlantiring",
       "To'xtatib turish uchun Esc"
     ],
     "emberCourt": {
+      "serve": "To‘pni uzatish",
+      "rematch": "Qayta o‘ynash",
+      "nextOpponent": "Keyingi raqib",
       "board": "Tennis hisobi",
       "player": "Siz",
       "opponent": "Raqib {value}",

@@ -158,10 +158,14 @@
     "emberCourtBoard": "Ember Court teniszpálya",
     "emberCourtControls": [
       "← / → vagy A / D az ütő mozgatásához",
+      "Szóköz az adogatáshoz vagy az eredmény elfogadásához",
       "Húzza át a pályán, hogy az érintőképernyőn mozogjon",
       "Esc a szüneteltetéshez"
     ],
     "emberCourt": {
+      "serve": "Adogatás",
+      "rematch": "Visszavágó",
+      "nextOpponent": "Következő ellenfél",
       "board": "Tenisz pontszám",
       "player": "Te",
       "opponent": "Rivális {value}",

@@ -158,10 +158,14 @@
     "emberCourtBoard": "Ember Court tennisbane",
     "emberCourtControls": [
       "← / → eller A / D for at flytte ketcheren",
+      "Mellemrum for at serve eller bekræfte stillingen",
       "Træk hen over banen for at flytte på en berøringsskærm",
       "Esc for at holde pause"
     ],
     "emberCourt": {
+      "serve": "Serv",
+      "rematch": "Omspil",
+      "nextOpponent": "Næste modstander",
       "board": "Tennis score",
       "player": "Dig",
       "opponent": "Rival {value}",

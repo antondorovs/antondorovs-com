@@ -158,10 +158,14 @@
     "emberCourtBoard": "Tenisový kurt Ember Court",
     "emberCourtControls": [
       "← / → alebo A / D pre pohyb rakety",
+      "Medzerník na podanie alebo potvrdenie skóre",
       "Ťahaním po ihrisku sa pohybujete na dotykovej obrazovke",
       "Esc na pozastavenie"
     ],
     "emberCourt": {
+      "serve": "Podať",
+      "rematch": "Odveta",
+      "nextOpponent": "Ďalší súper",
       "board": "Tenisové skóre",
       "player": "vy",
       "opponent": "Rival {value}",

@@ -158,10 +158,14 @@
     "emberCourtBoard": "엠버 코트 테니스 코트",
     "emberCourtControls": [
       "← / → 또는 A / D 라켓을 이동",
+      "스페이스바를 눌러 서브하거나 점수를 확인하세요",
       "코트를 가로질러 드래그하여 터치스크린에서 이동",
       "일시중지하려면 Esc"
     ],
     "emberCourt": {
+      "serve": "서브",
+      "rematch": "재대결",
+      "nextOpponent": "다음 상대",
       "board": "테니스 점수",
       "player": "당신",
       "opponent": "라이벌 {value}",

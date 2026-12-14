@@ -158,10 +158,14 @@
     "emberCourtBoard": "Teren de tenis Ember Court",
     "emberCourtControls": [
       "← / → sau A / D pentru a muta racheta",
+      "Apasă Spațiu pentru a servi sau a confirma scorul",
       "Trageți peste teren pentru a vă deplasa pe un ecran tactil",
       "Esc pentru a face pauză"
     ],
     "emberCourt": {
+      "serve": "Servește",
+      "rematch": "Revanșă",
+      "nextOpponent": "Următorul adversar",
       "board": "Scor de tenis",
       "player": "tu",
       "opponent": "Rival {value}",

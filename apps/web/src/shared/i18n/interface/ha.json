@@ -158,10 +158,14 @@
     "emberCourtBoard": "Kotun Tennis ta Ember Court",
     "emberCourtControls": [
       "← / → ko A / D don motsa raket",
+      "Danna maɓallin sarari don sabis ko tabbatar da maki",
       "Jawo cikin kotun don matsawa akan allon taɓawa",
       "Esc don tsayawa"
     ],
     "emberCourt": {
+      "serve": "Yi sabis",
+      "rematch": "Sake wasa",
+      "nextOpponent": "Abokin hamayya na gaba",
       "board": "Makin wasan tennis",
       "player": "Kai",
       "opponent": "Farashin {value}",

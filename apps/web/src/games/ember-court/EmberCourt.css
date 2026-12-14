@@ -190,6 +190,41 @@
   font-size: .88em;
 }
 
+.ember-court__intermission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem;
+}
+
+.ember-court__intermission button,
+.ember-court__serve {
+  pointer-events: auto;
+  justify-self: center;
+  min-height: 36px;
+  padding: .25rem .65rem;
+  border: 1px solid #86d4d7;
+  border-radius: 4px;
+  background: #233f51;
+  color: #eefafa;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ember-court__intermission button:hover,
+.ember-court__serve:hover {
+  background: #345d71;
+}
+
+.ember-court__serve {
+  position: absolute;
+  inset: 42% 0 auto;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin-inline: auto;
+  background: #142631f5;
+}
+
 .ember-court__field {
   display: block;
   width: 100%;

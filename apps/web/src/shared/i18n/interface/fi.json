@@ -158,10 +158,14 @@
     "emberCourtBoard": "Ember Courtin tenniskenttä",
     "emberCourtControls": [
       "← / → tai A / D liikuttaaksesi mailaa",
+      "Välilyönti syöttää tai vahvistaa tuloksen",
       "Vedä kentän poikki liikkuaksesi kosketusnäytöllä",
       "Esc keskeyttääksesi"
     ],
     "emberCourt": {
+      "serve": "Syötä",
+      "rematch": "Uusintaottelu",
+      "nextOpponent": "Seuraava vastustaja",
       "board": "Tennispisteet",
       "player": "sinä",
       "opponent": "Kilpailija {value}",

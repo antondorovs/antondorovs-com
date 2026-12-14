@@ -158,10 +158,14 @@
     "emberCourtBoard": "Ember Court 网球场",
     "emberCourtControls": [
       "← / → 或 A / D 移动球拍",
+      "按空格键发球或确认比分",
       "在触摸屏上拖动穿过球场即可移动",
       "Esc 暂停"
     ],
     "emberCourt": {
+      "serve": "发球",
+      "rematch": "再战",
+      "nextOpponent": "下一位对手",
       "board": "网球比分",
       "player": "你",
       "opponent": "对手{value}",

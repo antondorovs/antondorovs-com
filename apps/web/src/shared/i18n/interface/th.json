@@ -158,10 +158,14 @@
     "emberCourtBoard": "สนามเทนนิส Ember Court",
     "emberCourtControls": [
       "← / → หรือ A / D เพื่อย้ายแร็กเก็ต",
+      "กด Space เพื่อเสิร์ฟหรือยืนยันคะแนน",
       "ลากข้ามสนามเพื่อเคลื่อนที่บนหน้าจอสัมผัส",
       "Esc เพื่อหยุดชั่วคราว"
     ],
     "emberCourt": {
+      "serve": "เสิร์ฟ",
+      "rematch": "แข่งใหม่",
+      "nextOpponent": "คู่แข่งคนถัดไป",
       "board": "คะแนนเทนนิส",
       "player": "คุณ",
       "opponent": "คู่แข่ง {value}",

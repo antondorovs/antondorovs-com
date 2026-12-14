@@ -158,10 +158,14 @@
     "emberCourtBoard": "Sân quần vợt Ember Court",
     "emberCourtControls": [
       "← / → hoặc A / D để di chuyển vợt",
+      "Nhấn phím cách để giao bóng hoặc xác nhận tỉ số",
       "Kéo qua sân để di chuyển trên màn hình cảm ứng",
       "Esc để tạm dừng"
     ],
     "emberCourt": {
+      "serve": "Giao bóng",
+      "rematch": "Đấu lại",
+      "nextOpponent": "Đối thủ tiếp theo",
       "board": "Điểm quần vợt",
       "player": "bạn",
       "opponent": "Đối thủ {value}",

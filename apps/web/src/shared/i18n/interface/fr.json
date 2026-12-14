@@ -158,10 +158,14 @@
     "emberCourtBoard": "Court de tennis de la Cour des Braises",
     "emberCourtControls": [
       "← / → ou A / D pour déplacer la raquette",
+      "Appuyez sur Espace pour servir ou confirmer le score",
       "Faites glisser sur le terrain pour vous déplacer sur un écran tactile",
       "Echap pour mettre en pause"
     ],
     "emberCourt": {
+      "serve": "Servir",
+      "rematch": "Revanche",
+      "nextOpponent": "Adversaire suivant",
       "board": "Score de tennis",
       "player": "Vous",
       "opponent": "Rival {value}",

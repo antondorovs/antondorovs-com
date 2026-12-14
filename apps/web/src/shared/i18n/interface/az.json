@@ -158,10 +158,14 @@
     "emberCourtBoard": "Ember Court tennis kortu",
     "emberCourtControls": [
       "← / → or A / D to move the racket",
+      "Servis və ya hesabı təsdiqləmək üçün boşluq düyməsi",
       "Drag across the court to move on a touchscreen",
       "Fasilə etmək üçün Esc"
     ],
     "emberCourt": {
+      "serve": "Servis et",
+      "rematch": "Təkrar matç",
+      "nextOpponent": "Növbəti rəqib",
       "board": "Tennis hesabı",
       "player": "sən",
       "opponent": "Rəqib {value}",

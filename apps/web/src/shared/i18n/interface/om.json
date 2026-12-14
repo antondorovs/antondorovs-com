@@ -158,10 +158,14 @@
     "emberCourtBoard": "Dirree teenisii Ember Court",
     "emberCourtControls": [
       "← / → ykn A / D raakeeti sochoosuuf",
+      "Kubbaa tajaajiluuf yookaan qabxii mirkaneessuuf furtuu iddoo duwwaa tuqi",
       "Touchscreen irratti socho'uuf mana murtii qaxxaamuraa harkisi",
       "Esc akka dhaabbatuuf"
     ],
     "emberCourt": {
+      "serve": "Kubbaa tajaajili",
+      "rematch": "Irra deebi’iitii taphadhu",
+      "nextOpponent": "Morkataa itti aanu",
       "board": "Qabxii Teenisiin",
       "player": "Ati",
       "opponent": "Morkataa {value}",

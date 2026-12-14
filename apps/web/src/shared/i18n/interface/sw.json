@@ -158,10 +158,14 @@
     "emberCourtBoard": "Uwanja wa tenisi wa Ember Court",
     "emberCourtControls": [
       "← / → au A / D ili kusogeza raketi",
+      "Bonyeza kitufe cha nafasi ili kuanzisha mpira au kuthibitisha alama",
       "Buruta korti ili kusogeza kwenye skrini ya kugusa",
       "Esc ili kusitisha"
     ],
     "emberCourt": {
+      "serve": "Anzisha mpira",
+      "rematch": "Mechi ya marudiano",
+      "nextOpponent": "Mpinzani anayefuata",
       "board": "Alama ya tenisi",
       "player": "Wewe",
       "opponent": "Mshindani wa {value}",

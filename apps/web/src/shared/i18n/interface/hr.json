@@ -158,10 +158,14 @@
     "emberCourtBoard": "Ember Court teniski teren",
     "emberCourtControls": [
       "← / → ili A / D za pomicanje reketa",
+      "Razmaknica za servis ili potvrdu rezultata",
       "Povucite po terenu za kretanje po zaslonu osjetljivom na dodir",
       "Esc za pauzu"
     ],
     "emberCourt": {
+      "serve": "Serviraj",
+      "rematch": "Uzvrat",
+      "nextOpponent": "Sljedeći protivnik",
       "board": "Teniski rezultat",
       "player": "ti",
       "opponent": "Suparnik {value}",

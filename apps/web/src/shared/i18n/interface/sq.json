@@ -158,10 +158,14 @@
     "emberCourtBoard": "Fushë tenisi Ember Court",
     "emberCourtControls": [
       "← / → ose A / D për të lëvizur raketën",
+      "Shtyp tastin e hapësirës për të shërbyer ose për të konfirmuar rezultatin",
       "Zvarriteni nëpër fushë për të lëvizur në një ekran me prekje",
       "Esc në pauzë"
     ],
     "emberCourt": {
+      "serve": "Shërbe",
+      "rematch": "Rindeshje",
+      "nextOpponent": "Kundërshtari tjetër",
       "board": "Rezultati i tenisit",
       "player": "Ju",
       "opponent": "Rival {value}",

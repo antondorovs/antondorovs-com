@@ -158,10 +158,14 @@
     "emberCourtBoard": "Ember Courti tenniseväljak",
     "emberCourtControls": [
       "← / → või A / D reketi liigutamiseks",
+      "Servimiseks või seisu kinnitamiseks vajuta tühikut",
       "Puuteekraanil liikumiseks lohistage üle väljaku",
       "Esc peatamiseks"
     ],
     "emberCourt": {
+      "serve": "Servi",
+      "rematch": "Kordusmäng",
+      "nextOpponent": "Järgmine vastane",
       "board": "Tennise tulemus",
       "player": "Sina",
       "opponent": "Rivaal {value}",

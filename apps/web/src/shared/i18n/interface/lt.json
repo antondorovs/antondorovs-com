@@ -158,10 +158,14 @@
     "emberCourtBoard": "Ember Court teniso kortas",
     "emberCourtControls": [
       "← / → arba A / D, kad judintumėte raketę",
+      "Tarpo klavišu paduokite kamuoliuką arba patvirtinkite rezultatą",
       "Vilkite per aikštę, kad judėtumėte jutikliniu ekranu",
       "Esc pristabdyti"
     ],
     "emberCourt": {
+      "serve": "Paduoti",
+      "rematch": "Atsakomasis mačas",
+      "nextOpponent": "Kitas varžovas",
       "board": "Teniso rezultatas",
       "player": "Jūs",
       "opponent": "Varžovas {value}",

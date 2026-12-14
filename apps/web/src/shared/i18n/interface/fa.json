@@ -158,10 +158,14 @@
     "emberCourtBoard": "زمین تنیس Ember Court",
     "emberCourtControls": [
       "← / → یا A / D برای حرکت راکت",
+      "برای سرویس یا تأیید نتیجه، کلید فاصله را بزنید",
       "برای حرکت روی صفحه لمسی، در سراسر زمین بکشید",
       "Esc برای مکث"
     ],
     "emberCourt": {
+      "serve": "سرویس بزنید",
+      "rematch": "بازی دوباره",
+      "nextOpponent": "حریف بعدی",
       "board": "امتیاز تنیس",
       "player": "شما",
       "opponent": "رقیب {value}",

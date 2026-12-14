@@ -158,10 +158,14 @@
     "emberCourtBoard": "Campo da tennis Ember Court",
     "emberCourtControls": [
       "← / → o A / D per muovere la racchetta",
+      "Premi Spazio per servire o confermare il punteggio",
       "Trascina attraverso il campo per muoverti sul touchscreen",
       "Esc per mettere in pausa"
     ],
     "emberCourt": {
+      "serve": "Servi",
+      "rematch": "Rivincita",
+      "nextOpponent": "Prossimo avversario",
       "board": "Punteggio nel tennis",
       "player": "Tu",
       "opponent": "Rivale {value}",

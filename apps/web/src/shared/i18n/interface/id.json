@@ -158,10 +158,14 @@
     "emberCourtBoard": "Lapangan tenis Pengadilan Ember",
     "emberCourtControls": [
       "← / → atau A/D untuk menggerakkan raket",
+      "Tekan Spasi untuk melakukan servis atau mengonfirmasi skor",
       "Seret melintasi lapangan untuk bergerak di layar sentuh",
       "Esc untuk menjeda"
     ],
     "emberCourt": {
+      "serve": "Servis",
+      "rematch": "Tanding ulang",
+      "nextOpponent": "Lawan berikutnya",
       "board": "Skor tenis",
       "player": "kamu",
       "opponent": "Saingan {value}",

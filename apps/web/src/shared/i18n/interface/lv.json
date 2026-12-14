@@ -158,10 +158,14 @@
     "emberCourtBoard": "Ember Court tenisa korts",
     "emberCourtControls": [
       "← / → vai A / D, lai pārvietotu raketi",
+      "Nospiediet atstarpes taustiņu, lai servētu vai apstiprinātu rezultātu",
       "Velciet pāri laukumam, lai pārvietotos skārienekrānā",
       "Esc, lai apturētu"
     ],
     "emberCourt": {
+      "serve": "Servēt",
+      "rematch": "Atkārtota spēle",
+      "nextOpponent": "Nākamais pretinieks",
       "board": "Tenisa rezultāts",
       "player": "Tu",
       "opponent": "Sāncensis {value}",
