@@ -2,6 +2,20 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { advanceRace, createRace, laneCenter, LANES, PLAYER_Y, steer } from './nightCircuitEngine.js';
 
+test('distance and late scores raise the pace towards a fixed cap', () => {
+  const pace = (distance, score) => {
+    const race = { ...createRace(), distance, score };
+    advanceRace(race, 0.01, () => 0.5);
+    return Math.round((race.distance - distance) / 0.01);
+  };
+  assert.equal(pace(0, 0), 98);
+  assert.ok(pace(1000, 0) > pace(0, 0));
+  assert.equal(pace(1000, 8), pace(1000, 0));
+  assert.ok(pace(1000, 22) > pace(1000, 8));
+  assert.equal(pace(3000, 40), 238);
+  assert.equal(pace(6000, 80), 238);
+});
+
 test('steering stays inside the road and reaches the chosen lane', () => {
   const race = createRace();
   steer(race, -2);
@@ -20,10 +34,35 @@ test('traffic waves reserve free lanes and put batteries outside traffic', () =>
     advanceRace(race, 1 / 60, () => 0.4);
     const cars = race.traffic.filter((item) => item.kind === 'car');
     const batteries = race.traffic.filter((item) => item.kind === 'battery');
+    const clocks = race.traffic.filter((item) => item.kind === 'slow');
     assert.ok(cars.length >= 1 && cars.length <= LANES - 2);
     assert.equal(batteries.length, wave % 3 === 0 ? 1 : 0);
+    assert.equal(clocks.length, wave % 5 === 0 ? 1 : 0);
     assert.equal(new Set(race.traffic.map((item) => item.lane)).size, race.traffic.length);
   }
+});
+
+test('a clock slows a capped race for four seconds without awarding points or stacking', () => {
+  const race = { ...createRace(), distance: 3000, score: 40 };
+  race.traffic.push({ kind: 'slow', lane: 2, y: PLAYER_Y - 1 });
+  advanceRace(race, 0.01, () => 0.4);
+  assert.equal(race.score, 40);
+  assert.equal(race.slowFor, 4);
+  assert.equal(race.traffic.some(({ kind }) => kind === 'slow'), false);
+
+  race.wave = 4;
+  race.untilTraffic = 0;
+  const before = race.distance;
+  advanceRace(race, 0.01, () => 0.4);
+  assert.ok(Math.abs((race.distance - before) / 0.01 - 238 * 0.65) < 1e-8);
+  assert.equal(race.traffic.some(({ kind }) => kind === 'slow'), false);
+
+  race.slowFor = 0.005;
+  advanceRace(race, 0.01, () => 0.4);
+  assert.equal(race.slowFor, 0);
+  const afterExpiry = race.distance;
+  advanceRace(race, 0.01, () => 0.4);
+  assert.ok(Math.abs((race.distance - afterExpiry) / 0.01 - 238) < 1e-8);
 });
 
 test('cars vary in lane position, spacing and color at the top of the track', () => {
