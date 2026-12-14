@@ -7,7 +7,7 @@ export const featuredRecordCategory = {
   'game-of-life': 'overall',
   tanks: 'solo',
   'night-circuit': 'standard',
-  'ember-court': 'standard',
+  'ember-court': 'returns',
   'prism-foundry': 'standard',
   'signal-yard': 'standard',
 };

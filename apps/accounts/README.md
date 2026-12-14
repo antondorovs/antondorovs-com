@@ -50,7 +50,7 @@ php apps/accounts/manage.php /absolute/site/account-config.php reset-password Pl
 
 На новой базе можно применить все миграции до первого запуска API. Файлы `.data.sql` должны содержать только транзакционные изменения данных InnoDB.
 
-Для выкладки Ember Court примените миграцию `006_ember_court_records.sql` в целевом окружении до обновления API. В рейтинге и личных рекордах используется категория standard.
+Для выкладки Ember Court примените миграцию `006_ember_court_records.sql` в целевом окружении до обновления API. В рейтинге и личных рекордах используется категория returns. Исторические результаты по прежним правилам хранятся в standard.
 
 Для Prism Foundry примените `007_prism_foundry_records.sql` в dev и production до обновления API в каждом окружении.
 

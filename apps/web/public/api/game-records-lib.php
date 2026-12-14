@@ -14,7 +14,7 @@ const RECORD_GAMES = [
     'game-of-life' => ['game_of_life_records', ['20x20', '42x42'], 2000000],
     'tanks' => ['tanks_records', ['solo'], 100000],
     'night-circuit' => ['night_circuit_records', ['standard'], 1000000],
-    'ember-court' => ['ember_court_records', ['standard'], 1000000],
+    'ember-court' => ['ember_court_records', ['standard', 'returns'], 1000000],
     'prism-foundry' => ['prism_foundry_records', ['standard'], 1000000],
     'signal-yard' => ['signal_yard_records', ['standard'], 1000000],
 ];

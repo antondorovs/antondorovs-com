@@ -1,4 +1,5 @@
-const keyFor = (gameKey) => gameKey === 'tanks' ? 'anton-game-best:tanks:v2' : `anton-game-best:${gameKey}`;
+const recordKeys = { tanks: 'tanks:v2', 'ember-court': 'ember-court:returns' };
+const keyFor = (gameKey) => `anton-game-best:${recordKeys[gameKey] ?? gameKey}`;
 const validScore = (score) => Number.isSafeInteger(score) && score >= 0;
 
 export function readGameRecord(gameKey, storage) {
