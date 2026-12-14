@@ -79,10 +79,20 @@
 }
 
 .site-header__home-link,
+.site-header__nav a,
+.site-header__center-link,
+.site-header__action-button,
+.site-header__menu-button,
+.site-header__theme-button,
+.site-header__language-button {
+  height: var(--site-header-height);
+  border-radius: 0;
+}
+
+.site-header__home-link,
 .site-header__action-button,
 .site-header__center-link,
 .site-header__nav a {
-  min-height: var(--site-header-height);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -169,7 +179,6 @@
 .site-header__language-button,
 .site-header__theme-button {
   width: var(--site-header-icon-button-size);
-  height: var(--site-header-height);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -203,7 +212,6 @@
 .site-header__menu-button {
   display: none;
   width: var(--site-header-icon-button-size);
-  height: var(--site-header-height);
   align-items: center;
   justify-content: center;
   color: inherit;
