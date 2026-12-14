@@ -1,7 +1,7 @@
 :root {
   /* Dark/default theme tokens. These are visible in Dark mode and Auto when the system resolves to dark. */
-  --font-body: 'IBM Plex Mono', monospace;
-  --font-display: 'Lobster', cursive;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-display: var(--font-body);
   --color-bg: #1a1a1a;
   --color-surface: #202020;
   --color-text: #ddd;
