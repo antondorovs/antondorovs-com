@@ -6,6 +6,8 @@ const NIGHT_FRAMES = 12 * DINO_FPS;
 const DISTANCE_FACTOR = 0.025;
 const GAP_COEFFICIENT = 0.6;
 const MAX_GAP_MULTIPLIER = 1.5;
+const WALKER_CHANCE = 1 / 6;
+const WALKER_WIDTH = 44;
 const OBSTACLE_TYPES = [
   { kind: 'small', width: 17, minimumGap: 120, groupSpeed: 4, minimumSpeed: 0 },
   { kind: 'large', width: 25, minimumGap: 120, groupSpeed: 7, minimumSpeed: 0 },
@@ -50,14 +52,16 @@ export function stepDinoCourse(course, speed, random = Math.random) {
   ));
   const type = available[randomInteger(0, available.length - 1, random)];
   const count = speed >= type.groupSpeed ? randomInteger(1, 3, random) : 1;
-  const width = type.width * count;
-  const minGap = Math.round(width * speed + type.minimumGap * GAP_COEFFICIENT);
+  const slotsWidth = type.width * count;
+  const walkerWidth = type.kind === 'large' && random() < WALKER_CHANCE ? WALKER_WIDTH : 0;
+  const width = walkerWidth ? slotsWidth - type.width + walkerWidth : slotsWidth;
+  const minGap = Math.round(slotsWidth * speed + type.minimumGap * GAP_COEFFICIENT);
   const gap = randomInteger(minGap, Math.round(minGap * MAX_GAP_MULTIPLIER), random);
   let motion = 'ground';
   if (type.kind === 'flying') motion = random() > .5 ? 'fast' : 'slow';
   course.previousKind = last?.kind ?? null;
   course.last = {
-    kind: type.kind, count, width, lead: type.width, gap, motion,
+    kind: type.kind, count, width, walkerWidth, lead: type.width, gap, motion,
     bornAt: course.travel[motion], bornFrame: course.frame,
   };
   return course.last;

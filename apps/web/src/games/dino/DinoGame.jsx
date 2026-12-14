@@ -22,7 +22,7 @@ import { createDinoAudio, readDinoMute, saveDinoMute } from './dinoAudio.js';
 import { preloadHitMasks, spritesCollide } from './dinoCollision.js';
 import { createDinoCourse, obstacleTravel, stepDinoCourse } from './dinoCourse.js';
 import {
-  DINO_FPS, DINO_FRAME_MS, DINO_MAX_SPEED, DINO_START_SPEED, dinoRunningSpeed, dinoStartingSpeed,
+  DINO_FRAME_MS, DINO_MAX_SPEED, DINO_START_SPEED, dinoRunningSpeed, dinoStartingSpeed,
   releaseDinoJump, startDinoJump, stepDinoJump,
 } from './dinoPace.js';
 import './DinoGame.css';
@@ -30,9 +30,8 @@ import './DinoGame.css';
 const JUMP_KEYS = [' ', 'arrowup', 'w'];
 const CROUCH_KEYS = ['arrowdown', 's'];
 const KEYS = [...JUMP_KEYS, ...CROUCH_KEYS];
-const WORLD_EXIT_PADDING = 80;
 const MOVING_ANIMATIONS = new Set([
-  'dino-rocks-scroll', 'ground-move', 'dino-sky-clock',
+  'dino-rocks-scroll', 'dino-sky-clock',
   'dino-run', 'dino-crouch-run', 'dino-trail-drift', 'dino-walk',
 ]);
 const SKY_PANORAMA = { originalWidth: 1600, width: 1920, height: 533, peakTop: 176, sunLeft: 1066, sunRight: 1247, sunY: 320 };
@@ -51,7 +50,6 @@ const walkers = [
   { images: [hornedOne, hornedTwo], variant: 'horned' },
   { images: [platedOne, platedTwo], variant: 'plated' },
 ];
-const WALKER_CHANCE = 1 / 6;
 const pterosaurHeights = ['low', 'middle', 'high'];
 const mobilePterosaurHeights = ['low', 'high'];
 const dinoFrames = {
@@ -67,18 +65,22 @@ const pterosaurFrames = {
 };
 const randomItem = (items) => items[Math.floor(Math.random() * items.length)];
 
-function obstacleSprites({ kind, count }, touch) {
+function obstacleSprites({ kind, count, walkerWidth }, touch) {
   if (kind === 'flying') {
     const height = randomItem(touch ? mobilePterosaurHeights : pterosaurHeights);
     return [{ className: `dino-game__pterosaur dino-game__pterosaur--${height}`, style: pterosaurFrames }];
   }
-  const walker = kind === 'large' && Math.random() < WALKER_CHANCE ? randomItem(walkers) : null;
+  const walker = walkerWidth ? randomItem(walkers) : null;
   return Array.from({ length: count }, (_, index) => {
     if (index === 0 && walker) {
       const { images, variant } = walker;
       return {
         className: `dino-game__walker dino-game__walker--${variant}`,
-        style: { '--dino-walk-one': `url(${images[0]})`, '--dino-walk-two': `url(${images[1]})` },
+        style: {
+          '--dino-walker-width': `${walkerWidth}px`,
+          '--dino-walk-one': `url(${images[0]})`,
+          '--dino-walk-two': `url(${images[1]})`,
+        },
       };
     }
     const { image, variant } = randomItem(cacti[kind]);
@@ -127,7 +129,6 @@ export function DinoGame() {
     const stage = stageRef.current;
     const positionPanorama = (width, height) => {
       if (width <= 0 || height <= 0) return;
-      stage.style.setProperty('--dino-world-duration', `${(width + WORLD_EXIT_PADDING) / (DINO_START_SPEED * DINO_FPS)}s`);
       const scale = Math.max(width / SKY_PANORAMA.originalWidth, height / SKY_PANORAMA.height);
       const tileWidth = SKY_PANORAMA.width * scale;
       const panelHeight = SKY_PANORAMA.height * scale;
