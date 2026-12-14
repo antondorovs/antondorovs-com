@@ -21,7 +21,7 @@ const physicalKey = (event) => {
 };
 
 // The field stays mounted in every mode so exiting never resets a round.
-export function useGamePlay(onPlay, over = false, score = 0, onFinish = onPlay, won = false) {
+export function useGamePlay(onPlay, over = false, score = 0, onFinish = onPlay, won = false, resultMessage = null) {
   const { playHandlerRef, finishHandlerRef, setRound } = useGameSession();
   useEffect(() => {
     playHandlerRef.current = onPlay;
@@ -31,7 +31,7 @@ export function useGamePlay(onPlay, over = false, score = 0, onFinish = onPlay, 
     finishHandlerRef.current = onFinish;
     return () => { finishHandlerRef.current = null; };
   }, [onFinish, finishHandlerRef]);
-  useEffect(() => { setRound({ over, score, won, ready: true }); }, [over, score, won, setRound]);
+  useEffect(() => { setRound({ over, score, won, ready: true, resultMessage }); }, [over, score, won, resultMessage, setRound]);
 }
 
 export function useGameKeys(onKey, keys) {
@@ -57,13 +57,13 @@ export function GameSession({ title, gameKey, children }) {
   const [active, setActive] = useState(false);
   const [started, setStarted] = useState(false);
   const [paused, setPaused] = useState(true);
-  const [{ over: gameOver, score, won, ready }, setRound] = useState({ over: false, score: 0, won: false, ready: false });
+  const [{ over: gameOver, score, won, ready, resultMessage }, setRound] = useState({ over: false, score: 0, won: false, ready: false });
   const [finishedRound, setFinishedRound] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState(false);
   const [lifeCategory, setLifeCategory] = useState(`${lifeFieldSizes[0]}x${lifeFieldSizes[0]}`);
   const [toolbarActions, setToolbarActions] = useState(null);
-  const hasSound = gameKey === 'dino' || gameKey === 'flappy-bird' || gameKey === 'tanks';
+  const hasSound = gameKey === 'dino' || gameKey === 'flappy-bird' || gameKey === 'tanks' || gameKey === 'ember-court';
   const sessionRef = useRef(null);
   const fieldRef = useRef(null);
   const playButtonRef = useRef(null);
@@ -89,13 +89,14 @@ export function GameSession({ title, gameKey, children }) {
   }[gameKey];
   const uiLanguage = contentLanguage === 'ru' ? 'ru' : 'en';
   const panelState = roundOver ? 'over' : started ? 'paused' : 'start';
-  const endMessage = won ? copy.tanksVictory : copy.gameOver;
+  const endMessage = (gameOver && resultMessage) || (won ? copy.tanksVictory : copy.gameOver);
   const showPanel = !running;
   const description = copy.descriptions[gameKey];
   const category = gameKey === 'game-of-life' ? lifeCategory : featuredRecordCategory[gameKey];
   const record = useRoundRecord(gameKey, category);
   const canPlay = ready && !record.checkingSession;
   const bestLabel = gameKey === 'game-of-life' ? copy.bestGenerations : copy.record;
+  const scoreLabel = { 'game-of-life': copy.generations, 'ember-court': copy.emberCourt.returns }[gameKey] ?? copy.score;
   const bestScore = record.bestStatus === 'loading' ? '…' : record.best ?? '—';
   const shownBest = record.ranked || record.hasServerRound ? bestScore : Math.max(record.best ?? 0, score);
 
@@ -275,7 +276,7 @@ export function GameSession({ title, gameKey, children }) {
         <h1 className="game-session__title">{title}</h1>
         {ready && <div className="game-session__hud" aria-live="polite" lang={uiLanguage}>
           <span>{bestLabel}: <strong>{shownBest}</strong></span>
-          <span>{gameKey === 'game-of-life' ? copy.generations : copy.score}: <strong>{score}</strong></span>
+          <span>{scoreLabel}: <strong>{score}</strong></span>
         </div>}
         <div className="game-session__actions" lang={uiLanguage} ref={hasSound ? setToolbarActions : null}>
           <GameIconButton buttonRef={playButtonRef} onActivate={togglePause} onPause={() => setPaused(true)}
@@ -319,12 +320,12 @@ export function GameSession({ title, gameKey, children }) {
             </div>}
             {panelState === 'paused' && <div className="game-session__result" role="status">
               <p className="game-session__message">{copy.paused}</p>
-              <p>{gameKey === 'game-of-life' ? copy.generations : copy.score}: <strong>{score}</strong></p>
+              <p>{scoreLabel}: <strong>{score}</strong></p>
               <p className="game-session__record">{bestLabel}: <strong>{shownBest}</strong></p>
             </div>}
             {panelState === 'over' && <div className="game-session__result" role="status">
               <p className="game-session__message">{endMessage}</p>
-              <p>{gameKey === 'game-of-life' ? copy.generations : copy.score}: <strong>{score}</strong></p>
+              <p>{scoreLabel}: <strong>{score}</strong></p>
               <p className="game-session__record">{bestLabel}: <strong>{shownBest}</strong></p>
             </div>}
             {record.bestStatus === 'error' && <div>

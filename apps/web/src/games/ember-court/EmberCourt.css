@@ -1,35 +1,121 @@
 .ember-court {
   display: grid;
-  place-items: center;
+  place-items: start center;
   height: 100%;
-  padding: 2px;
+  padding: 2px 4px;
   container-type: size;
 }
 
-@media (max-width: 600px) and (orientation: portrait) {
-  .ember-court {
-    align-items: start;
-  }
+.ember-court__layout {
+  width: clamp(min(240px, 100cqw - 4px), (100cqh - 102px) * 256 / 216, min(640px, 100cqw - 4px));
+  overflow: hidden;
+  border: 1px solid #365760;
+  border-radius: 12px;
+  background: #101c2d;
+  color: #eefafa;
+  box-shadow: 0 9px 30px #09192338;
+}
+
+.ember-court__score {
+  --ember-player: #74f0cf;
+  padding: 5px 12px 3px;
+  color: #eefafa;
+  background: linear-gradient(115deg, #121d2e, #12303b);
+  font-size: clamp(.68rem, 2.5cqw, .84rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.ember-court__score table {
+  width: 100%;
+  border-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ember-court__score tbody th {
+  text-align: left;
+  font-weight: 600;
+}
+
+.ember-court__score thead th {
+  color: #abccd4;
+  font-size: .83em;
+  font-weight: 500;
+}
+
+.ember-court__score td,
+.ember-court__score th {
+  padding: 1px 4px;
+}
+
+.ember-court__score tbody td {
+  width: 16%;
+}
+
+.ember-court__score tbody td:last-child {
+  width: 19%;
+  background: #84c6d020;
+  font-weight: 700;
+  border-radius: 3px;
+}
+
+.ember-court__player {
+  --ember-side: var(--ember-player);
+}
+
+.ember-court__opponent {
+  --ember-side: var(--ember-opponent);
+}
+
+.ember-court__side-dot {
+  display: inline-block;
+  width: .64em;
+  height: .64em;
+  margin-inline-end: .5em;
+  border: 1px solid var(--ember-side);
+  border-radius: 50%;
+}
+
+.ember-court__side-dot[data-serving="true"] {
+  background: var(--ember-side);
+}
+
+.ember-court__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 8px;
+  margin-top: 2px;
+  padding-top: 2px;
+  border-top: 1px solid #47626c;
+  min-height: 1.7em;
+  color: #b4e5eb;
+  font-size: .89em;
+}
+
+.ember-court__bonus {
+  color: #f9e08a;
+  text-align: end;
 }
 
 .ember-court__field {
   display: block;
-  width: min(100cqw - 4px, (100cqh - 4px) * 256 / 216);
+  width: 100%;
   height: auto;
-  image-rendering: pixelated;
-  background: #252832;
+  aspect-ratio: 256 / 216;
   touch-action: none;
 }
 
-.ember-court__announcement {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
+@media (max-height: 450px) {
+  .game-session--ember-court .game-session__toolbar {
+    min-height: 54px;
+  }
 
-.game-session--ember-court:fullscreen .game-session__content {
-  padding-top: 90px;
+  .ember-court__layout {
+    width: clamp(min(184px, 100cqw - 4px), (100cqh - 85px) * 256 / 216, min(480px, 100cqw - 4px));
+  }
+
+  .ember-court__score {
+    padding-inline: 6px;
+  }
 }

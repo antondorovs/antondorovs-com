@@ -23,7 +23,16 @@ const en = {
   yardControls: ['Press 1–4 or tap the numbered buttons to switch tracks.', 'Esc pauses.'],
   emberCourtBoard: 'Ember Court tennis court',
   emberCourtControls: ['← / → or A / D to move the racket', 'Drag across the court to move on a touchscreen', 'Esc to pause'],
-  emberCourtLives: (lives) => lives === 1 ? '1 chance left' : `${lives} chances left`,
+  emberCourt: {
+    board: 'Tennis score', player: 'You', opponent: number => `Rival ${number}`,
+    sets: 'Sets', games: 'Games', points: 'Points', returns: 'Returns', advantage: 'AD',
+    deuce: 'Deuce', tiebreak: 'Tiebreak', seconds: 's',
+    serving: side => side === 0 ? 'You serve' : 'Rival serves',
+    gameWon: 'Game won', gameLost: 'Game to rival',
+    setResult: (side, score) => side === 0 ? `Set won · ${score}` : `Set to rival · ${score}`,
+    matchResult: (side, score) => side === 0 ? `Match won · ${score}` : `Match lost · ${score}`,
+    bonuses: { wide: 'Wide racket', small: 'Smaller rival racket', slow: 'Slower ball', fast: 'Faster ball' },
+  },
   liveRecordGuestHint: 'Sign in before starting to save your score to the leaderboard.',
   tanksControls: ['Arrow keys or WASD to move', 'Space to fire', 'Use the direction and fire buttons on a touchscreen'],
   tanksLives: 'Lives', tanksFire: 'Fire', tanksBoard: 'Tank battle arena',
@@ -42,7 +51,10 @@ const en = {
   descriptions: {
     'signal-yard': 'Send each train to the terminal with the matching symbol. Change the switches before the train reaches them. Consecutive deliveries earn bonus points. Three wrong deliveries end the round.',
     'prism-foundry': 'Fill rows with falling crystals. When a row clears, loose crystals drop in each column and can start a chain. Each placed piece earns points, and chains earn more.',
-    'ember-court': 'Return the ball with your racket. Score one point per return and three more when your opponent misses. Side walls bounce the ball back. Three misses end the game.',
+    'ember-court': [
+      'Win two short sets to advance to a tougher rival.',
+      'A set takes four games, with a tiebreak at 3–3. Hit the bonuses with the ball. The record counts your returns.',
+    ],
     snake: 'Eat fruit, wrap around the edges and avoid your tail. Fruit can spawn a coin when no coin or multiplier is active. Fruit and coins grow the snake. Coins multiply points from fruit by 2, 3 or 4 until the timer ends.',
     dino: ['Clear the cacti and watch how high the pterodactyls fly.', 'Each obstacle you pass earns a point.'],
     'flappy-bird': [
@@ -84,7 +96,16 @@ const ru = {
   yardControls: ['Клавиши 1–4 или кнопки под полем переключают стрелки.', 'Esc ставит игру на паузу.'],
   emberCourtBoard: 'Теннисный корт Ember Court',
   emberCourtControls: ['← / → или A / D для движения ракетки', 'Проведите по корту пальцем, чтобы переместить ракетку', 'Esc — пауза'],
-  emberCourtLives: (lives) => `Попыток осталось: ${lives}`,
+  emberCourt: {
+    board: 'Теннисный счёт', player: 'Вы', opponent: number => `Соперник ${number}`,
+    sets: 'Сеты', games: 'Геймы', points: 'Очки', returns: 'Отбито', advantage: 'Б',
+    deuce: 'Ровно', tiebreak: 'Тай-брейк', seconds: ' с',
+    serving: side => side === 0 ? 'Ваша подача' : 'Подача соперника',
+    gameWon: 'Гейм выигран', gameLost: 'Гейм соперника',
+    setResult: (side, score) => side === 0 ? `Сет выигран · ${score}` : `Сет соперника · ${score}`,
+    matchResult: (side, score) => side === 0 ? `Матч выигран · ${score}` : `Матч проигран · ${score}`,
+    bonuses: { wide: 'Широкая ракетка', small: 'Узкая ракетка соперника', slow: 'Мяч медленнее', fast: 'Мяч быстрее' },
+  },
   liveRecordGuestHint: 'Войдите перед стартом, чтобы результат попал в рейтинг.',
   tanksControls: ['Стрелки или WASD для движения', 'Пробел для выстрела', 'На сенсорном экране используйте кнопки направлений и выстрела'],
   tanksLives: 'Жизни', tanksFire: 'Огонь', tanksBoard: 'Поле танкового боя',
@@ -103,7 +124,10 @@ const ru = {
   descriptions: {
     'signal-yard': 'Направляйте каждый поезд к платформе с таким же символом. Переводите стрелки до того, как поезд до них доедет. Доставки подряд приносят больше очков. Три ошибки заканчивают игру.',
     'prism-foundry': 'Заполняйте ряды падающими кристаллами. Когда ряд исчезает, кристаллы оседают по столбцам и могут запустить цепную реакцию. Очки начисляются за установку фигур и очистку рядов.',
-    'ember-court': 'Отбивайте мяч ракеткой. За каждый удар — одно очко, за промах соперника — ещё три. Мяч отскакивает от боковых стенок. Три промаха заканчивают игру.',
+    'ember-court': [
+      'Выиграйте два коротких сета, чтобы встретиться с более сильным соперником.',
+      'Сет до четырёх геймов, при 3:3 — тай-брейк. Попадайте мячом в бонусы. Рекорд считает отбитые мячи.',
+    ],
     snake: 'Собирайте фрукты, проходите сквозь края поля и избегайте хвоста. После фрукта может появиться монета, если на поле нет монеты и множитель не действует. Фрукты и монеты удлиняют змейку. Монеты умножают очки за фрукты на 2, 3 или 4 до конца таймера.',
     dino: ['Перепрыгивайте кактусы и следите за высотой полёта птеродактилей.', 'Каждое пройденное препятствие приносит очко.'],
     'flappy-bird': [

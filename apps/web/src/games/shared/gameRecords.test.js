@@ -42,3 +42,12 @@ test('legacy tank records convert once and new scores stay in whole points', () 
   assert.equal(saveGameRecord('tanks', 181, saved), 181);
   assert.equal(readGameRecord('tanks', saved), 181);
 });
+
+test('Ember Court returns have a separate local record from legacy arcade points', () => {
+  const saved = storage();
+  saved.setItem('anton-game-best:ember-court', '258');
+  assert.equal(readGameRecord('ember-court', saved), 0);
+  assert.equal(saveGameRecord('ember-court', 34, saved), 34);
+  assert.equal(readGameRecord('ember-court', saved), 34);
+  assert.equal(saved.getItem('anton-game-best:ember-court'), '258');
+});

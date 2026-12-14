@@ -1,74 +1,180 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  advanceMatch, BALL_RADIUS, COURT_LEFT, COURT_RIGHT, createMatch, MAX_LIVES, OPPONENT_Y, PLAYER_Y, RACKET_WIDTH,
+  advanceMatch, BALL_RADIUS, clampRacket, COURT_LEFT, COURT_RIGHT, createMatch, opponentFor,
+  OPPONENT_Y, playerWidth, PLAYER_Y, RACKET_WIDTH, reflectedX, rivalWidth,
 } from './emberCourtEngine.js';
+import { createTennisScore, isTiebreak, recordTennisPoint, servingSide, visiblePoints } from './emberCourtScore.js';
 
-function approaching(match, x, line, vy) {
-  match.serveIn = 0;
-  match.ball = { x, y: line - Math.sign(vy) * 2, vx: 0, vy };
+const CENTER = 128;
+const FIXED_RANDOM = () => .5;
+const TICK = 1 / 120;
+
+function winGame(score, side) {
+  for (let i = 0; i < 3; i++) assert.equal(recordTennisPoint(score, side), 'point');
+  return recordTennisPoint(score, side);
 }
 
-test('the opening serve starts automatically and does not consume a life', () => {
-  const match = createMatch();
-  for (let frame = 0; frame < 20; frame += 1) advanceMatch(match, 128, 0.04, () => 0.5);
-  assert.ok(match.ball.vy > 0);
-  assert.ok(match.ball.y > OPPONENT_Y);
-  assert.equal(match.lives, MAX_LIVES);
-  assert.equal(match.points, 0);
+function approach(match, line, x, velocity) {
+  match.serveIn = 0;
+  match.ball = { x, y: line - Math.sign(velocity) * .5, vx: 0, vy: velocity };
+}
+
+test('regular games use tennis points, deuce and advantage and alternate the server by game', () => {
+  const score = createTennisScore(0);
+  for (const [i, label] of [15, 30, 40].entries()) {
+    assert.equal(recordTennisPoint(score, 0), 'point');
+    assert.equal(visiblePoints(score, 0), label);
+    assert.equal(servingSide(score), 0);
+    if (i === 2) for (let j = 0; j < 3; j++) recordTennisPoint(score, 1);
+  }
+  assert.deepEqual(score.points, [3, 3]);
+  assert.equal(recordTennisPoint(score, 0), 'point');
+  assert.equal(visiblePoints(score, 0), 'ad');
+  assert.equal(recordTennisPoint(score, 1), 'point');
+  assert.deepEqual(score.points, [3, 3]);
+  assert.equal(recordTennisPoint(score, 1), 'point');
+  assert.equal(recordTennisPoint(score, 1), 'game');
+  assert.deepEqual(score.games, [0, 1]);
+  assert.equal(servingSide(score), 1);
 });
 
-test('the first serve is within reach of the starting racket', () => {
-  for (const sample of [0, 0.99]) {
+test('a 3–3 short set has a seven-point tiebreak with the standard service rotation', () => {
+  const score = createTennisScore(0);
+  for (let j = 0; j < 3; j++) {
+    winGame(score, 0);
+    winGame(score, 1);
+  }
+  assert.equal(isTiebreak(score), true);
+  for (let i = 0; i < 12; i++) {
+    assert.equal(servingSide(score), [0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0][i]);
+    assert.equal(recordTennisPoint(score, i % 2), 'point');
+  }
+  assert.equal(visiblePoints(score, 0), 6);
+  assert.equal(recordTennisPoint(score, 1), 'point');
+  assert.equal(visiblePoints(score, 1), 7);
+  assert.equal(recordTennisPoint(score, 1), 'set');
+  assert.deepEqual(score.lastSet, [3, 4]);
+  assert.deepEqual(score.games, [0, 0]);
+  assert.deepEqual(score.sets, [0, 1]);
+  assert.equal(servingSide(score), 1);
+});
+
+test('a match takes two sets and the run ends only when that match is lost', () => {
+  const match = createMatch();
+  match.returns = 6;
+  for (let i = 0; i < 32; i++) {
+    assert.equal(match.over, false);
+    approach(match, PLAYER_Y, COURT_LEFT + BALL_RADIUS, 126);
+    advanceMatch(match, CENTER, TICK, FIXED_RANDOM);
+  }
+  assert.equal(match.over, true);
+  assert.deepEqual(match.score.sets, [0, 2]);
+  assert.equal(match.returns, 6);
+  const frozen = structuredClone(match);
+  advanceMatch(match, CENTER, TICK, FIXED_RANDOM);
+  assert.deepEqual(match, frozen);
+});
+
+test('serves launch in opposite directions and the first return starts a wide-racket opportunity', () => {
+  const match = createMatch();
+  for (let i = 0; i < 58; i++) advanceMatch(match, CENTER, TICK, FIXED_RANDOM);
+  assert.ok(match.ball.vy > 0);
+  while (match.returns === 0 && match.ball.vy > 0) advanceMatch(match, CENTER, TICK, FIXED_RANDOM);
+  assert.equal(match.returns, 1);
+  assert.deepEqual(match.score.points, [0, 0]);
+  assert.equal(match.bonus.kind, 'wide');
+  while (match.bonus && match.ball.vy < 0) advanceMatch(match, CENTER, TICK, FIXED_RANDOM);
+  assert.equal(playerWidth(match), 51);
+  assert.equal(match.bonus, null);
+
+  for (let i = 0; i < 4; i++) recordTennisPoint(match.score, 0);
+  match.serveIn = TICK;
+  advanceMatch(match, CENTER, TICK, FIXED_RANDOM);
+  assert.ok(match.ball.vy < 0);
+  assert.equal(match.ball.y, PLAYER_Y - 5);
+});
+
+test('all four targets activate on contact and temporary effects expire', () => {
+  for (const kind of ['wide', 'small', 'slow', 'fast']) {
     const match = createMatch();
-    for (let frame = 0; frame < 100 && match.points === 0; frame += 1) {
-      advanceMatch(match, match.playerX, 0.04, () => sample);
-    }
-    assert.equal(match.points, 1);
-    assert.equal(match.lives, MAX_LIVES);
+    match.bonus = { kind, x: CENTER, y: 128, remaining: 7 };
+    approach(match, 128, CENTER, 126);
+    advanceMatch(match, CENTER, TICK, FIXED_RANDOM);
+    assert.equal(match.effect, null, 'only the player shot can collect a target');
+    approach(match, 128, CENTER, -126);
+    assert.equal(advanceMatch(match, CENTER, TICK, FIXED_RANDOM), 'bonus');
+    assert.equal(match.bonus, null);
+    assert.equal(match.effect.kind, kind);
+    assert.equal(playerWidth(match), kind === 'wide' ? 51 : RACKET_WIDTH);
+    assert.equal(rivalWidth(match), kind === 'small' ? 23 : RACKET_WIDTH);
+    const y = match.ball.y;
+    advanceMatch(match, CENTER, TICK, FIXED_RANDOM);
+    const scale = { fast: 1.23, slow: .76 }[kind] ?? 1;
+    assert.ok(Math.abs(y - match.ball.y - 126 * TICK * scale) < 1e-9);
+    match.effect.remaining = .002;
+    advanceMatch(match, CENTER, TICK, FIXED_RANDOM);
+    assert.equal(match.effect, null);
   }
 });
 
-test('returning an off-center ball scores once and changes the angle', () => {
-  const match = createMatch();
-  approaching(match, match.playerX + RACKET_WIDTH / 4, PLAYER_Y, 100);
-  advanceMatch(match, match.playerX, 0.04);
-  assert.equal(match.points, 1);
-  assert.ok(match.ball.vy < 0);
-  assert.ok(match.ball.vx > 0);
-  advanceMatch(match, match.playerX, 0.04);
-  assert.equal(match.points, 1);
-});
-
-test('side rails reflect the ball and rackets stay inside them', () => {
+test('rails reflect the shot and the enlarged racket remains inside the court', () => {
   const match = createMatch();
   match.serveIn = 0;
-  match.ball = { x: COURT_LEFT + BALL_RADIUS + 1, y: 100, vx: -90, vy: 90 };
-  advanceMatch(match, -100, 0.04);
+  match.ball = { x: COURT_LEFT + BALL_RADIUS + .1, y: 100, vx: -90, vy: 90 };
+  assert.equal(advanceMatch(match, CENTER, TICK, FIXED_RANDOM), 'rail');
   assert.ok(match.ball.vx > 0);
-  assert.ok(match.ball.x > COURT_LEFT + BALL_RADIUS);
-  for (let frame = 0; frame < 13; frame += 1) advanceMatch(match, COURT_RIGHT + 200, 0.03);
-  assert.equal(match.playerX, COURT_RIGHT - RACKET_WIDTH / 2);
+  match.effect = { kind: 'wide', remaining: 6 };
+  for (let i = 0; i < 30; i++) advanceMatch(match, 400, TICK, FIXED_RANDOM);
+  assert.equal(match.playerX, COURT_RIGHT - 51 / 2);
 });
 
-test('an opponent miss pays a bonus and starts another serve', () => {
+test('winning a match preserves returns, swaps the opening service and accelerates the next opponent', () => {
   const match = createMatch();
-  approaching(match, COURT_LEFT + BALL_RADIUS, OPPONENT_Y, -100);
-  advanceMatch(match, match.playerX, 0.04);
-  assert.equal(match.points, 3);
-  assert.equal(match.lives, MAX_LIVES);
-  assert.ok(match.serveIn > 0);
-});
-
-test('three player misses finish the game and freeze the result', () => {
-  const match = createMatch();
-  for (let left = MAX_LIVES - 1; left >= 0; left -= 1) {
-    approaching(match, COURT_LEFT + BALL_RADIUS, PLAYER_Y, 100);
-    advanceMatch(match, match.playerX, 0.04);
-    assert.equal(match.lives, left);
-    assert.equal(match.over, left === 0);
+  match.returns = 9;
+  for (let i = 0; i < 32; i++) {
+    approach(match, OPPONENT_Y, COURT_LEFT + BALL_RADIUS, -126);
+    advanceMatch(match, CENTER, TICK, FIXED_RANDOM);
   }
-  advanceMatch(match, COURT_LEFT, 0.04);
-  assert.equal(match.points, 0);
-  assert.equal(match.ball.y, PLAYER_Y);
+  assert.equal(match.matchesWon, 1);
+  assert.equal(match.score.winner, 0);
+  assert.deepEqual(match.score.sets, [2, 0]);
+  while (match.serveIn > 0) advanceMatch(match, CENTER, TICK, FIXED_RANDOM);
+  assert.equal(match.returns, 9);
+  assert.equal(match.ball.vy, -opponentFor(1).serve);
+  assert.deepEqual(match.score.sets, [0, 0]);
+  assert.notEqual(opponentFor(0).color, opponentFor(6).color);
+  assert.equal(opponentFor(30), opponentFor(6));
+});
+
+function aimReturn(match) {
+  const { ball } = match;
+  if (ball.vy <= 0) return COURT_LEFT;
+  const landing = reflectedX(ball.x + ball.vx * (PLAYER_Y - ball.y) / ball.vy);
+  const width = playerWidth(match);
+  let bestAim = landing;
+  let greatestSeparation = -1;
+  for (const deflection of [-.95, -.7, -.4, 0, .4, .7, .95]) {
+    const aim = clampRacket(landing - deflection * width / 2, width);
+    const shot = reflectedX(landing + (landing - aim) / (width / 2) * .94 * (PLAYER_Y - OPPONENT_Y));
+    const separation = Math.abs(shot - match.opponentX);
+    if (separation > greatestSeparation) {
+      greatestSeparation = separation;
+      bestAim = aim;
+    }
+  }
+  return bestAim;
+}
+
+test('the first opponent and the highest difficulty can both be beaten through normal rallies', () => {
+  for (const level of [0, 6]) {
+    const match = { ...createMatch(), matchesWon: level };
+    let seed = 487;
+    const random = () => ((seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296);
+    for (let i = 0; i < 120 * 220 && !match.over && match.matchesWon === level; i++) {
+      advanceMatch(match, aimReturn(match), TICK, random);
+    }
+    assert.equal(match.matchesWon, level + 1, JSON.stringify(match.score));
+    assert.ok(match.returns > 16);
+  }
 });
