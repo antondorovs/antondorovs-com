@@ -4,6 +4,12 @@
   initial-value: 0;
 }
 
+@property --dino-night-blend {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 .dino-game {
   --dino-world-duration: 3s;
   --dino-sky-cycle: 120s;
@@ -26,6 +32,11 @@
   container-type: size;
   touch-action: none;
   user-select: none;
+  transition: --dino-night-blend .45s linear;
+}
+
+.dino-game__stage[data-dino-night="true"] {
+  --dino-night-blend: 1;
 }
 
 .dino-game__stage--paused * {
@@ -80,60 +91,67 @@
   }
 }
 
-.dino-game__obstacle {
+.dino-game__obstacle-group {
   position: absolute;
+  bottom: 14px;
   left: 100%;
-  background-size: contain;
-  background-position: center bottom;
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  animation: dino-obstacle-move var(--dino-world-duration) linear forwards;
+  display: flex;
+  align-items: flex-end;
+  transform: translateX(calc(var(--dino-obstacle-origin) - var(--dino-obstacle-travel)));
+  pointer-events: none;
   z-index: 1;
 }
 
-.dino-game__cactus {
-  width: clamp(25px, 3.625cqw, 29px);
-  height: clamp(49px, 6.375cqw, 51px);
-  bottom: 14px;
+.dino-game__obstacle {
+  flex: 1;
+  min-width: 0;
   background-size: 100% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
 }
 
-.dino-game__cactus--cluster {
-  width: clamp(49px, 15cqw, 62px);
-  height: clamp(33px, 10cqw, 40px);
+.dino-game__cactus--single {
+  height: 50px;
 }
 
 .dino-game__cactus--pear {
-  width: clamp(34px, 4.75cqw, 38px);
-  height: clamp(34px, 4.625cqw, 37px);
+  height: 32px;
+}
+
+.dino-game__cactus--barrel {
+  height: 34px;
 }
 
 .dino-game__cactus--column {
-  width: clamp(41px, 5.875cqw, 47px);
-  height: clamp(39px, 5.375cqw, 43px);
+  height: 43px;
+}
+
+.dino-game__cactus--organ-pipe {
+  height: 48px;
+}
+
+.dino-game__walker {
+  height: 30px;
+  background-image: var(--dino-frame, var(--dino-walk-one));
+  animation: dino-walk .42s step-end infinite;
+}
+
+.dino-game__walker--plated {
+  height: 28px;
 }
 
 .dino-game__pterosaur {
-  width: clamp(48px, 7.75cqw, 62px);
-  height: clamp(33px, 5.25cqw, 42px);
+  height: 40px;
   background-image: var(--dino-frame, var(--dino-pterosaur-up));
-  background-size: 100% 100%;
-  animation: dino-obstacle-move var(--dino-world-duration) linear forwards,
-    dino-pterosaur-flap .36s step-end infinite;
-}
-
-.dino-game__pterosaur--low {
-  bottom: 12px;
+  animation: dino-pterosaur-flap .333s step-end infinite;
 }
 
 .dino-game__pterosaur--middle {
-  width: clamp(55px, 8.75cqw, 70px);
-  height: clamp(42px, 6.25cqw, 50px);
-  bottom: 43px;
+  transform: translateY(-25px);
 }
 
 .dino-game__pterosaur--high {
-  bottom: 65px;
+  transform: translateY(-50px);
 }
 
 .dino-game__scenery,
@@ -146,18 +164,15 @@
 }
 
 .dino-game__scenery {
-  --dino-night-blend: min(
-    clamp(0, calc((var(--dino-sky-progress) - var(--dino-sunset-progress)) / var(--dino-dusk-fade)), 1),
-    clamp(0, calc(1 - (var(--dino-sky-progress) - var(--dino-dawn-progress)) / var(--dino-dawn-fade)), 1)
-  );
+
   animation: dino-sky-clock var(--dino-sky-cycle) linear infinite;
 }
 
 .dino-game__panorama {
   position: absolute;
   inset: 0 auto 0 0;
-  width: calc(100% + var(--dino-cycle-distance));
-  transform: translateX(calc(-1 * var(--dino-cycle-distance) * var(--dino-sky-progress)));
+  width: calc(100% + var(--dino-panorama-width));
+  transform: translateX(calc(-1 * var(--dino-panorama-width) * var(--dino-sky-progress)));
 }
 
 .dino-game__day,
@@ -285,12 +300,12 @@
   }
 }
 
-@keyframes dino-obstacle-move {
-  from {
-    left: 100%;
+@keyframes dino-walk {
+  0% {
+    --dino-frame: var(--dino-walk-one);
   }
-  to {
-    left: -80px;
+  50%, 100% {
+    --dino-frame: var(--dino-walk-two);
   }
 }
 
@@ -339,8 +354,8 @@
     transform: none;
   }
 
-  .dino-game__moon {
-    left: calc(var(--dino-moon-left) - var(--dino-panorama-width));
+  .dino-game__stage {
+    transition: none;
   }
 
   .dino-game__trail {
@@ -349,7 +364,13 @@
 }
 
 @media (max-height: 450px) {
-  .dino-game {
+  @property --dino-night-blend {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.dino-game {
     gap: 4px;
     padding-top: 4px;
   }
