@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "Englisch",
+    "title": "Englischtrainer",
+    "description": "Übe Wortschatz und Grammatik in kurzen Aufgaben.",
+    "open": "Zum Englischtrainer"
+  },
+  "montenegrin": "Montenegrinisch",
+  "feedback": {
+    "loading": "Laden…",
+    "failure": "Die Seite konnte nicht geladen werden. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "retry": "Versuchen Sie es noch einmal",
+    "dismiss": "Entlassen",
+    "languageFailure": "Die Sprache konnte nicht geladen werden"
+  },
+  "notice": {
+    "title": "Konten und Spielaufzeichnungen",
+    "lastUpdated": "Letzte Aktualisierung: 1. Dezember 2026",
+    "paragraphs": [
+      "Wenn Sie ein Konto erstellen, speichert die Website Ihren Spitznamen, alle von Ihnen angegebenen Namen, Länder, E-Mail-Adressen oder Telefonnummern, einen Passwort-Hash sowie das Datum der Registrierung und der letzten erfolgreichen Anmeldung. Ihre Kontaktdaten sind vertraulich. Sie können Ihre Daten bearbeiten oder Ihr Konto und Ihre Datensätze im Profil löschen.",
+      "Bei der Anmeldung wird ein wesentliches Erstanbieter-Cookie mit einer zufälligen Sitzungskennung verwendet, das bis zu 14 Tage gültig ist. Der Server speichert einen Hash der Kennung, ihres Ablauf- und Sperrstatus. Die Anmeldung funktioniert mit deaktivierter optionaler Analyse. Die Site verwendet kurzlebige, gehashte Identifikatoren, um wiederholte Anfragen einzuschränken, und führt einen Audit-Eintrag für jedes Zurücksetzen des Administratorkennworts.",
+      "Gastdatensätze bleiben in Ihrem Browser. Spiele, die während der Anmeldung gestartet wurden, können Ihr bestes Ergebnis und das Datum, an dem Sie es erreicht haben, in Ihrem Konto speichern. In der öffentlichen Rangliste werden die Spitznamen, Punkte und die von ihnen gewählten Länderflaggen der drei besten Spieler angezeigt. Frühere Gästebewertungen bleiben nach der Anmeldung im Browser erhalten."
+    ]
+  },
+  "patterns": {
+    "summary": "Beschreibung und Regeln",
+    "select": "Wählen Sie ein voreingestelltes Muster",
+    "names": {
+      "glider": "Segelflugzeug",
+      "spaceship": "Leichtes Raumschiff",
+      "middleweightSpaceship": "Mittelschweres Raumschiff",
+      "heavyweightSpaceship": "Schwergewichtiges Raumschiff",
+      "pentadecathlon": "Pentadecathlon",
+      "koksGalaxy": "Koks Galaxie",
+      "figureEight": "Abbildung acht",
+      "pulsar": "Pulsar",
+      "loafer": "Slipper",
+      "unix": "Unix",
+      "mold": "Schimmel",
+      "loaf": "Laib",
+      "clock": "Uhr",
+      "toad": "Kröte",
+      "boat": "Boot",
+      "block": "Blockieren",
+      "beacon": "Leuchtfeuer",
+      "beehive": "Bienenstock",
+      "blinker": "Blinker",
+      "rPentomino": "R-Pentomino",
+      "acorn": "Eichel",
+      "gliderGun": "Gosper-Segelfliegergewehr"
+    }
+  },
+  "stages": [
+    "Außenposten am See",
+    "Backsteinstraßen",
+    "Kiefernspuren",
+    "Flussbiegung",
+    "Stahlhof",
+    "Erstes Eis",
+    "Steinbögen",
+    "Schilfinseln",
+    "Mitternachtslabyrinth",
+    "Kreuzung",
+    "Schneetore",
+    "Trockendocks",
+    "Marsh Edge",
+    "Zwillingsfestungen",
+    "Eislabyrinth",
+    "Pulverdepot",
+    "Tiefe Wälder",
+    "Wasserring",
+    "Letzte Zeile",
+    "Zitadelle"
+  ],
+  "game": {
+    "play": "Spielen",
+    "resume": "Weiter",
+    "pause": "Pause",
+    "paused": "Angehalten",
+    "fullscreen": "Vollbild",
+    "exitFullscreen": "Verlassen Sie den Vollbildmodus",
+    "fullscreenError": "Vollbild ist nicht verfügbar. Hier können Sie weiterspielen.",
+    "snakeControls": [
+      "Pfeiltasten / WASD",
+      "Wischen Sie oder verwenden Sie die Richtungstasten",
+      "Leertaste – Pause"
+    ],
+    "snakeBonus": "Münze",
+    "snakeBoost": "Aktiver Bonus",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Leertaste / ↑ / W zum Springen",
+      "Halten Sie ↓ / S gedrückt, um sich zu ducken",
+      "Berühren: Tippen Sie auf das Feld, um zu springen, und halten Sie Duck gedrückt, um sich zu ducken"
+    ],
+    "dinoCrouch": "Ente",
+    "lifeControls": [
+      "Richten Sie das Raster ein",
+      "Drücken Sie Start, um die Simulation auszuführen"
+    ],
+    "flappyControls": [
+      "Leerzeichen / ↑ / W",
+      "Klicken oder tippen Sie auf das Feld, um es zu falten"
+    ],
+    "nightCircuitControls": [
+      "← / → oder A / D zum Spurwechsel",
+      "Tippen oder ziehen Sie zum Lenken über die Straße",
+      "Esc zum Anhalten"
+    ],
+    "nightCircuitBoard": "Nachtrundstraße",
+    "nightCircuitSlow": "Verlangsamung · {value} s",
+    "prismBoard": "Prism Foundry-Board mit einer Vorschau auf das nächste Stück",
+    "prismTouch": "Steuerelemente blockieren",
+    "prismActions": {
+      "left": "Bewegen Sie sich nach links",
+      "right": "Bewegen Sie sich nach rechts",
+      "rotate": "Drehen",
+      "down": "Niedriger",
+      "drop": "Tropfen"
+    },
+    "prismLines": "Gelöschte Zeilen: {value}",
+    "prismControls": [
+      "← / → oder A / D zum Bewegen, ↑ oder W zum Drehen",
+      "↓ / S zum Absenken, Leertaste zum Absenken",
+      "Verwenden Sie die Tasten auf Touchscreens. Esc pausiert."
+    ],
+    "yardBoard": "Rangierbahnhof mit drei Gleisen, vier Weichen und drei Terminals",
+    "yardSwitches": "Schienenschalter",
+    "yardSwitch": "Schalter {value}",
+    "yardLives": "Verbleibende Chancen: {value}",
+    "yardControls": [
+      "Drücken Sie 1–4 oder tippen Sie auf die Zifferntasten, um den Titel zu wechseln.",
+      "Esc pausiert."
+    ],
+    "emberCourtBoard": "Tennisplatz Ember Court",
+    "emberCourtControls": [
+      "← / → oder A / D, um den Schläger zu bewegen",
+      "Ziehen Sie über das Spielfeld, um sich auf einem Touchscreen zu bewegen",
+      "Esc zum Anhalten"
+    ],
+    "emberCourt": {
+      "board": "Tennis-Ergebnis",
+      "player": "Du",
+      "opponent": "Rivale {value}",
+      "sets": "Sets",
+      "games": "Spiele",
+      "points": "Punkte",
+      "returns": "Rückgaben",
+      "advantage": "AD",
+      "deuce": "Deuce",
+      "tiebreak": "Tiebreak",
+      "seconds": "s",
+      "serving": [
+        "Du dienst",
+        "Rivale dient"
+      ],
+      "gameWon": "Spiel gewonnen",
+      "gameLost": "Spiel um Rivale",
+      "setResult": [
+        "Satz gewonnen · {value}",
+        "Konkurriert mit · {value}"
+      ],
+      "matchResult": [
+        "Spiel gewonnen · {value}",
+        "Spiel verloren · {value}"
+      ],
+      "bonuses": {
+        "wide": "Breiter Schläger",
+        "small": "Kleinerer Konkurrenzschläger",
+        "slow": "Langsamerer Ball",
+        "fast": "Schnellerer Ball"
+      }
+    },
+    "liveRecordGuestHint": "Melden Sie sich an, bevor Sie beginnen, um Ihre Punktzahl in der Bestenliste zu speichern.",
+    "tanksControls": [
+      "Pfeiltasten oder WASD zum Bewegen",
+      "Platz zum Feuern",
+      "Verwenden Sie die Richtungs- und Feuertasten auf einem Touchscreen"
+    ],
+    "tanksLives": "Leben",
+    "tanksFire": "Feuer",
+    "tanksBoard": "Panzerkampfarena",
+    "tanksArmor": "Rüstung",
+    "tanksWeapon": "Platzen",
+    "tanksBase": "Basis",
+    "tanksShield": "Schild",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Rüstungsupgrade",
+      "weapon": "Waffen-Upgrade",
+      "shield": "Unverwundbarkeit",
+      "wipe": "Beseitige Feinde",
+      "repair": "Basisreparatur",
+      "freeze": "Feinde einfrieren"
+    },
+    "tanksStage": "Bühne",
+    "tanksEnemies": "Es bleiben noch Feinde übrig",
+    "tanksPlayerStatus": "Spieler und Basis",
+    "tanksClear": "Bühne geräumt",
+    "tanksVictory": "Kampagne abgeschlossen",
+    "flappyFeathers": "Federn",
+    "flappySeriesComplete": "Streak abgeschlossen",
+    "flappySpareLife": "Ersatzleben",
+    "sound": "Ton",
+    "muteSound": "Stummschaltung",
+    "unmuteSound": "Ton aktivieren",
+    "flappyPassages": "Bambuspaare gingen vorbei",
+    "flappyRegions": {
+      "valley": "Tal",
+      "waterfall": "Wasserfall",
+      "gorge": "Schlucht"
+    },
+    "start": "Starten",
+    "restart": "Spielen Sie noch einmal",
+    "gameOver": "Spiel vorbei",
+    "score": "Punktzahl",
+    "record": "Dein Bestes",
+    "generations": "Generationen",
+    "bestGenerations": "Die meisten Generationen",
+    "howToPlay": "Kontrollen",
+    "finish": "Fertig",
+    "startHint": "Drücken Sie Start oder eine andere Taste, um zu beginnen",
+    "descriptions": {
+      "signal-yard": "Schicken Sie jeden Zug mit dem passenden Symbol zum Terminal. Wechseln Sie die Weichen, bevor der Zug sie erreicht. Für aufeinanderfolgende Lieferungen erhalten Sie Bonuspunkte. Drei falsche Lieferungen beenden die Runde.",
+      "prism-foundry": "Füllen Sie Reihen mit fallenden Kristallen. Wenn sich eine Reihe auflöst, fallen lose Kristalle in jede Spalte und können eine Kette beginnen. Für jedes platzierte Stück gibt es Punkte, für Ketten mehr.",
+      "ember-court": [
+        "Gewinnen Sie zwei kurze Sätze, um gegen einen härteren Rivalen aufzusteigen.",
+        "Ein Satz dauert vier Spiele, mit einem Tiebreak bei 3:3. Triff die Boni mit dem Ball. Die Aufzeichnung zählt Ihre Retouren."
+      ],
+      "snake": "Essen Sie Obst, wickeln Sie es um die Ränder und vermeiden Sie Ihren Schwanz. Obst kann eine Münze hervorbringen, wenn keine Münze oder kein Multiplikator aktiv ist. Früchte und Münzen lassen die Schlange wachsen. Münzen multiplizieren die Punkte von Früchten mit 2, 3 oder 4, bis der Timer abgelaufen ist.",
+      "dino": [
+        "Säubern Sie die Kakteen und beobachten Sie, wie hoch die Flugsaurier fliegen.",
+        "Für jedes Hindernis, das Sie überwinden, erhalten Sie einen Punkt."
+      ],
+      "flappy-bird": [
+        "Verdienen Sie einen Punkt für jeden Durchgang und einen für jede Feder.",
+        "Sparen Sie bis zu 3 Herzen. Jeder schützt Sie vor einer Kollision.",
+        "Erreichen Sie den Wasserfall nach 10 Durchgängen und die Schlucht nach 25."
+      ],
+      "game-of-life": "Erstellen Sie ein Muster aus lebenden Zellen und beobachten Sie, wie es sich entwickelt. Öffnen Sie unten die Spielregeln des Lebens, um eine ausführliche Erklärung zu erhalten.",
+      "night-circuit": "Weiche dem Verkehr aus, während das Tempo zunimmt. Für jedes Auto, an dem Sie vorbeikommen, erhalten Sie einen Punkt. Goldbatterien geben fünf Punkte und einen One-Treffer-Schild. Blaue Uhren bremsen den Verkehr für vier Sekunden.",
+      "tanks": [
+        "Verteidige die Basis in 20 Leveln. Räumen Sie jeden feindlichen Panzer aus dem Weg, um weiterzumachen.",
+        "Sammle Upgrades, Schilde, Bomben, Basisreparaturen und vorübergehende Einfrierungen des Feindes."
+      ]
+    },
+    "up": "Auf",
+    "down": "Runter",
+    "left": "Links",
+    "right": "Richtig",
+    "controls": "Richtungssteuerung"
+  },
+  "portfolio": {
+    "follow": "Folge mir",
+    "roles": [
+      "Full-Stack-QA-Ingenieur",
+      "Manueller QA-Ingenieur"
+    ],
+    "testing": [
+      "Automatisierung",
+      "Manuelles Testen",
+      "Frontend-Tests",
+      "Backend-Tests",
+      "Webtests",
+      "Mobiles Testen",
+      "Funktionstest",
+      "Systemtests",
+      "Integrationstests",
+      "End-to-End-Tests",
+      "Benutzeroberfläche/UX",
+      "API",
+      "Rauchtest",
+      "Regressionstests",
+      "Build-Überprüfung",
+      "Testen von Berichten und Geschäftslogik"
+    ],
+    "education": [
+      "2024 - 2025 | Automatisierungs-QS-Ingenieur | Quality Academy.",
+      "2023 - 2024 | Full-Stack-JavaScript-Entwickler | Elbrus Bootcamp.",
+      "2021 - 2022 | Manueller QA-Ingenieur | Quality Academy.",
+      "2020 - heute | Englischkurse | SkyEng, Duolingo, LinguaTrip.",
+      "2008 - 2015 | Staatliche Technische Universität Moskau „N. E. Bauman“ | Fakultät für Funktechnik | Entwicklung und Fertigungstechnologie funkelektronischer Geräte | Durchschnittsnote: 4,05."
+    ],
+    "environments": {
+      "production": "Produktionsumgebung",
+      "development": "Entwicklungsumgebung"
+    }
+  },
+  "account": {
+    "roundSaving": "Ergebnis wird gespeichert…",
+    "roundSaved": "Ergebnis gespeichert.",
+    "roundFailed": "Das Ergebnis konnte nicht gespeichert werden.",
+    "roundUnavailable": "Diese Runde kann nicht mehr auf dem Server gespeichert werden.",
+    "roundGuest": "Diese Runde verwendet einen lokalen Gastdatensatz.",
+    "errors": {
+      "httpsRequired": "Eine sichere HTTPS-Verbindung ist erforderlich.",
+      "invalidOrigin": "Die Anfrage konnte nicht verifiziert werden. Laden Sie die Seite neu und versuchen Sie es erneut.",
+      "passwordReused": "Wählen Sie ein anderes neues Passwort.",
+      "rateLimited": "Zu viele Anfragen. Bitte versuchen Sie es später noch einmal.",
+      "signedOut": "Ihre Sitzung ist beendet. Melden Sie sich erneut an.",
+      "sessionChanged": "Ihre Sitzung hat sich geändert. Öffnen Sie das Kontomenü erneut.",
+      "busy": "Warten Sie, bis die aktuelle Anfrage abgeschlossen ist.",
+      "invalidCategory": "Diese Spielkategorie ist nicht verfügbar.",
+      "invalidScore": "Die Punktzahl liegt außerhalb des zulässigen Bereichs."
+    }
+  }
+}

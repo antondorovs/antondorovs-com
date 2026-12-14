@@ -247,7 +247,7 @@ function createCoin(multiplier, colors) {
 
   const coin = pixelate(sprite);
   const label = coin.getContext('2d');
-  label.font = 'bold 14px monospace';
+  label.font = 'bold 14px "Inter Variable", sans-serif';
   label.textAlign = 'center';
   label.textBaseline = 'middle';
   label.fillStyle = colors.text;

@@ -1,3 +1,5 @@
+import { loadInterfaceCopy } from '../../shared/i18n/loadInterfaceCopy.js';
+
 const en = {
   lang: 'en', direction: 'ltr', signIn: 'Sign in', register: 'Sign up', registration: 'Registration',
   account: 'Profile', records: 'My records', menuRecords: 'Records', signOut: 'Sign out', password: 'Password',
@@ -98,7 +100,10 @@ const ru = {
 
 export async function loadAccountCopy(language, { htmlLang, direction }) {
   if (language === 'ru' || language === 'en') return language === 'ru' ? ru : en;
-  const { translations, accountDetails } = await import('./accountTranslations.js');
+  const [{ translations, accountDetails }, { account }] = await Promise.all([
+    import('./accountTranslations.js'),
+    loadInterfaceCopy(language),
+  ]);
   const localized = translations[language];
   if (!localized) throw new Error(`Missing account translation: ${language}`);
   const { unavailable, invalidInput, invalidCredentials, taken, passwordMismatch, ...labels } = localized;
@@ -111,10 +116,12 @@ export async function loadAccountCopy(language, { htmlLang, direction }) {
     ...en,
     ...labels,
     ...details,
+    ...account,
     lang: htmlLang,
     direction,
     repeatNewPassword: labels.confirmation,
     errors: {
+      ...account.errors,
       unavailable, requiredField: invalidInput, invalidRequest: invalidInput, invalidIdentifier: invalidInput, accountNotFound,
       invalidLogin: wrongPassword, invalidCurrentPassword: invalidCredentials,
       ...fieldErrors, ...duplicateErrors, passwordMismatch,

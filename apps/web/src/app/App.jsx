@@ -6,12 +6,15 @@ import { ConsentBanner } from '../modules/privacy/ConsentBanner.jsx';
 import { AccountProvider } from '../modules/account/AccountProvider.jsx';
 import { englishRoute, getGameByRoute, isPrivacyPolicyRoute, privacyAnalyticsRoute } from './routes.js';
 
+import { useSiteCopy } from '../shared/i18n/LanguageProvider.jsx';
+
 const ROUTE_TRANSITION_DURATION_MS = 300;
 const EnglishPage = lazy(() => import('../pages/EnglishPage/EnglishPage.jsx'));
 const GamePage = lazy(() => import('../pages/GamePage/GamePage.jsx').then((m) => ({ default: m.GamePage })));
 const PrivacyPolicyPage = lazy(() => import('../pages/PrivacyPolicyPage/PrivacyPolicyPage.jsx').then((m) => ({ default: m.PrivacyPolicyPage })));
 
 export function App() {
+  const { feedback } = useSiteCopy().interface;
   const hash = useHashRoute();
   const game = getGameByRoute(hash);
   const isEnglish = hash === englishRoute;
@@ -75,8 +78,8 @@ export function App() {
   return (
     <AccountProvider>
       <AnalyticsScripts />
-      <LoadErrorBoundary key={game?.key ?? (isPrivacyPolicy ? 'privacy' : isEnglish ? 'english' : 'home')}>
-        <Suspense fallback={<LoadingIndicator />}>
+      <LoadErrorBoundary feedback={feedback} key={game?.key ?? (isPrivacyPolicy ? 'privacy' : isEnglish ? 'english' : 'home')}>
+        <Suspense fallback={<LoadingIndicator label={feedback.loading} />}>
           {isPrivacyPolicy ? <PrivacyPolicyPage showAnalyticsSection={hash === privacyAnalyticsRoute} />
             : game ? <GamePage game={game} />
               : isEnglish ? <EnglishPage /> : <HomePage />}

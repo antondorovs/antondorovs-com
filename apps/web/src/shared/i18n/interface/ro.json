@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "engleză",
+    "title": "practica engleza",
+    "description": "Exersați vocabularul și gramatica în exerciții scurte.",
+    "open": "Trainer de engleză deschisă"
+  },
+  "montenegrin": "Muntenegru",
+  "feedback": {
+    "loading": "Se încarcă…",
+    "failure": "Pagina nu a putut fi încărcată. Verificați conexiunea și încercați din nou.",
+    "retry": "Reîncercați",
+    "dismiss": "Respingeți",
+    "languageFailure": "Nu s-a putut încărca limba"
+  },
+  "notice": {
+    "title": "Conturi și înregistrări ale jocului",
+    "lastUpdated": "Ultima actualizare: 1 decembrie 2026",
+    "paragraphs": [
+      "Când creați un cont, site-ul vă stochează porecla, orice nume, țară, e-mail sau număr de telefon pe care îl furnizați, un hash al parolei și datele înregistrării și ultima conectare reușită. Datele dvs. de contact sunt private. Puteți să vă editați detaliile sau să vă ștergeți contul și înregistrările din Profil.",
+      "Conectarea folosește un cookie primar esențial cu un identificator de sesiune aleatoriu, valabil până la 14 zile. Serverul stochează un hash al identificatorului, starea de expirare și revocare. Conectarea funcționează cu analiza opțională dezactivată. Site-ul folosește identificatori de scurtă durată, cu hash pentru a limita solicitările repetate și păstrează o intrare de audit pentru fiecare resetare a parolei de administrator.",
+      "Înregistrările oaspeților rămân în browser. Jocurile începute când sunteți conectat vă pot salva cel mai bun scor și data la care l-ați obținut în contul dvs. Clasamentul public afișează poreclele celor mai buni trei jucători, scorurile și orice steaguri ale țării pe care le-au ales. Scorurile anterioare ale invitaților rămân în browser după ce vă conectați."
+    ]
+  },
+  "patterns": {
+    "summary": "Descriere și reguli",
+    "select": "Alegeți un model prestabilit",
+    "names": {
+      "glider": "Planor",
+      "spaceship": "Navă spațială ușoară",
+      "middleweightSpaceship": "Navă spațială de greutate medie",
+      "heavyweightSpaceship": "Navă spațială grea",
+      "pentadecathlon": "Pentadecatlon",
+      "koksGalaxy": "Galaxia lui Kok",
+      "figureEight": "Figura opt",
+      "pulsar": "Pulsar",
+      "loafer": "Loafer",
+      "unix": "Unix",
+      "mold": "Mucegai",
+      "loaf": "Pâine",
+      "clock": "Ceasul",
+      "toad": "broască râioasă",
+      "boat": "barca",
+      "block": "Blocați",
+      "beacon": "far",
+      "beehive": "Stup",
+      "blinker": "Blinker",
+      "rPentomino": "R-pentomino",
+      "acorn": "Ghinda",
+      "gliderGun": "Pistol de planor Gosper"
+    }
+  },
+  "stages": [
+    "Avanpostul lacului",
+    "Străzi din cărămidă",
+    "Urme de pin",
+    "River Bend",
+    "Curtea de oțel",
+    "Prima gheață",
+    "Arce de piatră",
+    "Insulele Reed",
+    "Labirintul de la miezul nopții",
+    "Răscruce de drumuri",
+    "Porțile de zăpadă",
+    "Docuri uscate",
+    "Marsh Edge",
+    "Fortele Gemene",
+    "Labirint de gheață",
+    "Depozitul de pulbere",
+    "Deep Woods",
+    "Inel de apă",
+    "Ultima linie",
+    "Cetate"
+  ],
+  "game": {
+    "play": "Joacă",
+    "resume": "Continuă",
+    "pause": "Pauză",
+    "paused": "Întrerupt",
+    "fullscreen": "Ecran complet",
+    "exitFullscreen": "Ieșiți din ecranul complet",
+    "fullscreenError": "Ecranul complet nu este disponibil. Puteți continua să jucați aici.",
+    "snakeControls": [
+      "Tastele săgeți / WASD",
+      "Glisați sau utilizați butoanele de direcție",
+      "Spațiu - pauză"
+    ],
+    "snakeBonus": "monedă",
+    "snakeBoost": "Bonus activ",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Spațiu / ↑ / W pentru a sări",
+      "Țineți apăsat ↓ / S pentru a vă rață",
+      "Atingeți: atingeți câmpul pentru a sări, țineți apăsat Duck to duck"
+    ],
+    "dinoCrouch": "Rață",
+    "lifeControls": [
+      "Configurați grila",
+      "Apăsați Start pentru a rula simularea"
+    ],
+    "flappyControls": [
+      "Spațiu / ↑ / V",
+      "Faceți clic sau atingeți câmpul pentru a clape"
+    ],
+    "nightCircuitControls": [
+      "← / → sau A / D pentru a schimba benzile",
+      "Atingeți sau trageți peste drum pentru a vira",
+      "Esc pentru a face pauză"
+    ],
+    "nightCircuitBoard": "Drumul Circuit de noapte",
+    "nightCircuitSlow": "Încetinire · {value} s",
+    "prismBoard": "Placă Prism Foundry cu o previzualizare a piesei următoare",
+    "prismTouch": "Blocați controalele",
+    "prismActions": {
+      "left": "Deplasați-vă la stânga",
+      "right": "Deplasați-vă la dreapta",
+      "rotate": "Rotiți",
+      "down": "Mai jos",
+      "drop": "Aruncă"
+    },
+    "prismLines": "Rânduri eliminate: {value}",
+    "prismControls": [
+      "← / → sau A / D pentru a muta, ↑ sau W pentru a roti",
+      "↓ / S pentru a coborî, Spațiu pentru a coborî",
+      "Utilizați butoanele de pe ecranele tactile. Esc se întrerupe."
+    ],
+    "yardBoard": "Curte feroviară cu trei șine, patru comutatoare și trei terminale",
+    "yardSwitches": "Comutatoare pe șină",
+    "yardSwitch": "Comutator {value}",
+    "yardLives": "Au rămas șanse: {value}",
+    "yardControls": [
+      "Apăsați 1–4 sau atingeți butoanele numerotate pentru a schimba melodiile.",
+      "Esc se întrerupe."
+    ],
+    "emberCourtBoard": "Teren de tenis Ember Court",
+    "emberCourtControls": [
+      "← / → sau A / D pentru a muta racheta",
+      "Trageți peste teren pentru a vă deplasa pe un ecran tactil",
+      "Esc pentru a face pauză"
+    ],
+    "emberCourt": {
+      "board": "Scor de tenis",
+      "player": "tu",
+      "opponent": "Rival {value}",
+      "sets": "Seturi",
+      "games": "Jocuri",
+      "points": "Puncte",
+      "returns": "Retururi",
+      "advantage": "AD",
+      "deuce": "Deuce",
+      "tiebreak": "Departajare",
+      "seconds": "s",
+      "serving": [
+        "Tu slujești",
+        "Rival servește"
+      ],
+      "gameWon": "Joc câștigat",
+      "gameLost": "Joc pentru a rivaliza",
+      "setResult": [
+        "Set câștigat · {value}",
+        "Setat pentru a rivaliza · {value}"
+      ],
+      "matchResult": [
+        "Meci câștigat · {value}",
+        "Meci pierdut · {value}"
+      ],
+      "bonuses": {
+        "wide": "Rachetă largă",
+        "small": "Rachetă rivală mai mică",
+        "slow": "Minge mai lentă",
+        "fast": "Minge mai rapidă"
+      }
+    },
+    "liveRecordGuestHint": "Conectați-vă înainte de a începe să vă salvați scorul în clasament.",
+    "tanksControls": [
+      "Tastele săgeți sau WASD pentru a muta",
+      "Spațiu de foc",
+      "Utilizați butoanele de direcție și de declanșare de pe un ecran tactil"
+    ],
+    "tanksLives": "Vieți",
+    "tanksFire": "Foc",
+    "tanksBoard": "Arena de luptă cu tancuri",
+    "tanksArmor": "Armură",
+    "tanksWeapon": "izbucni",
+    "tanksBase": "Baza",
+    "tanksShield": "Scut",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Upgrade armura",
+      "weapon": "Upgrade de armă",
+      "shield": "Invulnerabilitatea",
+      "wipe": "Eliminați dușmanii",
+      "repair": "Reparație de bază",
+      "freeze": "Înghețați inamicii"
+    },
+    "tanksStage": "Scena",
+    "tanksEnemies": "Dușmani rămase",
+    "tanksPlayerStatus": "Jucător și bază",
+    "tanksClear": "Scena eliberată",
+    "tanksVictory": "Campanie finalizată",
+    "flappyFeathers": "pene",
+    "flappySeriesComplete": "Seria completă",
+    "flappySpareLife": "Salvați vieți",
+    "sound": "Sunetul",
+    "muteSound": "Sunet dezactivat",
+    "unmuteSound": "Activați sunetul",
+    "flappyPassages": "Au trecut perechi de bambus",
+    "flappyRegions": {
+      "valley": "Valea",
+      "waterfall": "Cascada",
+      "gorge": "Defileul"
+    },
+    "start": "Începeți",
+    "restart": "Joacă din nou",
+    "gameOver": "S-a terminat jocul",
+    "score": "Scor",
+    "record": "Cel mai bun al tău",
+    "generations": "Generații",
+    "bestGenerations": "Majoritatea generațiilor",
+    "howToPlay": "Controale",
+    "finish": "Termină",
+    "startHint": "Apăsați Start sau orice altă tastă pentru a începe",
+    "descriptions": {
+      "signal-yard": "Trimiteți fiecare tren la terminal cu simbolul potrivit. Schimbați comutatoarele înainte ca trenul să ajungă la ele. Livrările consecutive câștigă puncte bonus. Trei livrări greșite încheie runda.",
+      "prism-foundry": "Umpleți rândurile cu cristale care cad. Când un rând se eliberează, cristalele libere cad în fiecare coloană și pot începe un lanț. Fiecare piesă plasată câștigă puncte, iar lanțurile câștigă mai mult.",
+      "ember-court": [
+        "Câștigă două seturi scurte pentru a avansa la un rival mai dur.",
+        "Un set durează patru jocuri, cu un tiebreak la 3–3. Loviți bonusurile cu mingea. Înregistrarea vă numără returnările."
+      ],
+      "snake": "Mănâncă fructe, înfășoară marginile și evită coada. Fructul poate genera o monedă atunci când nicio monedă sau multiplicator nu este activ. Fructele și monedele cresc șarpele. Monedele înmulțesc punctele din fructe cu 2, 3 sau 4 până la sfârșitul cronometrului.",
+      "dino": [
+        "Curățați cactusii și urmăriți cât de sus zboară pterodactilii.",
+        "Fiecare obstacol pe care îl treceți câștigă un punct."
+      ],
+      "flappy-bird": [
+        "Câștigați un punct pentru fiecare trecere și unul pentru fiecare pană.",
+        "Salvați până la 3 inimi. Fiecare vă protejează de o coliziune.",
+        "Ajungeți la cascadă după 10 treceri și la defileu după 25."
+      ],
+      "game-of-life": "Creați un model de celule vii și urmăriți-l cum evoluează. Deschideți regulile Jocul vieții de mai jos pentru o explicație detaliată.",
+      "night-circuit": "Evitați traficul pe măsură ce ritmul crește. Fiecare mașină pe care o treceți câștigă un punct. Bateriile de aur oferă cinci puncte și un scut de o lovitură. Ceasurile albastre încetinesc traficul timp de patru secunde.",
+      "tanks": [
+        "Apără baza în 20 de etape. Șterge fiecare tanc inamic pentru a merge mai departe.",
+        "Luați upgrade-uri, scuturi, bombe, reparații de bază și înghețari temporare ale inamicului."
+      ]
+    },
+    "up": "Sus",
+    "down": "Jos",
+    "left": "Stânga",
+    "right": "Corect",
+    "controls": "Controale de direcție"
+  },
+  "portfolio": {
+    "follow": "Urmează-mă",
+    "roles": [
+      "Inginer Full Stack QA",
+      "Inginer manual QA"
+    ],
+    "testing": [
+      "Testează automatizarea",
+      "Testare manuală",
+      "Testare front-end",
+      "Testare backend",
+      "Testare web",
+      "Testare pe mobil",
+      "Testare funcțională",
+      "Testarea sistemului",
+      "Testarea integrării",
+      "Testare de la capăt la capăt",
+      "UI/UX",
+      "API",
+      "Testarea fumului",
+      "Testare de regresie",
+      "Verificarea construirii",
+      "Raport și testare a logicii de afaceri"
+    ],
+    "education": [
+      "2024 - 2025 | Inginer automatizare QA | Quality Academy.",
+      "2023 - 2024 | Dezvoltator JavaScript Full Stack | Elbrus Bootcamp.",
+      "2021 - 2022 | Inginer manual QA | Quality Academy.",
+      "2020 - prezent | cursuri de engleză | SkyEng, Duolingo, LinguaTrip.",
+      "2008 - 2015 | Universitatea Tehnică de Stat Bauman din Moscova | Facultatea de Inginerie Radio | Tehnologia de proiectare și producție a dispozitivelor electronice radio | GPA: 4,05."
+    ],
+    "environments": {
+      "production": "Mediul de producție",
+      "development": "Mediul de dezvoltare"
+    }
+  },
+  "account": {
+    "roundSaving": "Se salvează rezultatul...",
+    "roundSaved": "Rezultat salvat.",
+    "roundFailed": "Nu s-a putut salva rezultatul.",
+    "roundUnavailable": "Această rundă nu mai este eligibilă pentru salvarea pe server.",
+    "roundGuest": "Această rundă folosește un record de oaspeți local.",
+    "errors": {
+      "httpsRequired": "Este necesară o conexiune HTTPS securizată.",
+      "invalidOrigin": "Cererea nu a putut fi verificată. Reîncărcați pagina și încercați din nou.",
+      "passwordReused": "Alegeți o nouă parolă diferită.",
+      "rateLimited": "Prea multe cereri. Vă rugăm să încercați din nou mai târziu.",
+      "signedOut": "Sesiunea dvs. s-a încheiat. Conectați-vă din nou.",
+      "sessionChanged": "Sesiunea dvs. s-a schimbat. Deschideți din nou meniul contului.",
+      "busy": "Așteptați finalizarea cererii curente.",
+      "invalidCategory": "Această categorie de jocuri nu este disponibilă.",
+      "invalidScore": "Scorul este în afara intervalului permis."
+    }
+  }
+}

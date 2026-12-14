@@ -55,8 +55,7 @@ function readRound(game) {
 
 export function TanksGame() {
   const { running, copy } = useGameSession();
-  const { contentLanguage } = useLanguage();
-  const language = contentLanguage === 'ru' ? 'ru' : 'en';
+  const { contentLanguageTag, copy: siteCopy } = useLanguage();
   const gameRef = useRef(null);
   if (!gameRef.current) gameRef.current = createTanksGame();
   const game = gameRef.current;
@@ -184,9 +183,9 @@ export function TanksGame() {
   }
 
   return (
-    <section className="tanks-layout" lang={language}>
+    <section className="tanks-layout" lang={contentLanguageTag}>
       <GameSoundButton muted={muted} onToggle={toggleSound} />
-      <TanksPlayerHud round={round} copy={copy} language={language} stageCount={TANKS_STAGES.length}
+      <TanksPlayerHud round={round} copy={copy} stageName={siteCopy.interface.stages[round.stageIndex]} stageCount={TANKS_STAGES.length}
         armorLimit={ENEMY_TYPES[round.armorTier].armor} livesLimit={game.settings.lives}
         baseLimit={game.settings.baseArmor} weaponLimit={MAX_BURST} />
       <div className="tanks-board">

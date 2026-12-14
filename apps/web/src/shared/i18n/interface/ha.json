@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "Turanci",
+    "title": "Turanci aiki",
+    "description": "Koyi ƙamus da nahawu a cikin gajerun motsa jiki.",
+    "open": "Bude mai horar da Ingilishi"
+  },
+  "montenegrin": "Montenegrin",
+  "feedback": {
+    "loading": "Ana lodawa…",
+    "failure": "An kasa loda shafin. Duba haɗin ku kuma sake gwadawa.",
+    "retry": "Sake gwadawa",
+    "dismiss": "Korar",
+    "languageFailure": "An kasa loda harshe"
+  },
+  "notice": {
+    "title": "Asusu da bayanan wasan",
+    "lastUpdated": "An sabunta ta ƙarshe: 1 Disamba 2026",
+    "paragraphs": [
+      "Lokacin da kuka ƙirƙiri asusu, rukunin yanar gizon yana adana sunan laƙabinku, kowane suna, ƙasa, imel ko lambar wayar da kuka bayar, zaton kalmar sirri, da kwanakin rajista da shiga na ƙarshe na nasara. Bayanan tuntuɓar ku na sirri ne. Kuna iya shirya bayananku ko share asusunku da bayananku a cikin Bayanan martaba.",
+      "Shiga yana amfani da kuki mai mahimmanci na ɓangare na farko tare da mai gano zaman bazuwar, mai aiki har zuwa kwanaki 14. Sabar tana adana zanta na mai ganowa, ƙarewarsa da matsayin sokewa. Shiga yana aiki tare da nakasassu nazari na zaɓi. Gidan yanar gizon yana amfani da gajerun bayanai, masu gano haɗe-haɗe don iyakance maimaita buƙatun da kiyaye shigarwar dubawa don sake saitin kalmar sirri na kowane mai gudanarwa.",
+      "Bayanan baƙo suna tsayawa a cikin burauzar ku. Wasannin da aka fara yayin shiga suna iya adana mafi kyawun makinku da ranar da kuka cim ma asusunku. Matsayin jama'a yana nuna manyan sunayen 'yan wasa uku, maki da kowane tutocin ƙasar da suka zaɓa. Makin baƙo na baya yana tsayawa a cikin mai lilo bayan ka shiga."
+    ]
+  },
+  "patterns": {
+    "summary": "Bayani da dokoki",
+    "select": "Zaɓi tsarin saiti",
+    "names": {
+      "glider": "Glider",
+      "spaceship": "Jirgin ruwa mara nauyi",
+      "middleweightSpaceship": "Jirgin ruwa na matsakaicin nauyi",
+      "heavyweightSpaceship": "Jirgin ruwa mai nauyi mai nauyi",
+      "pentadecathlon": "Pentadecathlon",
+      "koksGalaxy": "Kok's galaxy",
+      "figureEight": "Hoto na takwas",
+      "pulsar": "Pulsar",
+      "loafer": "Loafer",
+      "unix": "Unix",
+      "mold": "Mold",
+      "loaf": "Loaf",
+      "clock": "Agogo",
+      "toad": "Toad",
+      "boat": "Jirgin ruwa",
+      "block": "Toshe",
+      "beacon": "Haske",
+      "beehive": "Kudan zuma",
+      "blinker": "Blinker",
+      "rPentomino": "R-pentino",
+      "acorn": "Acorn",
+      "gliderGun": "Gosper glider gun"
+    }
+  },
+  "stages": [
+    "Lake Outpost",
+    "Titin Brick",
+    "Waƙoƙin Pine",
+    "Kogin Bend",
+    "Karfe Yard",
+    "Kankara ta farko",
+    "Dutsen Dutse",
+    "Tsibirin Reed",
+    "Tsakar dare Maze",
+    "mararrabar hanya",
+    "Snow Gates",
+    "Busassun Docks",
+    "Marsh Edge",
+    "Twin Forts",
+    "Kankara Maze",
+    "Powder Depot",
+    "Deep Woods",
+    "Ruwan Ruwa",
+    "Layin Karshe",
+    "Citadel"
+  ],
+  "game": {
+    "play": "Wasa",
+    "resume": "Ci gaba",
+    "pause": "Dakata",
+    "paused": "An dakata",
+    "fullscreen": "Cikakken allo",
+    "exitFullscreen": "Fita cikakken allo",
+    "fullscreenError": "Babu cikakken allo. Kuna iya ci gaba da wasa anan.",
+    "snakeControls": [
+      "Maɓallan kibiya / WASD",
+      "Dokewa ko amfani da maɓallan shugabanci",
+      "Space - tsayawa"
+    ],
+    "snakeBonus": "Tsabar kudi",
+    "snakeBoost": "Bonus mai aiki",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "sarari / ↑ / W don tsalle",
+      "Riƙe ↓ / S zuwa duck",
+      "Taɓa: matsa filin don tsalle, riƙe Duck zuwa agwagwa"
+    ],
+    "dinoCrouch": "Gwaggo",
+    "lifeControls": [
+      "Saita grid",
+      "Danna Fara don gudanar da simintin"
+    ],
+    "flappyControls": [
+      "sarari / ↑ / W",
+      "Danna ko matsa filin don kadawa"
+    ],
+    "nightCircuitControls": [
+      "← / → ko A / D don canza hanyoyi",
+      "Matsa ko ja ƙetaren hanya don tuƙi",
+      "Esc don tsayawa"
+    ],
+    "nightCircuitBoard": "Hanyar Dare",
+    "nightCircuitSlow": "Sannu a hankali · {value} s",
+    "prismBoard": "Prism Foundry allon tare da samfoti na yanki na gaba",
+    "prismTouch": "Abubuwan toshewa",
+    "prismActions": {
+      "left": "Matsa hagu",
+      "right": "Matsa dama",
+      "rotate": "Juyawa",
+      "down": "Kasa",
+      "drop": "Sauke"
+    },
+    "prismLines": "Saukewa: {value}",
+    "prismControls": [
+      "← / → ko A / D don motsawa, ↑ ko W don juyawa",
+      "↓ / S zuwa ƙasa, sarari don sauke",
+      "Yi amfani da maɓallan akan allon taɓawa. Esc ya dakata."
+    ],
+    "yardBoard": "Filin jirgin ƙasa tare da waƙoƙi uku, masu sauyawa huɗu da tashoshi uku",
+    "yardSwitches": "Makullin dogo",
+    "yardSwitch": "Farashin {value}",
+    "yardLives": "Saukewa: {value}",
+    "yardControls": [
+      "Danna 1-4 ko matsa maɓallan masu lamba don canza waƙoƙi.",
+      "Esc ya dakata."
+    ],
+    "emberCourtBoard": "Kotun Tennis ta Ember Court",
+    "emberCourtControls": [
+      "← / → ko A / D don motsa raket",
+      "Jawo cikin kotun don matsawa akan allon taɓawa",
+      "Esc don tsayawa"
+    ],
+    "emberCourt": {
+      "board": "Makin wasan tennis",
+      "player": "Kai",
+      "opponent": "Farashin {value}",
+      "sets": "Saita",
+      "games": "Wasanni",
+      "points": "maki",
+      "returns": "Yana dawowa",
+      "advantage": "AD",
+      "deuce": "Deuce",
+      "tiebreak": "Katsewa",
+      "seconds": "s",
+      "serving": [
+        "Kuna hidima",
+        "Kishiya yayi hidima"
+      ],
+      "gameWon": "Wasan yayi nasara",
+      "gameLost": "Wasan ga kishiya",
+      "setResult": [
+        "Rahoton da aka ƙayyade na {value}",
+        "Saita zuwa kishiya · {value}"
+      ],
+      "matchResult": [
+        "Wasan ya ci · {value}",
+        "{value} ya ɓace"
+      ],
+      "bonuses": {
+        "wide": "Fadin raket",
+        "small": "Karamin fafatawa",
+        "slow": "Kwallo a hankali",
+        "fast": "Kwallo mafi sauri"
+      }
+    },
+    "liveRecordGuestHint": "Shiga kafin fara don ajiye maki zuwa allon jagora.",
+    "tanksControls": [
+      "Maɓallan kibiya ko WASD don motsawa",
+      "Space zuwa wuta",
+      "Yi amfani da jagora da maɓallin wuta akan allon taɓawa"
+    ],
+    "tanksLives": "Rayuwa",
+    "tanksFire": "Wuta",
+    "tanksBoard": "fagen fama Tanki",
+    "tanksArmor": "Makamai",
+    "tanksWeapon": "Fashewa",
+    "tanksBase": "Tushen",
+    "tanksShield": "Garkuwa",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Haɓaka makamai",
+      "weapon": "Haɓaka makami",
+      "shield": "Rashin rauni",
+      "wipe": "Share makiya",
+      "repair": "Gyaran tushe",
+      "freeze": "Daskare makiya"
+    },
+    "tanksStage": "Mataki",
+    "tanksEnemies": "Makiya sun rage",
+    "tanksPlayerStatus": "Mai kunnawa da tushe",
+    "tanksClear": "An share matakin",
+    "tanksVictory": "Yakin ya cika",
+    "flappyFeathers": "Fuka-fukai",
+    "flappySeriesComplete": "Tsawon ya cika",
+    "flappySpareLife": "Rayayyun rayuka",
+    "sound": "Sauti",
+    "muteSound": "Yi shiru",
+    "unmuteSound": "Kunna sauti",
+    "flappyPassages": "Bamboo nau'i-nau'i sun wuce",
+    "flappyRegions": {
+      "valley": "Kwarin",
+      "waterfall": "Ruwan ruwa",
+      "gorge": "Gorge"
+    },
+    "start": "Fara",
+    "restart": "Yi sake kunnawa",
+    "gameOver": "Wasa ya kare",
+    "score": "Maki",
+    "record": "Mafi kyawun ku",
+    "generations": "Zamani",
+    "bestGenerations": "Yawancin tsararraki",
+    "howToPlay": "Sarrafa",
+    "finish": "Gama",
+    "startHint": "Danna Fara ko kowane maɓalli don farawa",
+    "descriptions": {
+      "signal-yard": "Aika kowane jirgin ƙasa zuwa tashar tashar tare da alamar da ta dace. Canja maɓallai kafin jirgin ya isa gare su. Bayarwa a jere suna samun maki bonus. Isarwa mara kyau guda uku sun ƙare zagaye.",
+      "prism-foundry": "Cika layuka da lu'ulu'u masu faɗuwa. Lokacin da jeri ya share, lu'ulu'u masu sako-sako suna raguwa a kowane shafi kuma suna iya fara sarka. Kowane yanki da aka sanya yana samun maki, kuma sarƙoƙi suna samun ƙari.",
+      "ember-court": [
+        "Lashe gajerun saiti biyu don ci gaba zuwa ga babban abokin hamayya.",
+        "Saitin yana ɗaukar wasanni huɗu, tare da ƙetare a 3–3. Buga kari tare da kwallon. Rikodin yana ƙidayar dawowar ku."
+      ],
+      "snake": "Ku ci 'ya'yan itace, kunsa gefen gefuna kuma ku guje wa wutsiyar ku. 'Ya'yan itãcen marmari na iya haifar da tsabar kuɗi lokacin da babu tsabar kuɗi ko mai yawa da ke aiki. 'Ya'yan itace da tsabar kudi suna girma maciji. Tsabar kudi suna ninka maki daga 'ya'yan itace da 2, 3 ko 4 har sai mai ƙidayar lokaci ya ƙare.",
+      "dino": [
+        "Share cacti kuma kalli yadda pterodactyls ke tashi.",
+        "Kowane cikas da ka wuce yana samun maki."
+      ],
+      "flappy-bird": [
+        "Sami maki ɗaya don kowane fasinja da ɗaya don kowane gashin tsuntsu.",
+        "Ajiye har zuwa zukata 3. Kowannensu yana kare ku daga karo.",
+        "Kai ruwa bayan wucewa 10 da kwazazzabo bayan 25."
+      ],
+      "game-of-life": "Ƙirƙiri tsarin sel masu rai da kallon yadda suke faruwa. Bude dokokin Wasan Rayuwa da ke ƙasa don cikakken bayani.",
+      "night-circuit": "Dodge zirga-zirga kamar yadda taki ya dauka. Duk motar da ka wuce tana samun maki ɗaya. Batirin zinari yana ba da maki biyar da garkuwa mai bugu ɗaya. Blue clocks yana jinkirta zirga-zirga na daƙiƙa huɗu.",
+      "tanks": [
+        "Kare tushe a cikin matakai 20. Share kowane tanki na abokan gaba don ci gaba.",
+        "Dauki haɓakawa, garkuwa, bama-bamai, gyare-gyaren tushe, da daskarewar maƙiyi na ɗan lokaci."
+      ]
+    },
+    "up": "Sama",
+    "down": "Kasa",
+    "left": "Hagu",
+    "right": "Dama",
+    "controls": "Gudanar da jagora"
+  },
+  "portfolio": {
+    "follow": "Ku biyo ni",
+    "roles": [
+      "Injiniyan Cikakkun Stack QA",
+      "Injiniyan QA na Manual"
+    ],
+    "testing": [
+      "Gwajin sarrafa kansa",
+      "Gwajin hannu",
+      "Gwajin gaba",
+      "Gwajin baya",
+      "Gwajin yanar gizo",
+      "Gwajin wayar hannu",
+      "Gwajin aiki",
+      "Gwajin tsarin",
+      "Gwajin haɗin kai",
+      "Gwajin ƙarshe-zuwa-ƙarshe",
+      "UI/UX",
+      "API",
+      "Gwajin hayaki",
+      "Gwajin koma baya",
+      "Gina tabbaci",
+      "Rahoton rahoto da gwajin dabaru na kasuwanci"
+    ],
+    "education": [
+      "2024 – 2025 | Automation QA Engineer | Quality Academy.",
+      "2023 – 2024 | Full Stack JavaScript Developer | Elbrus Bootcamp.",
+      "2021 – 2022 | Manual QA Engineer | Quality Academy.",
+      "2020 – yanzu | Kwasa-kwasan Turanci | SkyEng, Duolingo, LinguaTrip.",
+      "2008 – 2015 | Bauman Moscow State Technical University | Sashen injiniyan rediyo | Zane da fasahar kera na’urorin rediyo da lantarki | Matsakaicin maki: 4.05."
+    ],
+    "environments": {
+      "production": "Yanayin samarwa",
+      "development": "Yanayin ci gaba"
+    }
+  },
+  "account": {
+    "roundSaving": "Ajiye sakamako…",
+    "roundSaved": "An adana sakamako.",
+    "roundFailed": "An kasa ajiye sakamakon.",
+    "roundUnavailable": "Wannan zagaye bai cancanci yin ajiyar sabar ba.",
+    "roundGuest": "Wannan zagaye yana amfani da rikodin baƙo na gida.",
+    "errors": {
+      "httpsRequired": "Ana buƙatar amintaccen haɗin HTTPS.",
+      "invalidOrigin": "Ba a iya tabbatar da bukatar ba. Sake shigar da shafin kuma a sake gwadawa.",
+      "passwordReused": "Zaɓi sabon kalmar sirri daban.",
+      "rateLimited": "Bukatu da yawa. Da fatan za a sake gwadawa daga baya.",
+      "signedOut": "Zaman ku ya ƙare. Sake shiga",
+      "sessionChanged": "Zaman ku ya canza. Bude menu na asusun kuma.",
+      "busy": "Jira buƙatar ta yanzu ta ƙare.",
+      "invalidCategory": "Babu wannan nau'in wasan.",
+      "invalidScore": "Makin yana wajen kewayon da aka yarda."
+    }
+  }
+}

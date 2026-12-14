@@ -5,8 +5,8 @@ export const navItems = [
   { key: 'about', href: '#about' },
   { key: 'experience', href: '#experience' },
   { key: 'contacts', href: '#contacts' },
+  { key: 'english', href: '#english' },
   { key: 'games', href: '#games' },
-  { key: 'english', href: englishRoute },
   { key: 'signIn', href: '#up', scrollToTop: true },
 ];
 

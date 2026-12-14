@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "Ingliz",
+    "title": "Ingliz amaliyoti",
+    "description": "Qisqa mashqlarda lug'at va grammatikani mashq qiling.",
+    "open": "Ochiq ingliz trener"
+  },
+  "montenegrin": "Chernogoriya",
+  "feedback": {
+    "loading": "Yuklanmoqda…",
+    "failure": "Sahifani yuklab bo‘lmadi. Ulanishingizni tekshiring va qaytadan urining.",
+    "retry": "Qayta urinish",
+    "dismiss": "Rad etish",
+    "languageFailure": "Tilni yuklab bo‘lmadi"
+  },
+  "notice": {
+    "title": "Hisoblar va o'yin yozuvlari",
+    "lastUpdated": "Oxirgi yangilangan: 2026 yil 1 dekabr",
+    "paragraphs": [
+      "Hisob qaydnomasini yaratganingizda, sayt sizning taxallusingizni, siz ko'rsatgan har qanday ism, mamlakat, elektron pochta yoki telefon raqamingizni, parol xeshini, ro'yxatdan o'tgan sana va oxirgi muvaffaqiyatli kirishni saqlaydi. Sizning aloqa ma'lumotlaringiz maxfiydir. Profilda maʼlumotlaringizni tahrirlashingiz yoki hisobingiz va yozuvlaringizni oʻchirishingiz mumkin.",
+      "Kirish 14 kungacha amal qiladigan tasodifiy seans identifikatoriga ega muhim birinchi tomon cookie faylidan foydalanadi. Server identifikator xeshini, uning amal qilish muddati va bekor qilish holatini saqlaydi. Tizimga kirish ixtiyoriy tahlil oʻchirilgan holda ishlaydi. Sayt takroriy so'rovlarni cheklash uchun qisqa muddatli, xeshlangan identifikatorlardan foydalanadi va har bir administrator parolini tiklash uchun audit yozuvini saqlaydi.",
+      "Mehmon yozuvlari brauzeringizda qoladi. Tizimga kirganingizda boshlangan oʻyinlar sizning eng yaxshi ballingiz va erishgan sanangizni hisobingizga saqlashi mumkin. Ommaviy reytingda eng yaxshi uchta o'yinchining taxalluslari, ochkolari va ular tanlagan har qanday mamlakat bayroqlari ko'rsatiladi. Oldingi mehmon ballari tizimga kirganingizdan keyin brauzerda qoladi."
+    ]
+  },
+  "patterns": {
+    "summary": "Tavsif va qoidalar",
+    "select": "Oldindan o'rnatilgan naqshni tanlang",
+    "names": {
+      "glider": "Planer",
+      "spaceship": "Yengil kosmik kema",
+      "middleweightSpaceship": "O'rta vaznli kosmik kema",
+      "heavyweightSpaceship": "Og'ir vaznli kosmik kema",
+      "pentadecathlon": "Pentadekatlon",
+      "koksGalaxy": "Kok galaktikasi",
+      "figureEight": "Sakkizinchi rasm",
+      "pulsar": "Pulsar",
+      "loafer": "Loafer",
+      "unix": "Unix",
+      "mold": "Qolib",
+      "loaf": "Non",
+      "clock": "Soat",
+      "toad": "Toad",
+      "boat": "Qayiq",
+      "block": "Bloklash",
+      "beacon": "Mayoq",
+      "beehive": "Asalari uyasi",
+      "blinker": "Miltillovchi",
+      "rPentomino": "R-pentomino",
+      "acorn": "Acorn",
+      "gliderGun": "Gosper planer quroli"
+    }
+  },
+  "stages": [
+    "Ko'l posti",
+    "G'ishtli ko'chalar",
+    "Qarag'ay izlari",
+    "Daryo burmasi",
+    "Chelik hovli",
+    "Birinchi muz",
+    "Tosh arklar",
+    "Reed orollari",
+    "Yarim tungi labirint",
+    "Chorrahalar",
+    "Qor darvozalari",
+    "Quruq doklar",
+    "Marsh Edge",
+    "Egizak qal'alar",
+    "Muz labirintasi",
+    "Chang ombori",
+    "Chuqur o'rmonlar",
+    "Suv halqasi",
+    "Oxirgi qator",
+    "Qal'a"
+  ],
+  "game": {
+    "play": "O'ynang",
+    "resume": "Davom eting",
+    "pause": "Pauza",
+    "paused": "Pauza qilingan",
+    "fullscreen": "To'liq ekran",
+    "exitFullscreen": "Toʻliq ekrandan chiqish",
+    "fullscreenError": "Toʻliq ekran mavjud emas. Bu yerda oʻynashni davom ettirishingiz mumkin.",
+    "snakeControls": [
+      "O'q tugmalari / WASD",
+      "Yo‘nalish tugmalaridan suring yoki foydalaning",
+      "Bo'sh joy - pauza"
+    ],
+    "snakeBonus": "tanga",
+    "snakeBoost": "Faol bonus",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "O'tish uchun bo'sh joy / ↑ / Vt",
+      "O'rdak qilish uchun ↓ / S ni ushlab turing",
+      "Tegish: sakrash uchun maydonga teging, oʻrdak uchun oʻrdakni ushlab turing"
+    ],
+    "dinoCrouch": "o'rdak",
+    "lifeControls": [
+      "Tarmoqni o'rnating",
+      "Simulyatsiyani ishga tushirish uchun Start tugmasini bosing"
+    ],
+    "flappyControls": [
+      "Kosmos / ↑ / Vt",
+      "Qoplash uchun maydonni bosing yoki bosing"
+    ],
+    "nightCircuitControls": [
+      "← / → yoki chiziqni o'zgartirish uchun A / D",
+      "Rulda boshqarish uchun yo‘l bo‘ylab teging yoki torting",
+      "To'xtatib turish uchun Esc"
+    ],
+    "nightCircuitBoard": "Tungi aylanish yo'li",
+    "nightCircuitSlow": "Sekinlashuv · {value} s",
+    "prismBoard": "Keyingi qismni oldindan ko'rish bilan Prism Foundry taxtasi",
+    "prismTouch": "Blok boshqaruvlari",
+    "prismActions": {
+      "left": "Chapga siljiting",
+      "right": "O'ngga siljiting",
+      "rotate": "Aylantirish",
+      "down": "Pastroq",
+      "drop": "Qoldirish"
+    },
+    "prismLines": "Qatorlar tozalandi: {value}",
+    "prismControls": [
+      "← / → yoki harakat qilish uchun A / D, aylantirish uchun ↑ yoki Vt",
+      "↓ / S pastga tushirish, bo'sh joy tushirish",
+      "Sensorli ekranlardagi tugmalardan foydalaning. Esc pauza qiladi."
+    ],
+    "yardBoard": "Uchta yo'l, to'rtta kalit va uchta terminalli temir yo'l hovlisi",
+    "yardSwitches": "Temir yo'l kalitlari",
+    "yardSwitch": "Kommutator {value}",
+    "yardLives": "Imkoniyatlar qoldi: {value}",
+    "yardControls": [
+      "Treklarni almashtirish uchun 1–4 ni bosing yoki raqamlangan tugmalarni bosing.",
+      "Esc pauza qiladi."
+    ],
+    "emberCourtBoard": "Ember Court tennis korti",
+    "emberCourtControls": [
+      "Raketani siljitish uchun ← / → yoki A / D ni bosing",
+      "Sensorli ekranda harakatlanish uchun maydon bo‘ylab harakatlantiring",
+      "To'xtatib turish uchun Esc"
+    ],
+    "emberCourt": {
+      "board": "Tennis hisobi",
+      "player": "Siz",
+      "opponent": "Raqib {value}",
+      "sets": "Setlar",
+      "games": "O'yinlar",
+      "points": "Ballar",
+      "returns": "Qaytadi",
+      "advantage": "AD",
+      "deuce": "Deuce",
+      "tiebreak": "Taybreyk",
+      "seconds": "s",
+      "serving": [
+        "Siz xizmat qilasiz",
+        "Raqib xizmat qiladi"
+      ],
+      "gameWon": "O'yin g'alaba qozondi",
+      "gameLost": "Raqib uchun o'yin",
+      "setResult": [
+        "G'alaba to'plami · {value}",
+        "Raqibga qo'yildi · {value}"
+      ],
+      "matchResult": [
+        "O'yin g'alaba qozondi · {value}",
+        "O'yin mag'lubiyatga uchradi · {value}"
+      ],
+      "bonuses": {
+        "wide": "Keng raketka",
+        "small": "Kichikroq raqib raketkasi",
+        "slow": "Sekinroq to'p",
+        "fast": "Tezroq to'p"
+      }
+    },
+    "liveRecordGuestHint": "O'z ballingizni peshqadamlar jadvaliga saqlashni boshlashdan oldin tizimga kiring.",
+    "tanksControls": [
+      "Ko'chirish uchun o'q tugmalari yoki WASD",
+      "Yong'in uchun bo'sh joy",
+      "Sensorli ekrandagi yo'nalish va olov tugmalaridan foydalaning"
+    ],
+    "tanksLives": "Yashaydi",
+    "tanksFire": "Yong'in",
+    "tanksBoard": "Tank jang maydoni",
+    "tanksArmor": "Qurol",
+    "tanksWeapon": "Portlash",
+    "tanksBase": "Baza",
+    "tanksShield": "Qalqon",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Qurolni yangilash",
+      "weapon": "Qurolni yangilash",
+      "shield": "Daxlsizlik",
+      "wipe": "Dushmanlarni tozalang",
+      "repair": "Baza ta'mirlash",
+      "freeze": "Dushmanlarni muzlatib qo'ying"
+    },
+    "tanksStage": "Bosqich",
+    "tanksEnemies": "Qolgan dushmanlar",
+    "tanksPlayerStatus": "O'yinchi va tayanch",
+    "tanksClear": "Bosqich tozalandi",
+    "tanksVictory": "Kampaniya tugallandi",
+    "flappyFeathers": "Tuklar",
+    "flappySeriesComplete": "Chiziq tugallandi",
+    "flappySpareLife": "Zaxira hayot",
+    "sound": "Ovoz",
+    "muteSound": "Ovozni o'chirish",
+    "unmuteSound": "Ovozni yoqish",
+    "flappyPassages": "Bambuk juftlari o'tdi",
+    "flappyRegions": {
+      "valley": "Vodiy",
+      "waterfall": "Sharshara",
+      "gorge": "Dara"
+    },
+    "start": "Boshlash",
+    "restart": "Yana o'ynang",
+    "gameOver": "O'yin tugadi",
+    "score": "Gol",
+    "record": "Sizning eng yaxshi",
+    "generations": "Avlodlar",
+    "bestGenerations": "Aksariyat avlodlar",
+    "howToPlay": "Boshqaruv",
+    "finish": "Tugatish",
+    "startHint": "Boshlash uchun Start yoki boshqa tugmani bosing",
+    "descriptions": {
+      "signal-yard": "Har bir poezdni mos keladigan belgi bilan terminalga yuboring. Poezd ularga yetib borguncha kalitlarni almashtiring. Ketma-ket etkazib berish bonus ballarini oladi. Uchta noto'g'ri etkazib berish raundni tugatadi.",
+      "prism-foundry": "Qatorlarni tushayotgan kristallar bilan to'ldiring. Qator tozalanganda, bo'shashgan kristallar har bir ustunga tushadi va zanjirni boshlashi mumkin. Har bir joylashtirilgan parcha ball oladi va zanjirlar ko'proq pul oladi.",
+      "ember-court": [
+        "Qattiqroq raqibga o'tish uchun ikkita qisqa to'plamni yutib oling.",
+        "Set to'rtta o'yindan iborat bo'lib, tay-brek 3–3 da. To'p bilan bonuslarni uring. Rekord sizning daromadlaringizni hisoblaydi."
+      ],
+      "snake": "Meva iste'mol qiling, qirralarning atrofiga o'rang va dumidan saqlaning. Meva tanga yoki multiplikator faol bo'lmaganda tanga chiqarishi mumkin. Meva va tangalar ilonni o'stiradi. Taymer tugaguniga qadar tangalar mevadan olingan ballarni 2, 3 yoki 4 ga ko'paytiradi.",
+      "dino": [
+        "Kaktuslarni tozalang va pterodaktillarning qanchalik baland uchishini tomosha qiling.",
+        "Siz o'tgan har bir to'siq bir ball oladi."
+      ],
+      "flappy-bird": [
+        "Har bir o'tish uchun bir ochko va har bir tuk uchun bitta ball oling.",
+        "3 tagacha yurakni saqlang. Ularning har biri sizni to'qnashuvdan himoya qiladi.",
+        "10 o'tishdan keyin sharsharaga va 25 dan keyin daraga yetib boring."
+      ],
+      "game-of-life": "Tirik hujayralar namunasini yarating va uning rivojlanishini kuzating. Batafsil tushuntirish uchun quyidagi “Hayot oʻyini” qoidalarini oching.",
+      "night-circuit": "Tezlik oshgani sayin, tirbandlikdan qoching. Siz o'tadigan har bir mashina bitta ball oladi. Oltin batareyalar besh ball va bir zarbali qalqon beradi. Moviy soatlar harakatni to'rt soniyaga sekinlashtiradi.",
+      "tanks": [
+        "20 bosqichda bazani himoya qiling. Davom etish uchun har bir dushman tankini tozalang.",
+        "Yangilanishlarni, qalqonlarni, bombalarni, bazani ta'mirlashni va vaqtinchalik dushmanni muzlatib qo'ying."
+      ]
+    },
+    "up": "Yuqoriga",
+    "down": "Pastga",
+    "left": "Chapga",
+    "right": "To'g'ri",
+    "controls": "Yo'nalishni boshqarish"
+  },
+  "portfolio": {
+    "follow": "Menga ergashing",
+    "roles": [
+      "Full Stack QA muhandisi",
+      "Qo'llanma QA muhandisi"
+    ],
+    "testing": [
+      "Sinovni avtomatlashtirish",
+      "Qo'lda sinov",
+      "Frontend testi",
+      "Backend testi",
+      "Veb-test",
+      "Mobil test",
+      "Funktsional test",
+      "Tizim sinovi",
+      "Integratsiya testi",
+      "Oxir-oqibat sinov",
+      "UI/UX",
+      "API",
+      "Tutun sinovi",
+      "Regressiya testi",
+      "Qurilish tekshiruvi",
+      "Hisobot va biznes mantiqiy testi"
+    ],
+    "education": [
+      "2024 - 2025 | Avtomatlashtirish QA muhandisi | Quality Academy.",
+      "2023 - 2024 | Full Stack JavaScript Developer | Elbrus Bootcamp.",
+      "2021 - 2022 | Qo'llanma QA muhandisi | Quality Academy.",
+      "2020 - hozirgi | Ingliz tili kurslari | SkyEng, Duolingo, LinguaTrip.",
+      "2008 - 2015 | Bauman nomidagi Moskva davlat texnika universiteti | Radiotexnika fakulteti | Radioelektron qurilmalarni loyihalash va ishlab chiqarish texnologiyasi | GPA: 4.05."
+    ],
+    "environments": {
+      "production": "Ishlab chiqarish muhiti",
+      "development": "Rivojlanish muhiti"
+    }
+  },
+  "account": {
+    "roundSaving": "Natija saqlanmoqda…",
+    "roundSaved": "Natija saqlandi.",
+    "roundFailed": "Natija saqlanmadi.",
+    "roundUnavailable": "Bu tur endi serverda saqlash uchun mos emas.",
+    "roundGuest": "Bu turda mahalliy mehmonlar rekordidan foydalaniladi.",
+    "errors": {
+      "httpsRequired": "Xavfsiz HTTPS ulanishi talab qilinadi.",
+      "invalidOrigin": "So‘rovni tekshirib bo‘lmadi. Sahifani qayta yuklang va qaytadan urining.",
+      "passwordReused": "Boshqa yangi parolni tanlang.",
+      "rateLimited": "Juda koʻp soʻrovlar. Keyinroq qayta urinib ko‘ring.",
+      "signedOut": "Seansingiz tugadi. Qaytadan kiring.",
+      "sessionChanged": "Seansingiz o'zgardi. Hisob menyusini yana oching.",
+      "busy": "Joriy so'rov tugashini kuting.",
+      "invalidCategory": "Bu oʻyin toifasi mavjud emas.",
+      "invalidScore": "Ballar ruxsat etilgan diapazondan tashqarida."
+    }
+  }
+}

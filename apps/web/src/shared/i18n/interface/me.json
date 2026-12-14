@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "Engleski",
+    "title": "Vježbe engleskog",
+    "description": "Vježbajte vokabular i gramatiku kroz kratke zadatke.",
+    "open": "Otvorite vježbe"
+  },
+  "montenegrin": "crnogorski",
+  "feedback": {
+    "loading": "Učitavanje…",
+    "failure": "Nije moguće učitati stranicu. Proverite vezu i pokušajte ponovo.",
+    "retry": "Pokušajte ponovo",
+    "dismiss": "Odbaci",
+    "languageFailure": "Nije moguće učitati jezik"
+  },
+  "notice": {
+    "title": "Računi i evidencija igara",
+    "lastUpdated": "Poslednje ažuriranje: 1. decembra 2026",
+    "paragraphs": [
+      "Kada kreirate nalog, sajt čuva vaš nadimak, bilo koje ime, zemlju, adresu e-pošte ili telefonski broj koji navedete, heš lozinke i datume registracije i poslednjeg uspešnog prijavljivanja. Vaši kontakt podaci su privatni. Možete da izmenite svoje detalje ili da izbrišete svoj nalog i zapise u profilu.",
+      "Prijavljivanje koristi osnovni kolačić prve strane sa nasumičnim identifikatorom sesije, koji važi do 14 dana. Server čuva heš identifikatora, njegov status isteka i opoziva. Prijavljivanje funkcioniše sa onemogućenom opcionom analitikom. Sajt koristi kratkotrajne, heširane identifikatore da ograniči ponovljene zahteve i čuva unos revizije za svako resetovanje administratorske lozinke.",
+      "Zapisi gostiju ostaju u vašem pretraživaču. Igre započete dok ste prijavljeni mogu sačuvati vaš najbolji rezultat i datum kada ste ga postigli na vašem nalogu. Javna rang lista prikazuje nadimke tri najbolja igrača, rezultate i sve zastave zemlje koje su odabrali. Prethodni rezultati gostiju ostaju u pregledaču nakon što se prijavite."
+    ]
+  },
+  "patterns": {
+    "summary": "Opis i pravila",
+    "select": "Izaberite unapred podešeni obrazac",
+    "names": {
+      "glider": "Jedrilica",
+      "spaceship": "Lagani svemirski brod",
+      "middleweightSpaceship": "Svemirski brod srednje težine",
+      "heavyweightSpaceship": "Teški svemirski brod",
+      "pentadecathlon": "Pentadecathlon",
+      "koksGalaxy": "Kokova galaksija",
+      "figureEight": "Slika osam",
+      "pulsar": "Pulsar",
+      "loafer": "Loafer",
+      "unix": "Unik",
+      "mold": "Mould",
+      "loaf": "Loaf",
+      "clock": "Sat",
+      "toad": "Krastača",
+      "boat": "Brod",
+      "block": "Blokiraj",
+      "beacon": "Beacon",
+      "beehive": "Pčelinjak",
+      "blinker": "Blinker",
+      "rPentomino": "R-pentomino",
+      "acorn": "Acorn",
+      "gliderGun": "Gosper jedrilica"
+    }
+  },
+  "stages": [
+    "Lake Outpost",
+    "Brick Streets",
+    "Pine Tracks",
+    "River Bend",
+    "Steel Iard",
+    "Prvi led",
+    "Kameni lukovi",
+    "Reed Islands",
+    "Midnight Maze",
+    "Raskršće",
+    "Snežna kapija",
+    "Dri Docks",
+    "Marsh Edge",
+    "Tvin Forts",
+    "Ice Maze",
+    "Povder Depot",
+    "Deep Voods",
+    "Vodeni prsten",
+    "Last Line",
+    "Citadel"
+  ],
+  "game": {
+    "play": "Igraj",
+    "resume": "Nastavi",
+    "pause": "Pauza",
+    "paused": "Pauzirano",
+    "fullscreen": "Ceo ekran",
+    "exitFullscreen": "Izađite preko celog ekrana",
+    "fullscreenError": "Ceo ekran nije dostupan. Možete nastaviti da igrate ovde.",
+    "snakeControls": [
+      "Tasteri sa strelicama / VASD",
+      "Prevucite ili koristite dugmad za pravac",
+      "Razmak — pauza"
+    ],
+    "snakeBonus": "Novčić",
+    "snakeBoost": "Aktivni bonus",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Razmak / ↑ / V za skok",
+      "Držite ↓ / S da se sagnete",
+      "Dodir: dodirnite polje da biste skočili, držite Patku da biste se sagnuli"
+    ],
+    "dinoCrouch": "Duck",
+    "lifeControls": [
+      "Postavite mrežu",
+      "Pritisnite Start da pokrenete simulaciju"
+    ],
+    "flappyControls": [
+      "Prostor / ↑ / V",
+      "Kliknite ili dodirnite polje da biste preklopili"
+    ],
+    "nightCircuitControls": [
+      "← / → ili A / D da biste promenili traku",
+      "Dodirnite ili prevucite preko puta da biste upravljali",
+      "Esc za pauzu"
+    ],
+    "nightCircuitBoard": "Put noćnog kola",
+    "nightCircuitSlow": "Usporavanje · {value} s",
+    "prismBoard": "Prism Foundri tabla sa pregledom sledećeg dela",
+    "prismTouch": "Blokirajte kontrole",
+    "prismActions": {
+      "left": "Pomeri levo",
+      "right": "Pomeri desno",
+      "rotate": "Rotiraj",
+      "down": "Niže",
+      "drop": "Drop"
+    },
+    "prismLines": "Očišćeni redovi: {value}",
+    "prismControls": [
+      "← / → ili A / D za pomeranje, ↑ ili V za rotaciju",
+      "↓ / S za spuštanje, razmak za ispuštanje",
+      "Koristite dugmad na ekranima osetljivim na dodir. Esc pauzira."
+    ],
+    "yardBoard": "Železnička stanica sa tri koloseka, četiri skretnice i tri terminala",
+    "yardSwitches": "Rail skretnice",
+    "yardSwitch": "Prekidač {value}",
+    "yardLives": "Preostale šanse: {value}",
+    "yardControls": [
+      "Pritisnite 1–4 ili dodirnite numerisana dugmad da biste promenili numere.",
+      "Esc pauzira."
+    ],
+    "emberCourtBoard": "Teniski teren Ember Court",
+    "emberCourtControls": [
+      "← / → ili A / D da pomerite reket",
+      "Prevucite preko terena da biste se kretali po ekranu osetljivom na dodir",
+      "Esc za pauzu"
+    ],
+    "emberCourt": {
+      "board": "Tennis score",
+      "player": "Vi",
+      "opponent": "Rival {value}",
+      "sets": "Setovi",
+      "games": "Igre",
+      "points": "Poeni",
+      "returns": "Povratak",
+      "advantage": "AD",
+      "deuce": "Deuce",
+      "tiebreak": "Tiebreak",
+      "seconds": "s",
+      "serving": [
+        "Ti služiš",
+        "Rival servira"
+      ],
+      "gameWon": "Dobijena utakmica",
+      "gameLost": "Igra protiv rivala",
+      "setResult": [
+        "Dobijeni set · {value}",
+        "Postavljeno kao rival · {value}"
+      ],
+      "matchResult": [
+        "Dobijena utakmica · {value}",
+        "Izgubljena utakmica · {value}"
+      ],
+      "bonuses": {
+        "wide": "Široki reket",
+        "small": "Manji rivalski reket",
+        "slow": "Sporija lopta",
+        "fast": "Brža lopta"
+      }
+    },
+    "liveRecordGuestHint": "Prijavite se pre nego što počnete da čuvate svoj rezultat na tabeli.",
+    "tanksControls": [
+      "Tasteri sa strelicama ili VASD za kretanje",
+      "Prostor za vatru",
+      "Koristite dugmad za smer i pucanje na ekranu osetljivom na dodir"
+    ],
+    "tanksLives": "Živi",
+    "tanksFire": "Vatra",
+    "tanksBoard": "Tenkovska borbena arena",
+    "tanksArmor": "Oklop",
+    "tanksWeapon": "Burst",
+    "tanksBase": "Baza",
+    "tanksShield": "Štit",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Nadogradnja oklopa",
+      "weapon": "Nadogradnja oružja",
+      "shield": "Neranjivost",
+      "wipe": "Očistite neprijatelje",
+      "repair": "Popravka baze",
+      "freeze": "Zamrznite neprijatelje"
+    },
+    "tanksStage": "Stage",
+    "tanksEnemies": "Preostali neprijatelji",
+    "tanksPlayerStatus": "Igrač i baza",
+    "tanksClear": "Stage očišćen",
+    "tanksVictory": "Kampanja je završena",
+    "flappyFeathers": "Perje",
+    "flappySeriesComplete": "Niz završen",
+    "flappySpareLife": "Poštede živote",
+    "sound": "Zvuk",
+    "muteSound": "Isključi zvuk",
+    "unmuteSound": "Omogući zvuk",
+    "flappyPassages": "Bambusovi parovi prošli",
+    "flappyRegions": {
+      "valley": "Vallei",
+      "waterfall": "Vodopad",
+      "gorge": "Gorge"
+    },
+    "start": "Počni",
+    "restart": "Igraj ponovo",
+    "gameOver": "Igra je gotova",
+    "score": "Rezultat",
+    "record": "Tvoje najbolje",
+    "generations": "Generacije",
+    "bestGenerations": "Većina generacija",
+    "howToPlay": "Kontrole",
+    "finish": "Završi",
+    "startHint": "Pritisnite Start ili bilo koji drugi taster da započnete",
+    "descriptions": {
+      "signal-yard": "Pošaljite svaki voz na terminal sa odgovarajućim simbolom. Promenite prekidače pre nego što voz stigne do njih. Uzastopne isporuke donose bonus poene. Tri pogrešne isporuke završavaju rundu.",
+      "prism-foundry": "Popunite redove kristalima koji padaju. Kada se red očisti, labavi kristali padaju u svaku kolonu i mogu započeti lanac. Svaki postavljeni komad zarađuje poene, a lanci zarađuju više.",
+      "ember-court": [
+        "Osvojite dva kratka seta da biste napredovali do težeg rivala.",
+        "Set traje četiri gema, uz taj-brejk pri 3–3. Pogodite bonuse loptom. Zapis broji vaše povrate."
+      ],
+      "snake": "Jedite voće, omotajte ivice i izbegavajte rep. Voće može da iznedri novčić kada nijedan novčić ili množilac nisu aktivni. Voće i novčići rastu zmiju. Novčići množe poene iz voća za 2, 3 ili 4 dok se tajmer ne završi.",
+      "dino": [
+        "Očistite kaktuse i gledajte koliko visoko pterodaktili lete.",
+        "Svaka prepreka koju prođete donosi poen."
+      ],
+      "flappy-bird": [
+        "Zaradite jedan poen za svaki prolaz i jedan za svako pero.",
+        "Sačuvajte do 3 srca. Svaka vas štiti od sudara.",
+        "Do vodopada stižete nakon 10 prolaza i do klisure nakon 25."
+      ],
+      "game-of-life": "Napravite obrazac živih ćelija i gledajte kako se razvija. Otvorite pravila igre života ispod za detaljno objašnjenje.",
+      "night-circuit": "Izbegnite saobraćaj kako se tempo povećava. Svaki automobil koji prođete donosi jedan poen. Zlatne baterije daju pet poena i štit od jednog udarca. Plavi satovi usporavaju saobraćaj na četiri sekunde.",
+      "tanks": [
+        "Odbranite bazu u 20 faza. Očistite svaki neprijateljski tenk da biste nastavili dalje.",
+        "Pokupite nadogradnje, štitove, bombe, popravke baza i privremeno zamrzavanje neprijatelja."
+      ]
+    },
+    "up": "Gore",
+    "down": "Dole",
+    "left": "Levo",
+    "right": "Tačno",
+    "controls": "Kontrole pravca"
+  },
+  "portfolio": {
+    "follow": "Prati me",
+    "roles": [
+      "Full Stack QA inženjer",
+      "Ručni QA inženjer"
+    ],
+    "testing": [
+      "Automatizacija",
+      "Ručno testiranje",
+      "Frontend testiranje",
+      "Backend testiranje",
+      "Web testiranje",
+      "Mobilno testiranje",
+      "Funkcionalno testiranje",
+      "Testiranje sistema",
+      "Integracijsko testiranje",
+      "Testiranje od kraja do kraja",
+      "UI/UX",
+      "API",
+      "Testiranje dima",
+      "Regresijsko testiranje",
+      "Verifikacija gradnje",
+      "Testiranje izvještaja i poslovne logike"
+    ],
+    "education": [
+      "2024 - 2025 | Inženjer za kontrolu kvaliteta automatizacije | Quality Academy.",
+      "2023 - 2024 | Full Stack JavaScript Developer | Elbrus Bootcamp.",
+      "2021 - 2022 | Ručni QA inženjer | Quality Academy.",
+      "2020 - danas | Kursevi engleskog jezika | SkyEng, Duolingo, LinguaTrip.",
+      "2008 - 2015 | Moskovski državni tehnički univerzitet „N. E. Bauman“ | Fakultet radiotehnike | Projektovanje i tehnologija proizvodnje radio-elektronskih uređaja | Prosječna ocjena: 4.05."
+    ],
+    "environments": {
+      "production": "Proizvodno okruženje",
+      "development": "Razvojno okruženje"
+    }
+  },
+  "account": {
+    "roundSaving": "Pohranjivanje rezultata…",
+    "roundSaved": "Rezultat je sačuvan.",
+    "roundFailed": "Nije moguće sačuvati rezultat.",
+    "roundUnavailable": "Ova runda više ne ispunjava uslove za čuvanje servera.",
+    "roundGuest": "Ova runda koristi lokalni rekord gostiju.",
+    "errors": {
+      "httpsRequired": "Potrebna je sigurna HTTPS veza.",
+      "invalidOrigin": "Zahtjev nije mogao biti potvrđen. Ponovo učitajte stranicu i pokušajte ponovo.",
+      "passwordReused": "Odaberite drugu novu lozinku.",
+      "rateLimited": "Previše zahtjeva. Molimo pokušajte ponovo kasnije.",
+      "signedOut": "Vaša sesija je završena. Prijavite se ponovo.",
+      "sessionChanged": "Vaša sesija se promijenila. Ponovo otvorite meni naloga.",
+      "busy": "Sačekajte da se trenutni zahtjev završi.",
+      "invalidCategory": "Ova kategorija igara nije dostupna.",
+      "invalidScore": "Rezultat je izvan dozvoljenog raspona."
+    }
+  }
+}

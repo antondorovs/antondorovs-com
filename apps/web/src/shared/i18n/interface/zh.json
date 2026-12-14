@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "英语",
+    "title": "英语练习",
+    "description": "通过简短的练习练习词汇和语法。",
+    "open": "开设英语培训师"
+  },
+  "montenegrin": "黑山",
+  "feedback": {
+    "loading": "加载中...",
+    "failure": "无法加载页面。检查您的连接并重试。",
+    "retry": "重试",
+    "dismiss": "解雇",
+    "languageFailure": "无法加载语言"
+  },
+  "notice": {
+    "title": "账户和游戏记录",
+    "lastUpdated": "最后更新日期：2026 年 12 月 1 日",
+    "paragraphs": [
+      "当您创建帐户时，网站会存储您的昵称、您提供的任何姓名、国家/地区、电子邮件或电话号码、密码哈希以及注册日期和上次成功登录的日期。您的联系方式是私人的。您可以在个人资料中编辑您的详细信息或删除您的帐户和记录。",
+      "登录使用带有随机会话标识符的基本第一方 Cookie，有效期最长为 14 天。服务器存储标识符的散列、其过期和撤销状态。登录可在禁用可选分析的情况下进行。该站点使用短暂的散列标识符来限制重复请求，并为每个管理员密码重置保留审核条目。",
+      "访客记录保留在您的浏览器中。登录后开始的游戏可以将您的最佳得分以及获得该得分的日期保存到您的帐户中。公开排名显示前三名玩家的昵称、分数以及他们选择的国家国旗。登录后，之前的访客分数会保留在浏览器中。"
+    ]
+  },
+  "patterns": {
+    "summary": "说明和规则",
+    "select": "选择预设模式",
+    "names": {
+      "glider": "滑翔机",
+      "spaceship": "轻型宇宙飞船",
+      "middleweightSpaceship": "中量级宇宙飞船",
+      "heavyweightSpaceship": "重量级太空飞船",
+      "pentadecathlon": "五项全能",
+      "koksGalaxy": "科克星系",
+      "figureEight": "图八",
+      "pulsar": "脉冲星",
+      "loafer": "乐福鞋",
+      "unix": "Unix",
+      "mold": "模具",
+      "loaf": "面包",
+      "clock": "时钟",
+      "toad": "蟾蜍",
+      "boat": "船",
+      "block": "块",
+      "beacon": "灯塔",
+      "beehive": "蜂巢",
+      "blinker": "闪光器",
+      "rPentomino": "R-五联",
+      "acorn": "橡子",
+      "gliderGun": "高斯珀滑翔机枪"
+    }
+  },
+  "stages": [
+    "前哨湖",
+    "砖街",
+    "松轨",
+    "河湾",
+    "钢场",
+    "第一冰",
+    "石拱门",
+    "芦苇群岛",
+    "午夜迷宫",
+    "十字路口",
+    "雪门",
+    "干船坞",
+    "沼泽边缘",
+    "双堡",
+    "冰迷宫",
+    "粉库",
+    "深林",
+    "水环",
+    "最后一行",
+    "城堡"
+  ],
+  "game": {
+    "play": "玩",
+    "resume": "继续",
+    "pause": "暂停",
+    "paused": "已暂停",
+    "fullscreen": "全屏",
+    "exitFullscreen": "退出全屏",
+    "fullscreenError": "全屏不可用。你可以继续在这里玩。",
+    "snakeControls": [
+      "方向键/WASD",
+      "滑动或使用方向按钮",
+      "空间——暂停"
+    ],
+    "snakeBonus": "硬币",
+    "snakeBoost": "活跃奖金",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "空格 / ↑ / W 跳跃",
+      "按住 ↓ / S 躲避",
+      "触摸：点击场地跳跃，按住鸭子鸭子"
+    ],
+    "dinoCrouch": "鸭子",
+    "lifeControls": [
+      "设置网格",
+      "按开始运行模拟"
+    ],
+    "flappyControls": [
+      "空格/↑/W",
+      "单击或点击要拍动的字段"
+    ],
+    "nightCircuitControls": [
+      "← / → 或 A / D 变道",
+      "点击或拖动过马路即可驾驶",
+      "Esc 暂停"
+    ],
+    "nightCircuitBoard": "夜间环路",
+    "nightCircuitSlow": "减速 · {value} 秒",
+    "prismBoard": "Prism Foundry 板以及下一件作品的预览",
+    "prismTouch": "块控制",
+    "prismActions": {
+      "left": "向左移动",
+      "right": "向右移动",
+      "rotate": "旋转",
+      "down": "较低",
+      "drop": "掉落"
+    },
+    "prismLines": "清除的行数：{value}",
+    "prismControls": [
+      "← / → 或 A / D 移动，↑ 或 W 旋转",
+      "↓ / S 下降，空格下降",
+      "使用触摸屏上的按钮。 Esc 暂停。"
+    ],
+    "yardBoard": "拥有三条轨道、四个道岔和三个终点站的铁路站场",
+    "yardSwitches": "轨道道岔",
+    "yardSwitch": "开关{value}",
+    "yardLives": "剩余机会：{value}",
+    "yardControls": [
+      "按 1–4 或点击数字按钮可切换曲目。",
+      "Esc 暂停。"
+    ],
+    "emberCourtBoard": "Ember Court 网球场",
+    "emberCourtControls": [
+      "← / → 或 A / D 移动球拍",
+      "在触摸屏上拖动穿过球场即可移动",
+      "Esc 暂停"
+    ],
+    "emberCourt": {
+      "board": "网球比分",
+      "player": "你",
+      "opponent": "对手{value}",
+      "sets": "套装",
+      "games": "游戏",
+      "points": "积分",
+      "returns": "退货",
+      "advantage": "AD",
+      "deuce": "平局",
+      "tiebreak": "决胜局",
+      "seconds": "s",
+      "serving": [
+        "你服务",
+        "对手发球"
+      ],
+      "gameWon": "比赛获胜",
+      "gameLost": "比赛对手",
+      "setResult": [
+        "套装赢了·{value}",
+        "设定对手 · {value}"
+      ],
+      "matchResult": [
+        "比赛获胜 · {value}",
+        "比赛失败 · {value}"
+      ],
+      "bonuses": {
+        "wide": "宽球拍",
+        "small": "较小的对手球拍",
+        "slow": "较慢的球",
+        "fast": "更快的球"
+      }
+    },
+    "liveRecordGuestHint": "在开始将您的分数保存到排行榜之前先登录。",
+    "tanksControls": [
+      "方向键或WASD移动",
+      "开火空间",
+      "使用触摸屏上的方向按钮和启动按钮"
+    ],
+    "tanksLives": "生活",
+    "tanksFire": "火",
+    "tanksBoard": "坦克战场",
+    "tanksArmor": "装甲",
+    "tanksWeapon": "爆发",
+    "tanksBase": "基地",
+    "tanksShield": "盾牌",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "装甲升级",
+      "weapon": "武器升级",
+      "shield": "刀枪不入",
+      "wipe": "清除敌人",
+      "repair": "底座修复",
+      "freeze": "冻结敌人"
+    },
+    "tanksStage": "舞台",
+    "tanksEnemies": "剩余敌人",
+    "tanksPlayerStatus": "玩家和基地",
+    "tanksClear": "舞台已清除",
+    "tanksVictory": "活动完成",
+    "flappyFeathers": "羽毛",
+    "flappySeriesComplete": "连胜完成",
+    "flappySpareLife": "余生",
+    "sound": "声音",
+    "muteSound": "静音",
+    "unmuteSound": "启用声音",
+    "flappyPassages": "竹对过",
+    "flappyRegions": {
+      "valley": "山谷",
+      "waterfall": "瀑布",
+      "gorge": "峡谷"
+    },
+    "start": "开始",
+    "restart": "再玩一次",
+    "gameOver": "游戏结束",
+    "score": "分数",
+    "record": "你最好的",
+    "generations": "几代人",
+    "bestGenerations": "大多数世代",
+    "howToPlay": "控制",
+    "finish": "完成",
+    "startHint": "按开始或任何其他键开始",
+    "descriptions": {
+      "signal-yard": "将每列火车发送到带有匹配符号的终点站。在火车到达之前更换道岔。连续交付可获得奖励积分。三次错误的投球结束了本轮比赛。",
+      "prism-foundry": "用掉落的水晶填满行。当一行被清除时，松散的晶体会掉落在每一列中，并可以形成一条链。每个放置的棋子都会赚取积分，连锁棋子会赚取更多积分。",
+      "ember-court": [
+        "赢得两盘短盘，晋级到更强大的对手。",
+        "一盘需要四局比赛，平局为 3-3 决胜局。用球击中奖金。记录会计算您的回报。"
+      ],
+      "snake": "吃水果，包住边缘并避开尾巴。当没有硬币或乘数处于活动状态时，水果可以生成硬币。水果和硬币可以让蛇成长。硬币会将水果的分数乘以 2、3 或 4，直到计时器结束。",
+      "dino": [
+        "清除仙人掌，观察翼龙飞多高。",
+        "您通过的每个障碍都会获得一分。"
+      ],
+      "flappy-bird": [
+        "每通过一次即可获得一分，每羽毛一分。",
+        "最多可节省 3 颗心。每一个都可以保护您免受碰撞。",
+        "10 关后到达瀑布，25 关后到达峡谷。"
+      ],
+      "game-of-life": "创建活细胞的模式并观察它的演变。打开下面的生命游戏规则了解详细说明。",
+      "night-circuit": "随着速度加快，躲避交通。您经过的每辆车都会获得一分。金电池可提供 5 点和一击护盾。蓝色时钟使车流减慢四秒钟。",
+      "tanks": [
+        "在 20 个关卡中保卫基地。清除所有敌方坦克以继续前进。",
+        "获取升级、护盾、炸弹、基地维修和暂时冻结敌人。"
+      ]
+    },
+    "up": "向上",
+    "down": "向下",
+    "left": "左",
+    "right": "右",
+    "controls": "方向控制"
+  },
+  "portfolio": {
+    "follow": "跟我来",
+    "roles": [
+      "全栈质量保证工程师",
+      "手动QA工程师"
+    ],
+    "testing": [
+      "自动化测试",
+      "手动测试",
+      "前端测试",
+      "后端测试",
+      "网页测试",
+      "移动测试",
+      "功能测试",
+      "系统测试",
+      "集成测试",
+      "端到端测试",
+      "用户界面/用户体验",
+      "应用程序编程接口",
+      "烟雾测试",
+      "回归测试",
+      "构建验证",
+      "报告和业务逻辑测试"
+    ],
+    "education": [
+      "2024 - 2025 | Automation QA Engineer | Quality Academy。",
+      "2023 - 2024 | Full Stack JavaScript Developer | Elbrus Bootcamp。",
+      "2021 - 2022 | Manual QA Engineer | Quality Academy。",
+      "2020 年至今 | 英语课程 | SkyEng、Duolingo、LinguaTrip。",
+      "2008 - 2015 | 鲍曼莫斯科国立技术大学 | 无线电工程系 | 无线电电子设备的设计与制造技术 | 平均成绩：4.05。"
+    ],
+    "environments": {
+      "production": "生产环境",
+      "development": "开发环境"
+    }
+  },
+  "account": {
+    "roundSaving": "保存结果...",
+    "roundSaved": "结果已保存。",
+    "roundFailed": "无法保存结果。",
+    "roundUnavailable": "本轮不再符合服务器保存条件。",
+    "roundGuest": "本轮使用本地嘉宾记录。",
+    "errors": {
+      "httpsRequired": "需要安全的 HTTPS 连接。",
+      "invalidOrigin": "无法验证该请求。重新加载页面并重试。",
+      "passwordReused": "选择不同的新密码。",
+      "rateLimited": "请求太多。请稍后重试。",
+      "signedOut": "您的会话已结束。再次登录。",
+      "sessionChanged": "您的会话已更改。再次打开帐户菜单。",
+      "busy": "等待当前请求完成。",
+      "invalidCategory": "该游戏类别不可用。",
+      "invalidScore": "分数超出允许范围。"
+    }
+  }
+}

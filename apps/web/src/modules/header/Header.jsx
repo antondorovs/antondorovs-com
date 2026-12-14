@@ -376,7 +376,7 @@ export function Header({ centerLinkKey, variant = 'default', activeKey }) {
   const links = menuItems.map((item) => (
     <a key={item.key} href={item.href} onClick={(event) => handleNavClick(event, item)}
       aria-current={activeKey === item.key ? 'page' : undefined}>
-      <HeaderLabel text={item.key === 'english' ? (language === 'ru' ? 'Английский' : 'English') : copy.nav[item.key]} />
+      <HeaderLabel text={item.key === 'english' ? copy.interface.trainer.nav : copy.nav[item.key]} />
     </a>
   ));
 
@@ -582,6 +582,9 @@ function LanguageButton({ buttonRef, copy, isOpen, language, languageOptions, on
 }
 
 function LanguageMenu({ className = '', copy, currentLanguage, languageOptions, menuRef, onSelect, style }) {
+  const { copy: siteCopy } = useLanguage();
+  const locale = currentLanguage === 'me' ? 'sr-Latn' : getLanguageOption(currentLanguage).htmlLang;
+  const names = new Intl.DisplayNames(locale, { type: 'language', fallback: 'none' });
   return (
     <div
       ref={menuRef}
@@ -609,7 +612,11 @@ function LanguageMenu({ className = '', copy, currentLanguage, languageOptions, 
               onClick={() => onSelect(languageOption.id)}
             >
               <LanguageFlag language={languageOption} />
-              <HeaderLabel text={languageOption.nativeName} lang={languageOption.htmlLang} dir={languageOption.direction} />
+              <span className="site-header__language-names">
+                <bdi lang={languageOption.htmlLang}>{languageOption.nativeName}</bdi>
+                {' — '}
+                <bdi>{languageOption.id === 'me' ? siteCopy.interface.montenegrin : names.of(languageOption.id) ?? languageOption.nativeName}</bdi>
+              </span>
             </button>
           );
         })}
@@ -626,7 +633,7 @@ function ThemeModeButton({ buttonRef, copy, effectiveTheme, isOpen, themeMode, o
       className="site-header__theme-button"
       ref={buttonRef}
       type="button"
-      aria-label={copy.buttonLabel({ selectedMode: label, effectiveTheme })}
+      aria-label={copy.buttonLabel({ selectedMode: label, effectiveTheme: copy.modes[effectiveTheme] })}
       aria-expanded={isOpen}
       aria-haspopup="menu"
       onClick={onClick}

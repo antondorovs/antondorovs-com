@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "Anglisht",
+    "title": "Ushtrime anglishteje",
+    "description": "Praktikoni fjalorin dhe gramatikën me ushtrime të shkurtra.",
+    "open": "Filloni ushtrimet"
+  },
+  "montenegrin": "malazeze",
+  "feedback": {
+    "loading": "Po ngarkohet…",
+    "failure": "Faqja nuk mund të ngarkohej. Kontrollo lidhjen tënde dhe provo sërish.",
+    "retry": "Provo sërish",
+    "dismiss": "Largoje",
+    "languageFailure": "Gjuha nuk mund të ngarkohej"
+  },
+  "notice": {
+    "title": "Llogaritë dhe të dhënat e lojës",
+    "lastUpdated": "Përditësimi i fundit: 1 dhjetor 2026",
+    "paragraphs": [
+      "Kur krijoni një llogari, faqja ruan pseudonimin tuaj, çdo emër, shtet, email ose numër telefoni që jepni, një hash fjalëkalimi dhe datat e regjistrimit dhe identifikimin e fundit të suksesshëm. Të dhënat tuaja të kontaktit janë private. Mund të modifikoni të dhënat tuaja ose të fshini llogarinë dhe të dhënat tuaja në \"Profil\".",
+      "Identifikimi përdor një cookie thelbësore të palës së parë me një identifikues të rastësishëm të sesionit, i vlefshëm deri në 14 ditë. Serveri ruan një hash të identifikuesit, statusin e skadimit dhe revokimit të tij. Identifikimi funksionon me analitikë opsionale të çaktivizuara. Sajti përdor identifikues jetëshkurtër dhe të hash për të kufizuar kërkesat e përsëritura dhe mban një hyrje auditimi për çdo rivendosje të fjalëkalimit të administratorit.",
+      "Të dhënat e të ftuarve qëndrojnë në shfletuesin tuaj. Lojërat e filluara kur jeni identifikuar mund të ruajnë rezultatin tuaj më të mirë dhe datën kur e keni arritur atë në llogarinë tuaj. Renditja publike shfaq pseudonimet e tre lojtarëve kryesorë, rezultatet dhe çdo flamur shteti që ata zgjodhën. Rezultatet e mëparshme të të ftuarve qëndrojnë në shfletues pasi të identifikoheni."
+    ]
+  },
+  "patterns": {
+    "summary": "Përshkrimi dhe rregullat",
+    "select": "Zgjidhni një model të paracaktuar",
+    "names": {
+      "glider": "glider",
+      "spaceship": "Anije kozmike e lehtë",
+      "middleweightSpaceship": "Anije kozmike me peshë të mesme",
+      "heavyweightSpaceship": "Anije kozmike me peshë të rëndë",
+      "pentadecathlon": "Pentadekatlon",
+      "koksGalaxy": "galaktika e Kokut",
+      "figureEight": "Figura tetë",
+      "pulsar": "Pulsar",
+      "loafer": "Moafer",
+      "unix": "Unix",
+      "mold": "myk",
+      "loaf": "Bukë",
+      "clock": "Ora",
+      "toad": "Toad",
+      "boat": "Varkë",
+      "block": "Blloko",
+      "beacon": "Fener",
+      "beehive": "Kosherja e bletëve",
+      "blinker": "Blinker",
+      "rPentomino": "R-pentomino",
+      "acorn": "Acorn",
+      "gliderGun": "Armë glider Gosper"
+    }
+  },
+  "stages": [
+    "Posta e Liqenit",
+    "Rrugët me tulla",
+    "Gjurmët e pishës",
+    "Përkulja e lumit",
+    "Oborr çeliku",
+    "Akullin e parë",
+    "Harkat prej guri",
+    "Ishujt Reed",
+    "Labirint i mesnatës",
+    "Udhëkryq",
+    "Portat e borës",
+    "Doke të thata",
+    "Skaji i kënetës",
+    "Fortesa Binjake",
+    "Labirint i akullit",
+    "Depo pluhuri",
+    "Deep Woods",
+    "Unaza e ujit",
+    "Linja e fundit",
+    "Kalaja"
+  ],
+  "game": {
+    "play": "Luaj",
+    "resume": "Vazhdoni",
+    "pause": "Ndalo",
+    "paused": "Në pauzë",
+    "fullscreen": "Ekrani i plotë",
+    "exitFullscreen": "Dilni nga ekrani i plotë",
+    "fullscreenError": "Ekrani i plotë nuk ofrohet. Mund të vazhdoni të luani këtu.",
+    "snakeControls": [
+      "Shigjetat / WASD",
+      "Rrëshqitni ose përdorni butonat e drejtimit",
+      "Hapësirë - pauzë"
+    ],
+    "snakeBonus": "Monedhë",
+    "snakeBoost": "Bonus aktiv",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Hapësirë / ↑ / W për të kërcyer",
+      "Mbajeni ↓ / S në rosë",
+      "Prekni: prekni fushën për të kërcyer, mbajeni Duck to duck"
+    ],
+    "dinoCrouch": "Duck",
+    "lifeControls": [
+      "Vendosni rrjetin",
+      "Shtypni Start për të ekzekutuar simulimin"
+    ],
+    "flappyControls": [
+      "Hapësirë / ↑ / W",
+      "Klikoni ose prekni fushën për ta përplasur"
+    ],
+    "nightCircuitControls": [
+      "← / → ose A / D për të ndryshuar korsinë",
+      "Prekni ose zvarritni përgjatë rrugës për të drejtuar",
+      "Esc në pauzë"
+    ],
+    "nightCircuitBoard": "Rruga e qarkut të natës",
+    "nightCircuitSlow": "Ngadalësim · {value} s",
+    "prismBoard": "Pllaka Prism Foundry me një pamje paraprake të pjesës tjetër",
+    "prismTouch": "Blloko kontrollet",
+    "prismActions": {
+      "left": "Lëviz majtas",
+      "right": "Lëviz djathtas",
+      "rotate": "Rrotulloje",
+      "down": "Më e ulët",
+      "drop": "Bie"
+    },
+    "prismLines": "Rreshtat e pastruar: {value}",
+    "prismControls": [
+      "← / → ose A / D për të lëvizur, ↑ ose W për të rrotulluar",
+      "↓ / S për të ulur, Hapësirë për të rënë",
+      "Përdorni butonat në ekranet me prekje. Esc ndalon."
+    ],
+    "yardBoard": "Oborr hekurudhor me tre shina, katër çelësa dhe tre terminale",
+    "yardSwitches": "Çelësat hekurudhor",
+    "yardSwitch": "Ndërprerësi {value}",
+    "yardLives": "Shanset e mbetura: {value}",
+    "yardControls": [
+      "Shtypni 1–4 ose prekni butonat me numër për të ndërruar titujt.",
+      "Esc ndalon."
+    ],
+    "emberCourtBoard": "Fushë tenisi Ember Court",
+    "emberCourtControls": [
+      "← / → ose A / D për të lëvizur raketën",
+      "Zvarriteni nëpër fushë për të lëvizur në një ekran me prekje",
+      "Esc në pauzë"
+    ],
+    "emberCourt": {
+      "board": "Rezultati i tenisit",
+      "player": "Ju",
+      "opponent": "Rival {value}",
+      "sets": "Komplete",
+      "games": "Lojëra",
+      "points": "Pikat",
+      "returns": "Kthimet",
+      "advantage": "pas Krishtit",
+      "deuce": "Deuce",
+      "tiebreak": "Tiebreak",
+      "seconds": "s",
+      "serving": [
+        "Ju shërbeni",
+        "Rivali shërben"
+      ],
+      "gameWon": "Loja e fituar",
+      "gameLost": "Lojë për rivalin",
+      "setResult": [
+        "Seti i fituar · {value}",
+        "Vendosur për rival · {value}"
+      ],
+      "matchResult": [
+        "Ndeshja e fituar · {value}",
+        "Ndeshja e humbur · {value}"
+      ],
+      "bonuses": {
+        "wide": "Raketë e gjerë",
+        "small": "Raketa më e vogël rivale",
+        "slow": "Topi më i ngadalshëm",
+        "fast": "Topi më i shpejtë"
+      }
+    },
+    "liveRecordGuestHint": "Hyni përpara se të filloni të ruani rezultatin tuaj në tabelën e drejtuesve.",
+    "tanksControls": [
+      "Shigjetat ose WASD për të lëvizur",
+      "Hapësirë për zjarr",
+      "Përdorni butonat e drejtimit dhe të ndezjes në një ekran me prekje"
+    ],
+    "tanksLives": "Jeton",
+    "tanksFire": "zjarr",
+    "tanksBoard": "Arena e betejës së tankeve",
+    "tanksArmor": "Forca të blinduara",
+    "tanksWeapon": "Shpërthim",
+    "tanksBase": "Baza",
+    "tanksShield": "Mburoja",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Përmirësimi i armaturës",
+      "weapon": "Përmirësimi i armëve",
+      "shield": "Paprekshmëria",
+      "wipe": "Pastro armiqtë",
+      "repair": "Riparimi i bazës",
+      "freeze": "Ngrini armiqtë"
+    },
+    "tanksStage": "Skena",
+    "tanksEnemies": "Armiqtë e mbetur",
+    "tanksPlayerStatus": "Lojtar dhe bazë",
+    "tanksClear": "Faza u pastrua",
+    "tanksVictory": "Fushata përfundoi",
+    "flappyFeathers": "Pupla",
+    "flappySeriesComplete": "Vija e plotë",
+    "flappySpareLife": "Jetë rezervë",
+    "sound": "Tingull",
+    "muteSound": "Hesht zërin",
+    "unmuteSound": "Aktivizo tingullin",
+    "flappyPassages": "Kaluan çifte bambuje",
+    "flappyRegions": {
+      "valley": "Lugina",
+      "waterfall": "Ujëvara",
+      "gorge": "Gryka"
+    },
+    "start": "Filloni",
+    "restart": "Luaj përsëri",
+    "gameOver": "Loja ka mbaruar",
+    "score": "Rezultati",
+    "record": "Më e mira juaj",
+    "generations": "Brezat",
+    "bestGenerations": "Shumica e gjeneratave",
+    "howToPlay": "Kontrollet",
+    "finish": "Përfundo",
+    "startHint": "Shtypni Start ose ndonjë çelës tjetër për të filluar",
+    "descriptions": {
+      "signal-yard": "Dërgoni çdo tren në terminal me simbolin që përputhet. Ndërroni çelsat përpara se treni t'i arrijë. Dërgesat e njëpasnjëshme fitojnë pikë bonus. Tre dërgesa të gabuara përfundojnë raundin.",
+      "prism-foundry": "Mbushni rreshtat me kristale që bien. Kur një rresht pastrohet, kristalet e lirshme bien në secilën kolonë dhe mund të fillojnë një zinxhir. Çdo pjesë e vendosur fiton pikë, dhe zinxhirët fitojnë më shumë.",
+      "ember-court": [
+        "Fito dy grupe të shkurtra për të kaluar te një rival më i ashpër.",
+        "Një set kërkon katër ndeshje, me një tajbreak 3–3. Goditi bonuset me topin. Regjistri numëron kthimet tuaja."
+      ],
+      "snake": "Hani fruta, mbështilleni rreth skajeve dhe shmangni bishtin. Fruti mund të prodhojë një monedhë kur asnjë monedhë ose shumëzues nuk është aktiv. Frutat dhe monedhat rritin gjarprin. Monedhat shumëzojnë pikët nga frutat me 2, 3 ose 4 derisa kohëmatësi të përfundojë.",
+      "dino": [
+        "Pastroni kaktusët dhe shikoni sa lart fluturojnë pterodaktilët.",
+        "Çdo pengesë që kaloni fiton një pikë."
+      ],
+      "flappy-bird": [
+        "Fitoni një pikë për çdo kalim dhe një për çdo pendë.",
+        "Kurseni deri në 3 zemra. Secili ju mbron nga një përplasje.",
+        "Mbërritni në ujëvarë pas 10 kalimeve dhe në grykë pas 25."
+      ],
+      "game-of-life": "Krijoni një model qelizash të gjalla dhe shikoni të evoluojë. Hapni rregullat e lojës së jetës më poshtë për një shpjegim të detajuar.",
+      "night-circuit": "Shmangni trafikun ndërsa ritmi rritet. Çdo makinë që kaloni fiton një pikë. Bateritë ari japin pesë pikë dhe një mburojë me një goditje. Orët blu ngadalësojnë trafikun për katër sekonda.",
+      "tanks": [
+        "Mbroni bazën në 20 faza. Pastro çdo tank armik për të ecur përpara.",
+        "Merrni përmirësimet, mburojat, bombat, riparimet e bazës dhe ngrirjet e përkohshme të armikut."
+      ]
+    },
+    "up": "Lart",
+    "down": "Poshtë",
+    "left": "Majtas",
+    "right": "E drejta",
+    "controls": "Kontrollet e drejtimit"
+  },
+  "portfolio": {
+    "follow": "Më ndiqni",
+    "roles": [
+      "Full Stack QA Engineer",
+      "Manuali QA Engineer"
+    ],
+    "testing": [
+      "Testoni automatizimin",
+      "Testimi manual",
+      "Testimi i frontendit",
+      "Testimi i backend-it",
+      "Testimi në ueb",
+      "Testimi celular",
+      "Testimi funksional",
+      "Testimi i sistemit",
+      "Testimi i integrimit",
+      "Testimi nga fundi në fund",
+      "UI/UX",
+      "API",
+      "Testimi i tymit",
+      "Testimi i regresionit",
+      "Ndërtoni verifikimin",
+      "Raporti dhe testimi i logjikës së biznesit"
+    ],
+    "education": [
+      "2024 - 2025 | Inxhinier QA i Automatizimit | Quality Academy.",
+      "2023 - 2024 | Zhvilluesi i JavaScript Stack Full | Elbrus Bootcamp.",
+      "2021 - 2022 | Manuali QA Engineer | Quality Academy.",
+      "2020 - sot | Kurse anglisht | SkyEng, Duolingo, LinguaTrip.",
+      "2008 - 2015 | Universiteti Teknik Shtetëror i Moskës Bauman | Fakulteti i Radio Inxhinierisë | Teknologjia e projektimit dhe prodhimit të pajisjeve radio elektronike | GPA: 4.05."
+    ],
+    "environments": {
+      "production": "Mjedisi i prodhimit",
+      "development": "Mjedisi i zhvillimit"
+    }
+  },
+  "account": {
+    "roundSaving": "Po ruan rezultatin…",
+    "roundSaved": "Rezultati u ruajt.",
+    "roundFailed": "Rezultati nuk mund të ruhej.",
+    "roundUnavailable": "Ky raund nuk është më i përshtatshëm për ruajtjen e serverit.",
+    "roundGuest": "Ky raund përdor një rekord të mysafirëve lokalë.",
+    "errors": {
+      "httpsRequired": "Kërkohet një lidhje e sigurt HTTPS.",
+      "invalidOrigin": "Kërkesa nuk mund të verifikohej. Ringarko faqen dhe provo sërish.",
+      "passwordReused": "Zgjidhni një fjalëkalim të ri tjetër.",
+      "rateLimited": "Shumë kërkesa. Ju lutemi provoni përsëri më vonë.",
+      "signedOut": "Sesioni juaj ka përfunduar. Hyni përsëri.",
+      "sessionChanged": "Seanca juaj ndryshoi. Hapni përsëri menunë e llogarisë.",
+      "busy": "Prisni që kërkesa aktuale të përfundojë.",
+      "invalidCategory": "Kjo kategori e lojës është e padisponueshme.",
+      "invalidScore": "Rezultati është jashtë kufijve të lejuar."
+    }
+  }
+}

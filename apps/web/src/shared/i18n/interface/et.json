@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "inglise keel",
+    "title": "inglise keele praktika",
+    "description": "Harjutage lühiharjutustes sõnavara ja grammatikat.",
+    "open": "Avatud inglise keele treener"
+  },
+  "montenegrin": "Montenegro",
+  "feedback": {
+    "loading": "Laadimine…",
+    "failure": "Lehte ei saanud laadida. Kontrollige ühendust ja proovige uuesti.",
+    "retry": "Proovi uuesti",
+    "dismiss": "Loobu",
+    "languageFailure": "Keelt ei saanud laadida"
+  },
+  "notice": {
+    "title": "Kontod ja mängukirjed",
+    "lastUpdated": "Viimati värskendatud: 1. detsember 2026",
+    "paragraphs": [
+      "Kui loote konto, salvestab sait teie hüüdnime, teie sisestatud nime, riigi, e-posti aadressi või telefoninumbri, parooliräsi ning registreerimise ja viimase eduka sisselogimise kuupäevad. Teie kontaktandmed on privaatsed. Saate muuta oma andmeid või kustutada oma konto ja kirjed profiilis.",
+      "Sisselogimine kasutab olulist esimese osapoole küpsist koos juhusliku seansi identifikaatoriga, mis kehtib kuni 14 päeva. Server salvestab identifikaatori räsi, selle aegumise ja tühistamise oleku. Sisselogimine töötab, kui valikuline analüütika on keelatud. Sait kasutab korduvate päringute piiramiseks lühiajalisi räsiidentifikaatoreid ja säilitab iga administraatori parooli lähtestamise kohta auditikirje.",
+      "Külaliste kirjed jäävad teie brauserisse. Sisselogituna alanud mängud võivad teie kontole salvestada teie parima tulemuse ja selle saavutamise kuupäeva. Avalikus pingereas kuvatakse kolme parima mängija hüüdnimed, tulemused ja nende valitud riikide lipud. Eelmiste külaliste tulemused jäävad brauserisse ka pärast sisselogimist."
+    ]
+  },
+  "patterns": {
+    "summary": "Kirjeldus ja reeglid",
+    "select": "Valige eelseadistatud muster",
+    "names": {
+      "glider": "Purilennuk",
+      "spaceship": "Kerge kosmoselaev",
+      "middleweightSpaceship": "Keskkaalu kosmoselaev",
+      "heavyweightSpaceship": "Raskekaaluline kosmoselaev",
+      "pentadecathlon": "Viievõistlus",
+      "koksGalaxy": "Koki galaktika",
+      "figureEight": "Joonis kaheksa",
+      "pulsar": "Pulsar",
+      "loafer": "Loafer",
+      "unix": "Unix",
+      "mold": "Hallitus",
+      "loaf": "Päts",
+      "clock": "Kell",
+      "toad": "Kärnkonn",
+      "boat": "Paat",
+      "block": "Blokeeri",
+      "beacon": "Majakas",
+      "beehive": "Mesipuu",
+      "blinker": "Vilkuja",
+      "rPentomino": "R-pentomiino",
+      "acorn": "Tammetõru",
+      "gliderGun": "Gosper purilennuki relv"
+    }
+  },
+  "stages": [
+    "Lake Outpost",
+    "Telliskivi tänavad",
+    "Männirajad",
+    "River Bend",
+    "Terashoov",
+    "Esimene jää",
+    "Kivikaared",
+    "Roosaared",
+    "Kesköö labürint",
+    "Risttee",
+    "Lumeväravad",
+    "Kuivad dokid",
+    "Marsh Edge",
+    "Kaksikkindlused",
+    "Jäälabürint",
+    "Pulbrihoidla",
+    "Sügav mets",
+    "Vee ring",
+    "Viimane rida",
+    "Tsitadell"
+  ],
+  "game": {
+    "play": "Mängi",
+    "resume": "Jätka",
+    "pause": "Paus",
+    "paused": "Peatatud",
+    "fullscreen": "Täisekraan",
+    "exitFullscreen": "Välju täisekraanilt",
+    "fullscreenError": "Täisekraan pole saadaval. Siin saate edasi mängida.",
+    "snakeControls": [
+      "Nooleklahvid / WASD",
+      "Pühkige või kasutage suunanuppe",
+      "Ruum — paus"
+    ],
+    "snakeBonus": "Münt",
+    "snakeBoost": "Aktiivne boonus",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Tühik / ↑ / W hüppamiseks",
+      "Hoidke klahvi ↓ / S, et eemaldada",
+      "Puudutage: hüppamiseks puudutage põldu, hoidke Duck to duck all"
+    ],
+    "dinoCrouch": "Part",
+    "lifeControls": [
+      "Seadistage võrk",
+      "Simulatsiooni käivitamiseks vajutage nuppu Start"
+    ],
+    "flappyControls": [
+      "Ruum / ↑ / W",
+      "Klõpsake või puudutage klapiga väljal"
+    ],
+    "nightCircuitControls": [
+      "← / → või A / D, et rada vahetada",
+      "Roolimiseks puudutage või lohistage üle tee",
+      "Esc peatamiseks"
+    ],
+    "nightCircuitBoard": "Öine ringrada",
+    "nightCircuitSlow": "Aeglustumine · {value} s",
+    "prismBoard": "Prism Foundry tahvel järgmise tüki eelvaatega",
+    "prismTouch": "Blokeeri juhtnupud",
+    "prismActions": {
+      "left": "Liigu vasakule",
+      "right": "Liigu paremale",
+      "rotate": "Pöörake",
+      "down": "Madalam",
+      "drop": "Langetage"
+    },
+    "prismLines": "Tühistatud read: {value}",
+    "prismControls": [
+      "← / → või A / D liigutamiseks, ↑ või W pööramiseks",
+      "↓ / S langetamiseks, tühik langetamiseks",
+      "Kasutage puuteekraanide nuppe. Esc peatub."
+    ],
+    "yardBoard": "Kolme rööbastee, nelja pöörde ja kolme terminaliga raudteehoov",
+    "yardSwitches": "Rööpalülitid",
+    "yardSwitch": "Lüliti {value}",
+    "yardLives": "Võimalusi veel: {value}",
+    "yardControls": [
+      "Lugude vahetamiseks vajutage nuppe 1–4 või puudutage numbrinuppe.",
+      "Esc peatub."
+    ],
+    "emberCourtBoard": "Ember Courti tenniseväljak",
+    "emberCourtControls": [
+      "← / → või A / D reketi liigutamiseks",
+      "Puuteekraanil liikumiseks lohistage üle väljaku",
+      "Esc peatamiseks"
+    ],
+    "emberCourt": {
+      "board": "Tennise tulemus",
+      "player": "Sina",
+      "opponent": "Rivaal {value}",
+      "sets": "Komplektid",
+      "games": "Mängud",
+      "points": "Punktid",
+      "returns": "Tagastab",
+      "advantage": "AD",
+      "deuce": "Deuce",
+      "tiebreak": "Tiebreak",
+      "seconds": "s",
+      "serving": [
+        "Te teenite",
+        "Rivaal serveerib"
+      ],
+      "gameWon": "Mäng võidetud",
+      "gameLost": "Mäng rivaalile",
+      "setResult": [
+        "Komplekt võitis · {value}",
+        "Määra rivaaliks · {value}"
+      ],
+      "matchResult": [
+        "Võidetud matš · {value}",
+        "Matš kaotatud · {value}"
+      ],
+      "bonuses": {
+        "wide": "Lai reket",
+        "small": "Väiksem rivaali reket",
+        "slow": "Aeglasem pall",
+        "fast": "Kiirem pall"
+      }
+    },
+    "liveRecordGuestHint": "Enne oma skoori edetabelisse salvestamist logige sisse.",
+    "tanksControls": [
+      "Liikumiseks nooleklahve või WASD-d",
+      "Ruumi tulistada",
+      "Kasutage puuteekraani suuna- ja süütenuppe"
+    ],
+    "tanksLives": "Elab",
+    "tanksFire": "Tulekahju",
+    "tanksBoard": "Tankilahingu areen",
+    "tanksArmor": "Armor",
+    "tanksWeapon": "Purske",
+    "tanksBase": "Alus",
+    "tanksShield": "Kilp",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Soomuste uuendamine",
+      "weapon": "Relva uuendamine",
+      "shield": "Haavatamatus",
+      "wipe": "Selged vaenlased",
+      "repair": "Aluse remont",
+      "freeze": "Külmutage vaenlased"
+    },
+    "tanksStage": "Lava",
+    "tanksEnemies": "Vaenlased alles",
+    "tanksPlayerStatus": "Mängija ja baas",
+    "tanksClear": "Lava puhastatud",
+    "tanksVictory": "Kampaania lõpetatud",
+    "flappyFeathers": "Suled",
+    "flappySeriesComplete": "Vööt on lõpetatud",
+    "flappySpareLife": "Varu elusid",
+    "sound": "Heli",
+    "muteSound": "Vaigista heli",
+    "unmuteSound": "Luba heli",
+    "flappyPassages": "Bambuse paarid läbisid",
+    "flappyRegions": {
+      "valley": "Valley",
+      "waterfall": "Kosk",
+      "gorge": "Kuristik"
+    },
+    "start": "Alusta",
+    "restart": "Mängi uuesti",
+    "gameOver": "Mäng läbi",
+    "score": "Skoor",
+    "record": "Sinu parim",
+    "generations": "Põlvkonnad",
+    "bestGenerations": "Enamik põlvkondi",
+    "howToPlay": "Juhtnupud",
+    "finish": "Lõpeta",
+    "startHint": "Alustamiseks vajutage Start või mõnda muud klahvi",
+    "descriptions": {
+      "signal-yard": "Saatke iga rong vastava sümboliga terminali. Vahetage lülitid enne, kui rong nendeni jõuab. Järjestikused tarned teenivad boonuspunkte. Kolm vale tarnet lõpetavad vooru.",
+      "prism-foundry": "Täitke read langevate kristallidega. Kui rida tühjeneb, kukuvad lahtised kristallid igasse veergu ja võivad alustada ahelat. Iga asetatud tükk teenib punkte ja ketid teenivad rohkem.",
+      "ember-court": [
+        "Võida kaks lühikest setti, et jõuda kõvema konkurendi juurde.",
+        "Set kestab neli geimi, tiebreak seisul 3:3. Löö palliga boonuseid. Kirje arvestab teie tulusid."
+      ],
+      "snake": "Sööge puuvilju, keerake servad ümber ja vältige oma saba. Vili võib tekitada mündi, kui ükski münt või kordaja pole aktiivne. Puuviljad ja mündid kasvatavad madu. Mündid korrutavad puuviljade punkte 2, 3 või 4-ga, kuni taimer lõpeb.",
+      "dino": [
+        "Puhastage kaktused ja vaadake, kui kõrgele pterodaktüülid lendavad.",
+        "Iga läbitud takistus teenib punkti."
+      ],
+      "flappy-bird": [
+        "Teenige iga pääsu eest üks punkt ja iga sule eest üks punkt.",
+        "Salvestage kuni 3 südant. Igaüks neist kaitseb teid kokkupõrke eest.",
+        "Jõua kose juurde pärast 10 möödumist ja kuruni pärast 25 möödumist."
+      ],
+      "game-of-life": "Looge elusrakkude muster ja vaadake, kuidas see areneb. Üksikasjaliku selgituse saamiseks avage allpool olevad elumängu reeglid.",
+      "night-circuit": "Vältige liiklust, kui tempo kiireneb. Iga möödasõiduauto teenib ühe punkti. Kuldpatareid annavad viis punkti ja ühe löögiga kaitsekilbi. Sinised kellad aeglustavad liiklust neli sekundit.",
+      "tanks": [
+        "Kaitske baasi 20 etapi jooksul. Edasiliikumiseks tühjendage kõik vaenlase tankid.",
+        "Korja juurde uuendusi, kilpe, pomme, baasi remonti ja ajutisi vaenlase külmutamist."
+      ]
+    },
+    "up": "Üles",
+    "down": "Alla",
+    "left": "Vasakule",
+    "right": "Õige",
+    "controls": "Suuna juhtnupud"
+  },
+  "portfolio": {
+    "follow": "Jälgi mind",
+    "roles": [
+      "Full Stack QA insener",
+      "Manual QA insener"
+    ],
+    "testing": [
+      "Testimise automatiseerimine",
+      "Käsitsi testimine",
+      "Frontendi testimine",
+      "Taustaprogrammi testimine",
+      "Veebi testimine",
+      "Mobiili testimine",
+      "Funktsionaalne testimine",
+      "Süsteemi testimine",
+      "Integratsiooni testimine",
+      "End-to-end testimine",
+      "UI/UX",
+      "API",
+      "Suitsu testimine",
+      "Regressioonitest",
+      "Ehitamise kinnitus",
+      "Aruande ja äriloogika testimine"
+    ],
+    "education": [
+      "2024–2025 | Automation QA Engineer | Quality Academy.",
+      "2023–2024 | Full Stack JavaScript Developer | Elbrus Bootcamp.",
+      "2021–2022 | Manual QA Engineer | Quality Academy.",
+      "2020 – praegu | Inglise keele kursused | SkyEng, Duolingo, LinguaTrip.",
+      "2008–2015 | Baumani Moskva Riiklik Tehnikaülikool | Raadiotehnika teaduskond | Raadioelektrooniliste seadmete projekteerimis- ja tootmistehnoloogia | GPA: 4,05."
+    ],
+    "environments": {
+      "production": "Tootmiskeskkond",
+      "development": "Arenduskeskkond"
+    }
+  },
+  "account": {
+    "roundSaving": "Tulemuse salvestamine…",
+    "roundSaved": "Tulemus salvestatud.",
+    "roundFailed": "Tulemust ei õnnestunud salvestada.",
+    "roundUnavailable": "See voor ei sobi enam serverisse salvestamiseks.",
+    "roundGuest": "See voor kasutab kohalike külaliste rekordit.",
+    "errors": {
+      "httpsRequired": "Vajalik on turvaline HTTPS-ühendus.",
+      "invalidOrigin": "Taotlust ei õnnestunud kinnitada. Laadige leht uuesti ja proovige uuesti.",
+      "passwordReused": "Valige uus uus parool.",
+      "rateLimited": "Liiga palju taotlusi. Proovige hiljem uuesti.",
+      "signedOut": "Teie seanss on lõppenud. Logige uuesti sisse.",
+      "sessionChanged": "Teie seanss muutus. Avage konto menüü uuesti.",
+      "busy": "Oodake, kuni praegune päring lõpeb.",
+      "invalidCategory": "See mängukategooria pole saadaval.",
+      "invalidScore": "Tulemus on väljaspool lubatud vahemikku."
+    }
+  }
+}

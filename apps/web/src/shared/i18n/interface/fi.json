@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "englanti",
+    "title": "Englannin käytäntö",
+    "description": "Harjoittele sanastoa ja kielioppia lyhyissä harjoituksissa.",
+    "open": "Avoin englannin kouluttaja"
+  },
+  "montenegrin": "montenegrolainen",
+  "feedback": {
+    "loading": "Ladataan…",
+    "failure": "Sivua ei voitu ladata. Tarkista yhteys ja yritä uudelleen.",
+    "retry": "Yritä uudelleen",
+    "dismiss": "Hylkää",
+    "languageFailure": "Kieltä ei voitu ladata"
+  },
+  "notice": {
+    "title": "Tilit ja pelitiedot",
+    "lastUpdated": "Viimeksi päivitetty: 1. joulukuuta 2026",
+    "paragraphs": [
+      "Kun luot tilin, sivusto tallentaa lempinimesi, antamasi nimen, maan, sähköpostiosoitteen tai puhelinnumeron, salasanan tiivisteen sekä rekisteröinti- ja viimeisimmän onnistuneen kirjautumisen päivämäärät. Yhteystietosi ovat yksityisiä. Voit muokata tietojasi tai poistaa tilisi ja tietueet Profiilissa.",
+      "Sisäänkirjautuminen käyttää välttämätöntä ensimmäisen osapuolen evästettä satunnaisella istuntotunnisteella, joka on voimassa enintään 14 päivää. Palvelin tallentaa tunnisteen tiivisteen, sen vanhenemisen ja peruutustilan. Kirjautuminen toimii, kun valinnainen analytiikka on poistettu käytöstä. Sivusto käyttää lyhytikäisiä, hajautettuja tunnisteita rajoittamaan toistuvia pyyntöjä ja pitää tarkastusmerkinnän jokaisesta järjestelmänvalvojan salasanan nollauksesta.",
+      "Vierastiedot säilyvät selaimessasi. Sisäänkirjautuneena aloitetut pelit voivat tallentaa tilillesi parhaan tuloksesi ja päivämäärän, jolloin saavutit sen. Julkiset sijoitukset näyttävät kolmen parhaan pelaajan lempinimet, pisteet ja heidän valitsemansa maan liput. Aiempien vieraiden tulokset säilyvät selaimessa kirjautumisen jälkeen."
+    ]
+  },
+  "patterns": {
+    "summary": "Kuvaus ja säännöt",
+    "select": "Valitse esiasetettu kuvio",
+    "names": {
+      "glider": "Purjelentokone",
+      "spaceship": "Kevyt avaruusalus",
+      "middleweightSpaceship": "Keskipainoinen avaruusalus",
+      "heavyweightSpaceship": "Raskas avaruusalus",
+      "pentadecathlon": "Viisiottelu",
+      "koksGalaxy": "Kokin galaksi",
+      "figureEight": "Kuva kahdeksan",
+      "pulsar": "Pulsar",
+      "loafer": "Loafer",
+      "unix": "Unix",
+      "mold": "Muotti",
+      "loaf": "Leipä",
+      "clock": "Kello",
+      "toad": "Rupikonna",
+      "boat": "Vene",
+      "block": "Estä",
+      "beacon": "Majakka",
+      "beehive": "Mehiläispesä",
+      "blinker": "Vilkkuvalo",
+      "rPentomino": "R-pentomino",
+      "acorn": "Acorn",
+      "gliderGun": "Gosper purjelentokone"
+    }
+  },
+  "stages": [
+    "Järven etuvartio",
+    "Brick Streets",
+    "Männyn jäljet",
+    "River Bend",
+    "Teräspiha",
+    "Ensimmäinen jää",
+    "Kivikaaret",
+    "Reed saaret",
+    "Keskiyön sokkelo",
+    "Risteys",
+    "Lumiportit",
+    "Kuivat telakat",
+    "Marsh Edge",
+    "Twin Forts",
+    "Jäälabyrintti",
+    "Jauhevarasto",
+    "Deep Woods",
+    "Vesirengas",
+    "Viimeinen rivi",
+    "Citadel"
+  ],
+  "game": {
+    "play": "Pelaa",
+    "resume": "Jatka",
+    "pause": "Tauko",
+    "paused": "Keskeytetty",
+    "fullscreen": "Koko näyttö",
+    "exitFullscreen": "Poistu koko näytöstä",
+    "fullscreenError": "Koko näyttö ei ole käytettävissä. Voit jatkaa pelaamista täällä.",
+    "snakeControls": [
+      "Nuolinäppäimet / WASD",
+      "Pyyhkäise tai käytä suuntapainikkeita",
+      "Space - tauko"
+    ],
+    "snakeBonus": "Kolikko",
+    "snakeBoost": "Aktiivinen bonus",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Välilyönti / ↑ / W hypätä",
+      "Pidä ↓ / S painaaksesi ankkaa",
+      "Kosketus: napauta kenttää hypätäksesi, pidä Duck to duck -painiketta painettuna"
+    ],
+    "dinoCrouch": "Ankka",
+    "lifeControls": [
+      "Aseta verkko",
+      "Suorita simulaatio painamalla Start"
+    ],
+    "flappyControls": [
+      "Välilyönti / ↑ / W",
+      "Napsauta tai napauta läppättävää kenttää"
+    ],
+    "nightCircuitControls": [
+      "← / → tai A / D vaihtaaksesi kaistaa",
+      "Ohjaa napauttamalla tai vetämällä tien poikki",
+      "Esc keskeyttääksesi"
+    ],
+    "nightCircuitBoard": "Night Circuit tie",
+    "nightCircuitSlow": "Hidastus · {value} s",
+    "prismBoard": "Prism Foundry -levy, jossa on esikatselu seuraavasta kappaleesta",
+    "prismTouch": "Estä ohjaimet",
+    "prismActions": {
+      "left": "Siirrä vasemmalle",
+      "right": "Siirrä oikealle",
+      "rotate": "Kierrä",
+      "down": "Alempi",
+      "drop": "Pudota"
+    },
+    "prismLines": "Tyhjennetyt rivit: {value}",
+    "prismControls": [
+      "← / → tai A / D siirtääksesi, ↑ tai W kiertääksesi",
+      "↓ / S laskea, välilyönti pudottaa",
+      "Käytä kosketusnäytön painikkeita. Esc pysähtyy."
+    ],
+    "yardBoard": "Ratapiha, jossa kolme rataa, neljä vaihtetta ja kolme terminaalia",
+    "yardSwitches": "Kiskojen kytkimet",
+    "yardSwitch": "Kytkin {value}",
+    "yardLives": "Jäljellä olevat mahdollisuudet: {value}",
+    "yardControls": [
+      "Vaihda raitoja painamalla 1–4 tai napauttamalla numeropainikkeita.",
+      "Esc pysähtyy."
+    ],
+    "emberCourtBoard": "Ember Courtin tenniskenttä",
+    "emberCourtControls": [
+      "← / → tai A / D liikuttaaksesi mailaa",
+      "Vedä kentän poikki liikkuaksesi kosketusnäytöllä",
+      "Esc keskeyttääksesi"
+    ],
+    "emberCourt": {
+      "board": "Tennispisteet",
+      "player": "sinä",
+      "opponent": "Kilpailija {value}",
+      "sets": "Sarjat",
+      "games": "Pelit",
+      "points": "Pisteet",
+      "returns": "Palauttaa",
+      "advantage": "AD",
+      "deuce": "Deuce",
+      "tiebreak": "Tiebreak",
+      "seconds": "s",
+      "serving": [
+        "Sinä palvelet",
+        "Kilpailija palvelee"
+      ],
+      "gameWon": "Peli voitti",
+      "gameLost": "Peli kilpailijalle",
+      "setResult": [
+        "Sarja voitti · {value}",
+        "Aseta kilpailijaksi · {value}"
+      ],
+      "matchResult": [
+        "Ottelun voitto · {value}",
+        "Ottelu hävitty · {value}"
+      ],
+      "bonuses": {
+        "wide": "Leveä maila",
+        "small": "Pienempi kilpaileva maila",
+        "slow": "Hitaampi pallo",
+        "fast": "Nopeampi pallo"
+      }
+    },
+    "liveRecordGuestHint": "Kirjaudu sisään ennen kuin alat tallentaa pisteesi tulostaulukkoon.",
+    "tanksControls": [
+      "Nuolinäppäimillä tai WASD liikkua",
+      "Tilaa tulelle",
+      "Käytä kosketusnäytön suunta- ja tulipainikkeita"
+    ],
+    "tanksLives": "Elää",
+    "tanksFire": "Tuli",
+    "tanksBoard": "Tankkitaistelu areena",
+    "tanksArmor": "Panssari",
+    "tanksWeapon": "Räjähtää",
+    "tanksBase": "Pohja",
+    "tanksShield": "Kilpi",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Panssarin päivitys",
+      "weapon": "Aseen päivitys",
+      "shield": "Haavoittumattomuus",
+      "wipe": "Selkeät viholliset",
+      "repair": "Pohjan korjaus",
+      "freeze": "Jäädyttää viholliset"
+    },
+    "tanksStage": "Vaihe",
+    "tanksEnemies": "Vihollisia jäljellä",
+    "tanksPlayerStatus": "Soitin ja tukikohta",
+    "tanksClear": "Lava siivottu",
+    "tanksVictory": "Kampanja valmis",
+    "flappyFeathers": "Höyhenet",
+    "flappySeriesComplete": "Viiva valmis",
+    "flappySpareLife": "Varaelämää",
+    "sound": "Ääni",
+    "muteSound": "Mykistä ääni",
+    "unmuteSound": "Ota ääni käyttöön",
+    "flappyPassages": "Bambuparit menivät läpi",
+    "flappyRegions": {
+      "valley": "Valley",
+      "waterfall": "Vesiputous",
+      "gorge": "rotko"
+    },
+    "start": "Aloita",
+    "restart": "Pelaa uudelleen",
+    "gameOver": "Peli ohi",
+    "score": "Pisteet",
+    "record": "Parhaasi",
+    "generations": "Sukupolvet",
+    "bestGenerations": "Useimmat sukupolvet",
+    "howToPlay": "Säätimet",
+    "finish": "Valmis",
+    "startHint": "Aloita painamalla Start tai mitä tahansa muuta näppäintä",
+    "descriptions": {
+      "signal-yard": "Lähetä jokainen juna terminaaliin vastaavalla symbolilla. Vaihda vaihteet ennen kuin juna saavuttaa ne. Peräkkäiset toimitukset ansaitsevat bonuspisteitä. Kolme väärää toimitusta päättää kierroksen.",
+      "prism-foundry": "Täytä rivit putoavilla kiteillä. Kun rivi tyhjenee, irralliset kiteet putoavat jokaiseen sarakkeeseen ja voivat aloittaa ketjun. Jokainen sijoitettu pala ansaitsee pisteitä ja ketjut ansaitsevat enemmän.",
+      "ember-court": [
+        "Voita kaksi lyhyttä erää päästäksesi kovempaan kilpailijaan.",
+        "Setti kestää neljä peliä, ja tiebreak on 3–3. Lyö bonuksia pallolla. Tietue laskee palautuksesi."
+      ],
+      "snake": "Syö hedelmiä, kääri reunojen ympärille ja vältä häntääsi. Hedelmä voi synnyttää kolikon, kun mikään kolikko tai kerroin ei ole aktiivinen. Hedelmät ja kolikot kasvattavat käärmeen. Kolikot kertovat hedelmistä saadut pisteet kahdella, kolmella tai neljällä, kunnes ajastin päättyy.",
+      "dino": [
+        "Puhdista kaktukset ja katso kuinka korkealle pterodaktyylit lentävät.",
+        "Jokainen ohittamasi este ansaitsee pisteen."
+      ],
+      "flappy-bird": [
+        "Ansaitse yksi piste jokaisesta passista ja yksi jokaisesta höyhenestä.",
+        "Säästä jopa 3 sydäntä. Jokainen suojelee sinua törmäykseltä.",
+        "Saavuta vesiputous 10 ohituksen jälkeen ja rotko 25 jälkeen."
+      ],
+      "game-of-life": "Luo kuvio elävistä soluista ja seuraa sen kehittymistä. Avaa Game of Life -säännöt alta saadaksesi yksityiskohtaisen selityksen.",
+      "night-circuit": "Vältä liikennettä vauhdin kiihtyessä. Jokainen ohittamasi auto ansaitsee yhden pisteen. Kultaparistot antavat viisi pistettä ja yhden osuman suojan. Siniset kellot hidastavat liikennettä neljän sekunnin ajan.",
+      "tanks": [
+        "Puolusta tukikohtaa 20 vaiheessa. Tyhjennä jokainen vihollisen tankki jatkaaksesi.",
+        "Poimi päivityksiä, kilpiä, pommeja, tukikohtakorjauksia ja väliaikaisia ​​vihollisen jäädytyksiä."
+      ]
+    },
+    "up": "Ylös",
+    "down": "Alas",
+    "left": "Vasen",
+    "right": "Oikein",
+    "controls": "Suuntaohjaimet"
+  },
+  "portfolio": {
+    "follow": "Seuraa minua",
+    "roles": [
+      "Full Stack QA Engineer",
+      "Manuaalinen laadunvarmistusinsinööri"
+    ],
+    "testing": [
+      "Testaa automaatiota",
+      "Manuaalinen testaus",
+      "Käyttöliittymän testaus",
+      "Taustatestaus",
+      "Verkkotestaus",
+      "Mobiilitestaus",
+      "Toiminnallinen testaus",
+      "Järjestelmän testaus",
+      "Integraatiotestaus",
+      "Päästä päähän -testaus",
+      "UI/UX",
+      "API",
+      "Savun testaus",
+      "Regressiotestaus",
+      "Rakenna vahvistus",
+      "Raportti ja liiketoimintalogiikan testaus"
+    ],
+    "education": [
+      "2024 - 2025 | Automation QA insinööri | Quality Academy.",
+      "2023 - 2024 | Full Stack JavaScript -kehittäjä | Elbrus Bootcamp.",
+      "2021 - 2022 | Manuaalinen laadunvarmistusinsinööri | Quality Academy.",
+      "2020 - nykyinen | englannin kurssit | SkyEng, Duolingo, LinguaTrip.",
+      "2008 - 2015 | Bauman Moskovan valtion teknillinen yliopisto | Radiotekniikan tiedekunta | Radioelektroniikkalaitteiden suunnittelu- ja tuotantotekniikka | GPA: 4,05."
+    ],
+    "environments": {
+      "production": "Tuotantoympäristö",
+      "development": "Kehitysympäristö"
+    }
+  },
+  "account": {
+    "roundSaving": "Tallennetaan tulosta…",
+    "roundSaved": "Tulos tallennettu.",
+    "roundFailed": "Tulosta ei voitu tallentaa.",
+    "roundUnavailable": "Tämä kierros ei ole enää kelvollinen palvelimelle tallentamiseen.",
+    "roundGuest": "Tällä kierroksella käytetään paikallista vierasennätystä.",
+    "errors": {
+      "httpsRequired": "Suojattu HTTPS-yhteys vaaditaan.",
+      "invalidOrigin": "Pyyntöä ei voitu vahvistaa. Lataa sivu uudelleen ja yritä uudelleen.",
+      "passwordReused": "Valitse toinen uusi salasana.",
+      "rateLimited": "Liikaa pyyntöjä. Yritä myöhemmin uudelleen.",
+      "signedOut": "Istuntosi on päättynyt. Kirjaudu uudelleen sisään.",
+      "sessionChanged": "Istuntosi muuttui. Avaa tilivalikko uudelleen.",
+      "busy": "Odota, että nykyinen pyyntö päättyy.",
+      "invalidCategory": "Tämä peliluokka ei ole saatavilla.",
+      "invalidScore": "Pisteet ovat sallitun alueen ulkopuolella."
+    }
+  }
+}

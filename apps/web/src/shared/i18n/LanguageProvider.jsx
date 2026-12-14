@@ -4,7 +4,7 @@ import {
   isLanguageId,
   languageOptions,
 } from './languages.js';
-import { loadSiteCopy } from './loadSiteCopy.js';
+import { loadPageCopy } from './loadPageCopy.js';
 import { persistLanguage } from './languagePreference.js';
 import { loadPrivacyCopy } from '../../modules/privacy/loadPrivacyCopy.js';
 import { loadAccountCopy } from '../../modules/account/accountCopy.js';
@@ -31,7 +31,7 @@ export function LanguageProvider({ children, initialLanguage, initialCopy, initi
     setPendingLanguage(nextLanguage);
     try {
       const [loaded, loadedPrivacyCopy, loadedAccountCopy] = await Promise.all([
-        loadSiteCopy(nextLanguage),
+        loadPageCopy(nextLanguage),
         loadPrivacyCopy(nextLanguage),
         loadAccountCopy(nextLanguage, getLanguageOption(nextLanguage)),
       ]);
@@ -73,10 +73,10 @@ export function LanguageProvider({ children, initialLanguage, initialCopy, initi
     <LanguageContext.Provider value={value}>
       {children}
       {failedLanguage && (
-        <div className="load-feedback" role="alert" dir="ltr">
-          <span>⚠ Could not load: {getLanguageOption(failedLanguage).nativeName}</span>
-          <button type="button" onClick={() => selectLanguage(failedLanguage)} aria-label="Retry language download">↻</button>
-          <button type="button" onClick={() => setFailedLanguage(null)} aria-label="Dismiss">×</button>
+        <div className="load-feedback" role="alert" dir={contentLanguageOption.direction}>
+          <span>⚠ {copy.interface.feedback.languageFailure} · {getLanguageOption(failedLanguage).nativeName}</span>
+          <button type="button" onClick={() => selectLanguage(failedLanguage)} aria-label={copy.interface.feedback.retry}>↻</button>
+          <button type="button" onClick={() => setFailedLanguage(null)} aria-label={copy.interface.feedback.dismiss}>×</button>
         </div>
       )}
     </LanguageContext.Provider>

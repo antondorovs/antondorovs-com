@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "İngilis dili",
+    "title": "İngilis təcrübəsi",
+    "description": "Qısa məşqlərdə lüğət və qrammatika üzərində məşq edin.",
+    "open": "Açıq ingilis dili təlimçisi"
+  },
+  "montenegrin": "Monteneqro",
+  "feedback": {
+    "loading": "Yüklənir...",
+    "failure": "Səhifəni yükləmək mümkün olmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.",
+    "retry": "Yenidən cəhd edin",
+    "dismiss": "Rədd et",
+    "languageFailure": "Dili yükləmək mümkün olmadı"
+  },
+  "notice": {
+    "title": "Hesablar və oyun qeydləri",
+    "lastUpdated": "Son yeniləmə: 1 dekabr 2026-cı il",
+    "paragraphs": [
+      "Siz hesab yaratdığınız zaman sayt ləqəbinizi, təqdim etdiyiniz hər hansı adınızı, ölkənizi, e-poçt və ya telefon nömrənizi, parol hashini, qeydiyyat və son uğurlu giriş tarixlərini saxlayır. Əlaqə məlumatlarınız gizlidir. Profildə məlumatlarınızı redaktə edə və ya hesabınızı və qeydlərinizi silə bilərsiniz.",
+      "Giriş 14 günə qədər etibarlı olan təsadüfi sessiya identifikatoru ilə vacib birinci tərəf kukisindən istifadə edir. Server identifikatorun hashini, onun istifadə müddətini və ləğvetmə statusunu saxlayır. Daxil olmaq isteğe bağlı analitika deaktiv edilməklə işləyir. Sayt təkrar sorğuları məhdudlaşdırmaq üçün qısamüddətli, heşlənmiş identifikatorlardan istifadə edir və hər bir idarəçi parol sıfırlaması üçün audit qeydini saxlayır.",
+      "Qonaq qeydləri brauzerinizdə qalır. Daxil olarkən başlayan oyunlar ən yaxşı xalınızı və əldə etdiyiniz tarixi hesabınızda saxlaya bilər. İctimai reytinqlərdə ilk üç oyunçunun ləqəbləri, xalları və seçdikləri hər hansı ölkə bayraqları göstərilir. Siz daxil olduqdan sonra əvvəlki qonaq xalları brauzerdə qalır."
+    ]
+  },
+  "patterns": {
+    "summary": "Təsvir və qaydalar",
+    "select": "Əvvəlcədən qurulmuş nümunə seçin",
+    "names": {
+      "glider": "Planer",
+      "spaceship": "Yüngül kosmik gəmi",
+      "middleweightSpaceship": "Orta çəkili kosmik gəmi",
+      "heavyweightSpaceship": "Ağır çəkili kosmik gəmi",
+      "pentadecathlon": "Pentadekatlon",
+      "koksGalaxy": "Kok qalaktikası",
+      "figureEight": "Şəkil səkkiz",
+      "pulsar": "Pulsar",
+      "loafer": "Loafer",
+      "unix": "Unix",
+      "mold": "Kalıp",
+      "loaf": "Çörək",
+      "clock": "Saat",
+      "toad": "qurbağa",
+      "boat": "qayıq",
+      "block": "Blok",
+      "beacon": "Mayak",
+      "beehive": "Arı pətəyi",
+      "blinker": "Yandırıcı",
+      "rPentomino": "R-pentomino",
+      "acorn": "palamut",
+      "gliderGun": "Gosper planer silahı"
+    }
+  },
+  "stages": [
+    "Göl zastavası",
+    "Kərpic küçələri",
+    "Şam izləri",
+    "Çay döngəsi",
+    "Polad Həyət",
+    "İlk Buz",
+    "Daş tağlar",
+    "Reed adaları",
+    "Gecəyarısı Labirent",
+    "Yol ayrıcları",
+    "Qar qapıları",
+    "Quru Doklar",
+    "Marsh Edge",
+    "Əkiz qalalar",
+    "Buz Maze",
+    "Toz anbarı",
+    "Dərin Woods",
+    "Su halqası",
+    "Son sətir",
+    "Qala"
+  ],
+  "game": {
+    "play": "Oyna",
+    "resume": "Davam et",
+    "pause": "Fasilə",
+    "paused": "Fasilə verildi",
+    "fullscreen": "Tam ekran",
+    "exitFullscreen": "Tam ekrandan çıxın",
+    "fullscreenError": "Tam ekran mövcud deyil. Burada oynamağa davam edə bilərsiniz.",
+    "snakeControls": [
+      "Ok düymələri / WASD",
+      "Sürüşdürün və ya istiqamət düymələrindən istifadə edin",
+      "Boşluq - fasilə"
+    ],
+    "snakeBonus": "sikkə",
+    "snakeBoost": "Aktiv bonus",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Kosmos / ↑ / tullanmaq üçün W",
+      "Ördək üçün ↓ / S düyməsini basıb saxlayın",
+      "Toxunmaq: tullanmaq üçün sahəyə toxunun, ördəkləmək üçün Ördək basıb saxlayın"
+    ],
+    "dinoCrouch": "ördək",
+    "lifeControls": [
+      "Şəbəkəni qurun",
+      "Simulyasiyanı işə salmaq üçün Start düyməsini basın"
+    ],
+    "flappyControls": [
+      "Kosmos / ↑ / W",
+      "Çəkmək üçün sahəyə klikləyin və ya vurun"
+    ],
+    "nightCircuitControls": [
+      "Zolaqları dəyişdirmək üçün ← / → və ya A / D",
+      "Sükanı idarə etmək üçün yol boyunca toxunun və ya dartın",
+      "Fasilə etmək üçün Esc"
+    ],
+    "nightCircuitBoard": "Gecə dairəsi yolu",
+    "nightCircuitSlow": "Yavaşlama · {value} s",
+    "prismBoard": "Növbəti parçanın önizləməsi ilə Prism Foundry lövhəsi",
+    "prismTouch": "Blok nəzarətləri",
+    "prismActions": {
+      "left": "Sola keçin",
+      "right": "Sağa hərəkət edin",
+      "rotate": "Döndürün",
+      "down": "Aşağı",
+      "drop": "Düşmək"
+    },
+    "prismLines": "Sətirlər təmizləndi: {value}",
+    "prismControls": [
+      "← / → və ya A / D hərəkət etmək üçün, ↑ və ya W çevirmək üçün",
+      "↓ / S aşağı salın, Boşluq düşür",
+      "Toxunma ekranlarında düymələrdən istifadə edin. Esc fasilə verir."
+    ],
+    "yardBoard": "Üç yollu, dörd açarı və üç terminalı olan dəmir yolu həyəti",
+    "yardSwitches": "Dəmir yolu açarları",
+    "yardSwitch": "{value} açarı",
+    "yardLives": "Qalan şanslar: {value}",
+    "yardControls": [
+      "Trekləri dəyişmək üçün 1–4 basın və ya nömrələnmiş düymələrə toxunun.",
+      "Esc fasilə verir."
+    ],
+    "emberCourtBoard": "Ember Court tennis kortu",
+    "emberCourtControls": [
+      "← / → or A / D to move the racket",
+      "Drag across the court to move on a touchscreen",
+      "Fasilə etmək üçün Esc"
+    ],
+    "emberCourt": {
+      "board": "Tennis hesabı",
+      "player": "sən",
+      "opponent": "Rəqib {value}",
+      "sets": "Dəstlər",
+      "games": "Oyunlar",
+      "points": "Xallar",
+      "returns": "Qaytarır",
+      "advantage": "AD",
+      "deuce": "Deuce",
+      "tiebreak": "Tiebreak",
+      "seconds": "s",
+      "serving": [
+        "Sən xidmət edirsən",
+        "Rəqib xidmət edir"
+      ],
+      "gameWon": "Oyun qalib",
+      "gameLost": "Rəqib üçün oyun",
+      "setResult": [
+        "Dəst qazandı · {value}",
+        "Rəqib hazırlandı · {value}"
+      ],
+      "matchResult": [
+        "Matçın qalibi · {value}",
+        "Uduzan matç · {value}"
+      ],
+      "bonuses": {
+        "wide": "Geniş raketka",
+        "small": "Daha kiçik rəqib raket",
+        "slow": "Daha yavaş top",
+        "fast": "Daha sürətli top"
+      }
+    },
+    "liveRecordGuestHint": "Hesabınızı liderlər lövhəsində saxlamağa başlamazdan əvvəl daxil olun.",
+    "tanksControls": [
+      "Arrow keys or WASD to move",
+      "Atəş üçün yer",
+      "Sensor ekranda istiqamət və yanğın düymələrindən istifadə edin"
+    ],
+    "tanksLives": "yaşayır",
+    "tanksFire": "Yanğın",
+    "tanksBoard": "Tank döyüş arenası",
+    "tanksArmor": "Zireh",
+    "tanksWeapon": "Partlayış",
+    "tanksBase": "Baza",
+    "tanksShield": "Qalxan",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Zireh yeniləməsi",
+      "weapon": "Silah təkmilləşdirilməsi",
+      "shield": "Dözülməzlik",
+      "wipe": "Düşmənləri təmizləyin",
+      "repair": "Baza təmiri",
+      "freeze": "Düşmənləri dondurun"
+    },
+    "tanksStage": "Mərhələ",
+    "tanksEnemies": "Qalan düşmənlər",
+    "tanksPlayerStatus": "Oyunçu və baza",
+    "tanksClear": "Mərhələ təmizləndi",
+    "tanksVictory": "Kampaniya tamamlandı",
+    "flappyFeathers": "Lələklər",
+    "flappySeriesComplete": "Strip tamamlandı",
+    "flappySpareLife": "Ehtiyat həyatlar",
+    "sound": "Səs",
+    "muteSound": "Səsi söndürün",
+    "unmuteSound": "Səsi aktivləşdirin",
+    "flappyPassages": "Bambuk cütləri keçdi",
+    "flappyRegions": {
+      "valley": "Vadisi",
+      "waterfall": "Şəlalə",
+      "gorge": "Dərə"
+    },
+    "start": "Başlayın",
+    "restart": "Yenidən oynayın",
+    "gameOver": "Oyun bitdi",
+    "score": "Hesab",
+    "record": "Ən yaxşısı",
+    "generations": "Nəsillər",
+    "bestGenerations": "Əksər nəsillər",
+    "howToPlay": "Nəzarətlər",
+    "finish": "Bitir",
+    "startHint": "Press Start or any other key to begin",
+    "descriptions": {
+      "signal-yard": "Hər qatarı uyğun simvolla terminala göndərin. Qatar onlara çatmazdan əvvəl açarları dəyişdirin. Ardıcıl çatdırılmalar bonus xalları qazanır. Üç səhv çatdırılma turu bitirir.",
+      "prism-foundry": "Düşən kristallarla sıraları doldurun. Bir sıra təmizləndikdə, hər sütunda boş kristallar düşür və zənciri başlaya bilər. Yerləşdirilmiş hər bir parça xal qazanır və zəncirlər daha çox qazanır.",
+      "ember-court": [
+        "Daha sərt rəqibə doğru irəliləmək üçün iki qısa set qazanın.",
+        "Set 3-3-də taybreyk olmaqla dörd oyundan ibarətdir. Topla bonusları vurun. Rekord sizin gəlirlərinizi hesablayır."
+      ],
+      "snake": "Meyvə yeyin, kənarlarına sarın və quyruğunuzdan qaçın. Heç bir sikkə və ya çarpan aktiv olmadıqda meyvə sikkə kürü verə bilər. Meyvə və sikkələr ilanı böyüdür. Taymer bitənə qədər sikkələr meyvədən xalları 2, 3 və ya 4-ə artırır.",
+      "dino": [
+        "Kaktusları təmizləyin və pterodaktillərin nə qədər yüksək uçduğunu izləyin.",
+        "Keçdiyiniz hər maneə bir xal qazanır."
+      ],
+      "flappy-bird": [
+        "Hər keçid üçün bir xal və hər tük üçün bir xal qazanın.",
+        "3 ürəkə qədər qənaət edin. Hər biri sizi toqquşmadan qoruyur.",
+        "10 keçiddən sonra şəlaləyə, 25-dən sonra dərəyə çatın."
+      ],
+      "game-of-life": "Canlı hüceyrələrin nümunəsini yaradın və onun inkişafını izləyin. Ətraflı izahat üçün aşağıdakı Həyat Oyunu qaydalarını açın.",
+      "night-circuit": "Sürət artdıqca trafikdən yayın. Keçdiyiniz hər bir avtomobil bir xal qazanır. Qızıl batareyalar beş xal və bir vuruş qalxanı verir. Mavi saatlar nəqliyyatın hərəkətini dörd saniyəyə yavaşlatır.",
+      "tanks": [
+        "20 mərhələdə bazanı müdafiə edin. Davam etmək üçün hər bir düşmən tankını təmizləyin.",
+        "Təkmilləşdirmələri, qalxanları, bombaları, baza təmirlərini və müvəqqəti düşmən dondurmalarını götürün."
+      ]
+    },
+    "up": "Yuxarı",
+    "down": "Aşağı",
+    "left": "Sol",
+    "right": "Sağ",
+    "controls": "İstiqamətə nəzarət"
+  },
+  "portfolio": {
+    "follow": "Məni izləyin",
+    "roles": [
+      "Full Stack QA mühəndisi",
+      "Manual QA mühəndisi"
+    ],
+    "testing": [
+      "Test avtomatlaşdırılması",
+      "Manual test",
+      "Frontend testi",
+      "Backend testi",
+      "Veb testi",
+      "Mobil sınaq",
+      "Funksional sınaq",
+      "Sistem testi",
+      "İnteqrasiya testi",
+      "Başdan sona sınaq",
+      "UI/UX",
+      "API",
+      "Duman testi",
+      "Reqressiya testi",
+      "Doğrulama qurun",
+      "Hesabat və biznes məntiqi testi"
+    ],
+    "education": [
+      "2024 - 2025 | Avtomatlaşdırma üzrə QA mühəndisi | Quality Academy.",
+      "2023 - 2024 | Tam Stack JavaScript Developer | Elbrus Bootcamp.",
+      "2021 - 2022 | Manual QA mühəndisi | Quality Academy.",
+      "2020 - indiki | İngilis dili kursları | SkyEng, Duolingo, LinguaTrip.",
+      "2008 - 2015 | Bauman adına Moskva Dövlət Texniki Universiteti | Radiotexnika fakültəsi | Radioelektron cihazların dizaynı və istehsalı texnologiyası | GPA: 4.05."
+    ],
+    "environments": {
+      "production": "İstehsal mühiti",
+      "development": "İnkişaf mühiti"
+    }
+  },
+  "account": {
+    "roundSaving": "Nəticə yadda saxlanılır...",
+    "roundSaved": "Nəticə saxlanıldı.",
+    "roundFailed": "Nəticəni saxlamaq mümkün olmadı.",
+    "roundUnavailable": "Bu raund daha server qənaəti üçün uyğun deyil.",
+    "roundGuest": "Bu tur yerli qonaq qeydindən istifadə edir.",
+    "errors": {
+      "httpsRequired": "Təhlükəsiz HTTPS bağlantısı tələb olunur.",
+      "invalidOrigin": "Sorğunu yoxlamaq mümkün olmadı. Səhifəni yenidən yükləyin və yenidən cəhd edin.",
+      "passwordReused": "Fərqli yeni parol seçin.",
+      "rateLimited": "Həddindən artıq sorğu. Lütfən, sonra yenidən cəhd edin.",
+      "signedOut": "Sessiyanız bitdi. Yenidən daxil olun.",
+      "sessionChanged": "Sessiyanız dəyişdi. Hesab menyusunu yenidən açın.",
+      "busy": "Cari sorğunun tamamlanmasını gözləyin.",
+      "invalidCategory": "Bu oyun kateqoriyası əlçatan deyil.",
+      "invalidScore": "Hesab icazə verilən diapazondan kənardadır."
+    }
+  }
+}

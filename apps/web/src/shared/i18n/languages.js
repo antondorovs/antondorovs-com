@@ -44,15 +44,19 @@ export function detectBrowserLanguage() {
     return DEFAULT_LANGUAGE;
   }
 
-  const browserLanguage = navigator.language || navigator.languages?.[0];
-
-  return resolveBrowserLanguage(browserLanguage);
+  for (const tag of [...(navigator.languages ?? []), navigator.language]) {
+    const match = matchBrowserLanguage(tag);
+    if (match) return match;
+  }
+  return DEFAULT_LANGUAGE;
 }
 
 export function resolveBrowserLanguage(browserLanguage) {
-  if (!browserLanguage) {
-    return DEFAULT_LANGUAGE;
-  }
+  return matchBrowserLanguage(browserLanguage) ?? DEFAULT_LANGUAGE;
+}
+
+function matchBrowserLanguage(browserLanguage) {
+  if (!browserLanguage) return undefined;
 
   const subtags = browserLanguage.toLowerCase().replaceAll('_', '-').split('-');
   const primaryLanguage = subtags[0];
@@ -73,5 +77,7 @@ export function resolveBrowserLanguage(browserLanguage) {
     return 'nb';
   }
 
-  return isLanguageId(primaryLanguage) ? primaryLanguage : DEFAULT_LANGUAGE;
+  if (primaryLanguage === 'in') return 'id';
+  if (primaryLanguage === 'tl') return 'fil';
+  return isLanguageId(primaryLanguage) ? primaryLanguage : undefined;
 }

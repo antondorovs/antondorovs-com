@@ -73,6 +73,6 @@ export function drawPrism(context, game) {
     rect('#486d80', x, y, 4 + Math.min(game.lines, 10), 2);
   }
   context.fillStyle = '#b9d6e1';
-  context.font = '8px monospace';
+  context.font = '8px "Inter Variable", sans-serif';
   context.fillText(String(game.lines).padStart(2, '0'), 146, 192);
 }

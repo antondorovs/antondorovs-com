@@ -1,0 +1,277 @@
+{
+  "ar": [
+    "جارٍ التحميل…",
+    "تعذر تحميل الصفحة.",
+    "أعد المحاولة"
+  ],
+  "az": [
+    "Yüklənir...",
+    "Səhifəni yükləmək mümkün olmadı.",
+    "Yenidən cəhd edin"
+  ],
+  "be": [
+    "Загрузка...",
+    "Не атрымалася загрузіць старонку.",
+    "Паўтарыць"
+  ],
+  "bg": [
+    "Зарежда се...",
+    "Страницата не можа да се зареди.",
+    "Опитайте отново"
+  ],
+  "bn": [
+    "লোড হচ্ছে...",
+    "পৃষ্ঠাটি লোড করা যায়নি।",
+    "আবার চেষ্টা করুন"
+  ],
+  "bs": [
+    "Učitavanje…",
+    "Nije moguće učitati stranicu.",
+    "Pokušajte ponovo"
+  ],
+  "cs": [
+    "Načítání…",
+    "Stránku nelze načíst.",
+    "Zkuste to znovu"
+  ],
+  "da": [
+    "Indlæser...",
+    "Siden kunne ikke indlæses.",
+    "Prøv igen"
+  ],
+  "de": [
+    "Laden…",
+    "Die Seite konnte nicht geladen werden.",
+    "Versuchen Sie es noch einmal"
+  ],
+  "el": [
+    "Φόρτωση…",
+    "Δεν ήταν δυνατή η φόρτωση της σελίδας.",
+    "Επανάληψη"
+  ],
+  "en": [
+    "Loading…",
+    "Could not load the page.",
+    "Retry"
+  ],
+  "es": [
+    "Cargando…",
+    "No se pudo cargar la página.",
+    "Reintentar"
+  ],
+  "et": [
+    "Laadimine…",
+    "Lehte ei saanud laadida.",
+    "Proovi uuesti"
+  ],
+  "fa": [
+    "در حال بارگیری…",
+    "بارگیری صفحه ممکن نشد.",
+    "دوباره امتحان کنید"
+  ],
+  "fi": [
+    "Ladataan…",
+    "Sivua ei voitu ladata.",
+    "Yritä uudelleen"
+  ],
+  "fil": [
+    "Naglo-load…",
+    "Hindi ma-load ang page.",
+    "Subukan muli"
+  ],
+  "fr": [
+    "Chargement…",
+    "Impossible de charger la page.",
+    "Réessayer"
+  ],
+  "ha": [
+    "Ana lodawa…",
+    "An kasa loda shafin.",
+    "Sake gwadawa"
+  ],
+  "he": [
+    "טוען...",
+    "לא ניתן לטעון את הדף.",
+    "נסה שוב"
+  ],
+  "hi": [
+    "लोड हो रहा है...",
+    "पेज लोड नहीं हो सका.",
+    "पुनः प्रयास करें"
+  ],
+  "hr": [
+    "učitavanje...",
+    "Nije moguće učitati stranicu.",
+    "Pokušaj ponovo"
+  ],
+  "hu": [
+    "Betöltés…",
+    "Nem sikerült betölteni az oldalt.",
+    "Próbálja újra"
+  ],
+  "hy": [
+    "Բեռնվում է…",
+    "Չհաջողվեց բեռնել էջը: Ստուգեք ձեր կապը և նորից փորձեք:",
+    "Կրկին փորձեք"
+  ],
+  "id": [
+    "Memuat…",
+    "Tidak dapat memuat halaman.",
+    "Coba lagi"
+  ],
+  "is": [
+    "Hleður…",
+    "Gat ekki hlaðið síðunni.",
+    "Reyndu aftur"
+  ],
+  "it": [
+    "Caricamento…",
+    "Impossibile caricare la pagina.",
+    "Riprova"
+  ],
+  "ja": [
+    "読み込み中…",
+    "ページを読み込めませんでした。",
+    "再試行"
+  ],
+  "ka": [
+    "იტვირთება…",
+    "გვერდი ვერ ჩაიტვირთა.",
+    "ხელახლა სცადეთ"
+  ],
+  "kk": [
+    "Жүктелуде…",
+    "Бетті жүктеу мүмкін болмады.",
+    "Қайталап көріңіз"
+  ],
+  "ko": [
+    "로드 중…",
+    "페이지를 로드할 수 없습니다.",
+    "재시도"
+  ],
+  "lt": [
+    "Įkeliama…",
+    "Nepavyko įkelti puslapio.",
+    "Bandykite dar kartą"
+  ],
+  "lv": [
+    "Notiek ielāde…",
+    "Nevarēja ielādēt lapu.",
+    "Mēģiniet vēlreiz"
+  ],
+  "me": [
+    "Učitavanje…",
+    "Nije moguće učitati stranicu.",
+    "Pokušajte ponovo"
+  ],
+  "mk": [
+    "Се вчитува…",
+    "Не може да се вчита страницата.",
+    "Обидете се повторно"
+  ],
+  "my": [
+    "ဖွင့်နေသည်…",
+    "စာမျက်နှာကို ဖွင့်၍မရပါ။",
+    "ပြန်ကြိုးစားပါ။"
+  ],
+  "nb": [
+    "Laster inn …",
+    "Kunne ikke laste inn siden.",
+    "Prøv på nytt"
+  ],
+  "nl": [
+    "Laden...",
+    "Kan de pagina niet laden.",
+    "Opnieuw proberen"
+  ],
+  "om": [
+    "Fe'amaa jira...",
+    "Fuula fe'uu hin dandeenye.",
+    "Irra deebi'ii yaali"
+  ],
+  "pl": [
+    "Ładowanie…",
+    "Nie udało się wczytać strony.",
+    "Spróbuj ponownie"
+  ],
+  "pt": [
+    "Carregando…",
+    "Não foi possível carregar a página.",
+    "Tentar novamente"
+  ],
+  "ro": [
+    "Se încarcă…",
+    "Pagina nu a putut fi încărcată.",
+    "Reîncercați"
+  ],
+  "ru": [
+    "Загрузка…",
+    "Не удалось загрузить страницу.",
+    "Повторить"
+  ],
+  "sk": [
+    "Načítava sa…",
+    "Stránku sa nepodarilo načítať.",
+    "Skúste to znova"
+  ],
+  "sl": [
+    "Nalaganje ...",
+    "Strani ni bilo mogoče naložiti.",
+    "Poskusite znova"
+  ],
+  "sq": [
+    "Po ngarkohet…",
+    "Faqja nuk mund të ngarkohej.",
+    "Provo sërish"
+  ],
+  "sr": [
+    "Учитавање…",
+    "Није могуће учитати страницу.",
+    "Покушајте поново"
+  ],
+  "sv": [
+    "Laddar...",
+    "Det gick inte att ladda sidan.",
+    "Försök igen"
+  ],
+  "sw": [
+    "Inapakia...",
+    "Haikuweza kupakia ukurasa.",
+    "Jaribu tena"
+  ],
+  "th": [
+    "กำลังโหลด...",
+    "ไม่สามารถโหลดหน้าเว็บได้ ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง",
+    "ลองอีกครั้ง"
+  ],
+  "tr": [
+    "Yükleniyor…",
+    "Sayfa yüklenemedi.",
+    "Yeniden dene"
+  ],
+  "uk": [
+    "Завантаження…",
+    "Не вдалося завантажити сторінку.",
+    "Повторіть спробу"
+  ],
+  "ur": [
+    "لوڈ ہو رہا ہے…",
+    "صفحہ لوڈ نہیں ہو سکا۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
+    "دوبارہ کوشش کریں۔"
+  ],
+  "uz": [
+    "Yuklanmoqda…",
+    "Sahifani yuklab bo‘lmadi.",
+    "Qayta urinish"
+  ],
+  "vi": [
+    "Đang tải…",
+    "Không thể tải trang.",
+    "Thử lại"
+  ],
+  "zh": [
+    "加载中...",
+    "无法加载页面。",
+    "重试"
+  ]
+}

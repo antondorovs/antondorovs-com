@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "engelska",
+    "title": "Engelsk övning",
+    "description": "Öva ordförråd och grammatik i korta övningar.",
+    "open": "Öppna engelska tränare"
+  },
+  "montenegrin": "montenegrinsk",
+  "feedback": {
+    "loading": "Laddar...",
+    "failure": "Det gick inte att ladda sidan. Kontrollera din anslutning och försök igen.",
+    "retry": "Försök igen",
+    "dismiss": "Avvisa",
+    "languageFailure": "Det gick inte att ladda språket"
+  },
+  "notice": {
+    "title": "Konton och spelrekord",
+    "lastUpdated": "Senast uppdaterad: 1 december 2026",
+    "paragraphs": [
+      "När du skapar ett konto lagrar webbplatsen ditt smeknamn, alla namn, land, e-postadresser eller telefonnummer du anger, en hash för lösenord, och datumen för registrering och den senaste lyckade inloggningen. Dina kontaktuppgifter är privata. Du kan redigera dina uppgifter eller ta bort ditt konto och dina register i Profil.",
+      "Inloggning använder en viktig förstapartscookie med en slumpmässig sessionsidentifierare, giltig i upp till 14 dagar. Servern lagrar en hash av identifieraren, dess utgångs- och återkallelsestatus. Inloggning fungerar med valfri analys inaktiverad. Webbplatsen använder kortlivade, hashade identifierare för att begränsa upprepade förfrågningar och håller en granskningspost för varje återställning av administratörslösenord.",
+      "Gästposter stannar i din webbläsare. Spel som startas när du är inloggad kan spara ditt bästa resultat och datumet då du uppnådde det på ditt konto. Den offentliga rankingen visar de tre bästa spelarnas smeknamn, poäng och eventuella landsflaggor de valt. Tidigare gästpoäng stannar i webbläsaren efter att du loggat in."
+    ]
+  },
+  "patterns": {
+    "summary": "Beskrivning och regler",
+    "select": "Välj ett förinställt mönster",
+    "names": {
+      "glider": "Segelflygplan",
+      "spaceship": "Lätt rymdskepp",
+      "middleweightSpaceship": "Mellanviktsrymdskepp",
+      "heavyweightSpaceship": "Tungt rymdskepp",
+      "pentadecathlon": "Femkamp",
+      "koksGalaxy": "Koks galax",
+      "figureEight": "Bild åtta",
+      "pulsar": "Pulsar",
+      "loafer": "Loafer",
+      "unix": "Unix",
+      "mold": "Mögel",
+      "loaf": "Limpa",
+      "clock": "Klocka",
+      "toad": "Padda",
+      "boat": "Båt",
+      "block": "Block",
+      "beacon": "Beacon",
+      "beehive": "Bikupa",
+      "blinker": "Blinker",
+      "rPentomino": "R-pentomino",
+      "acorn": "Ekollon",
+      "gliderGun": "Gosper segelpistol"
+    }
+  },
+  "stages": [
+    "Lake Outpost",
+    "Brick Streets",
+    "Tall spår",
+    "River Bend",
+    "Stålgård",
+    "Första isen",
+    "Stenbågar",
+    "Reed Islands",
+    "Midnattslabyrint",
+    "Korsvägar",
+    "Snöportar",
+    "Torrdockor",
+    "Marsh Edge",
+    "Tvillingfort",
+    "Islabyrint",
+    "Pulverdepå",
+    "Deep Woods",
+    "Vattenring",
+    "Sista raden",
+    "Citadell"
+  ],
+  "game": {
+    "play": "Spela",
+    "resume": "Fortsätt",
+    "pause": "Pausa",
+    "paused": "Pausad",
+    "fullscreen": "Helskärm",
+    "exitFullscreen": "Avsluta helskärm",
+    "fullscreenError": "Helskärm är inte tillgänglig. Du kan fortsätta spela här.",
+    "snakeControls": [
+      "Piltangenter / WASD",
+      "Svep eller använd riktningsknapparna",
+      "Mellanslag — paus"
+    ],
+    "snakeBonus": "Mynt",
+    "snakeBoost": "Aktiv bonus",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Mellanslag / ↑ / W för att hoppa",
+      "Håll ↓ / S för att ducka",
+      "Tryck: tryck på fältet för att hoppa, håll Duck to duck"
+    ],
+    "dinoCrouch": "Anka",
+    "lifeControls": [
+      "Sätt upp rutnätet",
+      "Tryck på Start för att köra simuleringen"
+    ],
+    "flappyControls": [
+      "Space / ↑ / W",
+      "Klicka eller tryck på fältet för att flacka"
+    ],
+    "nightCircuitControls": [
+      "← / → eller A / D för att byta fil",
+      "Tryck eller dra över vägen för att styra",
+      "Esc för att pausa"
+    ],
+    "nightCircuitBoard": "Night Circuit väg",
+    "nightCircuitSlow": "Avmattning · {value} s",
+    "prismBoard": "Prism Foundry board med en förhandstitt på nästa stycke",
+    "prismTouch": "Blockera kontroller",
+    "prismActions": {
+      "left": "Flytta vänster",
+      "right": "Flytta höger",
+      "rotate": "Rotera",
+      "down": "Lägre",
+      "drop": "Släpp"
+    },
+    "prismLines": "Rader rensade: {value}",
+    "prismControls": [
+      "← / → eller A / D för att flytta, ↑ eller W för att rotera",
+      "↓ / S för att sänka, Mellanslag för att släppa",
+      "Använd knapparna på pekskärmar. Esc pausar."
+    ],
+    "yardBoard": "Bangård med tre spår, fyra växlar och tre terminaler",
+    "yardSwitches": "Rälsväxlar",
+    "yardSwitch": "Switch {value}",
+    "yardLives": "Chanser kvar: {value}",
+    "yardControls": [
+      "Tryck på 1–4 eller tryck på sifferknapparna för att byta spår.",
+      "Esc pausar."
+    ],
+    "emberCourtBoard": "Ember Court tennisbana",
+    "emberCourtControls": [
+      "← / → eller A / D för att flytta racketen",
+      "Dra över banan för att flytta på en pekskärm",
+      "Esc för att pausa"
+    ],
+    "emberCourt": {
+      "board": "Tennisresultat",
+      "player": "Du",
+      "opponent": "Rival {value}",
+      "sets": "Uppsättningar",
+      "games": "Spel",
+      "points": "Poäng",
+      "returns": "Returnerar",
+      "advantage": "AD",
+      "deuce": "Deuce",
+      "tiebreak": "Tiebreak",
+      "seconds": "s",
+      "serving": [
+        "Du tjänar",
+        "Rival serverar"
+      ],
+      "gameWon": "Spelet vunnit",
+      "gameLost": "Spel att konkurrera",
+      "setResult": [
+        "Set vunnet · {value}",
+        "Inställd på rival · {value}"
+      ],
+      "matchResult": [
+        "Match vunnen · {value}",
+        "Förlorad match · {value}"
+      ],
+      "bonuses": {
+        "wide": "Brett racket",
+        "small": "Mindre rivaliserande racket",
+        "slow": "Långsammare boll",
+        "fast": "Snabbare boll"
+      }
+    },
+    "liveRecordGuestHint": "Logga in innan du börjar spara dina poäng på topplistan.",
+    "tanksControls": [
+      "Piltangenter eller WASD för att flytta",
+      "Utrymme att elda på",
+      "Använd riktnings- och avfyringsknapparna på en pekskärm"
+    ],
+    "tanksLives": "Bor",
+    "tanksFire": "Eld",
+    "tanksBoard": "Tankstridsarena",
+    "tanksArmor": "Pansar",
+    "tanksWeapon": "Brast",
+    "tanksBase": "Bas",
+    "tanksShield": "Sköld",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Pansaruppgradering",
+      "weapon": "Vapenuppgradering",
+      "shield": "Osårbarhet",
+      "wipe": "Rensa fiender",
+      "repair": "Basreparation",
+      "freeze": "Frys fiender"
+    },
+    "tanksStage": "Scen",
+    "tanksEnemies": "Fiender kvar",
+    "tanksPlayerStatus": "Spelare och bas",
+    "tanksClear": "Scenen rensad",
+    "tanksVictory": "Kampanjen slutförd",
+    "flappyFeathers": "Fjädrar",
+    "flappySeriesComplete": "Ström klar",
+    "flappySpareLife": "Spara liv",
+    "sound": "Ljud",
+    "muteSound": "Stäng av ljudet",
+    "unmuteSound": "Aktivera ljud",
+    "flappyPassages": "Bambupar passerade",
+    "flappyRegions": {
+      "valley": "Valley",
+      "waterfall": "Vattenfall",
+      "gorge": "Gorge"
+    },
+    "start": "Starta",
+    "restart": "Spela igen",
+    "gameOver": "Spelet slut",
+    "score": "Betyg",
+    "record": "Ditt bästa",
+    "generations": "Generationer",
+    "bestGenerations": "De flesta generationer",
+    "howToPlay": "Kontroller",
+    "finish": "Avsluta",
+    "startHint": "Tryck på Start eller någon annan knapp för att börja",
+    "descriptions": {
+      "signal-yard": "Skicka varje tåg till terminalen med den matchande symbolen. Byt växlarna innan tåget når dem. På varandra följande leveranser tjänar bonuspoäng. Tre felleveranser avslutar omgången.",
+      "prism-foundry": "Fyll rader med fallande kristaller. När en rad rensas faller lösa kristaller i varje kolumn och kan starta en kedja. Varje placerad pjäs tjänar poäng, och kedjor tjänar mer.",
+      "ember-court": [
+        "Vinn två korta set för att avancera till en tuffare rival.",
+        "Ett set tar fyra matcher, med ett tiebreak på 3–3. Slå bonusarna med bollen. Rekordet räknar dina avkastningar."
+      ],
+      "snake": "Ät frukt, linda runt kanterna och undvik svansen. Frukt kan skapa ett mynt när inget mynt eller multiplikator är aktiv. Frukt och mynt växer ormen. Mynt multiplicerar poäng från frukt med 2, 3 eller 4 tills timern tar slut.",
+      "dino": [
+        "Rensa kaktusarna och se hur högt pterodaktylerna flyger.",
+        "Varje hinder du passerar ger en poäng."
+      ],
+      "flappy-bird": [
+        "Tjäna en poäng för varje pass och en för varje fjäder.",
+        "Spara upp till 3 hjärtan. Var och en skyddar dig från en kollision.",
+        "Nå vattenfallet efter 10 pass och ravinen efter 25."
+      ],
+      "game-of-life": "Skapa ett mönster av levande celler och se det utvecklas. Öppna Game of Life-reglerna nedan för en detaljerad förklaring.",
+      "night-circuit": "Undvik trafik när farten ökar. Varje bil du passerar ger en poäng. Guldbatterier ger fem poäng och en enslagssköld. Blå klockor bromsar trafiken i fyra sekunder.",
+      "tanks": [
+        "Försvara basen över 20 etapper. Rensa alla fiendens tankar för att gå vidare.",
+        "Plocka upp uppgraderingar, sköldar, bomber, basreparationer och tillfälliga fiendens frysningar."
+      ]
+    },
+    "up": "Upp",
+    "down": "Ner",
+    "left": "Vänster",
+    "right": "Rätt",
+    "controls": "Riktningskontroller"
+  },
+  "portfolio": {
+    "follow": "Följ mig",
+    "roles": [
+      "Full Stack QA Engineer",
+      "Manuell QA-ingenjör"
+    ],
+    "testing": [
+      "Testa automatisering",
+      "Manuell testning",
+      "Frontend-testning",
+      "Backend-testning",
+      "Webbtestning",
+      "Mobil testning",
+      "Funktionstestning",
+      "Systemtestning",
+      "Integrationstestning",
+      "End-to-end-testning",
+      "UI/UX",
+      "API",
+      "Röktestning",
+      "Regressionstestning",
+      "Byggverifiering",
+      "Rapport- och affärslogiktestning"
+    ],
+    "education": [
+      "2024 - 2025 | Automation QA Engineer | Quality Academy.",
+      "2023 - 2024 | Full Stack JavaScript-utvecklare | Elbrus Bootcamp.",
+      "2021 - 2022 | Manuell QA-ingenjör | Quality Academy.",
+      "2020 - nuvarande | Engelska kurser | SkyEng, Duolingo, LinguaTrip.",
+      "2008 - 2015 | Bauman Moscow State Technical University | Fakulteten för radioteknik | Design och produktionsteknik för radioelektronikenheter | GPA: 4,05."
+    ],
+    "environments": {
+      "production": "Produktionsmiljö",
+      "development": "Utvecklingsmiljö"
+    }
+  },
+  "account": {
+    "roundSaving": "Sparar resultatet...",
+    "roundSaved": "Resultatet sparat.",
+    "roundFailed": "Det gick inte att spara resultatet.",
+    "roundUnavailable": "Denna omgång är inte längre kvalificerad för serversparande.",
+    "roundGuest": "Denna omgång använder ett lokalt gästrekord.",
+    "errors": {
+      "httpsRequired": "En säker HTTPS-anslutning krävs.",
+      "invalidOrigin": "Begäran kunde inte verifieras. Ladda om sidan och försök igen.",
+      "passwordReused": "Välj ett annat nytt lösenord.",
+      "rateLimited": "För många förfrågningar. Försök igen senare.",
+      "signedOut": "Din session har avslutats. Logga in igen.",
+      "sessionChanged": "Din session ändrades. Öppna kontomenyn igen.",
+      "busy": "Vänta tills den aktuella begäran är klar.",
+      "invalidCategory": "Den här spelkategorin är inte tillgänglig.",
+      "invalidScore": "Poängen ligger utanför det tillåtna intervallet."
+    }
+  }
+}

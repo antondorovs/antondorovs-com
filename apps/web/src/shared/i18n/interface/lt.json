@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "anglų kalba",
+    "title": "Anglų praktika",
+    "description": "Praktikuokite žodyną ir gramatiką atlikdami trumpus pratimus.",
+    "open": "Atviras anglų kalbos treneris"
+  },
+  "montenegrin": "Juodkalnijos",
+  "feedback": {
+    "loading": "Įkeliama…",
+    "failure": "Nepavyko įkelti puslapio. Patikrinkite ryšį ir bandykite dar kartą.",
+    "retry": "Bandykite dar kartą",
+    "dismiss": "Atsisakyti",
+    "languageFailure": "Nepavyko įkelti kalbos"
+  },
+  "notice": {
+    "title": "Sąskaitos ir žaidimų įrašai",
+    "lastUpdated": "Paskutinį kartą atnaujinta: 2026 m. gruodžio 1 d",
+    "paragraphs": [
+      "Kai sukuriate paskyrą, svetainė išsaugo jūsų slapyvardį, bet kokį jūsų pateiktą vardą, šalį, el. pašto adresą arba telefono numerį, slaptažodžio maišą ir registracijos bei paskutinio sėkmingo prisijungimo datas. Jūsų kontaktiniai duomenys yra privatūs. Profilyje galite redaguoti savo duomenis arba ištrinti paskyrą ir įrašus.",
+      "Prisijungiant naudojamas esminis pirmosios šalies slapukas su atsitiktiniu seanso identifikatoriumi, galiojantis iki 14 dienų. Serveris išsaugo identifikatoriaus maišą, jo galiojimo pabaigą ir atšaukimo būseną. Prisijungimas veikia išjungus pasirenkamą analizę. Svetainė naudoja trumpalaikius maišos identifikatorius, kad apribotų pasikartojančias užklausas, ir saugo kiekvieno administratoriaus slaptažodžio nustatymo iš naujo audito įrašą.",
+      "Svečių įrašai lieka jūsų naršyklėje. Žaidimai, pradėti prisijungus, paskyroje gali išsaugoti geriausią rezultatą ir datą, kai jį pasiekėte. Viešame reitinge rodomi trys geriausių žaidėjų slapyvardžiai, rezultatai ir bet kokios jų pasirinktos šalies vėliavos. Prisijungus ankstesnių svečių balai lieka naršyklėje."
+    ]
+  },
+  "patterns": {
+    "summary": "Aprašymas ir taisyklės",
+    "select": "Pasirinkite iš anksto nustatytą šabloną",
+    "names": {
+      "glider": "Sklandytuvas",
+      "spaceship": "Lengvas erdvėlaivis",
+      "middleweightSpaceship": "Vidutinio svorio erdvėlaivis",
+      "heavyweightSpaceship": "Sunkusis erdvėlaivis",
+      "pentadecathlon": "Penkiakovė",
+      "koksGalaxy": "Koko galaktika",
+      "figureEight": "Aštuntas paveikslas",
+      "pulsar": "Pulsaras",
+      "loafer": "Loafer",
+      "unix": "Unix",
+      "mold": "Pelėsis",
+      "loaf": "Kepalas",
+      "clock": "Laikrodis",
+      "toad": "Rupūžė",
+      "boat": "Valtis",
+      "block": "Blokuoti",
+      "beacon": "Švyturys",
+      "beehive": "Avilys",
+      "blinker": "Blyksnis",
+      "rPentomino": "R-pentomino",
+      "acorn": "Gilė",
+      "gliderGun": "Gosper sklandytuvas"
+    }
+  },
+  "stages": [
+    "Ežero forpostas",
+    "Plytų gatvės",
+    "Pušies takeliai",
+    "Upės vingis",
+    "Plieninis kiemas",
+    "Pirmasis ledas",
+    "Akmens arkos",
+    "Nendrių salos",
+    "Vidurnakčio labirintas",
+    "Kryžkelė",
+    "Sniego vartai",
+    "Sausi dokai",
+    "Marsh Edge",
+    "Dvyniai fortai",
+    "Ledo labirintas",
+    "Miltelių sandėlis",
+    "Deep Woods",
+    "Vandens žiedas",
+    "Paskutinė eilutė",
+    "Citadelė"
+  ],
+  "game": {
+    "play": "Žaisti",
+    "resume": "Tęsti",
+    "pause": "Pauzė",
+    "paused": "Pristabdyta",
+    "fullscreen": "Visas ekranas",
+    "exitFullscreen": "Išeikite per visą ekraną",
+    "fullscreenError": "Visas ekranas nepasiekiamas. Čia galite žaisti toliau.",
+    "snakeControls": [
+      "Rodyklių klavišai / WASD",
+      "Braukite arba naudokite krypties mygtukus",
+      "Erdvė – pauzė"
+    ],
+    "snakeBonus": "Moneta",
+    "snakeBoost": "Aktyvi premija",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Tarpas / ↑ / W šokinėti",
+      "Laikykite nuspaudę ↓ / S, kad atsitrauktumėte",
+      "Palieskite: palieskite lauką, kad peršoktumėte, laikykite nuspaudę Duck to duck"
+    ],
+    "dinoCrouch": "Antis",
+    "lifeControls": [
+      "Nustatykite tinklelį",
+      "Paspauskite Pradėti, kad paleistumėte modeliavimą"
+    ],
+    "flappyControls": [
+      "Erdvė / ↑ / W",
+      "Spustelėkite arba bakstelėkite lauką, kad atlenktumėte"
+    ],
+    "nightCircuitControls": [
+      "← / → arba A / D, norėdami persirikiuoti",
+      "Norėdami vairuoti, palieskite arba vilkite per kelią",
+      "Esc pristabdyti"
+    ],
+    "nightCircuitBoard": "Naktinis žiedinis kelias",
+    "nightCircuitSlow": "Sulėtėjimas · {value} s",
+    "prismBoard": "Prism Foundry lenta su kito kūrinio peržiūra",
+    "prismTouch": "Blokų valdikliai",
+    "prismActions": {
+      "left": "Pereiti į kairę",
+      "right": "Judėti į dešinę",
+      "rotate": "Pasukti",
+      "down": "Žemesnis",
+      "drop": "Numesti"
+    },
+    "prismLines": "Išvalytos eilutės: {value}",
+    "prismControls": [
+      "← / → arba A / D, norėdami judėti, ↑ arba W, kad pasuktumėte",
+      "↓ / S nuleisti, tarpas nuleisti",
+      "Naudokite jutiklinių ekranų mygtukus. Esc pristabdo."
+    ],
+    "yardBoard": "Geležinkelio kiemas su trimis bėgiais, keturiais iešmais ir trimis terminalais",
+    "yardSwitches": "Bėgių jungikliai",
+    "yardSwitch": "Jungiklis {value}",
+    "yardLives": "Liko šansų: {value}",
+    "yardControls": [
+      "Norėdami perjungti takelius, paspauskite 1–4 arba palieskite sunumeruotus mygtukus.",
+      "Esc pristabdo."
+    ],
+    "emberCourtBoard": "Ember Court teniso kortas",
+    "emberCourtControls": [
+      "← / → arba A / D, kad judintumėte raketę",
+      "Vilkite per aikštę, kad judėtumėte jutikliniu ekranu",
+      "Esc pristabdyti"
+    ],
+    "emberCourt": {
+      "board": "Teniso rezultatas",
+      "player": "Jūs",
+      "opponent": "Varžovas {value}",
+      "sets": "Rinkiniai",
+      "games": "Žaidimai",
+      "points": "Taškai",
+      "returns": "Grąžina",
+      "advantage": "AD",
+      "deuce": "Deuce",
+      "tiebreak": "Tiebreak",
+      "seconds": "s",
+      "serving": [
+        "Jūs tarnaujate",
+        "Varžovas tarnauja"
+      ],
+      "gameWon": "Žaidimas laimėjo",
+      "gameLost": "Žaidimas varžovui",
+      "setResult": [
+        "Rinkinys laimėjo · {value}",
+        "Nustatyti į varžovą · {value}"
+      ],
+      "matchResult": [
+        "Rungtynės laimėtos · {value}",
+        "Rungtynės pralaimėtos · {value}"
+      ],
+      "bonuses": {
+        "wide": "Plati raketė",
+        "small": "Mažesnė varžovų raketė",
+        "slow": "Lėtesnis kamuolys",
+        "fast": "Greitesnis kamuolys"
+      }
+    },
+    "liveRecordGuestHint": "Prisijunkite prieš pradėdami išsaugoti savo rezultatą pirmaujančiųjų sąraše.",
+    "tanksControls": [
+      "Rodyklių klavišais arba WASD judėti",
+      "Erdvė ugniai",
+      "Naudokite jutiklinio ekrano krypties ir paleidimo mygtukus"
+    ],
+    "tanksLives": "Gyvena",
+    "tanksFire": "Ugnis",
+    "tanksBoard": "Tankų mūšio arena",
+    "tanksArmor": "Šarvai",
+    "tanksWeapon": "Plyšys",
+    "tanksBase": "Bazė",
+    "tanksShield": "Skydas",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Šarvų atnaujinimas",
+      "weapon": "Ginklo atnaujinimas",
+      "shield": "Nepažeidžiamumas",
+      "wipe": "Aiškūs priešai",
+      "repair": "Pagrindo remontas",
+      "freeze": "Užšaldykite priešus"
+    },
+    "tanksStage": "Scena",
+    "tanksEnemies": "Likę priešai",
+    "tanksPlayerStatus": "Grotuvas ir bazė",
+    "tanksClear": "Scena išvalyta",
+    "tanksVictory": "Kampanija baigta",
+    "flappyFeathers": "Plunksnos",
+    "flappySeriesComplete": "Juosta baigta",
+    "flappySpareLife": "Atsarginės gyvybės",
+    "sound": "Garsas",
+    "muteSound": "Nutildyti garsą",
+    "unmuteSound": "Įjungti garsą",
+    "flappyPassages": "Bambuko poros praėjo",
+    "flappyRegions": {
+      "valley": "Slėnis",
+      "waterfall": "Krioklys",
+      "gorge": "Tarpeklis"
+    },
+    "start": "Pradėti",
+    "restart": "Žaisti dar kartą",
+    "gameOver": "Žaidimas baigtas",
+    "score": "Rezultatas",
+    "record": "Tavo geriausias",
+    "generations": "Kartos",
+    "bestGenerations": "Dauguma kartų",
+    "howToPlay": "Valdikliai",
+    "finish": "Baigti",
+    "startHint": "Norėdami pradėti, paspauskite Pradėti arba bet kurį kitą mygtuką",
+    "descriptions": {
+      "signal-yard": "Nusiųskite kiekvieną traukinį į terminalą su atitinkamu simboliu. Pakeiskite jungiklius, kol traukinys juos pasiekia. Iš eilės pristatymas uždirba papildomų taškų. Raundą užbaigia trys neteisingi pristatymai.",
+      "prism-foundry": "Užpildykite eilutes krentančiais kristalais. Kai eilutė išvaloma, palaidi kristalai nukrenta kiekviename stulpelyje ir gali pradėti grandinę. Kiekviena padėta gabalėlis uždirba taškų, o grandinės uždirba daugiau.",
+      "ember-court": [
+        "Laimėkite du trumpus setus, kad pasiektumėte kietesnį varžovą.",
+        "Setas trunka keturis žaidimus, o taibreikas 3:3. Pataikykite premijas kamuoliuku. Įrašas skaičiuoja jūsų grąžas."
+      ],
+      "snake": "Valgykite vaisius, apvyniokite kraštus ir venkite uodegos. Vaisiai gali paleisti monetą, kai nėra aktyvios monetos ar daugiklio. Vaisiai ir monetos augina gyvatę. Monetos vaisiaus taškus padaugina iš 2, 3 arba 4, kol laikmatis baigiasi.",
+      "dino": [
+        "Išvalykite kaktusus ir stebėkite, kaip aukštai skrenda pterodaktilai.",
+        "Kiekviena įveikiama kliūtis uždirba tašką."
+      ],
+      "flappy-bird": [
+        "Uždirbkite vieną tašką už kiekvieną praėjimą ir vieną už kiekvieną plunksną.",
+        "Išsaugokite iki 3 širdžių. Kiekvienas iš jų apsaugo jus nuo susidūrimo.",
+        "Krioklį pasiekite po 10 praplaukimų, o tarpeklį – po 25."
+      ],
+      "game-of-life": "Sukurkite gyvų ląstelių modelį ir stebėkite, kaip jis vystosi. Norėdami gauti išsamų paaiškinimą, atidarykite žemiau esančias gyvenimo žaidimo taisykles.",
+      "night-circuit": "Didėjant tempui venkite eismo. Kiekvienas automobilis, kurį pravažiuojate, uždirba vieną tašką. Auksinės baterijos suteikia penkis taškus ir vieno smūgio skydą. Mėlyni laikrodžiai stabdo eismą keturioms sekundėms.",
+      "tanks": [
+        "Apginkite bazę per 20 etapų. Išvalykite kiekvieną priešo tanką, kad judėtumėte toliau.",
+        "Pasiimkite atnaujinimus, skydus, bombas, remontuokite bazę ir laikinai užšaldykite priešą."
+      ]
+    },
+    "up": "Aukštyn",
+    "down": "Žemyn",
+    "left": "Kairė",
+    "right": "Teisingai",
+    "controls": "Krypties valdikliai"
+  },
+  "portfolio": {
+    "follow": "Sekite mane",
+    "roles": [
+      "Full Stack QA inžinierius",
+      "Rankinis kokybės užtikrinimo inžinierius"
+    ],
+    "testing": [
+      "Testavimo automatika",
+      "Rankinis testavimas",
+      "Frontend testavimas",
+      "Backend testavimas",
+      "Interneto testavimas",
+      "Mobilusis bandymas",
+      "Funkcinis testavimas",
+      "Sistemos testavimas",
+      "Integracijos testavimas",
+      "Visiškas bandymas",
+      "UI/UX",
+      "API",
+      "Dūmų tyrimas",
+      "Regresinis testas",
+      "Sukurti patvirtinimą",
+      "Ataskaitų ir verslo logikos testavimas"
+    ],
+    "education": [
+      "2024 – 2025 | Automation QA Engineer | Quality Academy.",
+      "2023 – 2024 | Full Stack JavaScript Developer | Elbrus Bootcamp.",
+      "2021 – 2022 | Manual QA Engineer | Quality Academy.",
+      "2020 – dabar | Anglų kalbos kursai | SkyEng, Duolingo, LinguaTrip.",
+      "2008 – 2015 | Maskvos valstybinis Baumano technikos universitetas | Radiotechnikos fakultetas | Radioelektroninių įrenginių projektavimas ir gamybos technologija | Pažymių vidurkis: 4,05."
+    ],
+    "environments": {
+      "production": "Gamybos aplinka",
+      "development": "Plėtros aplinka"
+    }
+  },
+  "account": {
+    "roundSaving": "Išsaugomas rezultatas…",
+    "roundSaved": "Rezultatas išsaugotas.",
+    "roundFailed": "Nepavyko išsaugoti rezultato.",
+    "roundUnavailable": "Šis turas nebetinkamas išsaugoti serveryje.",
+    "roundGuest": "Šiame ture naudojamas vietinio svečio rekordas.",
+    "errors": {
+      "httpsRequired": "Būtinas saugus HTTPS ryšys.",
+      "invalidOrigin": "Prašymo patikrinti nepavyko. Iš naujo įkelkite puslapį ir bandykite dar kartą.",
+      "passwordReused": "Pasirinkite kitą naują slaptažodį.",
+      "rateLimited": "Per daug prašymų. Bandykite dar kartą vėliau.",
+      "signedOut": "Jūsų sesija baigėsi. Prisijunkite dar kartą.",
+      "sessionChanged": "Jūsų sesija pasikeitė. Dar kartą atidarykite paskyros meniu.",
+      "busy": "Palaukite, kol dabartinė užklausa bus baigta.",
+      "invalidCategory": "Ši žaidimų kategorija nepasiekiama.",
+      "invalidScore": "Rezultatas yra už leistino diapazono ribų."
+    }
+  }
+}

@@ -190,7 +190,7 @@
 .site-header__theme-button:hover,
 .site-header__theme-button:focus-visible {
   color: var(--color-text-strong);
-  font-weight: 700;
+  background-color: color-mix(in srgb, currentColor 9%, transparent);
 }
 
 .site-header__language-button:focus-visible,
@@ -296,7 +296,7 @@
 .site-header__sign-in-menu button:hover,
 .site-header__sign-in-menu button:focus-visible {
   color: var(--color-text-strong);
-  font-weight: 700;
+  background-color: color-mix(in srgb, currentColor 9%, transparent);
 }
 
 .site-header__sign-in-menu p {
@@ -354,7 +354,7 @@
 .site-header__menu-option:hover,
 .site-header__menu-option:focus-visible {
   color: var(--color-text-strong);
-  font-weight: 700;
+  background-color: color-mix(in srgb, currentColor 9%, transparent);
 }
 
 .site-header__menu-option--active {
@@ -568,3 +568,6 @@
     display: none;
   }
 }
+
+.site-header__language-menu { width: min(25rem, 100vw); }
+.site-header__language-names { min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }

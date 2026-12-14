@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "Bahasa Inggris",
+    "title": "Latihan bahasa Inggris",
+    "description": "Latih kosakata dan tata bahasa lewat latihan singkat.",
+    "open": "Mulai latihan"
+  },
+  "montenegrin": "bahasa Montenegro",
+  "feedback": {
+    "loading": "Memuat…",
+    "failure": "Tidak dapat memuat halaman. Periksa koneksi Anda dan coba lagi.",
+    "retry": "Coba lagi",
+    "dismiss": "Singkirkan",
+    "languageFailure": "Tidak dapat memuat bahasa"
+  },
+  "notice": {
+    "title": "Akun dan catatan permainan",
+    "lastUpdated": "Terakhir diperbarui: 1 Desember 2026",
+    "paragraphs": [
+      "Saat Anda membuat akun, situs ini menyimpan nama panggilan Anda, nama apa pun, negara, email atau nomor telepon yang Anda berikan, hash kata sandi, dan tanggal pendaftaran serta login terakhir yang berhasil. Detail kontak Anda bersifat pribadi. Anda dapat mengedit detail Anda atau menghapus akun dan catatan Anda di Profil.",
+      "Proses masuk menggunakan cookie pihak pertama yang penting dengan pengidentifikasi sesi acak, valid hingga 14 hari. Server menyimpan hash pengidentifikasi, status kedaluwarsa dan pencabutannya. Proses masuk berfungsi dengan analitik opsional dinonaktifkan. Situs ini menggunakan pengidentifikasi hash yang berumur pendek untuk membatasi permintaan berulang dan menyimpan entri audit untuk setiap pengaturan ulang kata sandi administrator.",
+      "Catatan tamu tetap ada di browser Anda. Permainan yang dimulai saat masuk dapat menyimpan skor terbaik Anda dan tanggal pencapaiannya ke akun Anda. Pemeringkatan publik menampilkan nama panggilan tiga pemain teratas, skor, dan bendera negara mana pun yang mereka pilih. Skor tamu sebelumnya tetap ada di browser setelah Anda masuk."
+    ]
+  },
+  "patterns": {
+    "summary": "Deskripsi dan aturan",
+    "select": "Pilih pola yang telah ditetapkan",
+    "names": {
+      "glider": "pesawat layang",
+      "spaceship": "Pesawat luar angkasa yang ringan",
+      "middleweightSpaceship": "Pesawat luar angkasa kelas menengah",
+      "heavyweightSpaceship": "Pesawat luar angkasa kelas berat",
+      "pentadecathlon": "Pentadecathlon",
+      "koksGalaxy": "Galaksi Kok",
+      "figureEight": "Gambar delapan",
+      "pulsar": "pulsar",
+      "loafer": "sepatunya",
+      "unix": "Unix",
+      "mold": "Cetakan",
+      "loaf": "roti",
+      "clock": "Jam",
+      "toad": "katak",
+      "boat": "Perahu",
+      "block": "Blokir",
+      "beacon": "Suar",
+      "beehive": "sarang lebah",
+      "blinker": "penutup mata",
+      "rPentomino": "R-pentomino",
+      "acorn": "biji pohon ek",
+      "gliderGun": "Senjata peluncur Gosper"
+    }
+  },
+  "stages": [
+    "Pos terdepan Danau",
+    "Jalan Bata",
+    "Jalur Pinus",
+    "Tikungan Sungai",
+    "Halaman Baja",
+    "Es Pertama",
+    "Lengkungan Batu",
+    "Kepulauan Buluh",
+    "Labirin Tengah Malam",
+    "Persimpangan jalan",
+    "Gerbang Salju",
+    "Dermaga Kering",
+    "Tepi Rawa",
+    "Benteng Kembar",
+    "Labirin Es",
+    "Depot Bubuk",
+    "Hutan Dalam",
+    "Cincin Air",
+    "Baris Terakhir",
+    "Benteng"
+  ],
+  "game": {
+    "play": "Mainkan",
+    "resume": "Lanjutkan",
+    "pause": "Jeda",
+    "paused": "Dijeda",
+    "fullscreen": "Layar penuh",
+    "exitFullscreen": "Keluar dari layar penuh",
+    "fullscreenError": "Layar penuh tidak tersedia. Anda bisa terus bermain di sini.",
+    "snakeControls": [
+      "Tombol panah / WASD",
+      "Gesek atau gunakan tombol arah",
+      "Spasi — jeda"
+    ],
+    "snakeBonus": "Koin",
+    "snakeBoost": "Bonus aktif",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Spasi / ↑ / W untuk melompat",
+      "Tahan ↓ / S untuk menunduk",
+      "Sentuh: ketuk bidang untuk melompat, tahan Bebek untuk merunduk"
+    ],
+    "dinoCrouch": "Bebek",
+    "lifeControls": [
+      "Siapkan kisi-kisinya",
+      "Tekan Mulai untuk menjalankan simulasi"
+    ],
+    "flappyControls": [
+      "Spasi / ↑ / W",
+      "Klik atau ketuk bidang yang akan dikepakkan"
+    ],
+    "nightCircuitControls": [
+      "← / → atau A/D untuk berpindah jalur",
+      "Ketuk atau seret ke seberang jalan untuk mengarahkan",
+      "Esc untuk menjeda"
+    ],
+    "nightCircuitBoard": "Jalan Sirkuit Malam",
+    "nightCircuitSlow": "Perlambatan · {value} dtk",
+    "prismBoard": "Papan Prism Foundry dengan pratinjau bagian berikutnya",
+    "prismTouch": "Kontrol blok",
+    "prismActions": {
+      "left": "Pindah ke kiri",
+      "right": "Bergerak ke kanan",
+      "rotate": "Putar",
+      "down": "Lebih rendah",
+      "drop": "Jatuhkan"
+    },
+    "prismLines": "Baris dihapus: {value}",
+    "prismControls": [
+      "← / → atau A / D untuk bergerak, ↑ atau W untuk memutar",
+      "↓ / S untuk menurunkan, Spasi untuk turun",
+      "Gunakan tombol pada layar sentuh. Esc berhenti."
+    ],
+    "yardBoard": "Halaman rel dengan tiga rel, empat sakelar dan tiga terminal",
+    "yardSwitches": "Sakelar rel",
+    "yardSwitch": "Beralih {value}",
+    "yardLives": "Peluang tersisa: {value}",
+    "yardControls": [
+      "Tekan 1–4 atau ketuk tombol bernomor untuk berpindah trek.",
+      "Esc berhenti."
+    ],
+    "emberCourtBoard": "Lapangan tenis Pengadilan Ember",
+    "emberCourtControls": [
+      "← / → atau A/D untuk menggerakkan raket",
+      "Seret melintasi lapangan untuk bergerak di layar sentuh",
+      "Esc untuk menjeda"
+    ],
+    "emberCourt": {
+      "board": "Skor tenis",
+      "player": "kamu",
+      "opponent": "Saingan {value}",
+      "sets": "Set",
+      "games": "Permainan",
+      "points": "Poin",
+      "returns": "Kembali",
+      "advantage": "IKLAN",
+      "deuce": "dua",
+      "tiebreak": "Tiebreak",
+      "seconds": "s",
+      "serving": [
+        "Anda melayani",
+        "Saingan melakukan servis"
+      ],
+      "gameWon": "Permainan dimenangkan",
+      "gameLost": "Permainan untuk menyaingi",
+      "setResult": [
+        "Set menang · {value}",
+        "Ditetapkan untuk menyaingi · {value}"
+      ],
+      "matchResult": [
+        "Pertandingan dimenangkan · {value}",
+        "Pertandingan kalah · {value}"
+      ],
+      "bonuses": {
+        "wide": "Raket lebar",
+        "small": "Raket saingan yang lebih kecil",
+        "slow": "Bola lebih lambat",
+        "fast": "Bola lebih cepat"
+      }
+    },
+    "liveRecordGuestHint": "Masuk sebelum mulai menyimpan skor Anda ke papan peringkat.",
+    "tanksControls": [
+      "Tombol panah atau WASD untuk bergerak",
+      "Ruang untuk menembak",
+      "Gunakan tombol arah dan api pada layar sentuh"
+    ],
+    "tanksLives": "Hidup",
+    "tanksFire": "Api",
+    "tanksBoard": "Arena pertempuran tank",
+    "tanksArmor": "Baju besi",
+    "tanksWeapon": "Meledak",
+    "tanksBase": "Pangkalan",
+    "tanksShield": "Perisai",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Peningkatan baju besi",
+      "weapon": "Peningkatan senjata",
+      "shield": "Kekebalan",
+      "wipe": "Bersihkan musuh",
+      "repair": "Perbaikan pangkalan",
+      "freeze": "Bekukan musuh"
+    },
+    "tanksStage": "Panggung",
+    "tanksEnemies": "Musuh yang tersisa",
+    "tanksPlayerStatus": "Pemain dan markas",
+    "tanksClear": "Panggung dibersihkan",
+    "tanksVictory": "Kampanye selesai",
+    "flappyFeathers": "Bulu",
+    "flappySeriesComplete": "Garis selesai",
+    "flappySpareLife": "Cadangan nyawa",
+    "sound": "Suara",
+    "muteSound": "Bisukan suara",
+    "unmuteSound": "Aktifkan suara",
+    "flappyPassages": "Pasangan bambu berlalu",
+    "flappyRegions": {
+      "valley": "Lembah",
+      "waterfall": "Air terjun",
+      "gorge": "Ngarai"
+    },
+    "start": "Mulai",
+    "restart": "Mainkan lagi",
+    "gameOver": "Permainan selesai",
+    "score": "Skor",
+    "record": "Yang terbaik",
+    "generations": "Generasi",
+    "bestGenerations": "Kebanyakan generasi",
+    "howToPlay": "Kontrol",
+    "finish": "Selesai",
+    "startHint": "Tekan Mulai atau tombol lainnya untuk memulai",
+    "descriptions": {
+      "signal-yard": "Kirim setiap kereta ke terminal dengan simbol yang cocok. Ganti saklar sebelum kereta mencapainya. Pengiriman berturut-turut mendapatkan poin bonus. Tiga pengiriman yang salah mengakhiri ronde tersebut.",
+      "prism-foundry": "Isi baris dengan kristal yang jatuh. Saat satu baris selesai, kristal lepas akan berjatuhan di setiap kolom dan dapat memulai sebuah rantai. Setiap bidak yang ditempatkan mendapat poin, dan rantai mendapat lebih banyak.",
+      "ember-court": [
+        "Menangkan dua set singkat untuk maju ke lawan yang lebih tangguh.",
+        "Satu set membutuhkan empat game, dengan tiebreak pada kedudukan 3–3. Pukul bonus dengan bola. Catatan menghitung keuntungan Anda."
+      ],
+      "snake": "Makanlah buah, bungkus pinggirannya dan hindari bagian ekornya. Buah dapat menghasilkan koin ketika tidak ada koin atau pengganda yang aktif. Buah dan koin menumbuhkan ular. Koin kalikan poin dari buah sebanyak 2, 3 atau 4 hingga penghitung waktu berakhir.",
+      "dino": [
+        "Bersihkan kaktus dan perhatikan seberapa tinggi pterodactyl terbang.",
+        "Setiap rintangan yang Anda lewati mendapat satu poin."
+      ],
+      "flappy-bird": [
+        "Hasilkan satu poin untuk setiap operan dan satu poin untuk setiap bulu.",
+        "Simpan hingga 3 hati. Masing-masing melindungi Anda dari tabrakan.",
+        "Capai air terjun setelah 10 lintasan dan ngarai setelah 25 lintasan."
+      ],
+      "game-of-life": "Buat pola sel hidup dan saksikan evolusinya. Buka aturan Game of Life di bawah ini untuk penjelasan detailnya.",
+      "night-circuit": "Hindari lalu lintas saat kecepatan meningkat. Setiap mobil yang Anda lewati mendapat satu poin. Baterai emas memberikan lima poin dan perisai sekali pukul. Jam biru memperlambat lalu lintas selama empat detik.",
+      "tanks": [
+        "Pertahankan markas dalam 20 tahap. Kosongkan setiap tank musuh untuk melanjutkan.",
+        "Ambil peningkatan, perisai, bom, perbaikan pangkalan, dan pembekuan musuh sementara."
+      ]
+    },
+    "up": "Naik",
+    "down": "Turun",
+    "left": "Kiri",
+    "right": "Benar",
+    "controls": "Kontrol arah"
+  },
+  "portfolio": {
+    "follow": "Ikuti saya",
+    "roles": [
+      "Insinyur QA Tumpukan Penuh",
+      "Insinyur QA Manual"
+    ],
+    "testing": [
+      "Uji otomatisasi",
+      "Pengujian manual",
+      "Pengujian bagian depan",
+      "Pengujian ujung belakang",
+      "Pengujian web",
+      "Pengujian seluler",
+      "Pengujian fungsional",
+      "Pengujian sistem",
+      "Pengujian integrasi",
+      "Pengujian ujung ke ujung",
+      "UI/UX",
+      "API",
+      "Pengujian asap",
+      "Pengujian regresi",
+      "Bangun verifikasi",
+      "Laporan dan pengujian logika bisnis"
+    ],
+    "education": [
+      "2024 - 2025 | Insinyur QA Otomasi | Quality Academy.",
+      "2023 - 2024 | Pengembang JavaScript Tumpukan Penuh | Elbrus Bootcamp.",
+      "2021 - 2022 | Insinyur QA Manual | Quality Academy.",
+      "2020 - sekarang | Kursus bahasa Inggris | SkyEng, Duolingo, LinguaTrip.",
+      "2008 - 2015 | Universitas Teknik Negeri Bauman Moskow | Fakultas Teknik Radio | Desain dan Teknologi Produksi Perangkat Radio Elektronik | IPK: 4,05."
+    ],
+    "environments": {
+      "production": "Lingkungan produksi",
+      "development": "Lingkungan pengembangan"
+    }
+  },
+  "account": {
+    "roundSaving": "Menyimpan hasil…",
+    "roundSaved": "Hasil disimpan.",
+    "roundFailed": "Tidak dapat menyimpan hasilnya.",
+    "roundUnavailable": "Putaran ini tidak lagi memenuhi syarat untuk penyimpanan server.",
+    "roundGuest": "Babak ini menggunakan catatan tamu lokal.",
+    "errors": {
+      "httpsRequired": "Koneksi HTTPS yang aman diperlukan.",
+      "invalidOrigin": "Permintaan tersebut tidak dapat diverifikasi. Muat ulang halaman dan coba lagi.",
+      "passwordReused": "Pilih kata sandi baru yang berbeda.",
+      "rateLimited": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+      "signedOut": "Sesi Anda telah berakhir. Masuk lagi.",
+      "sessionChanged": "Sesi Anda berubah. Buka menu akun lagi.",
+      "busy": "Tunggu hingga permintaan saat ini selesai.",
+      "invalidCategory": "Kategori permainan ini tidak tersedia.",
+      "invalidScore": "Skor berada di luar rentang yang diperbolehkan."
+    }
+  }
+}

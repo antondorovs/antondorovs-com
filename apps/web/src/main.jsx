@@ -5,7 +5,7 @@ import { LanguageProvider } from './shared/i18n/LanguageProvider.jsx';
 import { ConsentProvider } from './modules/privacy/ConsentProvider.jsx';
 import { DEFAULT_LANGUAGE, getLanguageOption } from './shared/i18n/languages.js';
 import { getPreferredLanguage } from './shared/i18n/languagePreference.js';
-import { loadSiteCopy } from './shared/i18n/loadSiteCopy.js';
+import { loadPageCopy } from './shared/i18n/loadPageCopy.js';
 import { loadPrivacyCopy } from './modules/privacy/loadPrivacyCopy.js';
 import { loadAccountCopy } from './modules/account/accountCopy.js';
 import { LoadingIndicator, LoadErrorBoundary } from './shared/ui/DeferredContent.jsx';
@@ -14,15 +14,18 @@ import './shared/styles/reset.css';
 import './shared/styles/tokens.css';
 import './shared/styles/globals.css';
 
+import bootstrapLabels from './shared/i18n/bootstrapLabels.json';
+
 const root = createRoot(document.getElementById('root'));
-root.render(<LoadingIndicator />);
+const [loading, failure, retry] = bootstrapLabels[getPreferredLanguage()];
+root.render(<LoadingIndicator label={loading} />);
 
 async function start() {
   const preferredLanguage = getPreferredLanguage();
   try {
     const loadLanguage = async (requestedLanguage) => {
       const [site, privacyCopy, accountCopy] = await Promise.all([
-        loadSiteCopy(requestedLanguage),
+        loadPageCopy(requestedLanguage),
         loadPrivacyCopy(requestedLanguage),
         loadAccountCopy(requestedLanguage, getLanguageOption(requestedLanguage)),
       ]);
@@ -36,7 +39,7 @@ async function start() {
       <StrictMode>
         <ConsentProvider>
           <LanguageProvider initialLanguage={language} initialCopy={copy} initialPrivacyCopy={privacyCopy} initialAccountCopy={accountCopy}>
-            <LoadErrorBoundary><App /></LoadErrorBoundary>
+            <LoadErrorBoundary feedback={copy.interface.feedback}><App /></LoadErrorBoundary>
           </LanguageProvider>
         </ConsentProvider>
       </StrictMode>,
@@ -44,8 +47,8 @@ async function start() {
   } catch {
     root.render(
       <div className="load-state" role="alert">
-        <p>Could not load the site. Check your connection and try again.</p>
-        <button type="button" onClick={start}>Retry</button>
+        <p>{failure}</p>
+        <button type="button" onClick={start}>{retry}</button>
       </div>,
     );
   }

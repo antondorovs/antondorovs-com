@@ -69,3 +69,25 @@
     font-size: 26px;
   }
 }
+
+.home-banner {
+  position: relative;
+  background-image: url('../../assets/site/wall_quality.webp');
+}
+.home-banner__motto { display: none; }
+[data-theme='light'] .home-banner {
+  background-image: url('../../assets/site/quality-dawn.webp');
+}
+[data-theme='light'] .home-banner__text {
+  color: #253044;
+  text-shadow: 0 1px 10px #fff;
+}
+[data-theme='light'] .home-banner__motto {
+  display: block;
+  position: absolute;
+  bottom: 8%;
+  right: 4%;
+  color: #29364b;
+  font-size: clamp(.8rem, 1.5vw, 1.25rem);
+  font-weight: 600;
+}

@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "angļu valoda",
+    "title": "Angļu prakse",
+    "description": "Praktizējiet vārdu krājumu un gramatiku īsos vingrinājumos.",
+    "open": "Atvērts angļu valodas treneris"
+  },
+  "montenegrin": "Melnkalnes",
+  "feedback": {
+    "loading": "Notiek ielāde…",
+    "failure": "Nevarēja ielādēt lapu. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+    "retry": "Mēģiniet vēlreiz",
+    "dismiss": "Atlaist",
+    "languageFailure": "Nevarēja ielādēt valodu"
+  },
+  "notice": {
+    "title": "Konti un spēļu ieraksti",
+    "lastUpdated": "Pēdējo reizi atjaunināts: 2026. gada 1. decembrī",
+    "paragraphs": [
+      "Kad izveidojat kontu, vietne saglabā jūsu segvārdu, jebkuru jūsu norādīto vārdu, valsti, e-pastu vai tālruņa numuru, paroles jaucējkodu, reģistrācijas un pēdējās veiksmīgās pierakstīšanās datumus. Jūsu kontaktinformācija ir privāta. Profilā varat rediģēt savu informāciju vai dzēst savu kontu un ierakstus.",
+      "Pierakstīšanās izmanto būtisku pirmās puses sīkfailu ar nejaušu sesijas identifikatoru, kas ir derīgs līdz 14 dienām. Serveris saglabā identifikatora jaucējkodu, tā derīguma termiņu un atsaukšanas statusu. Pierakstīšanās darbojas ar atspējotu papildu analīzi. Vietne izmanto īslaicīgus, jauktus identifikatorus, lai ierobežotu atkārtotus pieprasījumus, un katrai administratora paroles atiestatīšanai tiek saglabāts audita ieraksts.",
+      "Viesu ieraksti paliek jūsu pārlūkprogrammā. Spēles, kas sāktas, kad esat pierakstījies, var saglabāt jūsu kontā labāko rezultātu un tā sasniegšanas datumu. Publiskajā reitingā ir parādīti trīs labāko spēlētāju segvārdi, rezultāti un viņu izvēlētie valstu karogi. Iepriekšējo viesu rezultāti paliek pārlūkprogrammā pēc pierakstīšanās."
+    ]
+  },
+  "patterns": {
+    "summary": "Apraksts un noteikumi",
+    "select": "Izvēlieties iepriekš iestatītu modeli",
+    "names": {
+      "glider": "Planieris",
+      "spaceship": "Viegls kosmosa kuģis",
+      "middleweightSpaceship": "Vidēja svara kosmosa kuģis",
+      "heavyweightSpaceship": "Smagsvara kosmosa kuģis",
+      "pentadecathlon": "Pieccīņa",
+      "koksGalaxy": "Koka galaktika",
+      "figureEight": "Astotais attēls",
+      "pulsar": "Pulsar",
+      "loafer": "Loafer",
+      "unix": "Unix",
+      "mold": "Pelējums",
+      "loaf": "Klaips",
+      "clock": "Pulkstenis",
+      "toad": "Krupis",
+      "boat": "Laiva",
+      "block": "Bloķēt",
+      "beacon": "Bāka",
+      "beehive": "Bišu strops",
+      "blinker": "Mirgotājs",
+      "rPentomino": "R-pentomino",
+      "acorn": "Acorn",
+      "gliderGun": "Gosper planieris"
+    }
+  },
+  "stages": [
+    "Ezera priekšpostenis",
+    "Ķieģeļu ielas",
+    "Priedes Trases",
+    "Upes līkums",
+    "Tērauda pagalms",
+    "Pirmais ledus",
+    "Akmens arkas",
+    "Niedru salas",
+    "Pusnakts labirints",
+    "Šķērsielas",
+    "Sniega vārti",
+    "Sausie doki",
+    "Purva mala",
+    "Dvīņu forti",
+    "Ledus labirints",
+    "Pulvera depo",
+    "Dziļi meži",
+    "Ūdens gredzens",
+    "Pēdējā rinda",
+    "Citadele"
+  ],
+  "game": {
+    "play": "Spēlēt",
+    "resume": "Turpināt",
+    "pause": "Pauze",
+    "paused": "Pauzēts",
+    "fullscreen": "Pilnekrāna režīms",
+    "exitFullscreen": "Iziet pilnekrāna režīmā",
+    "fullscreenError": "Pilnekrāna režīms nav pieejams. Jūs varat turpināt spēlēt šeit.",
+    "snakeControls": [
+      "Bultu taustiņi / WASD",
+      "Velciet vai izmantojiet virzienu pogas",
+      "Atstarpe — pauze"
+    ],
+    "snakeBonus": "Monēta",
+    "snakeBoost": "Aktīvs bonuss",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Atstarpe / ↑ / W, lai lēktu",
+      "Turiet nospiestu ↓ / S, lai nospiestu",
+      "Pieskarieties: pieskarieties laukam, lai lēktu, turiet no pīles līdz pīlei"
+    ],
+    "dinoCrouch": "Pīle",
+    "lifeControls": [
+      "Iestatiet režģi",
+      "Nospiediet Sākt, lai palaistu simulāciju"
+    ],
+    "flappyControls": [
+      "Kosmoss / ↑ / W",
+      "Noklikšķiniet uz vai pieskarieties laukam, lai to apvilktu"
+    ],
+    "nightCircuitControls": [
+      "← / → vai A / D, lai mainītu joslas",
+      "Pieskarieties vai velciet pāri ceļam, lai vadītu",
+      "Esc, lai apturētu"
+    ],
+    "nightCircuitBoard": "Nakts apļa ceļš",
+    "nightCircuitSlow": "Palēnināšanās · {value} s",
+    "prismBoard": "Prism Foundry dēlis ar nākamā gabala priekšskatījumu",
+    "prismTouch": "Bloku vadīklas",
+    "prismActions": {
+      "left": "Pārvietojieties pa kreisi",
+      "right": "Pārvietojieties pa labi",
+      "rotate": "Pagriezt",
+      "down": "Nolaist",
+      "drop": "Nometiet"
+    },
+    "prismLines": "Notīrītās rindas: {value}",
+    "prismControls": [
+      "← / → vai A / D, lai pārvietotu, ↑ vai W, lai pagrieztu",
+      "↓ / S, lai pazeminātu, atstarpes taustiņu nomest",
+      "Izmantojiet skārienekrāna pogas. Esc pauzes."
+    ],
+    "yardBoard": "Dzelzceļa pagalms ar trim sliedēm, četrām pārmijām un trim termināļiem",
+    "yardSwitches": "Sliežu slēdži",
+    "yardSwitch": "Slēdzis {value}",
+    "yardLives": "Atlikušās iespējas: {value}",
+    "yardControls": [
+      "Nospiediet 1–4 vai pieskarieties numurētajām pogām, lai pārslēgtu ierakstus.",
+      "Esc pauzes."
+    ],
+    "emberCourtBoard": "Ember Court tenisa korts",
+    "emberCourtControls": [
+      "← / → vai A / D, lai pārvietotu raketi",
+      "Velciet pāri laukumam, lai pārvietotos skārienekrānā",
+      "Esc, lai apturētu"
+    ],
+    "emberCourt": {
+      "board": "Tenisa rezultāts",
+      "player": "Tu",
+      "opponent": "Sāncensis {value}",
+      "sets": "Komplekti",
+      "games": "Spēles",
+      "points": "Punkti",
+      "returns": "Atgriežas",
+      "advantage": "AD",
+      "deuce": "Deuce",
+      "tiebreak": "Taibreiks",
+      "seconds": "s",
+      "serving": [
+        "Jūs kalpojat",
+        "Sāncensis apkalpo"
+      ],
+      "gameWon": "Spēle uzvarēja",
+      "gameLost": "Spēle sāncensim",
+      "setResult": [
+        "Uzvarēts komplekts · {value}",
+        "Iestatīts sāncensis · {value}"
+      ],
+      "matchResult": [
+        "Uzvarēta spēle · {value}",
+        "Spēle zaudēta · {value}"
+      ],
+      "bonuses": {
+        "wide": "Plata rakete",
+        "small": "Mazāka konkurentu rakete",
+        "slow": "Lēnāka bumba",
+        "fast": "Ātrāka bumba"
+      }
+    },
+    "liveRecordGuestHint": "Pierakstieties, pirms sākat saglabāt savu rezultātu uzvarētāju sarakstā.",
+    "tanksControls": [
+      "Bultu taustiņus vai WASD, lai pārvietotos",
+      "Vieta šaušanai",
+      "Izmantojiet skārienekrāna virziena un aktivizēšanas pogas"
+    ],
+    "tanksLives": "Dzīvo",
+    "tanksFire": "Ugunsgrēks",
+    "tanksBoard": "Tanku kaujas arēna",
+    "tanksArmor": "Bruņas",
+    "tanksWeapon": "Pārsprāgt",
+    "tanksBase": "Bāze",
+    "tanksShield": "Vairogs",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Bruņu jauninājums",
+      "weapon": "Ieroču jaunināšana",
+      "shield": "Neievainojamība",
+      "wipe": "Skaidri ienaidnieki",
+      "repair": "Bāzes remonts",
+      "freeze": "Iesaldēt ienaidniekus"
+    },
+    "tanksStage": "Skatuves",
+    "tanksEnemies": "Atlikušie ienaidnieki",
+    "tanksPlayerStatus": "Spēlētājs un bāze",
+    "tanksClear": "Skatuves notīrītas",
+    "tanksVictory": "Kampaņa pabeigta",
+    "flappyFeathers": "Spalvas",
+    "flappySeriesComplete": "Svītra pabeigta",
+    "flappySpareLife": "Rezerves dzīvības",
+    "sound": "Skaņa",
+    "muteSound": "Izslēgt skaņu",
+    "unmuteSound": "Iespējot skaņu",
+    "flappyPassages": "Bambusa pāri nokārtoti",
+    "flappyRegions": {
+      "valley": "Ieleja",
+      "waterfall": "Ūdenskritums",
+      "gorge": "Aiza"
+    },
+    "start": "Sākt",
+    "restart": "Spēlējiet vēlreiz",
+    "gameOver": "Spēle beigusies",
+    "score": "Rezultāts",
+    "record": "Jūsu labākais",
+    "generations": "Paaudzēm",
+    "bestGenerations": "Lielākā daļa paaudžu",
+    "howToPlay": "Vadības ierīces",
+    "finish": "Pabeigt",
+    "startHint": "Lai sāktu, nospiediet Sākt vai jebkuru citu taustiņu",
+    "descriptions": {
+      "signal-yard": "Nosūtiet katru vilcienu uz termināli ar atbilstošo simbolu. Mainiet slēdžus, pirms vilciens tos sasniedz. Secīgas piegādes nopelna bonusa punktus. Trīs nepareizas piegādes beidzas.",
+      "prism-foundry": "Aizpildiet rindas ar krītošiem kristāliem. Kad rinda ir notīrīta, brīvi kristāli nokrīt katrā kolonnā un var sākt ķēdi. Katrs ievietotais gabals nopelna punktus, un ķēdes nopelna vairāk.",
+      "ember-court": [
+        "Uzvariet divus īsos setus, lai tiktu pie stingrāka konkurenta.",
+        "Setam nepieciešami četri geimi, un taibreiks ir 3:3. Sitiet bonusus ar bumbu. Ieraksts uzskaita jūsu peļņu."
+      ],
+      "snake": "Ēdiet augļus, aptiniet malas un izvairieties no astes. Augļi var radīt monētu, ja nav aktīva neviena monēta vai reizinātājs. No augļiem un monētām audzē čūska. Monētas reizina augļu punktus ar 2, 3 vai 4, līdz beidzas taimeris.",
+      "dino": [
+        "Iztīriet kaktusus un vērojiet, cik augstu lido pterodaktili.",
+        "Katrs šķērslis, ko šķērsojat, nopelna punktu."
+      ],
+      "flappy-bird": [
+        "Nopelniet vienu punktu par katru piespēli un vienu par katru spalvu.",
+        "Ietaupiet līdz 3 sirdīm. Katrs no tiem pasargā jūs no sadursmes.",
+        "Sasniedziet ūdenskritumu pēc 10 garām un aizu pēc 25."
+      ],
+      "game-of-life": "Izveidojiet dzīvo šūnu modeli un vērojiet, kā tas attīstās. Lai iegūtu detalizētu skaidrojumu, atveriet zemāk esošos dzīves spēles noteikumus.",
+      "night-circuit": "Izvairieties no satiksmes, pieaugot tempam. Katra automašīna, kuru pabraucat garām, nopelna vienu punktu. Zelta baterijas dod piecus punktus un viena trāpījuma vairogu. Zilie pulksteņi palēnina satiksmi uz četrām sekundēm.",
+      "tanks": [
+        "Aizstāvi bāzi 20 posmos. Notīriet katru ienaidnieka tanku, lai dotos tālāk.",
+        "Paņemiet uzlabojumus, vairogus, bumbas, bāzes remontdarbus un īslaicīgus ienaidnieka iesaldēšanu."
+      ]
+    },
+    "up": "Uz augšu",
+    "down": "Uz leju",
+    "left": "Pa kreisi",
+    "right": "Pareizi",
+    "controls": "Virzienu vadīklas"
+  },
+  "portfolio": {
+    "follow": "Sekojiet man",
+    "roles": [
+      "Full Stack QA inženieris",
+      "Manuālais kvalitātes nodrošināšanas inženieris"
+    ],
+    "testing": [
+      "Testēšanas automatizācija",
+      "Manuāla pārbaude",
+      "Frontend testēšana",
+      "Aizmugursistēmas testēšana",
+      "Web testēšana",
+      "Mobilā testēšana",
+      "Funkcionālā pārbaude",
+      "Sistēmas testēšana",
+      "Integrācijas pārbaude",
+      "Pilnīga pārbaude",
+      "UI/UX",
+      "API",
+      "Dūmu pārbaude",
+      "Regresijas pārbaude",
+      "Būvējuma verifikācija",
+      "Pārskatu un biznesa loģikas pārbaude"
+    ],
+    "education": [
+      "2024–2025 | Automation QA Engineer | Quality Academy.",
+      "2023–2024 | Full Stack JavaScript Developer | Elbrus Bootcamp.",
+      "2021.–2022. | Manual QA Engineer | Quality Academy.",
+      "2020. gads — šobrīd | Angļu valodas kursi | SkyEng, Duolingo, LinguaTrip.",
+      "2008–2015 | Baumanas Maskavas Valsts tehniskā universitāte | Radiotehnikas fakultāte | Radioelektronisko ierīču projektēšanas un ražošanas tehnoloģija | GPA: 4,05."
+    ],
+    "environments": {
+      "production": "Ražošanas vide",
+      "development": "Attīstības vide"
+    }
+  },
+  "account": {
+    "roundSaving": "Notiek rezultāta saglabāšana…",
+    "roundSaved": "Rezultāts saglabāts.",
+    "roundFailed": "Nevarēja saglabāt rezultātu.",
+    "roundUnavailable": "Šī kārta vairs nav piemērota servera saglabāšanai.",
+    "roundGuest": "Šajā kārtā tiek izmantots vietējā viesu rekords.",
+    "errors": {
+      "httpsRequired": "Nepieciešams drošs HTTPS savienojums.",
+      "invalidOrigin": "Pieprasījumu nevarēja pārbaudīt. Atkārtoti ielādējiet lapu un mēģiniet vēlreiz.",
+      "passwordReused": "Izvēlieties citu jaunu paroli.",
+      "rateLimited": "Pārāk daudz pieprasījumu. Lūdzu, vēlāk mēģiniet vēlreiz.",
+      "signedOut": "Jūsu sesija ir beigusies. Pierakstieties vēlreiz.",
+      "sessionChanged": "Jūsu sesija ir mainīta. Atkal atveriet konta izvēlni.",
+      "busy": "Pagaidiet, līdz tiek pabeigts pašreizējais pieprasījums.",
+      "invalidCategory": "Šī spēļu kategorija nav pieejama.",
+      "invalidScore": "Rezultāts ir ārpus atļautā diapazona."
+    }
+  }
+}

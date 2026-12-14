@@ -20,11 +20,12 @@ const gameComponents = {
 
 export function GamePage({ game }) {
   const GameComponent = gameComponents[game.key];
-  const title = getGameTitle(game, useSiteCopy());
+  const copy = useSiteCopy();
+  const title = getGameTitle(game, copy);
   const playable = ['snake', 'dino', 'flappy-bird', 'game-of-life', 'tanks', 'night-circuit', 'ember-court', 'prism-foundry', 'signal-yard'].includes(game.key);
   const content = (
-    <LoadErrorBoundary key={game.key}>
-      <Suspense fallback={<LoadingIndicator />}>
+    <LoadErrorBoundary feedback={copy.interface.feedback} key={game.key}>
+      <Suspense fallback={<LoadingIndicator label={copy.interface.feedback.loading} />}>
         <GameComponent />
       </Suspense>
     </LoadErrorBoundary>

@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "ensku",
+    "title": "Æfing á ensku",
+    "description": "Æfðu orðaforða og málfræði í stuttum æfingum.",
+    "open": "Opinn enska þjálfari"
+  },
+  "montenegrin": "Svartfjallaland",
+  "feedback": {
+    "loading": "Hleður…",
+    "failure": "Gat ekki hlaðið síðunni. Athugaðu tenginguna þína og reyndu aftur.",
+    "retry": "Reyndu aftur",
+    "dismiss": "Segja frá",
+    "languageFailure": "Gat ekki hlaðið tungumáli"
+  },
+  "notice": {
+    "title": "Reikningar og leikjaskrár",
+    "lastUpdated": "Síðast uppfært: 1. desember 2026",
+    "paragraphs": [
+      "Þegar þú býrð til reikning geymir vefsíðan gælunafnið þitt, hvaða nafn, land, netfang eða símanúmer sem þú gefur upp, lykilorð og skráningardagsetningar og síðustu árangursríku innskráningu. Samskiptaupplýsingarnar þínar eru persónulegar. Þú getur breytt upplýsingum þínum eða eytt reikningnum þínum og skrám í prófílnum.",
+      "Innskráning notar nauðsynlega fyrsta aðila vafraköku með handahófskenndu lotuauðkenni, sem gildir í allt að 14 daga. Miðlarinn geymir kjötkássa af auðkenninu, gildistíma þess og afturköllunarstöðu. Innskráning virkar með valfrjálsa greiningu óvirka. Þessi síða notar skammvinn, hashed auðkenni til að takmarka endurteknar beiðnir og heldur endurskoðunarfærslu fyrir hverja endurstillingu stjórnanda lykilorðs.",
+      "Gestaskrár verða áfram í vafranum þínum. Leikir sem byrjaðir eru á meðan þú ert innskráður geta vistað besta stigið þitt og dagsetninguna sem þú náðir því á reikninginn þinn. Opinber röðun sýnir gælunöfn þriggja efstu leikmannanna, stig og hvaða landsfána sem þeir völdu. Fyrri stig gesta haldast í vafranum eftir að þú skráir þig inn."
+    ]
+  },
+  "patterns": {
+    "summary": "Lýsing og reglur",
+    "select": "Veldu forstillt mynstur",
+    "names": {
+      "glider": "Svifflug",
+      "spaceship": "Létt geimskip",
+      "middleweightSpaceship": "Geimskip í millivigt",
+      "heavyweightSpaceship": "Þungt geimskip",
+      "pentadecathlon": "Fimmbikarkeppni",
+      "koksGalaxy": "Vetrarbrautin hans Kok",
+      "figureEight": "Mynd átta",
+      "pulsar": "Pulsar",
+      "loafer": "Loafer",
+      "unix": "Unix",
+      "mold": "Mygla",
+      "loaf": "Brauð",
+      "clock": "Klukka",
+      "toad": "Karta",
+      "boat": "Bátur",
+      "block": "Block",
+      "beacon": "Leiðarljós",
+      "beehive": "Býflugnabú",
+      "blinker": "Blikkljós",
+      "rPentomino": "R-pentómínó",
+      "acorn": "Acorn",
+      "gliderGun": "Gosper sviffluga byssa"
+    }
+  },
+  "stages": [
+    "Útvörður við vatnið",
+    "Brick Streets",
+    "Furuspor",
+    "River Bend",
+    "Stálgarður",
+    "Fyrsti ísinn",
+    "Steinbogar",
+    "Reed-eyjar",
+    "Miðnæturvölundarhús",
+    "Gatnamót",
+    "Snjóhlið",
+    "Þurrbryggjur",
+    "Marsh Edge",
+    "Tvíburavirki",
+    "Ís völundarhús",
+    "Powder Depot",
+    "Deep Woods",
+    "Vatnshringur",
+    "Síðasta lína",
+    "Citadel"
+  ],
+  "game": {
+    "play": "Spila",
+    "resume": "Halda áfram",
+    "pause": "Gera hlé",
+    "paused": "Gert hlé",
+    "fullscreen": "Fullur skjár",
+    "exitFullscreen": "Hætta á öllum skjánum",
+    "fullscreenError": "Fullur skjár er ekki tiltækur. Þú getur haldið áfram að spila hér.",
+    "snakeControls": [
+      "Örvatakkana / WASD",
+      "Strjúktu eða notaðu stefnuhnappana",
+      "Rúm - hlé"
+    ],
+    "snakeBonus": "Mynt",
+    "snakeBoost": "Virkur bónus",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Rúm / ↑ / W til að hoppa",
+      "Haltu ↓ / S til að víkja",
+      "Snertu: bankaðu á reitinn til að hoppa, haltu Önd til að önd"
+    ],
+    "dinoCrouch": "Önd",
+    "lifeControls": [
+      "Settu upp ristina",
+      "Ýttu á Start til að keyra uppgerðina"
+    ],
+    "flappyControls": [
+      "Rúm / ↑ / W",
+      "Smelltu eða pikkaðu á reitinn til að fletta"
+    ],
+    "nightCircuitControls": [
+      "← / → eða A / D til að skipta um akrein",
+      "Bankaðu eða dragðu yfir veginn til að stýra",
+      "Esc til að gera hlé"
+    ],
+    "nightCircuitBoard": "Night Circuit vegur",
+    "nightCircuitSlow": "Hægari · {value} s",
+    "prismBoard": "Prism Foundry borð með forsýningu á næsta verki",
+    "prismTouch": "Loka stýringar",
+    "prismActions": {
+      "left": "Færðu til vinstri",
+      "right": "Færðu til hægri",
+      "rotate": "Snúa",
+      "down": "Neðri",
+      "drop": "Slepptu"
+    },
+    "prismLines": "Raðir hreinsaðar: {value}",
+    "prismControls": [
+      "← / → eða A / D til að færa, ↑ eða W til að snúa",
+      "↓ / S til að lækka, bil til að falla",
+      "Notaðu hnappana á snertiskjáum. Esc gerir hlé."
+    ],
+    "yardBoard": "Járnbrautargarður með þremur brautum, fjórum rofum og þremur skautum",
+    "yardSwitches": "Járnbrautarrofar",
+    "yardSwitch": "Skipti {value}",
+    "yardLives": "Líkur eftir: {value}",
+    "yardControls": [
+      "Ýttu á 1–4 eða bankaðu á töluhnappana til að skipta um lag.",
+      "Esc gerir hlé."
+    ],
+    "emberCourtBoard": "Ember Court tennisvöllur",
+    "emberCourtControls": [
+      "← / → eða A / D til að færa gauraganginn",
+      "Dragðu yfir völlinn til að fara á snertiskjá",
+      "Esc til að gera hlé"
+    ],
+    "emberCourt": {
+      "board": "Tennis stig",
+      "player": "Þú",
+      "opponent": "Keppinautur {value}",
+      "sets": "Leikmyndir",
+      "games": "Leikir",
+      "points": "Stig",
+      "returns": "Skilar",
+      "advantage": "AD",
+      "deuce": "Deuce",
+      "tiebreak": "Jafntefli",
+      "seconds": "s",
+      "serving": [
+        "Þú þjónar",
+        "Keppinautur þjónar"
+      ],
+      "gameWon": "Leikur unninn",
+      "gameLost": "Leikur til að keppa",
+      "setResult": [
+        "Sett vann · {value}",
+        "Stillt á samkeppni · {value}"
+      ],
+      "matchResult": [
+        "Viðureign vann · {value}",
+        "Töpuð leikur · {value}"
+      ],
+      "bonuses": {
+        "wide": "Breiður gauragangur",
+        "small": "Minni keppinautur",
+        "slow": "Hægari boltinn",
+        "fast": "Hraðari bolti"
+      }
+    },
+    "liveRecordGuestHint": "Skráðu þig inn áður en þú byrjar að vista stigið þitt á topplistann.",
+    "tanksControls": [
+      "Örvatakkana eða WASD til að færa",
+      "Rými til að skjóta",
+      "Notaðu stefnu- og eldhnappana á snertiskjá"
+    ],
+    "tanksLives": "Lifir",
+    "tanksFire": "Eldur",
+    "tanksBoard": "Tank bardaga vettvangur",
+    "tanksArmor": "Brynja",
+    "tanksWeapon": "Sprunga",
+    "tanksBase": "Grunnur",
+    "tanksShield": "Skjöldur",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Brynja uppfærsla",
+      "weapon": "Vopnauppfærsla",
+      "shield": "Óviðkvæmni",
+      "wipe": "Hreinsaðu óvini",
+      "repair": "Grunnviðgerð",
+      "freeze": "Frystu óvini"
+    },
+    "tanksStage": "Sviði",
+    "tanksEnemies": "Óvinir eftir",
+    "tanksPlayerStatus": "Leikmaður og grunnur",
+    "tanksClear": "Sviðið hreinsað",
+    "tanksVictory": "Herferð lokið",
+    "flappyFeathers": "Fjaðrir",
+    "flappySeriesComplete": "Rönd lokið",
+    "flappySpareLife": "Hlífa lífi",
+    "sound": "Hljóð",
+    "muteSound": "Slökkva á hljóði",
+    "unmuteSound": "Virkja hljóð",
+    "flappyPassages": "Bambuspör fóru framhjá",
+    "flappyRegions": {
+      "valley": "Dalur",
+      "waterfall": "Foss",
+      "gorge": "Gljúfur"
+    },
+    "start": "Byrjaðu",
+    "restart": "Spila aftur",
+    "gameOver": "Leik lokið",
+    "score": "Skora",
+    "record": "Þitt besta",
+    "generations": "Kynslóðir",
+    "bestGenerations": "Flestar kynslóðir",
+    "howToPlay": "Stýringar",
+    "finish": "Ljúktu",
+    "startHint": "Ýttu á Start eða einhvern annan takka til að byrja",
+    "descriptions": {
+      "signal-yard": "Sendu hverja lest til flugstöðvarinnar með samsvarandi tákni. Skiptu um rofana áður en lestin nær þeim. Samfelldar sendingar vinna sér inn bónuspunkta. Þrjár rangar sendingar enda lotuna.",
+      "prism-foundry": "Fylltu raðir með fallandi kristöllum. Þegar röð hreinsar falla lausir kristallar í hvern dálk og geta stofnað keðju. Hver hluti sem settur er fær stig og keðjur fá fleiri.",
+      "ember-court": [
+        "Vinndu tvö stutt sett til að komast í erfiðari keppinaut.",
+        "Sett tekur fjóra leiki, með bráðabana 3–3. Sláðu á bónusa með boltanum. Skráin telur ávöxtun þína."
+      ],
+      "snake": "Borða ávexti, vefja um brúnirnar og forðast skottið. Ávextir geta sprottið mynt þegar engin mynt eða margfaldari er virkur. Ávextir og mynt vaxa snákinn. Mynt margfaldar stig úr ávöxtum með 2, 3 eða 4 þar til tímamælinum lýkur.",
+      "dino": [
+        "Hreinsaðu kaktusana og horfðu á hversu hátt pterodactyls fljúga.",
+        "Hver hindrun sem þú ferð yfir fær eitt stig."
+      ],
+      "flappy-bird": [
+        "Fáðu eitt stig fyrir hverja sendingu og eitt fyrir hverja fjöður.",
+        "Vistaðu allt að 3 hjörtu. Hver og einn verndar þig fyrir árekstri.",
+        "Náðu fossinum eftir 10 ferðir og gilið eftir 25."
+      ],
+      "game-of-life": "Búðu til mynstur lifandi frumna og horfðu á það þróast. Opnaðu Game of Life reglurnar hér að neðan til að fá nákvæma útskýringu.",
+      "night-circuit": "Forðastu umferð þegar hraðinn eykst. Hver bíll sem þú ferð framhjá fær eitt stig. Gullrafhlöður gefa fimm stig og eins höggs skjöld. Bláar klukkur hægja á umferðinni í fjórar sekúndur.",
+      "tanks": [
+        "Verja stöðina á 20 stigum. Hreinsaðu alla skriðdreka óvinarins til að halda áfram.",
+        "Sæktu uppfærslur, skjöldu, sprengjur, grunnviðgerðir og tímabundnar óvinir frýs."
+      ]
+    },
+    "up": "Upp",
+    "down": "Niður",
+    "left": "Vinstri",
+    "right": "Rétt",
+    "controls": "Stýringarstýringar"
+  },
+  "portfolio": {
+    "follow": "Fylgdu mér",
+    "roles": [
+      "Full Stack QA verkfræðingur",
+      "Handbók QA verkfræðingur"
+    ],
+    "testing": [
+      "Prófa sjálfvirkni",
+      "Handvirk prófun",
+      "Framendaprófun",
+      "Bakendaprófun",
+      "Vefprófun",
+      "Farsímaprófun",
+      "Virkniprófun",
+      "Kerfisprófun",
+      "Samþættingarpróf",
+      "Próf frá enda til enda",
+      "UI/UX",
+      "API",
+      "Reykpróf",
+      "Aðhvarfspróf",
+      "Byggja staðfesting",
+      "Skýrslu- og viðskiptarökfræðiprófun"
+    ],
+    "education": [
+      "2024 – 2025 | Automation QA Engineer | Quality Academy.",
+      "2023 – 2024 | Full Stack JavaScript Developer | Elbrus Bootcamp.",
+      "2021 – 2022 | Manual QA Engineer | Quality Academy.",
+      "2020 – nú | Enskunámskeið | SkyEng, Duolingo, LinguaTrip.",
+      "2008 – 2015 | Bauman-tækniháskólinn í Moskvu | Deild fjarskiptaverkfræði | Hönnun og framleiðslutækni radíó- og rafeindatækja | Meðaleinkunn: 4,05."
+    ],
+    "environments": {
+      "production": "Framleiðsluumhverfi",
+      "development": "Þróunarumhverfi"
+    }
+  },
+  "account": {
+    "roundSaving": "Vistar niðurstöðu...",
+    "roundSaved": "Niðurstaða vistuð.",
+    "roundFailed": "Ekki tókst að vista niðurstöðuna.",
+    "roundUnavailable": "Þessi umferð er ekki lengur gjaldgeng fyrir vistun á netþjóni.",
+    "roundGuest": "Þessi umferð notar staðbundið gestamet.",
+    "errors": {
+      "httpsRequired": "Örugg HTTPS tenging er nauðsynleg.",
+      "invalidOrigin": "Ekki tókst að staðfesta beiðnina. Endurhlaða síðuna og reyndu aftur.",
+      "passwordReused": "Veldu annað nýtt lykilorð.",
+      "rateLimited": "Of margar beiðnir. Vinsamlegast reyndu aftur síðar.",
+      "signedOut": "Fundinum þínum er lokið. Skráðu þig inn aftur.",
+      "sessionChanged": "Fundurinn þinn breyttist. Opnaðu reikningsvalmyndina aftur.",
+      "busy": "Bíddu eftir að núverandi beiðni lýkur.",
+      "invalidCategory": "Þessi leikjaflokkur er ekki tiltækur.",
+      "invalidScore": "Staðan er utan leyfilegs marks."
+    }
+  }
+}

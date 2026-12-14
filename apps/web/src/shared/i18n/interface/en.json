@@ -1,0 +1,289 @@
+{
+  "trainer": {
+    "nav": "English",
+    "title": "English practice",
+    "description": "Practice vocabulary and grammar in short exercises.",
+    "open": "Open English trainer"
+  },
+  "montenegrin": "Montenegrin",
+  "feedback": {
+    "loading": "Loading…",
+    "failure": "Could not load the page. Check your connection and try again.",
+    "retry": "Retry",
+    "dismiss": "Dismiss",
+    "languageFailure": "Could not load language"
+  },
+  "notice": {
+    "title": "Accounts and game records",
+    "lastUpdated": "Last updated: 1 December 2026",
+    "paragraphs": [
+      "When you create an account, the site stores your nickname, any name, country, email or phone number you provide, a password hash, and the dates of registration and the last successful sign-in. Your contact details are private. You can edit your details or delete your account and records in Profile.",
+      "Sign-in uses an essential first-party cookie with a random session identifier, valid for up to 14 days. The server stores a hash of the identifier, its expiry and revocation status. Sign-in works with optional analytics disabled. The site uses short-lived, hashed identifiers to limit repeated requests and keeps an audit entry for each administrator password reset.",
+      "Guest records stay in your browser. Games started while signed in can save your best score and the date you achieved it to your account. The public rankings display the top three players’ nicknames, scores and any country flags they chose. Previous guest scores stay in the browser after you sign in."
+    ]
+  },
+  "patterns": {
+    "summary": "Description and rules",
+    "select": "Choose a preset pattern",
+    "names": {
+      "glider": "Glider",
+      "spaceship": "Lightweight spaceship",
+      "middleweightSpaceship": "Middleweight spaceship",
+      "heavyweightSpaceship": "Heavyweight spaceship",
+      "pentadecathlon": "Pentadecathlon",
+      "koksGalaxy": "Kok's galaxy",
+      "figureEight": "Figure eight",
+      "pulsar": "Pulsar",
+      "loafer": "Loafer",
+      "unix": "Unix",
+      "mold": "Mold",
+      "loaf": "Loaf",
+      "clock": "Clock",
+      "toad": "Toad",
+      "boat": "Boat",
+      "block": "Block",
+      "beacon": "Beacon",
+      "beehive": "Beehive",
+      "blinker": "Blinker",
+      "rPentomino": "R-pentomino",
+      "acorn": "Acorn",
+      "gliderGun": "Gosper glider gun"
+    }
+  },
+  "stages": [
+    "Lake Outpost",
+    "Brick Streets",
+    "Pine Tracks",
+    "River Bend",
+    "Steel Yard",
+    "First Ice",
+    "Stone Arches",
+    "Reed Islands",
+    "Midnight Maze",
+    "Crossroads",
+    "Snow Gates",
+    "Dry Docks",
+    "Marsh Edge",
+    "Twin Forts",
+    "Ice Maze",
+    "Powder Depot",
+    "Deep Woods",
+    "Water Ring",
+    "Last Line",
+    "Citadel"
+  ],
+  "game": {
+    "play": "Play",
+    "resume": "Continue",
+    "pause": "Pause",
+    "paused": "Paused",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "fullscreenError": "Full screen is unavailable. You can keep playing here.",
+    "snakeControls": [
+      "Arrow keys / WASD",
+      "Swipe or use the direction buttons",
+      "Space — pause"
+    ],
+    "snakeBonus": "Coin",
+    "snakeBoost": "Active bonus",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Space / ↑ / W to jump",
+      "Hold ↓ / S to duck",
+      "Touch: tap the field to jump, hold Duck to duck"
+    ],
+    "dinoCrouch": "Duck",
+    "lifeControls": [
+      "Set up the grid",
+      "Press Start to run the simulation"
+    ],
+    "flappyControls": [
+      "Space / ↑ / W",
+      "Click or tap the field to flap"
+    ],
+    "nightCircuitControls": [
+      "← / → or A / D to change lanes",
+      "Tap or drag across the road to steer",
+      "Esc to pause"
+    ],
+    "nightCircuitBoard": "Night Circuit road",
+    "nightCircuitSlow": "Slowdown · {value} s",
+    "prismBoard": "Prism Foundry board with a preview of the next piece",
+    "prismTouch": "Block controls",
+    "prismActions": {
+      "left": "Move left",
+      "right": "Move right",
+      "rotate": "Rotate",
+      "down": "Lower",
+      "drop": "Drop"
+    },
+    "prismLines": "Rows cleared: {value}",
+    "prismControls": [
+      "← / → or A / D to move, ↑ or W to rotate",
+      "↓ / S to lower, Space to drop",
+      "Use the buttons on touchscreens. Esc pauses."
+    ],
+    "yardBoard": "Rail yard with three tracks, four switches and three terminals",
+    "yardSwitches": "Rail switches",
+    "yardSwitch": "Switch {value}",
+    "yardLives": "Chances left: {value}",
+    "yardControls": [
+      "Press 1–4 or tap the numbered buttons to switch tracks.",
+      "Esc pauses."
+    ],
+    "emberCourtBoard": "Ember Court tennis court",
+    "emberCourtControls": [
+      "← / → or A / D to move the racket",
+      "Drag across the court to move on a touchscreen",
+      "Esc to pause"
+    ],
+    "emberCourt": {
+      "board": "Tennis score",
+      "player": "You",
+      "opponent": "Rival {value}",
+      "sets": "Sets",
+      "games": "Games",
+      "points": "Points",
+      "returns": "Returns",
+      "advantage": "AD",
+      "deuce": "Deuce",
+      "tiebreak": "Tiebreak",
+      "seconds": "s",
+      "serving": [
+        "You serve",
+        "Rival serves"
+      ],
+      "gameWon": "Game won",
+      "gameLost": "Game to rival",
+      "setResult": [
+        "Set won · {value}",
+        "Set to rival · {value}"
+      ],
+      "matchResult": [
+        "Match won · {value}",
+        "Match lost · {value}"
+      ],
+      "bonuses": {
+        "wide": "Wide racket",
+        "small": "Smaller rival racket",
+        "slow": "Slower ball",
+        "fast": "Faster ball"
+      }
+    },
+    "liveRecordGuestHint": "Sign in before starting to save your score to the leaderboard.",
+    "tanksControls": [
+      "Arrow keys or WASD to move",
+      "Space to fire",
+      "Use the direction and fire buttons on a touchscreen"
+    ],
+    "tanksLives": "Lives",
+    "tanksFire": "Fire",
+    "tanksBoard": "Tank battle arena",
+    "tanksArmor": "Armor",
+    "tanksWeapon": "Burst",
+    "tanksBase": "Base",
+    "tanksShield": "Shield",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Armor upgrade",
+      "weapon": "Weapon upgrade",
+      "shield": "Invulnerability",
+      "wipe": "Clear enemies",
+      "repair": "Base repair",
+      "freeze": "Freeze enemies"
+    },
+    "tanksStage": "Stage",
+    "tanksEnemies": "Enemies remaining",
+    "tanksPlayerStatus": "Player and base",
+    "tanksClear": "Stage cleared",
+    "tanksVictory": "Campaign complete",
+    "flappyFeathers": "Feathers",
+    "flappySeriesComplete": "Streak complete",
+    "flappySpareLife": "Spare lives",
+    "sound": "Sound",
+    "muteSound": "Mute sound",
+    "unmuteSound": "Enable sound",
+    "flappyPassages": "Bamboo pairs passed",
+    "flappyRegions": {
+      "valley": "Valley",
+      "waterfall": "Waterfall",
+      "gorge": "Gorge"
+    },
+    "start": "Start",
+    "restart": "Play again",
+    "gameOver": "Game over",
+    "score": "Score",
+    "record": "Your best",
+    "generations": "Generations",
+    "bestGenerations": "Most generations",
+    "howToPlay": "Controls",
+    "finish": "Finish",
+    "startHint": "Press Start or any other key to begin",
+    "descriptions": {
+      "signal-yard": "Send each train to the terminal with the matching symbol. Change the switches before the train reaches them. Consecutive deliveries earn bonus points. Three wrong deliveries end the round.",
+      "prism-foundry": "Fill rows with falling crystals. When a row clears, loose crystals drop in each column and can start a chain. Each placed piece earns points, and chains earn more.",
+      "ember-court": [
+        "Win two short sets to advance to a tougher rival.",
+        "A set takes four games, with a tiebreak at 3–3. Hit the bonuses with the ball. The record counts your returns."
+      ],
+      "snake": "Eat fruit, wrap around the edges and avoid your tail. Fruit can spawn a coin when no coin or multiplier is active. Fruit and coins grow the snake. Coins multiply points from fruit by 2, 3 or 4 until the timer ends.",
+      "dino": [
+        "Clear the cacti and watch how high the pterodactyls fly.",
+        "Each obstacle you pass earns a point."
+      ],
+      "flappy-bird": [
+        "Earn one point for each pass and one for each feather.",
+        "Save up to 3 hearts. Each one shields you from a collision.",
+        "Reach the waterfall after 10 passes and the gorge after 25."
+      ],
+      "game-of-life": "Create a pattern of living cells and watch it evolve. Open the Game of Life rules below for a detailed explanation.",
+      "night-circuit": "Dodge traffic as the pace picks up. Each car you pass earns one point. Gold batteries give five points and a one-hit shield. Blue clocks slow the traffic for four seconds.",
+      "tanks": [
+        "Defend the base across 20 stages. Clear every enemy tank to move on.",
+        "Pick up upgrades, shields, bombs, base repairs, and temporary enemy freezes."
+      ]
+    },
+    "up": "Up",
+    "down": "Down",
+    "left": "Left",
+    "right": "Right",
+    "controls": "Direction controls"
+  },
+  "portfolio": {
+    "follow": "follow me",
+    "roles": [
+      "Full Stack QA Engineer",
+      "Manual QA Engineer"
+    ],
+    "testing": [
+      "Automation",
+      "Manual",
+      "Frontend",
+      "Backend",
+      "Web",
+      "Mobile",
+      "Functional",
+      "System",
+      "Integration",
+      "End-to-end",
+      "UI/UX",
+      "API",
+      "Smoke",
+      "Regression",
+      "Build Verification",
+      "Reports and Business logic testing"
+    ],
+    "education": [
+      "2024 - 2025 | Automation QA Engineer | Quality Academy.",
+      "2023 - 2024 | Full Stack JavaScript Developer | Elbrus Bootcamp.",
+      "2021 - 2022 | Manual QA Engineer | Quality Academy.",
+      "2020 - present | English courses | SkyEng, Duolingo, LinguaTrip.",
+      "2008 - 2015 | Bauman Moscow State Technical University | Faculty of Radio Engineering | Design and Production Technology of Radio Electronic Devices | GPA: 4.05."
+    ],
+    "environments": {
+      "production": "Production",
+      "development": "Development"
+    }
+  }
+}

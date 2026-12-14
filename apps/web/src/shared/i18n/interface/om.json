@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "Afaan Oromoo",
+    "title": "Shaakala Afaan Ingilizii",
+    "description": "Shaakala gabaabaa keessatti jechootaa fi caaslugaa shaakali.",
+    "open": "Leenjisaa Afaan Ingiliffaa banaa"
+  },
+  "montenegrin": "Lammii Montenegroon",
+  "feedback": {
+    "loading": "Fe'amaa jira...",
+    "failure": "Fuula fe'uu hin dandeenye. Walitti hidhamiinsa kee ilaalii irra deebi'ii yaali.",
+    "retry": "Irra deebi'ii yaali",
+    "dismiss": "Hojii irraa ari'uu",
+    "languageFailure": "Afaan fe'uu hin dandeenye"
+  },
+  "notice": {
+    "title": "Herrega fi galmee tapha",
+    "lastUpdated": "Yeroo dhumaaf kan fooyya'e: 1 Muddee 2026",
+    "paragraphs": [
+      "Yeroo akkaawuntii uumtan, marsariitichi maqaa maqaa ijoollee keessan, maqaa, biyya, email ykn lakkoofsa bilbilaa isin kennitan kamiyyuu, hash jecha icciitii, fi guyyoota galmee fi galmee milkaa’aa isa dhumaa kuufata. Odeeffannoon quunnamtii keessan kan dhuunfaa dha. Bal'ina kee gulaaluu ykn akkaawuntii fi galmee kee Profile keessa jiru haquu dandeessa.",
+      "Galmeen kukii qaama jalqabaa barbaachisaa ta'e kan adda baastuu turtii tasaa qabu fayyadama, hanga guyyoota 14f hojiirra oola. Sarvarichi haashiin adda baastuu, yeroon isaa darbee fi haala haqamuu isaa kuufata. Galmeen xiinxala filannoo hanqifame waliin hojjeta. Saayitiin kun gaaffii irra deddeebi'amee dhiyaatu daangessuuf adda baastoota yeroo gabaabaa, hash fayyadamaa fi galtee odiitii tokkoon tokkoo jecha icciitii bulchaa irra deebi'ee saaguuf qaba.",
+      "Galmeen keessummootaa browser keessan keessa tura. Taphoonni yeroo seentan jalqaban qabxii keessan isa gaarii fi guyyaa itti galmaan geessan akkaawuntii keessanitti qusachuu danda'u. Sadarkaan ummataa kun maqaa ijoollee taphattoota sadan olaanoo, qabxii fi alaabaa biyyaa filatan kamiyyuu agarsiisa. Qabxiin keessummootaa duraanii erga galtee booda biraawzari keessa tura."
+    ]
+  },
+  "patterns": {
+    "summary": "Ibsaa fi seera",
+    "select": "Shaakala durtii filadhu",
+    "names": {
+      "glider": "Glider jedhamu",
+      "spaceship": "Doonii hawaa ulfaatina salphaa qabdu",
+      "middleweightSpaceship": "Doonii hawaa ulfaatina giddu galeessaa qabdu",
+      "heavyweightSpaceship": "Doonii hawaa ulfaataa",
+      "pentadecathlon": "Pentadekaatloonii jedhamuun beekama",
+      "koksGalaxy": "Gaalaaksii Kok",
+      "figureEight": "Fakkii saddeet",
+      "pulsar": "Pulsar jedhamu",
+      "loafer": "Loafer jedhamuun beekama",
+      "unix": "Yuuniksii",
+      "mold": "Boca",
+      "loaf": "Buddeena",
+      "clock": "Sa'aatii",
+      "toad": "Toad",
+      "boat": "Doonii",
+      "block": "Block",
+      "beacon": "Biikoon",
+      "beehive": "Beeylada",
+      "blinker": "Blinker jedhu",
+      "rPentomino": "R-pentomino jedhamu",
+      "acorn": "Akoorn",
+      "gliderGun": "Qawwee Gosper glider jedhamu"
+    }
+  },
+  "stages": [
+    "Lake Outpost",
+    "Daandiiwwan Cilee",
+    "Tracks Paayinii",
+    "River Bend jedhamuun beekama",
+    "Mooraa Sibiilaa",
+    "Ice Duraa",
+    "Arches Dhagaa",
+    "Odoola Reed",
+    "Halkan Walakkaa Maze",
+    "Daandii qaxxaamuraa",
+    "Karra Qorqorroo",
+    "Buufata Doonii Goggogaa",
+    "Marsh Edge jedhamuun beekama",
+    "Foortii Lamaan",
+    "Ice Maze jedhamuun beekama",
+    "Kuusaa Budaa",
+    "Bosona Gadi Fagoo",
+    "Bishaan Ring",
+    "Sarara Dhumaa",
+    "Citadel jedhamu"
+  ],
+  "game": {
+    "play": "Taphadhu",
+    "resume": "Itti fufaa",
+    "pause": "Yeroo muraasaaf dhaabbadhu",
+    "paused": "Yeroo muraasaaf dhaabbate",
+    "fullscreen": "Iskiriinii guutuu",
+    "exitFullscreen": "Full screen keessaa ba'i",
+    "fullscreenError": "Full screen hin argamu. Asitti taphachuu itti fufuu dandeessu.",
+    "snakeControls": [
+      "Furtuu xiyyaa / WASD",
+      "Qabduu kallattii harkisi ykn fayyadami",
+      "Iddoo — yeroo muraasaaf dhaabbachuu"
+    ],
+    "snakeBonus": "Saantima",
+    "snakeBoost": "Bonus sochii qabu",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Iddoo / ↑ / W utaaluuf",
+      "Duck gochuuf ↓ / S qabadhu",
+      "Tuquu: utaaluuf dirree tuqi, Duck to duck qabadhu"
+    ],
+    "dinoCrouch": "Duck",
+    "lifeControls": [
+      "Giriidii saagi",
+      "Fakkeenya hojjechuuf Jalqaba dhiibi"
+    ],
+    "flappyControls": [
+      "Iddoo / ↑ / W",
+      "Dirree cuqaasi ykn tuqi"
+    ],
+    "nightCircuitControls": [
+      "← / → ykn A / D daandii jijjiiruuf",
+      "Konkolaachisuuf karaa qaxxaamuraa tuqi ykn harkisi",
+      "Esc akka dhaabbatuuf"
+    ],
+    "nightCircuitBoard": "Daandii Halkanii Sarkiyuutii",
+    "nightCircuitSlow": "Suuta · {value} s",
+    "prismBoard": "Boordii Prism Foundry kan dursee ilaaluu kutaa itti aanuu wajjin",
+    "prismTouch": "To'annoo ugguraa",
+    "prismActions": {
+      "left": "Gara bitaatti socho'aa",
+      "right": "Gara mirgaatti socho'aa",
+      "rotate": "Naanna'aa",
+      "down": "Gadi aanaa",
+      "drop": "Drop"
+    },
+    "prismLines": "Tarreewwan qulqullaa'an: {value}",
+    "prismControls": [
+      "← / → ykn A / D sochoosuuf, ↑ ykn W naanneffachuuf",
+      "↓ / S gadi bu'uuf, Bakka gadi bu'uuf",
+      "Qabduuwwan iskiriinii tuqaalee irratti argaman fayyadami. Esc yeroo muraasaaf dhaabata."
+    ],
+    "yardBoard": "Mooraa baaburaa daandii sadii, swiich afur fi tarminaala sadii qabu",
+    "yardSwitches": "Jijjiirraa baaburaa",
+    "yardSwitch": "Jijjiirraa {value}",
+    "yardLives": "Carraan hafe: {value}",
+    "yardControls": [
+      "1–4 dhiibi ykn qaree lakkoofsa qaban tuquun track jijjiiruu dandeessu.",
+      "Esc yeroo muraasaaf dhaabata."
+    ],
+    "emberCourtBoard": "Dirree teenisii Ember Court",
+    "emberCourtControls": [
+      "← / → ykn A / D raakeeti sochoosuuf",
+      "Touchscreen irratti socho'uuf mana murtii qaxxaamuraa harkisi",
+      "Esc akka dhaabbatuuf"
+    ],
+    "emberCourt": {
+      "board": "Qabxii Teenisiin",
+      "player": "Ati",
+      "opponent": "Morkataa {value}",
+      "sets": "Tuuta",
+      "games": "Taphoota",
+      "points": "Qabxiilee",
+      "returns": "Deebi'a",
+      "advantage": "Dh.K.D",
+      "deuce": "Deuce jedhamuun beekama",
+      "tiebreak": "Tiebreak jechuun ni danda'ama",
+      "seconds": "s",
+      "serving": [
+        "Isin tajaajilta",
+        "Morkataan tajaajila"
+      ],
+      "gameWon": "Tapha injifate",
+      "gameLost": "Tapha wal dorgomuuf",
+      "setResult": [
+        "Seet injifate · {value}",
+        "Dorgomuudhaaf kan qophaa'e · {value}"
+      ],
+      "matchResult": [
+        "Tapha injifate · {value}",
+        "Tapha mo'ame · {value}"
+      ],
+      "bonuses": {
+        "wide": "Raakeetii bal'aa",
+        "small": "Raakeetii dorgomaa xiqqaa",
+        "slow": "Kubbaa suuta jedhu",
+        "fast": "Kubbaa saffisaa"
+      }
+    },
+    "liveRecordGuestHint": "Qabxii kee gara gabatee dursitootaatti qusachuu osoo hin jalqabin dura galmaa'i.",
+    "tanksControls": [
+      "Furtuu xiyyaa ykn WASD socho'uuf",
+      "Bakka itti dhukaasu",
+      "Qabduu kallattii fi ibiddaa iskiriinii tuqaalee irratti fayyadami"
+    ],
+    "tanksLives": "Jireenya",
+    "tanksFire": "Ibidda",
+    "tanksBoard": "Dirree lola taankii",
+    "tanksArmor": "Hidhannoo",
+    "tanksWeapon": "Dhohinsa",
+    "tanksBase": "Bu'uura",
+    "tanksShield": "Gaachana",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Fooyya'iinsa hidhannoo",
+      "weapon": "Fooyya'iinsa meeshaa waraanaa",
+      "shield": "Saaxilamummaa dhabuu",
+      "wipe": "Diina qulqulleessi",
+      "repair": "Suphaa bu'uuraa",
+      "freeze": "Diina qabbanaa'aa"
+    },
+    "tanksStage": "Waltajjii",
+    "tanksEnemies": "Diinonni hafan",
+    "tanksPlayerStatus": "Taphataa fi bu'uura",
+    "tanksClear": "Waltajjiin qulqullaa'e",
+    "tanksVictory": "Duulli xumurame",
+    "flappyFeathers": "Rifeensa",
+    "flappySeriesComplete": "Streak guutuudha",
+    "flappySpareLife": "Lubbuu qusadhaa",
+    "sound": "Sagalee",
+    "muteSound": "Sagalee afaan hin qabne",
+    "unmuteSound": "Sagalee dandeessisi",
+    "flappyPassages": "Lamaan baambuu darban",
+    "flappyRegions": {
+      "valley": "Gammoojjii",
+      "waterfall": "Bishaan kuufamaa",
+      "gorge": "Gorge"
+    },
+    "start": "Jalqaba",
+    "restart": "Ammas taphadhu",
+    "gameOver": "Tapha xumurame",
+    "score": "Qabxii",
+    "record": "Waan hunda caalu",
+    "generations": "Dhaloota",
+    "bestGenerations": "Dhaloonni irra caalaan",
+    "howToPlay": "To'annoo",
+    "finish": "Xumura",
+    "startHint": "Jalqabuuf Jalqaba ykn furtuu biraa kamiyyuu dhiibi",
+    "descriptions": {
+      "signal-yard": "Tokkoon tokkoon baaburaa mallattoo walsimsiisuun gara tarminaalaatti ergi. Baaburri osoo isaan hin ga'iin swiichota jijjiiri. Walitti aansuun geejjibni qabxii bonasii argatu. Geejjibni dogoggoraa sadii marsaa xumura.",
+      "prism-foundry": "Tarreewwan kiristallii kufaatiin guuti. Yeroo tarreen tokko qulqullaa’u, kiristaalonni laaftoo tokkoon tokkoon tarjaa keessatti gadi bu’anii sansalata jalqabuu danda’u. Tokkoon tokkoon kutaa kaa'ame qabxii argatu, sansalatni immoo kana caalaa argatu.",
+      "ember-court": [
+        "Seet gabaabaa lama injifachuun gara morkataa cimaatti darbuuf.",
+        "Seetiin tokko taphoota afur kan fudhatu yoo ta’u, 3-3n walqixa. Kubbaa waliin bonasii rukutaa. Galmeen bu'aa kee lakkaa'a."
+      ],
+      "snake": "Fuduraa nyaadhu, qarqara isaa marsi, funyaan kee irraa fagaadhu. Fuduraan yeroo saantima ykn baay’isi tokkollee hin sochoone saantima dhalchuu danda’a. Fuduraa fi saantima bofa ni guddisa. Saantima qabxiiwwan firii irraa 2, 3 ykn 4n hanga sa’aatiin xumuramutti baay’isu.",
+      "dino": [
+        "Kaaktii qulqulleessuun pterodactyls hangam ol akka balali’an ilaalaa.",
+        "Tokkoon tokkoon gufuu ati darbitu qabxii tokko argatti."
+      ],
+      "flappy-bird": [
+        "Tokkoon tokkoon darbiinsaaf qabxii tokko, tokkoon tokkoon rifeensaaf tokko argadhu.",
+        "Hanga onnee 3 qusadhaa. Tokkoon tokkoon isaanii walitti bu'iinsa irraa si gaachana.",
+        "Dabarsa 10 booda bishaan kuufamaa fi 25 booda gorge bira ga'a."
+      ],
+      "game-of-life": "Akkaataa seelii lubbuu qabuu uumuu fi guddina isaa ilaaluu. Ibsa bal'aa argachuuf seera Tapha Jireenyaa armaan gadii banaa.",
+      "night-circuit": "Saffisni akkuma dabalaa deemuun tiraafikaa irraa fagaadhaa. Konkolaataan ati darbitu tokkoon tokkoon isaa qabxii tokko argata. Baatiriiwwan warqee qabxii shan fi gaachana rukuttaa tokko kenna. Sa'aatiin bifa diimaa qabu sekondii afuriif tiraafikaa saffisiisa.",
+      "tanks": [
+        "Sadarkaa 20 qaxxaamuree buufata ittisaa. Itti fufuuf taankii diinaa hunda qulqulleessi.",
+        "Fooyya'iinsa, gaachana, boombii, suphaa buufata, fi yeroodhaaf diinaa qabbanaa'uu fudhadhu."
+      ]
+    },
+    "up": "Ol",
+    "down": "Gadi",
+    "left": "Bitaa",
+    "right": "Sirriidha",
+    "controls": "To’annoo kallattii"
+  },
+  "portfolio": {
+    "follow": "Na hordofaa",
+    "roles": [
+      "Injiinara QA Guutuu Tuullaa",
+      "Injiinara QA Maanuwaalii"
+    ],
+    "testing": [
+      "Qormaata otoomaatikii",
+      "Qormaata harkaan gaggeeffamu",
+      "Qormaata fuulduraa",
+      "Qormaata duubaa",
+      "Qormaata weebsaayitii",
+      "Qormaata moobaayilaa",
+      "Qormaata dalagaa",
+      "Qormaata sirnaa",
+      "Qormaata ida’amuu",
+      "Qormaata dhuma irraa gara dhumaatti",
+      "UI/UX jedhamuun beekama",
+      "API",
+      "Qormaata aarri",
+      "Qormaata duubatti deebi’uu (regression testing).",
+      "Mirkaneessa ijaaruu",
+      "Qormaata loojikii gabaasaa fi daldalaa"
+    ],
+    "education": [
+      "2024 – 2025 | Automation QA Engineer | Quality Academy.",
+      "2023 – 2024 | Full Stack JavaScript Developer | Elbrus Bootcamp.",
+      "2021 – 2022 | Manual QA Engineer | Quality Academy.",
+      "2020 – amma | Koorsota Afaan Ingilizii | SkyEng, Duolingo, LinguaTrip.",
+      "2008 – 2015 | Yuunivarsiitii Teeknikaa Mootummaa Moskoo Bauman | Faakaaltii Injinariingii Raadiyoo | Dizaayinii fi teeknooloojii oomisha meeshaalee raadiyoo-elektirooniksii | Qabxii giddugaleessaa: 4.05."
+    ],
+    "environments": {
+      "production": "Naannoo oomishaa",
+      "development": "Naannoo misoomaa"
+    }
+  },
+  "account": {
+    "roundSaving": "Bu'aa qusannaa...",
+    "roundSaved": "Bu'aan qusatame.",
+    "roundFailed": "Bu'aa isaa qusachuu hin dandeenye.",
+    "roundUnavailable": "Marsaan kun kana booda qusannaa sarvariidhaaf ulaagaa hin guutu.",
+    "roundGuest": "Marsaan kun galmee keessummaa naannoo fayyadama.",
+    "errors": {
+      "httpsRequired": "Hidhamiinsi HTTPS nageenya qabu barbaachisaadha.",
+      "invalidOrigin": "Gaaffiin kun mirkanaa'uu hin dandeenye. Fuula sana irra deebi'ii fe'ii irra deebi'ii yaali.",
+      "passwordReused": "Jecha icciitii haaraa adda ta'e filadhu.",
+      "rateLimited": "Gaaffii baay'ee. Mee booda irra deebi'ii yaalaa.",
+      "signedOut": "Kutaan keessan xumurameera. Ammas galmaa'aa.",
+      "sessionChanged": "Kutaan kee jijjiirame. Ammas menu herregaa banaa.",
+      "busy": "Gaaffiin ammaa akka xumuramu eegaa.",
+      "invalidCategory": "Ramaddiin tapha kun hin argamu.",
+      "invalidScore": "Qabxiin daangaa hayyamameen ala ta'a."
+    }
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "anglicky",
+    "title": "Procvičování angličtiny",
+    "description": "Procvičte si slovní zásobu a gramatiku v krátkých cvičeních.",
+    "open": "Otevřený anglický trenér"
+  },
+  "montenegrin": "černohorský",
+  "feedback": {
+    "loading": "Načítání…",
+    "failure": "Stránku nelze načíst. Zkontrolujte připojení a zkuste to znovu.",
+    "retry": "Zkuste to znovu",
+    "dismiss": "Odmítnout",
+    "languageFailure": "Jazyk se nepodařilo načíst"
+  },
+  "notice": {
+    "title": "Účty a herní záznamy",
+    "lastUpdated": "Poslední aktualizace: 1. prosince 2026",
+    "paragraphs": [
+      "Když si vytvoříte účet, stránka uloží vaši přezdívku, jakékoli jméno, zemi, e-mail nebo telefonní číslo, které zadáte, hash hesla a data registrace a posledního úspěšného přihlášení. Vaše kontaktní údaje jsou soukromé. V profilu můžete upravit své údaje nebo smazat svůj účet a záznamy.",
+      "Přihlášení používá základní soubor cookie první strany s náhodným identifikátorem relace, který je platný až 14 dní. Server ukládá hash identifikátoru, jeho vypršení platnosti a stav odvolání. Přihlášení funguje s deaktivovanou volitelnou analýzou. Stránka používá krátkodobé, hashované identifikátory k omezení opakovaných požadavků a uchovává záznam auditu pro každé resetování hesla administrátora.",
+      "Záznamy hostů zůstávají ve vašem prohlížeči. Hry spuštěné při přihlášení mohou uložit vaše nejlepší skóre a datum, kdy jste ho dosáhli, na váš účet. Veřejné hodnocení zobrazuje přezdívky tří nejlepších hráčů, skóre a vlajky zemí, které si vybrali. Předchozí skóre hostů zůstanou v prohlížeči po přihlášení."
+    ]
+  },
+  "patterns": {
+    "summary": "Popis a pravidla",
+    "select": "Vyberte přednastavený vzor",
+    "names": {
+      "glider": "Kluzák",
+      "spaceship": "Lehká vesmírná loď",
+      "middleweightSpaceship": "Vesmírná loď střední váhy",
+      "heavyweightSpaceship": "Těžká vesmírná loď",
+      "pentadecathlon": "Pětiboj",
+      "koksGalaxy": "Kokova galaxie",
+      "figureEight": "Obrázek osm",
+      "pulsar": "Pulsar",
+      "loafer": "Povaleč",
+      "unix": "Unix",
+      "mold": "Plíseň",
+      "loaf": "Bochník",
+      "clock": "Hodiny",
+      "toad": "Ropucha",
+      "boat": "člun",
+      "block": "Blokovat",
+      "beacon": "Maják",
+      "beehive": "Včelí úl",
+      "blinker": "Blinkr",
+      "rPentomino": "R-pentomino",
+      "acorn": "Žalud",
+      "gliderGun": "Kluzák Gosper"
+    }
+  },
+  "stages": [
+    "Lake Outpost",
+    "Cihlové ulice",
+    "Borovicové stopy",
+    "Ohyb řeky",
+    "Ocelový dvůr",
+    "První led",
+    "Kamenné oblouky",
+    "Rákosové ostrovy",
+    "Půlnoční bludiště",
+    "Křižovatka",
+    "Sněhové brány",
+    "Suché doky",
+    "Marsh Edge",
+    "Dvojčata",
+    "Ledové bludiště",
+    "Powder Depot",
+    "Deep Woods",
+    "Vodní prsten",
+    "Poslední řádek",
+    "Citadela"
+  ],
+  "game": {
+    "play": "hrát",
+    "resume": "Pokračovat",
+    "pause": "Pauza",
+    "paused": "Pozastaveno",
+    "fullscreen": "Celá obrazovka",
+    "exitFullscreen": "Ukončete celou obrazovku",
+    "fullscreenError": "Celá obrazovka není k dispozici. Tady můžete hrát dál.",
+    "snakeControls": [
+      "Klávesy se šipkami / WASD",
+      "Přejeďte prstem nebo použijte směrová tlačítka",
+      "Prostor — pauza"
+    ],
+    "snakeBonus": "mince",
+    "snakeBoost": "Aktivní bonus",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Mezerník / ↑ / W pro skok",
+      "Podržením ↓ / S se stáhnete",
+      "Dotyk: klepnutím na pole skočíte, podržením Kachna se schováte"
+    ],
+    "dinoCrouch": "Kachna",
+    "lifeControls": [
+      "Nastavte mřížku",
+      "Stiskněte Start pro spuštění simulace"
+    ],
+    "flappyControls": [
+      "Mezerník / ↑ / W",
+      "Kliknutím nebo klepnutím na pole klopte"
+    ],
+    "nightCircuitControls": [
+      "← / → nebo A / D pro změnu jízdního pruhu",
+      "Chcete-li řídit, klepněte nebo přetáhněte přes silnici",
+      "Esc pro pozastavení"
+    ],
+    "nightCircuitBoard": "Silnice nočního okruhu",
+    "nightCircuitSlow": "Zpomalení · {value} s",
+    "prismBoard": "Prism Foundry deska s náhledem dalšího kusu",
+    "prismTouch": "Blokové ovládání",
+    "prismActions": {
+      "left": "Přesuňte se doleva",
+      "right": "Pohyb doprava",
+      "rotate": "Otočit",
+      "down": "Nižší",
+      "drop": "Drop"
+    },
+    "prismLines": "Vyčištěné řádky: {value}",
+    "prismControls": [
+      "← / → nebo A / D pro pohyb, ↑ nebo W pro otáčení",
+      "↓ / S pro snížení, Space pro pokles",
+      "Používejte tlačítka na dotykových obrazovkách. Esc se pozastaví."
+    ],
+    "yardBoard": "Kolejiště se třemi kolejemi, čtyřmi výhybkami a třemi terminály",
+    "yardSwitches": "Kolejnicové výhybky",
+    "yardSwitch": "Přepínač {value}",
+    "yardLives": "Zbývající šance: {value}",
+    "yardControls": [
+      "Stisknutím 1–4 nebo klepnutím na numerická tlačítka přepnete skladby.",
+      "Esc se pozastaví."
+    ],
+    "emberCourtBoard": "Tenisový kurt Ember Court",
+    "emberCourtControls": [
+      "← / → nebo A / D pro pohyb rakety",
+      "Tažením po hřišti se můžete pohybovat na dotykové obrazovce",
+      "Esc pro pozastavení"
+    ],
+    "emberCourt": {
+      "board": "Tenisové skóre",
+      "player": "vy",
+      "opponent": "Rival {value}",
+      "sets": "Sady",
+      "games": "Hry",
+      "points": "Body",
+      "returns": "Návraty",
+      "advantage": "AD",
+      "deuce": "Dvojka",
+      "tiebreak": "Tiebreak",
+      "seconds": "s",
+      "serving": [
+        "Ty sloužíš",
+        "Rival podává"
+      ],
+      "gameWon": "Vyhraná hra",
+      "gameLost": "Hra na soupeře",
+      "setResult": [
+        "Set vyhrál · {value}",
+        "Nastaveno na soupeře · {value}"
+      ],
+      "matchResult": [
+        "Vyhraný zápas · {value}",
+        "Prohraný zápas · {value}"
+      ],
+      "bonuses": {
+        "wide": "Široká raketa",
+        "small": "Menší konkurenční raketa",
+        "slow": "Pomalejší míč",
+        "fast": "Rychlejší míč"
+      }
+    },
+    "liveRecordGuestHint": "Než začnete, přihlaste se a uložte své skóre do žebříčku.",
+    "tanksControls": [
+      "Pohybujte se šipkami nebo WASD",
+      "Prostor k palbě",
+      "Použijte směrová a střelecká tlačítka na dotykové obrazovce"
+    ],
+    "tanksLives": "žije",
+    "tanksFire": "Oheň",
+    "tanksBoard": "Tanková bitevní aréna",
+    "tanksArmor": "Brnění",
+    "tanksWeapon": "Prasknout",
+    "tanksBase": "Základna",
+    "tanksShield": "Štít",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Vylepšení brnění",
+      "weapon": "Upgrade zbraní",
+      "shield": "Nezranitelnost",
+      "wipe": "Jasné nepřátele",
+      "repair": "Oprava základny",
+      "freeze": "Zmrazte nepřátele"
+    },
+    "tanksStage": "Jeviště",
+    "tanksEnemies": "Zbývající nepřátelé",
+    "tanksPlayerStatus": "Hráč a základna",
+    "tanksClear": "Jeviště vyklizeno",
+    "tanksVictory": "Kampaň dokončena",
+    "flappyFeathers": "Peří",
+    "flappySeriesComplete": "Proužek dokončen",
+    "flappySpareLife": "Náhradní životy",
+    "sound": "Zvuk",
+    "muteSound": "Ztlumit zvuk",
+    "unmuteSound": "Povolit zvuk",
+    "flappyPassages": "Bambusové páry prošly",
+    "flappyRegions": {
+      "valley": "údolí",
+      "waterfall": "vodopád",
+      "gorge": "Soutěska"
+    },
+    "start": "Začněte",
+    "restart": "Hrát znovu",
+    "gameOver": "Konec hry",
+    "score": "skóre",
+    "record": "Vaše nejlepší",
+    "generations": "generací",
+    "bestGenerations": "Většina generací",
+    "howToPlay": "Ovládací prvky",
+    "finish": "Dokončit",
+    "startHint": "Začněte stisknutím tlačítka Start nebo jakékoli jiné klávesy",
+    "descriptions": {
+      "signal-yard": "Pošlete každý vlak do terminálu s odpovídajícím symbolem. Změňte výhybky, než k nim vlak dojede. Po sobě jdoucí dodávky získávají bonusové body. Kolo končí třemi špatnými dodávkami.",
+      "prism-foundry": "Vyplňte řádky padajícími krystaly. Když se řada vyčistí, volné krystaly padají v každém sloupci a mohou začít řetěz. Každý umístěný kousek získává body a řetězy více.",
+      "ember-court": [
+        "Vyhrajte dva krátké sety, abyste postoupili k těžšímu soupeři.",
+        "Set trvá čtyři hry, s tiebreakem za stavu 3–3. Odpalte bonusy míčkem. Záznam počítá vaše výnosy."
+      ],
+      "snake": "Jezte ovoce, obtočte okraje a vyhněte se ocasu. Ovoce může plodit minci, když není aktivní žádná mince nebo multiplikátor. Ovoce a mince rostou hadovi. Mince násobí body z ovoce 2, 3 nebo 4, dokud časovač neskončí.",
+      "dino": [
+        "Vyčistěte kaktusy a sledujte, jak vysoko létají pterodaktylové.",
+        "Každá překážka, kterou překonáte, získává bod."
+      ],
+      "flappy-bird": [
+        "Získejte jeden bod za každý průchod a jeden za každé pírko.",
+        "Uložte si až 3 srdce. Každý z nich vás chrání před srážkou.",
+        "K vodopádu se dostanete po 10 průchodech a do soutěsky po 25."
+      ],
+      "game-of-life": "Vytvořte vzor živých buněk a sledujte, jak se vyvíjí. Pro podrobné vysvětlení otevřete pravidla Hry o život níže.",
+      "night-circuit": "Vyhýbejte se provozu, jak se tempo zrychluje. Každé auto, které projedete, získává jeden bod. Zlaté baterie dávají pět bodů a štít na jeden zásah. Modré hodiny zpomalí provoz na čtyři sekundy.",
+      "tanks": [
+        "Braňte základnu ve 20 etapách. Vyčistěte každý nepřátelský tank a pokračujte dál.",
+        "Získejte vylepšení, štíty, bomby, opravy základny a dočasné zmrazení nepřítele."
+      ]
+    },
+    "up": "Nahoru",
+    "down": "Dolů",
+    "left": "Vlevo",
+    "right": "Správně",
+    "controls": "Směrové ovladače"
+  },
+  "portfolio": {
+    "follow": "Následuj mě",
+    "roles": [
+      "Full Stack QA Engineer",
+      "Manuální QA inženýr"
+    ],
+    "testing": [
+      "Testovací automatizace",
+      "Ruční testování",
+      "Testování frontendu",
+      "Backend testování",
+      "Testování webu",
+      "Mobilní testování",
+      "Funkční testování",
+      "Testování systému",
+      "Integrační testování",
+      "End-to-end testování",
+      "UI/UX",
+      "API",
+      "Testování kouře",
+      "Regresní testování",
+      "Ověření sestavení",
+      "Testování sestav a obchodní logiky"
+    ],
+    "education": [
+      "2024 - 2025 | Automatizace QA inženýr | Quality Academy.",
+      "2023 - 2024 | Full Stack JavaScript Developer | Elbrus Bootcamp.",
+      "2021 - 2022 | Manuální QA inženýr | Quality Academy.",
+      "2020 – současnost | Kurzy angličtiny | SkyEng, Duolingo, LinguaTrip.",
+      "2008 - 2015 | Bauman Moskevská státní technická univerzita | Fakulta radiotechnická | Konstrukce a technologie výroby radioelektronických zařízení | GPA: 4.05."
+    ],
+    "environments": {
+      "production": "Produkční prostředí",
+      "development": "Vývojové prostředí"
+    }
+  },
+  "account": {
+    "roundSaving": "Ukládání výsledku…",
+    "roundSaved": "Výsledek uložen.",
+    "roundFailed": "Výsledek se nepodařilo uložit.",
+    "roundUnavailable": "Toto kolo již není způsobilé pro ukládání na server.",
+    "roundGuest": "Toto kolo používá místní záznam hosta.",
+    "errors": {
+      "httpsRequired": "Je vyžadováno zabezpečené připojení HTTPS.",
+      "invalidOrigin": "Žádost se nepodařilo ověřit. Znovu načtěte stránku a zkuste to znovu.",
+      "passwordReused": "Zvolte jiné nové heslo.",
+      "rateLimited": "Příliš mnoho požadavků. Zkuste to znovu později.",
+      "signedOut": "Vaše relace skončila. Znovu se přihlaste.",
+      "sessionChanged": "Vaše relace se změnila. Znovu otevřete nabídku účtu.",
+      "busy": "Počkejte na dokončení aktuálního požadavku.",
+      "invalidCategory": "Tato kategorie her není k dispozici.",
+      "invalidScore": "Skóre je mimo povolený rozsah."
+    }
+  }
+}

@@ -117,7 +117,7 @@ function drawBonus(ctx, bonus) {
   ctx.fillStyle = color;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = 'bold 9px system-ui, sans-serif';
+  ctx.font = 'bold 9px "Inter Variable", sans-serif';
   ctx.fillText(glyph, x, y);
   ctx.restore();
 }

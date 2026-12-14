@@ -15,5 +15,5 @@
 .privacy-action-button:hover,
 .privacy-action-button:focus-visible {
   color: var(--color-text-strong);
-  font-weight: 700;
+  background-color: color-mix(in srgb, currentColor 9%, transparent);
 }

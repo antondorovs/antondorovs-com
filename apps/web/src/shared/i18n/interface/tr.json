@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "İngilizce",
+    "title": "İngilizce pratiği",
+    "description": "Kısa alıştırmalarda kelime ve dil bilgisi pratiği yapın.",
+    "open": "Açık İngilizce eğitmeni"
+  },
+  "montenegrin": "Karadağlı",
+  "feedback": {
+    "loading": "Yükleniyor…",
+    "failure": "Sayfa yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+    "retry": "Yeniden dene",
+    "dismiss": "Reddet",
+    "languageFailure": "Dil yüklenemedi"
+  },
+  "notice": {
+    "title": "Hesaplar ve oyun kayıtları",
+    "lastUpdated": "Son güncelleme: 1 Aralık 2026",
+    "paragraphs": [
+      "Bir hesap oluşturduğunuzda site, takma adınızı, sağladığınız herhangi bir adı, ülkeyi, e-postayı veya telefon numarasını, şifre karmasını, kayıt tarihlerini ve son başarılı oturum açma tarihlerini saklar. İletişim bilgileriniz gizlidir. Profil'de bilgilerinizi düzenleyebilir veya hesabınızı ve kayıtlarınızı silebilirsiniz.",
+      "Oturum açma, 14 güne kadar geçerli, rastgele bir oturum tanımlayıcısına sahip önemli bir birinci taraf çerezi kullanır. Sunucu, tanımlayıcının bir karmasını, son kullanma tarihini ve iptal durumunu saklar. Oturum açma, isteğe bağlı analizler devre dışı bırakıldığında çalışır. Site, tekrarlanan istekleri sınırlamak için kısa ömürlü, karma tanımlayıcılar kullanıyor ve her yönetici parolası sıfırlaması için bir denetim girişi tutuyor.",
+      "Konuk kayıtları tarayıcınızda kalır. Oturumunuz açıkken başlatılan oyunlar, en iyi skorunuzu ve bu skoru elde ettiğiniz tarihi hesabınıza kaydedebilir. Herkese açık sıralamalar, ilk üç oyuncunun takma adlarını, puanlarını ve seçtikleri ülke bayraklarını gösterir. Oturum açtıktan sonra önceki konuk puanları tarayıcıda kalır."
+    ]
+  },
+  "patterns": {
+    "summary": "Açıklama ve kurallar",
+    "select": "Önceden ayarlanmış bir desen seçin",
+    "names": {
+      "glider": "Planör",
+      "spaceship": "Hafif uzay gemisi",
+      "middleweightSpaceship": "Orta sıklet uzay gemisi",
+      "heavyweightSpaceship": "Ağır uzay gemisi",
+      "pentadecathlon": "Pentadekatlon",
+      "koksGalaxy": "Kok'un galaksisi",
+      "figureEight": "Şekil sekiz",
+      "pulsar": "Pulsar",
+      "loafer": "Mokasen",
+      "unix": "Unix",
+      "mold": "Kalıp",
+      "loaf": "Somun",
+      "clock": "Saat",
+      "toad": "Kurbağa",
+      "boat": "Tekne",
+      "block": "Blok",
+      "beacon": "İşaret",
+      "beehive": "Arı kovanı",
+      "blinker": "Flaşör",
+      "rPentomino": "R-pentomino",
+      "acorn": "Meşe palamudu",
+      "gliderGun": "Gosper planör silahı"
+    }
+  },
+  "stages": [
+    "Göl Karakolu",
+    "Tuğla Sokaklar",
+    "Çam Pistleri",
+    "Nehir Kıvrımı",
+    "Çelik Tersane",
+    "İlk Buz",
+    "Taş Kemerler",
+    "Kamış Adaları",
+    "Gece Yarısı Labirenti",
+    "Kavşak",
+    "Kar Kapıları",
+    "Kuru Havuzlar",
+    "Bataklık Kenarı",
+    "İkiz Kaleler",
+    "Buz Labirenti",
+    "Toz Deposu",
+    "Derin Ormanlar",
+    "Su Halkası",
+    "Son Satır",
+    "Kale"
+  ],
+  "game": {
+    "play": "Oyna",
+    "resume": "Devam et",
+    "pause": "Duraklat",
+    "paused": "Duraklatıldı",
+    "fullscreen": "Tam ekran",
+    "exitFullscreen": "Tam ekrandan çık",
+    "fullscreenError": "Tam ekran kullanılamıyor. Burada oynamaya devam edebilirsiniz.",
+    "snakeControls": [
+      "Ok tuşları / WASD",
+      "Yön düğmelerini kaydırın veya kullanın",
+      "Boşluk — duraklat"
+    ],
+    "snakeBonus": "Madeni para",
+    "snakeBoost": "Aktif bonus",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Atlamak için boşluk / ↑ / W",
+      "Eğilmek için ↓ / S tuşunu basılı tutun",
+      "Dokunma: atlamak için alana dokunun, eğilmek için Duck'ı basılı tutun"
+    ],
+    "dinoCrouch": "Ördek",
+    "lifeControls": [
+      "Izgarayı ayarlama",
+      "Simülasyonu çalıştırmak için Başlat'a basın"
+    ],
+    "flappyControls": [
+      "Boşluk / ↑ / W",
+      "Çırpmak için alana tıklayın veya dokunun"
+    ],
+    "nightCircuitControls": [
+      "Şerit değiştirmek için ← / → veya A / D",
+      "Yönlendirmek için yol boyunca dokunun veya sürükleyin",
+      "Duraklatmak için Esc"
+    ],
+    "nightCircuitBoard": "Gece Devresi yolu",
+    "nightCircuitSlow": "Yavaşlama · {value} s",
+    "prismBoard": "Bir sonraki parçanın ön izlemesini içeren Prism Foundry panosu",
+    "prismTouch": "Kontrolleri engelle",
+    "prismActions": {
+      "left": "Sola taşı",
+      "right": "Sağa hareket et",
+      "rotate": "Döndür",
+      "down": "Daha düşük",
+      "drop": "Bırak"
+    },
+    "prismLines": "Satırlar temizlendi: {value}",
+    "prismControls": [
+      "Hareket etmek için ← / → veya A / D, döndürmek için ↑ veya W",
+      "↓ / S alçaltılsın, Space bırakılsın",
+      "Dokunmatik ekranlardaki düğmeleri kullanın. Esc duraklar."
+    ],
+    "yardBoard": "Üç raylı, dört anahtarlı ve üç terminalli demiryolu sahası",
+    "yardSwitches": "Ray anahtarları",
+    "yardSwitch": "Anahtar {value}",
+    "yardLives": "Kalan şanslar: {value}",
+    "yardControls": [
+      "Parçaları değiştirmek için 1-4 tuşlarına basın veya numaralı düğmelere dokunun.",
+      "Esc duraklar."
+    ],
+    "emberCourtBoard": "Ember Court tenis kortu",
+    "emberCourtControls": [
+      "Raketi hareket ettirmek için ← / → veya A / D",
+      "Dokunmatik ekranda hareket etmek için sahada sürükleyin",
+      "Duraklatmak için Esc"
+    ],
+    "emberCourt": {
+      "board": "Tenis puanı",
+      "player": "sen",
+      "opponent": "Rakip {value}",
+      "sets": "Setler",
+      "games": "Oyunlar",
+      "points": "Puanlar",
+      "returns": "İade",
+      "advantage": "reklam",
+      "deuce": "İkili",
+      "tiebreak": "Eşitlik bozma",
+      "seconds": "s",
+      "serving": [
+        "Hizmet ediyorsun",
+        "Rakip servis atıyor"
+      ],
+      "gameWon": "Oyun kazanıldı",
+      "gameLost": "Rakip olunacak oyun",
+      "setResult": [
+        "Kazanılan set · {value}",
+        "Rakip olmaya hazır · {value}"
+      ],
+      "matchResult": [
+        "Maç kazanıldı · {value}",
+        "Maç kaybedildi · {value}"
+      ],
+      "bonuses": {
+        "wide": "Geniş raket",
+        "small": "Daha küçük rakip raketi",
+        "slow": "Daha yavaş top",
+        "fast": "Daha hızlı top"
+      }
+    },
+    "liveRecordGuestHint": "Skorunuzu skor tablosuna kaydetmeye başlamadan önce oturum açın.",
+    "tanksControls": [
+      "Hareket etmek için ok tuşları veya WASD",
+      "Ateş etme alanı",
+      "Dokunmatik ekrandaki yön ve ateş düğmelerini kullanın"
+    ],
+    "tanksLives": "yaşıyor",
+    "tanksFire": "Ateş",
+    "tanksBoard": "Tank savaş alanı",
+    "tanksArmor": "Zırh",
+    "tanksWeapon": "Patlama",
+    "tanksBase": "Baz",
+    "tanksShield": "Kalkan",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Zırh yükseltmesi",
+      "weapon": "Silah yükseltmesi",
+      "shield": "Zarar Göremezlik",
+      "wipe": "Düşmanları temizle",
+      "repair": "Temel onarımı",
+      "freeze": "Düşmanları dondur"
+    },
+    "tanksStage": "Sahne",
+    "tanksEnemies": "Kalan düşmanlar",
+    "tanksPlayerStatus": "Oyuncu ve taban",
+    "tanksClear": "Aşama temizlendi",
+    "tanksVictory": "Kampanya tamamlandı",
+    "flappyFeathers": "tüyler",
+    "flappySeriesComplete": "Seri tamamlandı",
+    "flappySpareLife": "Yedek hayatlar",
+    "sound": "Ses",
+    "muteSound": "Sesi kapat",
+    "unmuteSound": "Sesi etkinleştir",
+    "flappyPassages": "Bambu çiftleri geçti",
+    "flappyRegions": {
+      "valley": "Vadi",
+      "waterfall": "Şelale",
+      "gorge": "Geçit"
+    },
+    "start": "Başlat",
+    "restart": "Tekrar oyna",
+    "gameOver": "Oyun bitti",
+    "score": "Puan",
+    "record": "En iyin",
+    "generations": "Nesiller",
+    "bestGenerations": "Çoğu nesil",
+    "howToPlay": "Kontroller",
+    "finish": "Bitiş",
+    "startHint": "Başlamak için Başlat'a veya başka bir tuşa basın",
+    "descriptions": {
+      "signal-yard": "Her treni eşleşen sembolle birlikte terminale gönderin. Tren onlara ulaşmadan önce anahtarları değiştirin. Ardışık teslimatlar bonus puan kazandırır. Üç yanlış teslimat turu bitirir.",
+      "prism-foundry": "Satırları düşen kristallerle doldurun. Bir sıra temizlendiğinde, her sütuna gevşek kristaller düşer ve bir zincir başlatabilir. Yerleştirilen her parça puan kazandırır, zincirler ise daha fazla kazanır.",
+      "ember-court": [
+        "Daha zorlu bir rakibe ilerlemek için iki kısa set kazanın.",
+        "Bir set, eşitlik bozmaların 3-3 olduğu dört oyundan oluşur. Bonusları topla vurun. Kayıt, dönüşlerinizi sayar."
+      ],
+      "snake": "Meyve yiyin, kenarlarına sarın ve kuyruğunuzdan kaçının. Hiçbir jeton veya çarpan aktif olmadığında meyve jeton üretebilir. Meyve ve madeni paralar yılanı büyütür. Paralar, süre bitene kadar meyvelerden gelen puanları 2, 3 veya 4 ile çarpar.",
+      "dino": [
+        "Kaktüsleri temizleyin ve pterodaktillerin ne kadar yükseğe uçtuğunu izleyin.",
+        "Geçtiğiniz her engel bir puan kazandırır."
+      ],
+      "flappy-bird": [
+        "Her geçiş için bir puan ve her tüy için bir puan kazanın.",
+        "3 kalbe kadar tasarruf edin. Her biri sizi çarpışmaya karşı korur.",
+        "10 geçişten sonra şelaleye, 25 geçişten sonra ise geçide ulaşın."
+      ],
+      "game-of-life": "Canlı hücrelerden oluşan bir model oluşturun ve onun gelişmesini izleyin. Ayrıntılı açıklama için aşağıdaki Hayat Oyunu kurallarını açın.",
+      "night-circuit": "Hız arttıkça trafiği atlatın. Geçtiğiniz her araba bir puan kazanır. Altın piller beş puan ve tek vuruşta kalkan verir. Mavi saatler trafiği dört saniye yavaşlatır.",
+      "tanks": [
+        "20 aşamada üssü savun. Devam etmek için tüm düşman tanklarını temizleyin.",
+        "Yükseltmeler, kalkanlar, bombalar, üs onarımları ve geçici düşman dondurmaları alın."
+      ]
+    },
+    "up": "Yukarı",
+    "down": "Aşağı",
+    "left": "Sol",
+    "right": "Sağ",
+    "controls": "Yön kontrolleri"
+  },
+  "portfolio": {
+    "follow": "Beni takip et",
+    "roles": [
+      "Tam Yığın QA Mühendisi",
+      "Manuel QA Mühendisi"
+    ],
+    "testing": [
+      "Test otomasyonu",
+      "Manuel test",
+      "Ön uç testi",
+      "Arka uç testi",
+      "Web testi",
+      "Mobil test",
+      "Fonksiyonel test",
+      "Sistem testi",
+      "Entegrasyon testi",
+      "Uçtan uca test",
+      "Kullanıcı arayüzü/UX",
+      "API'si",
+      "Duman testi",
+      "Regresyon testi",
+      "Doğrulama oluştur",
+      "Rapor ve iş mantığı testi"
+    ],
+    "education": [
+      "2024 - 2025 | Otomasyon Kalite Kontrol Mühendisi | Quality Academy.",
+      "2023 - 2024 | Tam Yığın JavaScript Geliştiricisi | Elbrus Bootcamp.",
+      "2021 - 2022 | Manuel QA Mühendisi | Quality Academy.",
+      "2020 - günümüz | İngilizce kursları | SkyEng, Duolingo, LinguaTrip.",
+      "2008 - 2015 | Bauman Moskova Devlet Teknik Üniversitesi | Radyo Mühendisliği Fakültesi | Radyoelektronik cihazların tasarımı ve üretim teknolojisi | Not ortalaması: 4,05."
+    ],
+    "environments": {
+      "production": "Üretim ortamı",
+      "development": "Geliştirme ortamı"
+    }
+  },
+  "account": {
+    "roundSaving": "Sonuç kaydediliyor…",
+    "roundSaved": "Sonuç kaydedildi.",
+    "roundFailed": "Sonuç kaydedilemedi.",
+    "roundUnavailable": "Bu tur artık sunucu kaydetmeye uygun değil.",
+    "roundGuest": "Bu turda yerel konuk kaydı kullanılır.",
+    "errors": {
+      "httpsRequired": "Güvenli bir HTTPS bağlantısı gereklidir.",
+      "invalidOrigin": "İstek doğrulanamadı. Sayfayı yeniden yükleyip tekrar deneyin.",
+      "passwordReused": "Farklı bir yeni şifre seçin.",
+      "rateLimited": "Çok fazla istek var. Lütfen daha sonra tekrar deneyin.",
+      "signedOut": "Oturumunuz sona erdi. Tekrar oturum açın.",
+      "sessionChanged": "Oturumunuz değişti. Hesap menüsünü tekrar açın.",
+      "busy": "Mevcut isteğin bitmesini bekleyin.",
+      "invalidCategory": "Bu oyun kategorisi mevcut değil.",
+      "invalidScore": "Puan izin verilen aralığın dışında."
+    }
+  }
+}

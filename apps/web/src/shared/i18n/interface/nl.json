@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "Engels",
+    "title": "Engelse praktijk",
+    "description": "Oefen woordenschat en grammatica in korte oefeningen.",
+    "open": "Open Engelse trainer"
+  },
+  "montenegrin": "Montenegrijns",
+  "feedback": {
+    "loading": "Laden...",
+    "failure": "Kan de pagina niet laden. Controleer uw verbinding en probeer het opnieuw.",
+    "retry": "Opnieuw proberen",
+    "dismiss": "Negeren",
+    "languageFailure": "Kan taal niet laden"
+  },
+  "notice": {
+    "title": "Accounts en spelgegevens",
+    "lastUpdated": "Laatst bijgewerkt: 1 december 2026",
+    "paragraphs": [
+      "Wanneer u een account aanmaakt, slaat de site uw bijnaam, eventuele naam, land, e-mailadres of telefoonnummer dat u opgeeft, een wachtwoordhash en de data van registratie en de laatste succesvolle aanmelding op. Uw contactgegevens zijn privé. In Profiel kunt u uw gegevens bewerken of uw account en gegevens verwijderen.",
+      "Bij het inloggen wordt gebruik gemaakt van een essentieel first-party cookie met een willekeurige sessie-ID, die maximaal 14 dagen geldig is. De server slaat een hash op van de identificatie, de verval- en intrekkingsstatus ervan. Aanmelden werkt als optionele analyses zijn uitgeschakeld. De site maakt gebruik van kortstondige, gehashte identificatiegegevens om herhaalde verzoeken te beperken en houdt een auditinvoer bij voor elke reset van het beheerderswachtwoord.",
+      "Gastgegevens blijven in uw browser staan. Bij games die zijn gestart terwijl u was ingelogd, kunt u uw beste score en de datum waarop u deze hebt behaald, opslaan in uw account. De openbare ranglijst toont de bijnamen, scores en eventuele landvlaggen van de drie beste spelers. Eerdere gastscores blijven in de browser staan ​​nadat u zich heeft aangemeld."
+    ]
+  },
+  "patterns": {
+    "summary": "Beschrijving en regels",
+    "select": "Kies een vooraf ingesteld patroon",
+    "names": {
+      "glider": "Zweefvliegtuig",
+      "spaceship": "Lichtgewicht ruimteschip",
+      "middleweightSpaceship": "Middengewicht ruimteschip",
+      "heavyweightSpaceship": "Zwaar ruimteschip",
+      "pentadecathlon": "Vijftienkamp",
+      "koksGalaxy": "Koks sterrenstelsel",
+      "figureEight": "Figuur acht",
+      "pulsar": "Pulsar",
+      "loafer": "Loafer",
+      "unix": "Unix",
+      "mold": "Schimmel",
+      "loaf": "Brood",
+      "clock": "Klok",
+      "toad": "Pad",
+      "boat": "Boot",
+      "block": "Blok",
+      "beacon": "Baken",
+      "beehive": "Bijenkorf",
+      "blinker": "Knipperlicht",
+      "rPentomino": "R-pentomino",
+      "acorn": "Eikel",
+      "gliderGun": "Gosper zweefvliegtuiggeweer"
+    }
+  },
+  "stages": [
+    "Buitenpost van het meer",
+    "Bakstenen straten",
+    "Pijnboomsporen",
+    "Rivier bocht",
+    "Stalen werf",
+    "Eerste ijs",
+    "Stenen Bogen",
+    "Riet eilanden",
+    "Middernacht doolhof",
+    "Kruispunt",
+    "Sneeuwpoorten",
+    "Droogdokken",
+    "Moerasrand",
+    "Twee forten",
+    "Ijs doolhof",
+    "Poederdepot",
+    "Diepe bossen",
+    "Waterring",
+    "Laatste regel",
+    "Citadel"
+  ],
+  "game": {
+    "play": "Spelen",
+    "resume": "Ga door",
+    "pause": "Pauze",
+    "paused": "Gepauzeerd",
+    "fullscreen": "Volledig scherm",
+    "exitFullscreen": "Sluit het volledige scherm af",
+    "fullscreenError": "Volledig scherm is niet beschikbaar. Je kunt hier blijven spelen.",
+    "snakeControls": [
+      "Pijltjestoetsen / WASD",
+      "Veeg of gebruik de richtingsknoppen",
+      "Spatie – pauze"
+    ],
+    "snakeBonus": "Munt",
+    "snakeBoost": "Actieve bonus",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Spatie / ↑ / W om te springen",
+      "Houd ↓ / S ingedrukt om te duiken",
+      "Aanraken: tik op het veld om te springen, houd Duck vast om te bukken"
+    ],
+    "dinoCrouch": "Eend",
+    "lifeControls": [
+      "Stel het raster in",
+      "Druk op Start om de simulatie uit te voeren"
+    ],
+    "flappyControls": [
+      "Spatie / ↑ / W",
+      "Klik of tik op het veld om te flappen"
+    ],
+    "nightCircuitControls": [
+      "← / → of A / D om van rijstrook te wisselen",
+      "Tik of sleep over de weg om te sturen",
+      "Esc om te pauzeren"
+    ],
+    "nightCircuitBoard": "Nachtcircuitweg",
+    "nightCircuitSlow": "Vertraging · {value} s",
+    "prismBoard": "Prism Foundry bord met een preview van het volgende stuk",
+    "prismTouch": "Blokkeer controles",
+    "prismActions": {
+      "left": "Ga naar links",
+      "right": "Ga naar rechts",
+      "rotate": "Draaien",
+      "down": "Lager",
+      "drop": "Laat vallen"
+    },
+    "prismLines": "Rijen gewist: {value}",
+    "prismControls": [
+      "← / → of A / D om te bewegen, ↑ of W om te draaien",
+      "↓ / S naar beneden, ruimte om te laten vallen",
+      "Gebruik de knoppen op touchscreens. Esc pauzeert."
+    ],
+    "yardBoard": "Spooremplacement met drie sporen, vier wissels en drie terminals",
+    "yardSwitches": "Spoorschakelaars",
+    "yardSwitch": "Schakelaar {value}",
+    "yardLives": "Resterende kansen: {value}",
+    "yardControls": [
+      "Druk op 1–4 of tik op de nummerknoppen om van nummer te wisselen.",
+      "Esc pauzeert."
+    ],
+    "emberCourtBoard": "Tennisbaan van Ember Court",
+    "emberCourtControls": [
+      "← / → of A / D om het racket te verplaatsen",
+      "Sleep over het veld om op een touchscreen te bewegen",
+      "Esc om te pauzeren"
+    ],
+    "emberCourt": {
+      "board": "Tennisscore",
+      "player": "Jij",
+      "opponent": "Rivaal {value}",
+      "sets": "Stelt in",
+      "games": "Spellen",
+      "points": "Punten",
+      "returns": "Retouren",
+      "advantage": "ADVERTENTIE",
+      "deuce": "Deuce",
+      "tiebreak": "Tiebreak",
+      "seconds": "s",
+      "serving": [
+        "Jij serveert",
+        "Rival serveert"
+      ],
+      "gameWon": "Spel gewonnen",
+      "gameLost": "Spel om te rivaliseren",
+      "setResult": [
+        "Set gewonnen · {value}",
+        "Ingesteld om te concurreren met · {value}"
+      ],
+      "matchResult": [
+        "Gewonnen wedstrijd · {value}",
+        "Wedstrijd verloren · {value}"
+      ],
+      "bonuses": {
+        "wide": "Breed racket",
+        "small": "Kleiner rivaliserend racket",
+        "slow": "Langzamere bal",
+        "fast": "Snellere bal"
+      }
+    },
+    "liveRecordGuestHint": "Meld u aan voordat u begint met het opslaan van uw score op het scorebord.",
+    "tanksControls": [
+      "Pijltjestoetsen of WASD om te bewegen",
+      "Ruimte om te schieten",
+      "Gebruik de richtings- en vuurknoppen op een touchscreen"
+    ],
+    "tanksLives": "Levens",
+    "tanksFire": "Vuur",
+    "tanksBoard": "Tankgevechtarena",
+    "tanksArmor": "Harnas",
+    "tanksWeapon": "Burst",
+    "tanksBase": "Basis",
+    "tanksShield": "Schild",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Armor-upgrade",
+      "weapon": "Wapen-upgrade",
+      "shield": "Onkwetsbaarheid",
+      "wipe": "Wis vijanden",
+      "repair": "Basis reparatie",
+      "freeze": "Bevries vijanden"
+    },
+    "tanksStage": "Stadium",
+    "tanksEnemies": "Overblijvende vijanden",
+    "tanksPlayerStatus": "Speler en basis",
+    "tanksClear": "Fase gewist",
+    "tanksVictory": "Campagne voltooid",
+    "flappyFeathers": "Veren",
+    "flappySeriesComplete": "Streepje compleet",
+    "flappySpareLife": "Spaar levens",
+    "sound": "Geluid",
+    "muteSound": "Geluid dempen",
+    "unmuteSound": "Schakel geluid in",
+    "flappyPassages": "Bamboeparen gingen voorbij",
+    "flappyRegions": {
+      "valley": "Vallei",
+      "waterfall": "Waterval",
+      "gorge": "Kloof"
+    },
+    "start": "Begin",
+    "restart": "Speel opnieuw",
+    "gameOver": "Spel voorbij",
+    "score": "Scoren",
+    "record": "Je beste",
+    "generations": "Generaties",
+    "bestGenerations": "De meeste generaties",
+    "howToPlay": "Controles",
+    "finish": "Afwerking",
+    "startHint": "Druk op Start of een andere toets om te beginnen",
+    "descriptions": {
+      "signal-yard": "Stuur elke trein naar de terminal met het bijbehorende symbool. Verander de schakelaars voordat de trein ze bereikt. Opeenvolgende leveringen leveren bonuspunten op. Drie verkeerde leveringen beëindigen de ronde.",
+      "prism-foundry": "Vul rijen met vallende kristallen. Wanneer een rij leeg raakt, vallen er losse kristallen in elke kolom en kunnen een ketting beginnen. Elk geplaatst stuk levert punten op, en kettingen verdienen meer.",
+      "ember-court": [
+        "Win twee korte sets om door te gaan naar een sterkere rivaal.",
+        "Een set duurt vier games, met een tiebreak bij 3-3. Raak de bonussen met de bal. Het record telt uw rendementen."
+      ],
+      "snake": "Eet fruit, wikkel het rond de randen en vermijd je staart. Fruit kan een munt opleveren als er geen munt of vermenigvuldiger actief is. Fruit en munten laten de slang groeien. Munten vermenigvuldigen de punten van fruit met 2, 3 of 4 totdat de timer afloopt.",
+      "dino": [
+        "Ruim de cactussen op en kijk hoe hoog de pterodactylen vliegen.",
+        "Elk obstakel dat je passeert, levert een punt op."
+      ],
+      "flappy-bird": [
+        "Verdien één punt voor elke pas en één voor elke veer.",
+        "Bespaar maximaal 3 harten. Ze beschermen je allemaal tegen een botsing.",
+        "Bereik de waterval na 10 passen en de kloof na 25 passen."
+      ],
+      "game-of-life": "Creëer een patroon van levende cellen en zie hoe het evolueert. Open de Game of Life-regels hieronder voor een gedetailleerde uitleg.",
+      "night-circuit": "Ontwijk het verkeer terwijl het tempo toeneemt. Elke auto die je passeert, levert één punt op. Gouden batterijen geven vijf punten en een schild met één treffer. Blauwe klokken vertragen het verkeer gedurende vier seconden.",
+      "tanks": [
+        "Verdedig de basis in 20 fasen. Ruim elke vijandelijke tank op om verder te gaan.",
+        "Verzamel upgrades, schilden, bommen, basisreparaties en tijdelijke vijandelijke bevriezingen."
+      ]
+    },
+    "up": "Op",
+    "down": "Naar beneden",
+    "left": "Links",
+    "right": "Juist",
+    "controls": "Richtingbediening"
+  },
+  "portfolio": {
+    "follow": "Volg mij",
+    "roles": [
+      "Full-stack QA-ingenieur",
+      "Handmatige QA-ingenieur"
+    ],
+    "testing": [
+      "Automatisering testen",
+      "Handmatig testen",
+      "Front-end testen",
+      "Back-end testen",
+      "Webtesten",
+      "Mobiel testen",
+      "Functioneel testen",
+      "Systeem testen",
+      "Integratie testen",
+      "End-to-end testen",
+      "UI/UX",
+      "API",
+      "Rook testen",
+      "Regressie testen",
+      "Verificatie opbouwen",
+      "Rapporteren en testen van bedrijfslogica"
+    ],
+    "education": [
+      "2024 - 2025 | Automatisering QA-ingenieur | Quality Academy.",
+      "2023 - 2024 | Fullstack JavaScript-ontwikkelaar | Elbrus Bootcamp.",
+      "2021 - 2022 | Handmatige QA-ingenieur | Quality Academy.",
+      "2020 - heden | Engelse cursussen | SkyEng, Duolingo, LinguaTrip.",
+      "2008 - 2015 | Bauman Technische Staatsuniversiteit van Moskou | Faculteit Radio-ingenieurswetenschappen | Ontwerp- en productietechnologie van radio-elektronische apparaten | GPA: 4.05."
+    ],
+    "environments": {
+      "production": "Productie omgeving",
+      "development": "Ontwikkelomgeving"
+    }
+  },
+  "account": {
+    "roundSaving": "Resultaat opslaan…",
+    "roundSaved": "Resultaat opgeslagen.",
+    "roundFailed": "Kan het resultaat niet opslaan.",
+    "roundUnavailable": "Deze ronde komt niet langer in aanmerking voor serverbesparing.",
+    "roundGuest": "Deze ronde maakt gebruik van een lokaal gastrecord.",
+    "errors": {
+      "httpsRequired": "Een veilige HTTPS-verbinding is vereist.",
+      "invalidOrigin": "Het verzoek kon niet worden geverifieerd. Laad de pagina opnieuw en probeer het opnieuw.",
+      "passwordReused": "Kies een ander nieuw wachtwoord.",
+      "rateLimited": "Te veel verzoeken. Probeer het later opnieuw.",
+      "signedOut": "Uw sessie is beëindigd. Meld u opnieuw aan.",
+      "sessionChanged": "Uw sessie is gewijzigd. Open het accountmenu opnieuw.",
+      "busy": "Wacht tot het huidige verzoek is voltooid.",
+      "invalidCategory": "Deze gamecategorie is niet beschikbaar.",
+      "invalidScore": "De score ligt buiten het toegestane bereik."
+    }
+  }
+}

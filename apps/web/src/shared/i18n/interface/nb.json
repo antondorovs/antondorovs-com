@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "engelsk",
+    "title": "Engelsk praksis",
+    "description": "Tren på ordforråd og grammatikk i korte øvelser.",
+    "open": "Åpen engelsk trener"
+  },
+  "montenegrin": "Montenegrinsk",
+  "feedback": {
+    "loading": "Laster inn …",
+    "failure": "Kunne ikke laste inn siden. Sjekk tilkoblingen og prøv igjen.",
+    "retry": "Prøv på nytt",
+    "dismiss": "Avvis",
+    "languageFailure": "Kunne ikke laste inn språket"
+  },
+  "notice": {
+    "title": "Kontoer og spillrekorder",
+    "lastUpdated": "Sist oppdatert: 1. desember 2026",
+    "paragraphs": [
+      "Når du oppretter en konto, lagrer nettstedet ditt kallenavn, et hvilket som helst navn, land, e-post eller telefonnummer du oppgir, en passordhash, og datoene for registrering og siste vellykkede pålogging. Din kontaktinformasjon er privat. Du kan redigere opplysningene dine eller slette kontoen din og postene i Profil.",
+      "Pålogging bruker en viktig førstepartsinformasjonskapsel med en tilfeldig øktidentifikator, gyldig i opptil 14 dager. Serveren lagrer en hash av identifikatoren, dens utløps- og tilbakekallingsstatus. Pålogging fungerer med valgfrie analyser deaktivert. Nettstedet bruker kortvarige, hashed identifikatorer for å begrense gjentatte forespørsler og beholder en revisjonsoppføring for hver tilbakestilling av administratorpassord.",
+      "Gjesteregistreringer forblir i nettleseren din. Spill som startes mens du er pålogget kan lagre den beste poengsummen din og datoen du oppnådde den på kontoen din. Den offentlige rangeringen viser de tre beste spillernes kallenavn, poengsum og eventuelle landflagg de valgte. Tidligere gjestepoeng forblir i nettleseren etter at du har logget på."
+    ]
+  },
+  "patterns": {
+    "summary": "Beskrivelse og regler",
+    "select": "Velg et forhåndsinnstilt mønster",
+    "names": {
+      "glider": "Glider",
+      "spaceship": "Lett romskip",
+      "middleweightSpaceship": "Mellomvekt romskip",
+      "heavyweightSpaceship": "Tungt romskip",
+      "pentadecathlon": "Femkamp",
+      "koksGalaxy": "Koks galakse",
+      "figureEight": "Figur åtte",
+      "pulsar": "Pulsar",
+      "loafer": "Loafer",
+      "unix": "Unix",
+      "mold": "Mold",
+      "loaf": "Brød",
+      "clock": "Klokke",
+      "toad": "Padde",
+      "boat": "Båt",
+      "block": "Blokkér",
+      "beacon": "Beacon",
+      "beehive": "Bikube",
+      "blinker": "Blinker",
+      "rPentomino": "R-pentomino",
+      "acorn": "Acorn",
+      "gliderGun": "Gosper glider pistol"
+    }
+  },
+  "stages": [
+    "Lake Outpost",
+    "Brick Streets",
+    "Furu spor",
+    "River Bend",
+    "Stålgård",
+    "Første is",
+    "Steinbuer",
+    "Reed Islands",
+    "Midnattslabyrint",
+    "Korsvei",
+    "Snøporter",
+    "Tørrdokker",
+    "Marsh Edge",
+    "Tvillingfort",
+    "Islabyrint",
+    "Pulverdepot",
+    "Deep Woods",
+    "Vannring",
+    "Siste linje",
+    "Citadel"
+  ],
+  "game": {
+    "play": "Spill",
+    "resume": "Fortsett",
+    "pause": "Pause",
+    "paused": "Pause",
+    "fullscreen": "Fullskjerm",
+    "exitFullscreen": "Avslutt fullskjerm",
+    "fullscreenError": "Fullskjerm er ikke tilgjengelig. Du kan fortsette å spille her.",
+    "snakeControls": [
+      "Piltaster / WASD",
+      "Sveip eller bruk retningsknappene",
+      "Space - pause"
+    ],
+    "snakeBonus": "Mynt",
+    "snakeBoost": "Aktiv bonus",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Space / ↑ / W for å hoppe",
+      "Hold ↓ / S for å dukke",
+      "Trykk: trykk på feltet for å hoppe, hold Duck to duck"
+    ],
+    "dinoCrouch": "And",
+    "lifeControls": [
+      "Sett opp rutenettet",
+      "Trykk på Start for å kjøre simuleringen"
+    ],
+    "flappyControls": [
+      "Mellomrom / ↑ / W",
+      "Klikk eller trykk på feltet for å blaffe"
+    ],
+    "nightCircuitControls": [
+      "← / → eller A / D for å bytte kjørefelt",
+      "Trykk eller dra over veien for å styre",
+      "Esc for å sette på pause"
+    ],
+    "nightCircuitBoard": "Night Circuit vei",
+    "nightCircuitSlow": "Nedgang · {value} s",
+    "prismBoard": "Prism Foundry board med forhåndsvisning av neste stykke",
+    "prismTouch": "Blokker kontroller",
+    "prismActions": {
+      "left": "Flytt til venstre",
+      "right": "Flytt til høyre",
+      "rotate": "Roter",
+      "down": "Lavere",
+      "drop": "Slipp"
+    },
+    "prismLines": "Rader ryddet: {value}",
+    "prismControls": [
+      "← / → eller A / D for å flytte, ↑ eller W for å rotere",
+      "↓ / S for å senke, mellomrom for å slippe",
+      "Bruk knappene på berøringsskjermer. Esc tar pause."
+    ],
+    "yardBoard": "Banegård med tre spor, fire sporveksler og tre terminaler",
+    "yardSwitches": "Skinnebrytere",
+    "yardSwitch": "Bryter {value}",
+    "yardLives": "Sjanser igjen: {value}",
+    "yardControls": [
+      "Trykk 1–4 eller trykk på nummerknappene for å bytte spor.",
+      "Esc tar pause."
+    ],
+    "emberCourtBoard": "Ember Court tennisbane",
+    "emberCourtControls": [
+      "← / → eller A / D for å flytte racketen",
+      "Dra over banen for å flytte på en berøringsskjerm",
+      "Esc for å sette på pause"
+    ],
+    "emberCourt": {
+      "board": "Tennisscore",
+      "player": "Du",
+      "opponent": "Rival {value}",
+      "sets": "Sett",
+      "games": "Spill",
+      "points": "Poeng",
+      "returns": "Returnerer",
+      "advantage": "AD",
+      "deuce": "Deuce",
+      "tiebreak": "Tiebreak",
+      "seconds": "s",
+      "serving": [
+        "Du tjener",
+        "Rival serverer"
+      ],
+      "gameWon": "Spillet vunnet",
+      "gameLost": "Spill å rivalisere",
+      "setResult": [
+        "Sett vunnet · {value}",
+        "Sett til rival · {value}"
+      ],
+      "matchResult": [
+        "Kamp vunnet · {value}",
+        "Tapt kamp · {value}"
+      ],
+      "bonuses": {
+        "wide": "Bred racket",
+        "small": "Mindre rivaliserende racket",
+        "slow": "Langsommere ball",
+        "fast": "Raskere ball"
+      }
+    },
+    "liveRecordGuestHint": "Logg på før du begynner å lagre poengsummen din på poengtavlen.",
+    "tanksControls": [
+      "Piltastene eller WASD for å flytte",
+      "Plass til å skyte",
+      "Bruk retnings- og avfyringsknappene på en berøringsskjerm"
+    ],
+    "tanksLives": "Bor",
+    "tanksFire": "Brann",
+    "tanksBoard": "Tankkamparena",
+    "tanksArmor": "Rustning",
+    "tanksWeapon": "Burst",
+    "tanksBase": "Base",
+    "tanksShield": "Skjold",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Panseroppgradering",
+      "weapon": "Våpenoppgradering",
+      "shield": "Usårbarhet",
+      "wipe": "Fjern fiender",
+      "repair": "Base reparasjon",
+      "freeze": "Frys fiender"
+    },
+    "tanksStage": "Scene",
+    "tanksEnemies": "Fiender gjenstår",
+    "tanksPlayerStatus": "Spiller og base",
+    "tanksClear": "Scenen ryddet",
+    "tanksVictory": "Kampanjen fullført",
+    "flappyFeathers": "Fjær",
+    "flappySeriesComplete": "Streak fullført",
+    "flappySpareLife": "Spar liv",
+    "sound": "Lyd",
+    "muteSound": "Demp lyden",
+    "unmuteSound": "Aktiver lyd",
+    "flappyPassages": "Bambuspar passerte",
+    "flappyRegions": {
+      "valley": "Valley",
+      "waterfall": "Foss",
+      "gorge": "Gorge"
+    },
+    "start": "Start",
+    "restart": "Spill igjen",
+    "gameOver": "Spillet er over",
+    "score": "Score",
+    "record": "Ditt beste",
+    "generations": "Generasjoner",
+    "bestGenerations": "De fleste generasjoner",
+    "howToPlay": "Kontroller",
+    "finish": "Fullfør",
+    "startHint": "Trykk på Start eller en annen tast for å begynne",
+    "descriptions": {
+      "signal-yard": "Send hvert tog til terminalen med det tilhørende symbolet. Bytt bryterne før toget når dem. Påfølgende leveranser gir bonuspoeng. Tre feilleveringer avslutter runden.",
+      "prism-foundry": "Fyll rader med fallende krystaller. Når en rad forsvinner, faller løse krystaller i hver kolonne og kan starte en kjede. Hver plassert brikke tjener poeng, og kjeder tjener mer.",
+      "ember-court": [
+        "Vinn to korte sett for å avansere til en tøffere rival.",
+        "Et sett tar fire kamper, med tiebreak på 3–3. Treff bonusene med ballen. Rekorden teller avkastningen din."
+      ],
+      "snake": "Spis frukt, pakk rundt kantene og unngå halen. Frukt kan skape en mynt når ingen mynt eller multiplikator er aktiv. Frukt og mynter vokser slangen. Mynter multipliserer poeng fra frukt med 2, 3 eller 4 til tidtakeren slutter.",
+      "dino": [
+        "Rydd kaktusene og se hvor høyt pterodactylene flyr.",
+        "Hver hindring du passerer gir et poeng."
+      ],
+      "flappy-bird": [
+        "Tjen ett poeng for hvert pass og ett for hver fjær.",
+        "Spar opptil 3 hjerter. Hver av dem beskytter deg mot en kollisjon.",
+        "Nå fossen etter 10 passeringer og juvet etter 25."
+      ],
+      "game-of-life": "Lag et mønster av levende celler og se det utvikle seg. Åpne Game of Life-reglene nedenfor for en detaljert forklaring.",
+      "night-circuit": "Unngå trafikk mens tempoet øker. Hver bil du passerer gir ett poeng. Gullbatterier gir fem poeng og et skjold med ett slag. Blå klokker bremser trafikken i fire sekunder.",
+      "tanks": [
+        "Forsvar basen over 20 etapper. Fjern hver fiendtlige tank for å gå videre.",
+        "Plukk opp oppgraderinger, skjold, bomber, basereparasjoner og midlertidige fiendens fryser."
+      ]
+    },
+    "up": "Opp",
+    "down": "Ned",
+    "left": "venstre",
+    "right": "Høyre",
+    "controls": "Retningskontroller"
+  },
+  "portfolio": {
+    "follow": "Følg meg",
+    "roles": [
+      "Full Stack QA Engineer",
+      "Manuell QA-ingeniør"
+    ],
+    "testing": [
+      "Test automatisering",
+      "Manuell testing",
+      "Frontend testing",
+      "Backend-testing",
+      "Netttesting",
+      "Mobil testing",
+      "Funksjonstesting",
+      "Systemtesting",
+      "Integrasjonstesting",
+      "End-to-end testing",
+      "UI/UX",
+      "API",
+      "Røyktesting",
+      "Regresjonstesting",
+      "Byggverifisering",
+      "Rapport og forretningslogikktesting"
+    ],
+    "education": [
+      "2024 – 2025 | Automation QA Engineer | Quality Academy.",
+      "2023 – 2024 | Full Stack JavaScript Developer | Elbrus Bootcamp.",
+      "2021 – 2022 | Manual QA Engineer | Quality Academy.",
+      "2020 – nå | Engelskkurs | SkyEng, Duolingo, LinguaTrip.",
+      "2008 – 2015 | Bauman statlige tekniske universitet i Moskva | Fakultet for radioteknikk | Konstruksjon og produksjonsteknologi for radioelektroniske enheter | Karaktersnitt: 4,05."
+    ],
+    "environments": {
+      "production": "Produksjonsmiljø",
+      "development": "Utviklingsmiljø"
+    }
+  },
+  "account": {
+    "roundSaving": "Lagrer resultatet …",
+    "roundSaved": "Resultatet er lagret.",
+    "roundFailed": "Kunne ikke lagre resultatet.",
+    "roundUnavailable": "Denne runden er ikke lenger kvalifisert for serverlagring.",
+    "roundGuest": "Denne runden bruker en lokal gjesterekord.",
+    "errors": {
+      "httpsRequired": "En sikker HTTPS-tilkobling kreves.",
+      "invalidOrigin": "Forespørselen kunne ikke bekreftes. Last inn siden på nytt og prøv igjen.",
+      "passwordReused": "Velg et annet nytt passord.",
+      "rateLimited": "For mange forespørsler. Vennligst prøv igjen senere.",
+      "signedOut": "Økten din er avsluttet. Logg på igjen.",
+      "sessionChanged": "Økten din endret seg. Åpne kontomenyen igjen.",
+      "busy": "Vent til den gjeldende forespørselen er ferdig.",
+      "invalidCategory": "Denne spillkategorien er utilgjengelig.",
+      "invalidScore": "Poengsummen er utenfor det tillatte området."
+    }
+  }
+}

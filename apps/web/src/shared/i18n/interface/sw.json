@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "Kiingereza",
+    "title": "Mazoezi ya Kiingereza",
+    "description": "Jizoeze msamiati na sarufi katika mazoezi mafupi.",
+    "open": "Fungua mkufunzi wa Kiingereza"
+  },
+  "montenegrin": "Kimontenegro",
+  "feedback": {
+    "loading": "Inapakia...",
+    "failure": "Haikuweza kupakia ukurasa. Angalia muunganisho wako na ujaribu tena.",
+    "retry": "Jaribu tena",
+    "dismiss": "Ondoa",
+    "languageFailure": "Haikuweza kupakia lugha"
+  },
+  "notice": {
+    "title": "Hesabu na rekodi za mchezo",
+    "lastUpdated": "Ilisasishwa mwisho: 1 Desemba 2026",
+    "paragraphs": [
+      "Unapofungua akaunti, tovuti huhifadhi jina lako la utani, jina lolote, nchi, barua pepe au nambari ya simu unayotoa, reli ya nenosiri, na tarehe za usajili na kuingia kwa mafanikio kwa mwisho. Maelezo yako ya mawasiliano ni ya faragha. Unaweza kuhariri maelezo yako au kufuta akaunti yako na rekodi katika Wasifu.",
+      "Kuingia hutumia kidakuzi muhimu cha mtu wa kwanza chenye kitambulisho cha kipindi nasibu, kinachotumika hadi siku 14. Seva huhifadhi heshi ya kitambulisho, muda wake wa kuisha na hali ya ubatilishaji. Kuingia hufanya kazi huku uchanganuzi wa hiari umezimwa. Tovuti hutumia vitambulishi vya muda mfupi, vya haraka ili kupunguza maombi yanayorudiwa na huweka ingizo la ukaguzi kwa kila kuweka upya nenosiri la msimamizi.",
+      "Rekodi za wageni hukaa kwenye kivinjari chako. Michezo iliyoanzishwa ukiwa umeingia inaweza kuhifadhi alama zako bora na tarehe ulizozipata kwenye akaunti yako. Daraja za umma zinaonyesha lakabu, alama na alama za wachezaji watatu bora wa nchi walizochagua. Alama za awali za wageni hukaa kwenye kivinjari baada ya kuingia."
+    ]
+  },
+  "patterns": {
+    "summary": "Maelezo na sheria",
+    "select": "Chagua muundo uliowekwa mapema",
+    "names": {
+      "glider": "Kitelezi",
+      "spaceship": "Chombo chepesi cha anga",
+      "middleweightSpaceship": "Meli ya anga ya kati",
+      "heavyweightSpaceship": "Uzito wa anga za juu",
+      "pentadecathlon": "Pentadecathlon",
+      "koksGalaxy": "Galaxy ya Kok",
+      "figureEight": "Kielelezo cha nane",
+      "pulsar": "Pulsar",
+      "loafer": "Loafer",
+      "unix": "Unix",
+      "mold": "Mould",
+      "loaf": "Mkate",
+      "clock": "Saa",
+      "toad": "Chura",
+      "boat": "Mashua",
+      "block": "Zuia",
+      "beacon": "Beacon",
+      "beehive": "Mzinga wa nyuki",
+      "blinker": "Kipepesi",
+      "rPentomino": "R-pentomino",
+      "acorn": "Acorn",
+      "gliderGun": "Bunduki ya glider ya Gosper"
+    }
+  },
+  "stages": [
+    "Ziwa Outpost",
+    "Mitaa ya matofali",
+    "Nyimbo za Pine",
+    "Upinde wa Mto",
+    "Yadi ya chuma",
+    "Kwanza Ice",
+    "Matao ya Mawe",
+    "Visiwa vya Reed",
+    "Usiku wa manane Maze",
+    "Njia panda",
+    "Milango ya theluji",
+    "Docks kavu",
+    "Marsh Edge",
+    "Ngome Pacha",
+    "Maze ya Barafu",
+    "Bohari ya Poda",
+    "Deep Woods",
+    "Pete ya Maji",
+    "Mstari wa Mwisho",
+    "Ngome"
+  ],
+  "game": {
+    "play": "Cheza",
+    "resume": "Endelea",
+    "pause": "Sitisha",
+    "paused": "Imesitishwa",
+    "fullscreen": "Skrini nzima",
+    "exitFullscreen": "Ondoka kwenye skrini nzima",
+    "fullscreenError": "Skrini nzima haipatikani. Unaweza kuendelea kucheza hapa.",
+    "snakeControls": [
+      "Vifunguo vya mshale / WASD",
+      "Telezesha kidole au tumia vitufe vya mwelekeo",
+      "Nafasi - pause"
+    ],
+    "snakeBonus": "Sarafu",
+    "snakeBoost": "Bonasi inayotumika",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Nafasi / ↑ / W kuruka",
+      "Shikilia ↓ / S ili bata",
+      "Gusa: gonga uga ili kuruka, shikilia Bata kwenye bata"
+    ],
+    "dinoCrouch": "Bata",
+    "lifeControls": [
+      "Weka gridi ya taifa",
+      "Bonyeza Anza ili kuendesha simulation"
+    ],
+    "flappyControls": [
+      "Nafasi / ↑ / W",
+      "Bofya au uguse sehemu ili kugonga"
+    ],
+    "nightCircuitControls": [
+      "← / → au A / D ili kubadilisha njia",
+      "Gonga au buruta kando ya barabara ili kuelekeza",
+      "Esc ili kusitisha"
+    ],
+    "nightCircuitBoard": "Barabara ya Mzunguko wa Usiku",
+    "nightCircuitSlow": "Polepole · {value} s",
+    "prismBoard": "Ubao wa Prism Foundry wenye hakikisho la kipande kinachofuata",
+    "prismTouch": "Vidhibiti vya kuzuia",
+    "prismActions": {
+      "left": "Sogeza kushoto",
+      "right": "Sogeza kulia",
+      "rotate": "Zungusha",
+      "down": "Chini",
+      "drop": "Acha"
+    },
+    "prismLines": "Safu zilizofutwa: {value}",
+    "prismControls": [
+      "← / → au A / D kusogeza, ↑ au W kuzungusha",
+      "↓ / S kupungua, Nafasi ya kushuka",
+      "Tumia vitufe kwenye skrini za kugusa. Esc inasitisha."
+    ],
+    "yardBoard": "Yadi ya reli yenye njia tatu, swichi nne na vituo vitatu",
+    "yardSwitches": "Swichi za reli",
+    "yardSwitch": "Badilisha {value}",
+    "yardLives": "Nafasi zilizobaki: {value}",
+    "yardControls": [
+      "Bonyeza 1–4 au uguse vitufe vilivyo na nambari ili kubadilisha nyimbo.",
+      "Esc inasitisha."
+    ],
+    "emberCourtBoard": "Uwanja wa tenisi wa Ember Court",
+    "emberCourtControls": [
+      "← / → au A / D ili kusogeza raketi",
+      "Buruta korti ili kusogeza kwenye skrini ya kugusa",
+      "Esc ili kusitisha"
+    ],
+    "emberCourt": {
+      "board": "Alama ya tenisi",
+      "player": "Wewe",
+      "opponent": "Mshindani wa {value}",
+      "sets": "Seti",
+      "games": "Michezo",
+      "points": "Pointi",
+      "returns": "Inarudi",
+      "advantage": "AD",
+      "deuce": "Deuce",
+      "tiebreak": "Tiebreak",
+      "seconds": "s",
+      "serving": [
+        "Unatumikia",
+        "Mpinzani hutumikia"
+      ],
+      "gameWon": "Mchezo umeshinda",
+      "gameLost": "Mchezo kwa mpinzani",
+      "setResult": [
+        "Seti ilishinda · {value}",
+        "Imewekwa kuwa mpinzani · {value}"
+      ],
+      "matchResult": [
+        "Mechi imeshinda · {value}",
+        "Mechi imepotea · {value}"
+      ],
+      "bonuses": {
+        "wide": "Racket pana",
+        "small": "Racket ndogo ya mpinzani",
+        "slow": "Mpira wa polepole",
+        "fast": "Mpira wa kasi zaidi"
+      }
+    },
+    "liveRecordGuestHint": "Ingia kabla ya kuanza kuhifadhi alama zako kwenye ubao wa wanaoongoza.",
+    "tanksControls": [
+      "Vitufe vya vishale au WASD kusonga",
+      "Nafasi ya moto",
+      "Tumia vitufe vya mwelekeo na moto kwenye skrini ya kugusa"
+    ],
+    "tanksLives": "Anaishi",
+    "tanksFire": "Moto",
+    "tanksBoard": "Uwanja wa vita vya tanki",
+    "tanksArmor": "Silaha",
+    "tanksWeapon": "Kupasuka",
+    "tanksBase": "Msingi",
+    "tanksShield": "Ngao",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Uboreshaji wa silaha",
+      "weapon": "Uboreshaji wa silaha",
+      "shield": "Kutoathirika",
+      "wipe": "Maadui wazi",
+      "repair": "Urekebishaji wa msingi",
+      "freeze": "Kufungia maadui"
+    },
+    "tanksStage": "Jukwaa",
+    "tanksEnemies": "Maadui waliobaki",
+    "tanksPlayerStatus": "Mchezaji na msingi",
+    "tanksClear": "Hatua imefutwa",
+    "tanksVictory": "Kampeni imekamilika",
+    "flappyFeathers": "Manyoya",
+    "flappySeriesComplete": "Mfululizo umekamilika",
+    "flappySpareLife": "Vipuri maisha",
+    "sound": "Sauti",
+    "muteSound": "Zima sauti",
+    "unmuteSound": "Washa sauti",
+    "flappyPassages": "Jozi za mianzi zilipita",
+    "flappyRegions": {
+      "valley": "Bonde",
+      "waterfall": "Maporomoko ya maji",
+      "gorge": "Korongo"
+    },
+    "start": "Anza",
+    "restart": "Cheza tena",
+    "gameOver": "Mchezo umekwisha",
+    "score": "Alama",
+    "record": "Bora yako",
+    "generations": "Vizazi",
+    "bestGenerations": "Vizazi vingi",
+    "howToPlay": "Vidhibiti",
+    "finish": "Maliza",
+    "startHint": "Bonyeza Anza au kitufe kingine chochote ili kuanza",
+    "descriptions": {
+      "signal-yard": "Tuma kila treni hadi kwenye kituo chenye alama inayolingana. Badilisha swichi kabla ya treni kuzifikia. Usafirishaji mfululizo hupata pointi za bonasi. Uwasilishaji tatu usio sahihi unamaliza mzunguko.",
+      "prism-foundry": "Jaza safu na fuwele zinazoanguka. Safu mlalo ikiondolewa, fuwele zilizolegea huanguka katika kila safu na zinaweza kuanzisha msururu. Kila kipande kilichowekwa kinapata pointi, na minyororo hupata zaidi.",
+      "ember-court": [
+        "Shinda seti mbili fupi ili kusonga mbele kwa mpinzani mkali.",
+        "Seti huchukua mechi nne, na mapumziko ya sare ni 3-3. Piga bonuses na mpira. Rekodi huhesabu mapato yako."
+      ],
+      "snake": "Kula matunda, funga kando na epuka mkia wako. Tunda linaweza kutoa sarafu wakati hakuna sarafu au kizidishi kinachofanya kazi. Matunda na sarafu hukua nyoka. Sarafu huzidisha pointi kutoka kwa matunda kwa 2, 3 au 4 hadi kipima saa kiishe.",
+      "dino": [
+        "Futa cacti na uangalie jinsi pterodactyls zinavyoruka.",
+        "Kila kikwazo unachokipitia kinapata pointi."
+      ],
+      "flappy-bird": [
+        "Pata pointi moja kwa kila pasi na moja kwa kila manyoya.",
+        "Okoa hadi mioyo 3. Kila moja inakukinga dhidi ya mgongano.",
+        "Fikia maporomoko ya maji baada ya kupita 10 na korongo baada ya 25."
+      ],
+      "game-of-life": "Unda muundo wa seli hai na uitazame ikibadilika. Fungua sheria za Mchezo wa Maisha hapa chini kwa maelezo ya kina.",
+      "night-circuit": "Epuka msongamano wa magari kadri mwendo unavyoongezeka. Kila gari unalopita linapata pointi moja. Betri za dhahabu hutoa pointi tano na ngao ya kugonga moja. Saa za bluu hupunguza msongamano kwa sekunde nne.",
+      "tanks": [
+        "Tetea msingi katika hatua 20. Futa kila tanki la adui ili kuendelea.",
+        "Chukua visasisho, ngao, mabomu, matengenezo ya msingi na kufungia kwa muda kwa adui."
+      ]
+    },
+    "up": "Juu",
+    "down": "Chini",
+    "left": "Kushoto",
+    "right": "Sawa",
+    "controls": "Vidhibiti vya mwelekeo"
+  },
+  "portfolio": {
+    "follow": "Nifuate",
+    "roles": [
+      "Mhandisi Kamili wa Stack QA",
+      "Mhandisi wa Mwongozo wa Q"
+    ],
+    "testing": [
+      "Mtihani otomatiki",
+      "Mtihani wa mwongozo",
+      "Mtihani wa mbele",
+      "Mtihani wa nyuma",
+      "Mtihani wa wavuti",
+      "Jaribio la rununu",
+      "Mtihani wa kiutendaji",
+      "Mtihani wa mfumo",
+      "Mtihani wa ujumuishaji",
+      "Mtihani wa mwisho hadi mwisho",
+      "UI/UX",
+      "API",
+      "Uchunguzi wa moshi",
+      "Mtihani wa kurudi nyuma",
+      "Kujenga uthibitishaji",
+      "Ripoti na upimaji wa mantiki ya biashara"
+    ],
+    "education": [
+      "2024 - 2025 | Mhandisi wa Uendeshaji wa QA | Quality Academy.",
+      "2023 - 2024 | Msanidi Programu wa JavaScript Kamili | Elbrus Bootcamp.",
+      "2021 - 2022 | Mhandisi wa Mwongozo wa Q | Quality Academy.",
+      "2020 - sasa | Kozi za Kiingereza | SkyEng, Duolingo, LinguaTrip.",
+      "2008 - 2015 | Chuo Kikuu cha Ufundi cha Jimbo la Bauman Moscow | Kitivo cha Uhandisi wa Redio | Ubunifu na Teknolojia ya Uzalishaji wa Vifaa vya Kielektroniki vya Redio | GPA: 4.05."
+    ],
+    "environments": {
+      "production": "Mazingira ya uzalishaji",
+      "development": "Mazingira ya maendeleo"
+    }
+  },
+  "account": {
+    "roundSaving": "Inahifadhi matokeo...",
+    "roundSaved": "Matokeo yamehifadhiwa.",
+    "roundFailed": "Haikuweza kuhifadhi matokeo.",
+    "roundUnavailable": "Mzunguko huu haustahiki tena uhifadhi wa seva.",
+    "roundGuest": "Raundi hii hutumia rekodi ya wageni wa ndani.",
+    "errors": {
+      "httpsRequired": "Muunganisho salama wa HTTPS unahitajika.",
+      "invalidOrigin": "Ombi halikuweza kuthibitishwa. Pakia upya ukurasa na ujaribu tena.",
+      "passwordReused": "Chagua nenosiri mpya tofauti.",
+      "rateLimited": "Maombi mengi sana. Tafadhali jaribu tena baadaye.",
+      "signedOut": "Kipindi chako kimeisha. Ingia tena.",
+      "sessionChanged": "Kipindi chako kilibadilika. Fungua menyu ya akaunti tena.",
+      "busy": "Subiri ombi la sasa likamilike.",
+      "invalidCategory": "Aina hii ya mchezo haipatikani.",
+      "invalidScore": "Alama ziko nje ya safu inayoruhusiwa."
+    }
+  }
+}

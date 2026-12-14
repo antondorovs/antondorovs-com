@@ -10,13 +10,13 @@ function Meter({ label, kind, count, total }) {
   );
 }
 
-export function TanksPlayerHud({ round, copy, armorLimit, livesLimit, baseLimit, weaponLimit, stageCount, language }) {
+export function TanksPlayerHud({ round, copy, armorLimit, livesLimit, baseLimit, weaponLimit, stageCount, stageName }) {
   const stage = round.stageIndex + 1;
   return (
     <aside className="tanks-rail tanks-player-hud" aria-label={copy.tanksPlayerStatus}>
       <div className="tanks-stage" aria-label={`${copy.tanksStage} ${stage}/${stageCount}`}>
         <strong>{String(stage).padStart(2, '0')}<small>/{stageCount}</small></strong>
-        <span className="tanks-stage__name" title={round.stageName[language]}>{round.stageName[language]}</span>
+        <span className="tanks-stage__name" title={stageName}>{stageName}</span>
       </div>
       <div className="tanks-player-hud__meters">
         <Meter label={copy.tanksLives} kind="heart" count={round.lives} total={livesLimit} />

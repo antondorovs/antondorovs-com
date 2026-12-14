@@ -214,3 +214,19 @@ main {
             line-height: 1.6;
           }
         }
+
+.trainer-section { text-align: center; gap: .8rem; }
+.trainer-section p { margin-inline: auto; }
+.trainer-section__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  padding: .45rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--ui-radius);
+}
+.trainer-section__link:is(:hover, :focus-visible) {
+  background-color: var(--color-surface);
+  font-weight: inherit;
+}

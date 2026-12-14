@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { GameIconButton } from './GameIconButton.jsx';
 import playIcon from '../../assets/icons/game-play.svg?raw';
@@ -52,8 +52,8 @@ export function useGameKeys(onKey, keys) {
 }
 
 export function GameSession({ title, gameKey, children }) {
-  const { contentLanguage, accountCopy } = useLanguage();
-  const copy = getGameModeCopy(contentLanguage);
+  const { contentLanguageTag: uiLanguage, copy: siteCopy, accountCopy } = useLanguage();
+  const copy = useMemo(() => getGameModeCopy(siteCopy.interface.game), [siteCopy]);
   const [active, setActive] = useState(false);
   const [started, setStarted] = useState(false);
   const [paused, setPaused] = useState(true);
@@ -87,7 +87,6 @@ export function GameSession({ title, gameKey, children }) {
     'prism-foundry': copy.prismControls,
     'signal-yard': copy.yardControls,
   }[gameKey];
-  const uiLanguage = contentLanguage === 'ru' ? 'ru' : 'en';
   const panelState = roundOver ? 'over' : started ? 'paused' : 'start';
   const endMessage = (gameOver && resultMessage) || (won ? copy.tanksVictory : copy.gameOver);
   const showPanel = !running;

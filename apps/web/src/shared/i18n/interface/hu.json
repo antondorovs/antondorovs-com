@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "angolul",
+    "title": "angol gyakorlat",
+    "description": "Gyakorold a szókincset és a nyelvtant rövid gyakorlatokban.",
+    "open": "Nyitott angol tréner"
+  },
+  "montenegrin": "montenegrói",
+  "feedback": {
+    "loading": "Betöltés…",
+    "failure": "Nem sikerült betölteni az oldalt. Ellenőrizze a kapcsolatot, és próbálja újra.",
+    "retry": "Próbálja újra",
+    "dismiss": "Elvetés",
+    "languageFailure": "Nem sikerült betölteni a nyelvet"
+  },
+  "notice": {
+    "title": "Számlák és játéknyilvántartások",
+    "lastUpdated": "Utolsó frissítés: 2026. december 1",
+    "paragraphs": [
+      "Amikor létrehoz egy fiókot, a webhely tárolja a becenevét, az Ön által megadott nevet, országot, e-mail-címet vagy telefonszámot, jelszókivonatot, valamint a regisztráció és az utolsó sikeres bejelentkezés dátumait. Az elérhetőségei privátak. A Profilban szerkesztheti adatait, illetve törölheti fiókját és rekordjait.",
+      "A bejelentkezés alapvető belső cookie-t használ, véletlenszerű munkamenet-azonosítóval, amely legfeljebb 14 napig érvényes. A szerver tárolja az azonosító kivonatát, lejárati és visszavonási állapotát. A bejelentkezés az opcionális elemzés letiltásával működik. A webhely rövid élettartamú, kivonatolt azonosítókat használ az ismétlődő kérések korlátozására, és minden rendszergazdai jelszó-visszaállításhoz audit bejegyzést vezet.",
+      "A vendégrekordok a böngészőben maradnak. A bejelentkezve elindított játékok elmenthetik fiókjában a legjobb pontszámot és az elérési dátumot. A nyilvános rangsoron az első három játékos beceneve, pontszáma és az általuk választott országzászló látható. A korábbi vendégek pontszámai a bejelentkezés után is a böngészőben maradnak."
+    ]
+  },
+  "patterns": {
+    "summary": "Leírás és szabályok",
+    "select": "Válasszon egy előre beállított mintát",
+    "names": {
+      "glider": "Sikló",
+      "spaceship": "Könnyű űrhajó",
+      "middleweightSpaceship": "Középsúlyú űrhajó",
+      "heavyweightSpaceship": "Nehézsúlyú űrhajó",
+      "pentadecathlon": "Ötpróba",
+      "koksGalaxy": "Kok galaxisa",
+      "figureEight": "8. ábra",
+      "pulsar": "Pulsar",
+      "loafer": "Naplopó",
+      "unix": "Unix",
+      "mold": "Penész",
+      "loaf": "Vekni",
+      "clock": "Óra",
+      "toad": "Varangy",
+      "boat": "Csónak",
+      "block": "Blokk",
+      "beacon": "Beacon",
+      "beehive": "Méhkas",
+      "blinker": "Villogó",
+      "rPentomino": "R-pentomino",
+      "acorn": "Makk",
+      "gliderGun": "Gosper vitorlázó fegyver"
+    }
+  },
+  "stages": [
+    "Lake Outpost",
+    "Tégla utcák",
+    "Pine Tracks",
+    "River Bend",
+    "Acél udvar",
+    "Első jég",
+    "Kőívek",
+    "Nád-szigetek",
+    "Midnight Maze",
+    "Keresztút",
+    "Snow Gates",
+    "Száraz dokkok",
+    "Marsh Edge",
+    "Ikererődök",
+    "Jéglabirintus",
+    "Powder Depot",
+    "Deep Woods",
+    "Víz gyűrű",
+    "Utolsó sor",
+    "Citadella"
+  ],
+  "game": {
+    "play": "Játssz",
+    "resume": "Folytatás",
+    "pause": "Szünet",
+    "paused": "Szüneteltetve",
+    "fullscreen": "Teljes képernyő",
+    "exitFullscreen": "Kilépés a teljes képernyőről",
+    "fullscreenError": "A teljes képernyő nem érhető el. Itt folytathatod a játékot.",
+    "snakeControls": [
+      "Nyilak / WASD",
+      "Csúsztassa ujját, vagy használja az iránygombokat",
+      "Tér — szünet"
+    ],
+    "snakeBonus": "Érme",
+    "snakeBoost": "Aktív bónusz",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Szóköz / ↑ / W az ugráshoz",
+      "Tartsa lenyomva a ↓ / S billentyűt",
+      "Érintés: koppintson a mezőre az ugráshoz, tartsa lenyomva a Duck to duck"
+    ],
+    "dinoCrouch": "Kacsa",
+    "lifeControls": [
+      "Állítsa be a rácsot",
+      "Nyomja meg a Start gombot a szimuláció futtatásához"
+    ],
+    "flappyControls": [
+      "Tér / ↑ / W",
+      "Kattintson vagy koppintson arra a mezőre, amelyet át szeretne zárni"
+    ],
+    "nightCircuitControls": [
+      "← / → vagy A / D sávváltáshoz",
+      "Koppintson vagy húzza át az úton a kormányzáshoz",
+      "Esc a szüneteltetéshez"
+    ],
+    "nightCircuitBoard": "Night Circuit Road",
+    "nightCircuitSlow": "Lassulás · {value} s",
+    "prismBoard": "Prism Foundry tábla a következő darab előnézetével",
+    "prismTouch": "Blokkvezérlők",
+    "prismActions": {
+      "left": "Mozgás balra",
+      "right": "Mozgás jobbra",
+      "rotate": "Forgatás",
+      "down": "Lejjebb",
+      "drop": "Csepp"
+    },
+    "prismLines": "Törölt sorok: {value}",
+    "prismControls": [
+      "← / → vagy A / D mozgatáshoz, ↑ vagy W forgatáshoz",
+      "↓ / S csökkentése, szóköz a leejtés",
+      "Használja az érintőképernyő gombjait. Az Esc szünetel."
+    ],
+    "yardBoard": "Vasúti udvar három vágánnyal, négy váltóval és három végállomással",
+    "yardSwitches": "Sínváltók",
+    "yardSwitch": "Kapcsoló {value}",
+    "yardLives": "Maradt esély: {value}",
+    "yardControls": [
+      "Nyomja meg az 1–4 gombot, vagy érintse meg a számozott gombokat a számok váltásához.",
+      "Az Esc szünetel."
+    ],
+    "emberCourtBoard": "Ember Court teniszpálya",
+    "emberCourtControls": [
+      "← / → vagy A / D az ütő mozgatásához",
+      "Húzza át a pályán, hogy az érintőképernyőn mozogjon",
+      "Esc a szüneteltetéshez"
+    ],
+    "emberCourt": {
+      "board": "Tenisz pontszám",
+      "player": "Te",
+      "opponent": "Rivális {value}",
+      "sets": "Készletek",
+      "games": "Játékok",
+      "points": "Pontok",
+      "returns": "Visszatér",
+      "advantage": "Kr. u",
+      "deuce": "Deuce",
+      "tiebreak": "Tiebreak",
+      "seconds": "s",
+      "serving": [
+        "Te szolgálsz",
+        "A rivális adogat"
+      ],
+      "gameWon": "Játék nyert",
+      "gameLost": "Játék a riválisnak",
+      "setResult": [
+        "A készlet nyert · {value}",
+        "Riválisra állítva · {value}"
+      ],
+      "matchResult": [
+        "Nyert meccs · {value}",
+        "Elveszett meccs · {value}"
+      ],
+      "bonuses": {
+        "wide": "Széles ütő",
+        "small": "Kisebb rivális ütő",
+        "slow": "Lassabb labda",
+        "fast": "Gyorsabb labda"
+      }
+    },
+    "liveRecordGuestHint": "Jelentkezzen be, mielőtt elkezdi menteni pontszámát a ranglistára.",
+    "tanksControls": [
+      "nyilakkal vagy WASD mozgatni",
+      "Hely a tüzeléshez",
+      "Használja az érintőképernyő irány- és tűzgombjait"
+    ],
+    "tanksLives": "Életek",
+    "tanksFire": "Tűz",
+    "tanksBoard": "Tank harci aréna",
+    "tanksArmor": "Páncél",
+    "tanksWeapon": "Burst",
+    "tanksBase": "Alap",
+    "tanksShield": "Pajzs",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Páncél frissítés",
+      "weapon": "Fegyverfrissítés",
+      "shield": "Sebezhetetlenség",
+      "wipe": "Tiszta ellenségek",
+      "repair": "Alap javítás",
+      "freeze": "Fagyassza le az ellenségeket"
+    },
+    "tanksStage": "Színpad",
+    "tanksEnemies": "Maradtak az ellenségek",
+    "tanksPlayerStatus": "Játékos és alap",
+    "tanksClear": "A színpad letisztult",
+    "tanksVictory": "A kampány befejeződött",
+    "flappyFeathers": "Tollak",
+    "flappySeriesComplete": "A sorozat kész",
+    "flappySpareLife": "Tartalék életeket",
+    "sound": "Hang",
+    "muteSound": "Hang némítása",
+    "unmuteSound": "Hang engedélyezése",
+    "flappyPassages": "Bambusz párok átmentek",
+    "flappyRegions": {
+      "valley": "Völgy",
+      "waterfall": "Vízesés",
+      "gorge": "Szurdok"
+    },
+    "start": "Indítsa el",
+    "restart": "Játssz újra",
+    "gameOver": "A játéknak vége",
+    "score": "Pontszám",
+    "record": "A legjobb",
+    "generations": "Nemzedékek",
+    "bestGenerations": "A legtöbb generáció",
+    "howToPlay": "Vezérlők",
+    "finish": "Befejezés",
+    "startHint": "A kezdéshez nyomja meg a Start gombot vagy bármely más gombot",
+    "descriptions": {
+      "signal-yard": "Minden vonatot küldjön a terminálra a megfelelő szimbólummal. Változtassa meg a váltókat, mielőtt a vonat elérné őket. Az egymást követő szállítások bónuszpontokat szereznek. Három rossz kézbesítés fejezi be a kört.",
+      "prism-foundry": "Töltsd meg a sorokat leeső kristályokkal. Amikor egy sor kitisztul, minden oszlopban laza kristályok hullanak le, és láncot indíthatnak. Minden elhelyezett darab pontot szerez, a láncok pedig többet.",
+      "ember-court": [
+        "Nyerj két rövid szettet, hogy továbbjuss egy keményebb riválishoz.",
+        "Egy szett négy játszmát vesz igénybe, a tiebreak 3–3. Üsd el a bónuszokat a labdával. A rekord számolja a hozamokat."
+      ],
+      "snake": "Egyél gyümölcsöt, tekerje körbe a széleit, és kerülje a farkát. A gyümölcs érmét szülhet, ha nincs aktív érme vagy szorzó. Gyümölcsök és érmék nevelik a kígyót. Az érmék megszorozzák a gyümölcs pontjait 2-vel, 3-mal vagy 4-gyel, amíg az időzítő le nem jár.",
+      "dino": [
+        "Tisztítsd meg a kaktuszt, és nézd meg, milyen magasra repülnek a pterodactylek.",
+        "Minden áthaladott akadály egy pontot ér."
+      ],
+      "flappy-bird": [
+        "Szerezz egy pontot minden passzért és egy pontot minden tollért.",
+        "Mentse el akár 3 szívet. Mindegyik megvéd az ütközéstől.",
+        "10 elhaladás után érje el a vízesést, 25 után pedig a szurdokot."
+      ],
+      "game-of-life": "Hozz létre egy mintát élő sejtekből, és figyeld, ahogy fejlődik. Nyissa meg az Életjáték szabályait lent a részletes magyarázatért.",
+      "night-circuit": "Kerülje el a forgalmat, ahogy a tempó felgyorsul. Minden elhaladott autó egy pontot ér. Az arany akkumulátorok öt pontot és egy ütéses pajzsot adnak. A kék órák négy másodpercig lassítják a forgalmat.",
+      "tanks": [
+        "Védd meg a bázist 20 szakaszon keresztül. Tisztíts meg minden ellenséges tankot a továbblépéshez.",
+        "Vedd fel frissítéseket, pajzsokat, bombákat, bázis javításokat és ideiglenes ellenséges lefagyásokat."
+      ]
+    },
+    "up": "Fel",
+    "down": "Le",
+    "left": "Balra",
+    "right": "Igaz",
+    "controls": "Irányvezérlők"
+  },
+  "portfolio": {
+    "follow": "Kövess engem",
+    "roles": [
+      "Full Stack minőségbiztosítási mérnök",
+      "Kézi minőségbiztosítási mérnök"
+    ],
+    "testing": [
+      "Tesztautomatizálás",
+      "Kézi tesztelés",
+      "Frontend tesztelés",
+      "Háttér tesztelés",
+      "Webes tesztelés",
+      "Mobil tesztelés",
+      "Funkcionális tesztelés",
+      "Rendszertesztelés",
+      "Integrációs tesztelés",
+      "Végpontok közötti tesztelés",
+      "UI/UX",
+      "API",
+      "Füstvizsgálat",
+      "Regressziós tesztelés",
+      "Build hitelesítés",
+      "Jelentés és üzleti logika tesztelése"
+    ],
+    "education": [
+      "2024-2025 | Automation QA Engineer | Quality Academy.",
+      "2023-2024 | Full Stack JavaScript Developer | Elbrus Bootcamp.",
+      "2021-2022 | Manual QA Engineer | Quality Academy.",
+      "2020 – jelen | Angol tanfolyamok | SkyEng, Duolingo, LinguaTrip.",
+      "2008-2015 | Bauman Moszkvai Állami Műszaki Egyetem | Rádiómérnöki Kar | Rádióelektronikai eszközök tervezési és gyártási technológiája | GPA: 4,05."
+    ],
+    "environments": {
+      "production": "Termelési környezet",
+      "development": "Fejlesztési környezet"
+    }
+  },
+  "account": {
+    "roundSaving": "Eredmény mentése…",
+    "roundSaved": "Eredmény mentve.",
+    "roundFailed": "Nem sikerült menteni az eredményt.",
+    "roundUnavailable": "Ez a kör már nem alkalmas szervermentésre.",
+    "roundGuest": "Ez a kör helyi vendégrekordot használ.",
+    "errors": {
+      "httpsRequired": "Biztonságos HTTPS kapcsolat szükséges.",
+      "invalidOrigin": "A kérést nem sikerült ellenőrizni. Töltse be újra az oldalt, és próbálja újra.",
+      "passwordReused": "Válasszon másik új jelszót.",
+      "rateLimited": "Túl sok kérés. Kérjük, próbálja újra később.",
+      "signedOut": "A munkamenet véget ért. Jelentkezzen be újra.",
+      "sessionChanged": "A munkamenet megváltozott. Nyissa meg újra a fiók menüt.",
+      "busy": "Várja meg, amíg az aktuális kérés befejeződik.",
+      "invalidCategory": "Ez a játékkategória nem érhető el.",
+      "invalidScore": "A pontszám kívül esik a megengedett tartományon."
+    }
+  }
+}

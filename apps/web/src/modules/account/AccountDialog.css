@@ -40,7 +40,7 @@
 .account-dialog button { cursor: pointer; }
 .account-dialog button:not(:disabled):is(:hover, :focus-visible),
 .account-profile__password summary:is(:hover, :focus-visible),
-.account-country summary:is(:hover, :focus-visible) { color: var(--color-text-strong); font-weight: 700; }
+.account-country summary:is(:hover, :focus-visible) { color: var(--color-text-strong); background-color: color-mix(in srgb, currentColor 9%, transparent); }
 .account-dialog .account-dialog__close {
   display: grid;
   place-items: center;
@@ -92,7 +92,7 @@
   gap: 4px;
   flex-wrap: nowrap;
   white-space: nowrap;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-body);
   font-variant-numeric: tabular-nums;
 }
 @media (width < 360px) {

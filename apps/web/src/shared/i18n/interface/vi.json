@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "Tiếng Anh",
+    "title": "luyện tập tiếng anh",
+    "description": "Luyện từ vựng và ngữ pháp trong các bài tập ngắn.",
+    "open": "Mở huấn luyện viên tiếng Anh"
+  },
+  "montenegrin": "người Montenegro",
+  "feedback": {
+    "loading": "Đang tải…",
+    "failure": "Không thể tải trang. Hãy kiểm tra kết nối của bạn và thử lại.",
+    "retry": "Thử lại",
+    "dismiss": "Loại bỏ",
+    "languageFailure": "Không thể tải ngôn ngữ"
+  },
+  "notice": {
+    "title": "Tài khoản và hồ sơ trò chơi",
+    "lastUpdated": "Cập nhật lần cuối: ngày 1 tháng 12 năm 2026",
+    "paragraphs": [
+      "Khi bạn tạo tài khoản, trang web sẽ lưu trữ biệt hiệu của bạn, mọi tên, quốc gia, email hoặc số điện thoại bạn cung cấp, hàm băm mật khẩu cũng như ngày đăng ký và lần đăng nhập thành công gần đây nhất. Chi tiết liên lạc của bạn là riêng tư. Bạn có thể chỉnh sửa thông tin chi tiết hoặc xóa tài khoản và hồ sơ của mình trong Hồ sơ.",
+      "Đăng nhập sử dụng cookie thiết yếu của bên thứ nhất với mã nhận dạng phiên ngẫu nhiên, có hiệu lực trong tối đa 14 ngày. Máy chủ lưu trữ hàm băm của mã định danh, trạng thái hết hạn và thu hồi của nó. Đăng nhập hoạt động với phân tích tùy chọn bị vô hiệu hóa. Trang web sử dụng số nhận dạng băm, tồn tại trong thời gian ngắn để hạn chế các yêu cầu lặp lại và giữ mục nhập kiểm tra cho mỗi lần đặt lại mật khẩu quản trị viên.",
+      "Hồ sơ khách ở lại trong trình duyệt của bạn. Các trò chơi bắt đầu khi đăng nhập có thể lưu điểm số cao nhất của bạn và ngày bạn đạt được điểm đó vào tài khoản của mình. Bảng xếp hạng công khai hiển thị biệt hiệu, điểm số và bất kỳ lá cờ quốc gia nào mà họ chọn của ba người chơi hàng đầu. Điểm của khách trước đó vẫn còn trong trình duyệt sau khi bạn đăng nhập."
+    ]
+  },
+  "patterns": {
+    "summary": "Mô tả và quy tắc",
+    "select": "Chọn một mẫu cài sẵn",
+    "names": {
+      "glider": "Tàu lượn",
+      "spaceship": "Tàu vũ trụ hạng nhẹ",
+      "middleweightSpaceship": "Tàu vũ trụ hạng trung",
+      "heavyweightSpaceship": "Tàu vũ trụ hạng nặng",
+      "pentadecathlon": "năm môn phối hợp",
+      "koksGalaxy": "thiên hà của Kok",
+      "figureEight": "Hình tám",
+      "pulsar": "Sao xung",
+      "loafer": "đi rong",
+      "unix": "Unix",
+      "mold": "khuôn",
+      "loaf": "ổ bánh mỳ",
+      "clock": "Đồng hồ",
+      "toad": "con cóc",
+      "boat": "Thuyền",
+      "block": "Chặn",
+      "beacon": "đèn hiệu",
+      "beehive": "Tổ ong",
+      "blinker": "nhấp nháy",
+      "rPentomino": "R-pentomino",
+      "acorn": "quả sồi",
+      "gliderGun": "Súng lượn Gosper"
+    }
+  },
+  "stages": [
+    "Tiền đồn hồ",
+    "đường gạch",
+    "Đường thông",
+    "Sông uốn cong",
+    "Sân thép",
+    "Băng đầu tiên",
+    "Vòm đá",
+    "Quần đảo Reed",
+    "Mê cung nửa đêm",
+    "Ngã Tư",
+    "Cổng tuyết",
+    "Bến tàu khô",
+    "Bờ đầm lầy",
+    "Pháo đài đôi",
+    "Mê cung băng",
+    "Kho bột",
+    "rừng sâu",
+    "Vòng nước",
+    "Dòng cuối cùng",
+    "Thành cổ"
+  ],
+  "game": {
+    "play": "Chơi",
+    "resume": "Tiếp tục",
+    "pause": "Tạm dừng",
+    "paused": "Đã tạm dừng",
+    "fullscreen": "Toàn màn hình",
+    "exitFullscreen": "Thoát toàn màn hình",
+    "fullscreenError": "Toàn màn hình không có sẵn. Bạn có thể tiếp tục chơi ở đây.",
+    "snakeControls": [
+      "Phím mũi tên / WASD",
+      "Vuốt hoặc sử dụng các nút điều hướng",
+      "Khoảng trống - tạm dừng"
+    ],
+    "snakeBonus": "đồng xu",
+    "snakeBoost": "Phần thưởng kích hoạt",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Phím cách / ↑ / W để nhảy",
+      "Giữ ↓ / S để vịt",
+      "Chạm: chạm vào trường để nhảy, giữ Vịt để vịt"
+    ],
+    "dinoCrouch": "Vịt",
+    "lifeControls": [
+      "Thiết lập lưới",
+      "Nhấn Start để chạy mô phỏng"
+    ],
+    "flappyControls": [
+      "Không gian / ↑ / W",
+      "Nhấp hoặc nhấn vào trường để vỗ"
+    ],
+    "nightCircuitControls": [
+      "← / → hoặc A / D để chuyển làn",
+      "Nhấn hoặc kéo qua đường để lái",
+      "Esc để tạm dừng"
+    ],
+    "nightCircuitBoard": "Đường vòng đêm",
+    "nightCircuitSlow": "Chậm lại · {value} giây",
+    "prismBoard": "Bảng Prism Foundry với bản xem trước của tác phẩm tiếp theo",
+    "prismTouch": "Chặn điều khiển",
+    "prismActions": {
+      "left": "Di chuyển sang trái",
+      "right": "Di chuyển sang phải",
+      "rotate": "Xoay",
+      "down": "Hạ xuống",
+      "drop": "Thả"
+    },
+    "prismLines": "Hàng đã xóa: {value}",
+    "prismControls": [
+      "← / → hoặc A / D để di chuyển, ↑ hoặc W để xoay",
+      "↓ / S để hạ xuống, Space để thả",
+      "Sử dụng các nút trên màn hình cảm ứng. Esc tạm dừng."
+    ],
+    "yardBoard": "Sân đường sắt có ba đường ray, bốn công tắc và ba nhà ga",
+    "yardSwitches": "Công tắc đường sắt",
+    "yardSwitch": "Chuyển đổi {value}",
+    "yardLives": "Cơ hội còn lại: {value}",
+    "yardControls": [
+      "Nhấn 1–4 hoặc nhấn vào các nút được đánh số để chuyển bài.",
+      "Esc tạm dừng."
+    ],
+    "emberCourtBoard": "Sân quần vợt Ember Court",
+    "emberCourtControls": [
+      "← / → hoặc A / D để di chuyển vợt",
+      "Kéo qua sân để di chuyển trên màn hình cảm ứng",
+      "Esc để tạm dừng"
+    ],
+    "emberCourt": {
+      "board": "Điểm quần vợt",
+      "player": "bạn",
+      "opponent": "Đối thủ {value}",
+      "sets": "bộ",
+      "games": "Trò chơi",
+      "points": "Điểm",
+      "returns": "Trả lại",
+      "advantage": "QUẢNG CÁO",
+      "deuce": "Deuce",
+      "tiebreak": "Tiebreak",
+      "seconds": "s",
+      "serving": [
+        "Bạn phục vụ",
+        "Đối thủ giao bóng"
+      ],
+      "gameWon": "Trò chơi đã thắng",
+      "gameLost": "Trò chơi để cạnh tranh",
+      "setResult": [
+        "Bộ thắng · {value}",
+        "Đặt thành đối thủ · {value}"
+      ],
+      "matchResult": [
+        "Trận thắng · {value}",
+        "Trận thua · {value}"
+      ],
+      "bonuses": {
+        "wide": "Vợt rộng",
+        "small": "Vợt đối thủ nhỏ hơn",
+        "slow": "Bóng chậm hơn",
+        "fast": "Bóng nhanh hơn"
+      }
+    },
+    "liveRecordGuestHint": "Đăng nhập trước khi bắt đầu lưu điểm của bạn vào bảng xếp hạng.",
+    "tanksControls": [
+      "Phím mũi tên hoặc WASD để di chuyển",
+      "Không gian để bắn",
+      "Sử dụng các nút định hướng và bắn trên màn hình cảm ứng"
+    ],
+    "tanksLives": "Cuộc sống",
+    "tanksFire": "lửa",
+    "tanksBoard": "Đấu trường xe tăng",
+    "tanksArmor": "Giáp",
+    "tanksWeapon": "bùng nổ",
+    "tanksBase": "Căn cứ",
+    "tanksShield": "Khiên",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Nâng cấp áo giáp",
+      "weapon": "Nâng cấp vũ khí",
+      "shield": "bất khả xâm phạm",
+      "wipe": "Xóa kẻ thù",
+      "repair": "Sửa chữa cơ sở",
+      "freeze": "Đóng băng kẻ thù"
+    },
+    "tanksStage": "Sân khấu",
+    "tanksEnemies": "Kẻ thù còn lại",
+    "tanksPlayerStatus": "Người chơi và căn cứ",
+    "tanksClear": "Đã xóa giai đoạn",
+    "tanksVictory": "Chiến dịch hoàn tất",
+    "flappyFeathers": "Lông vũ",
+    "flappySeriesComplete": "Chuỗi hoàn thành",
+    "flappySpareLife": "mạng sống dự phòng",
+    "sound": "Âm thanh",
+    "muteSound": "Tắt âm thanh",
+    "unmuteSound": "Bật âm thanh",
+    "flappyPassages": "Đôi tre đã qua",
+    "flappyRegions": {
+      "valley": "Thung lũng",
+      "waterfall": "thác nước",
+      "gorge": "Hẻm núi"
+    },
+    "start": "Bắt đầu",
+    "restart": "Chơi lại",
+    "gameOver": "Trò chơi kết thúc",
+    "score": "Điểm",
+    "record": "điều tốt nhất của bạn",
+    "generations": "thế hệ",
+    "bestGenerations": "Hầu hết các thế hệ",
+    "howToPlay": "Điều khiển",
+    "finish": "Kết thúc",
+    "startHint": "Nhấn Start hoặc bất kỳ phím nào khác để bắt đầu",
+    "descriptions": {
+      "signal-yard": "Gửi mỗi chuyến tàu đến nhà ga có biểu tượng phù hợp. Thay đổi công tắc trước khi tàu đến chỗ họ. Giao hàng liên tiếp kiếm được điểm thưởng. Ba lần giao hàng sai kết thúc vòng đấu.",
+      "prism-foundry": "Điền vào các hàng tinh thể rơi. Khi một hàng bị xóa, các tinh thể lỏng lẻo sẽ rơi vào mỗi cột và có thể bắt đầu một chuỗi. Mỗi mảnh được đặt sẽ kiếm được điểm và chuỗi kiếm được nhiều tiền hơn.",
+      "ember-court": [
+        "Thắng hai set ngắn để tiến tới đối thủ khó khăn hơn.",
+        "Một set diễn ra bốn ván, với tỷ số hòa 3–3. Đánh tiền thưởng với quả bóng. Hồ sơ đếm lợi nhuận của bạn."
+      ],
+      "snake": "Ăn trái cây, quấn quanh các cạnh và tránh đuôi của bạn. Trái cây có thể tạo ra một đồng xu khi không có đồng xu hoặc số nhân nào hoạt động. Trái cây và tiền xu nuôi con rắn. Tiền xu nhân số điểm từ trái cây lên 2, 3 hoặc 4 cho đến khi hết giờ.",
+      "dino": [
+        "Dọn sạch xương rồng và xem pterodactyls bay cao như thế nào.",
+        "Mỗi chướng ngại vật bạn vượt qua sẽ kiếm được một điểm."
+      ],
+      "flappy-bird": [
+        "Kiếm một điểm cho mỗi đường chuyền và một điểm cho mỗi chiếc lông vũ.",
+        "Tiết kiệm tới 3 trái tim. Mỗi người đều bảo vệ bạn khỏi va chạm.",
+        "Đến thác nước sau 10 lượt đi và hẻm núi sau 25 lượt."
+      ],
+      "game-of-life": "Tạo một mô hình tế bào sống và xem nó phát triển. Hãy mở quy tắc Trò chơi Cuộc sống bên dưới để được giải thích chi tiết.",
+      "night-circuit": "Né tránh giao thông khi tốc độ tăng lên. Mỗi chiếc xe bạn vượt qua kiếm được một điểm. Pin vàng cho năm điểm và lá chắn một đòn. Đồng hồ màu xanh làm chậm giao thông trong bốn giây.",
+      "tanks": [
+        "Bảo vệ căn cứ qua 20 giai đoạn. Dọn sạch mọi xe tăng địch để đi tiếp.",
+        "Nhận các nâng cấp, khiên, bom, sửa chữa căn cứ và đóng băng tạm thời kẻ thù."
+      ]
+    },
+    "up": "Lên",
+    "down": "xuống",
+    "left": "trái",
+    "right": "Đúng",
+    "controls": "Điều khiển hướng"
+  },
+  "portfolio": {
+    "follow": "Theo tôi",
+    "roles": [
+      "Kỹ sư QA toàn diện",
+      "Kỹ sư QA thủ công"
+    ],
+    "testing": [
+      "Tự động hóa thử nghiệm",
+      "Kiểm tra thủ công",
+      "Kiểm tra giao diện người dùng",
+      "Kiểm tra phụ trợ",
+      "Kiểm tra web",
+      "Thử nghiệm di động",
+      "Kiểm tra chức năng",
+      "Kiểm tra hệ thống",
+      "Kiểm tra tích hợp",
+      "Thử nghiệm từ đầu đến cuối",
+      "Giao diện người dùng/UX",
+      "API",
+      "Kiểm tra khói",
+      "Kiểm tra hồi quy",
+      "Xây dựng xác minh",
+      "Báo cáo và kiểm tra logic nghiệp vụ"
+    ],
+    "education": [
+      "2024 - 2025 | Kỹ sư QA tự động hóa | Quality Academy.",
+      "2023 - 2024 | Nhà phát triển JavaScript đầy đủ | Elbrus Bootcamp.",
+      "2021 - 2022 | Kỹ sư QA thủ công | Quality Academy.",
+      "2020 - hiện tại | Các khóa tiếng Anh | SkyEng, Duolingo, LinguaTrip.",
+      "2008 - 2015 | Đại học Kỹ thuật Quốc gia Moskva Bauman | Khoa Kỹ thuật vô tuyến | Thiết kế và công nghệ sản xuất thiết bị điện tử vô tuyến | Điểm trung bình: 4,05."
+    ],
+    "environments": {
+      "production": "Môi trường sản xuất",
+      "development": "Môi trường phát triển"
+    }
+  },
+  "account": {
+    "roundSaving": "Đang lưu kết quả…",
+    "roundSaved": "Đã lưu kết quả.",
+    "roundFailed": "Không thể lưu kết quả.",
+    "roundUnavailable": "Vòng này không còn đủ điều kiện để lưu máy chủ.",
+    "roundGuest": "Vòng này sử dụng hồ sơ khách địa phương.",
+    "errors": {
+      "httpsRequired": "Cần có kết nối HTTPS an toàn.",
+      "invalidOrigin": "Yêu cầu không thể được xác minh. Tải lại trang và thử lại.",
+      "passwordReused": "Chọn một mật khẩu mới khác.",
+      "rateLimited": "Quá nhiều yêu cầu. Vui lòng thử lại sau.",
+      "signedOut": "Phiên của bạn đã kết thúc. Đăng nhập lại.",
+      "sessionChanged": "Phiên của bạn đã thay đổi. Mở lại menu tài khoản.",
+      "busy": "Đợi yêu cầu hiện tại kết thúc.",
+      "invalidCategory": "Thể loại trò chơi này không có sẵn.",
+      "invalidScore": "Điểm nằm ngoài phạm vi cho phép."
+    }
+  }
+}

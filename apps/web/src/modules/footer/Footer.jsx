@@ -34,7 +34,7 @@ export function Footer() {
 
       <div className="site-footer__environments">
         <p className="site-footer__env-title">{copy.footer.environmentsTitle}</p>
-        <nav className="site-footer__env-links" aria-label={copy.footer.environmentsAriaLabel}>
+        <nav className="site-footer__env-links" aria-label={copy.footer.environmentsTitle}>
           {environmentLinks.map((link) => (
             <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
               {copy.footer.environments[link.key] ?? link.label}

@@ -1,0 +1,307 @@
+{
+  "trainer": {
+    "nav": "Ingles",
+    "title": "pagsasanay sa Ingles",
+    "description": "Magsanay ng bokabularyo at gramatika sa maikling pagsasanay.",
+    "open": "Buksan ang English trainer"
+  },
+  "montenegrin": "Montenegrin",
+  "feedback": {
+    "loading": "Naglo-load…",
+    "failure": "Hindi ma-load ang page. Suriin ang iyong koneksyon at subukang muli.",
+    "retry": "Subukan muli",
+    "dismiss": "I-dismiss",
+    "languageFailure": "Hindi ma-load ang wika"
+  },
+  "notice": {
+    "title": "Mga account at talaan ng laro",
+    "lastUpdated": "Huling na-update: 1 Disyembre 2026",
+    "paragraphs": [
+      "Kapag gumawa ka ng account, iniimbak ng site ang iyong palayaw, anumang pangalan, bansa, email o numero ng telepono na iyong ibinigay, isang password hash, at mga petsa ng pagpaparehistro at ang huling matagumpay na pag-sign in. Ang iyong mga detalye sa pakikipag-ugnayan ay pribado. Maaari mong i-edit ang iyong mga detalye o tanggalin ang iyong account at mga tala sa Profile.",
+      "Gumagamit ang pag-sign in ng mahalagang first-party na cookie na may random na session identifier, na may bisa hanggang 14 na araw. Nag-iimbak ang server ng hash ng identifier, ang expiration nito at status ng pagbawi. Gumagana ang pag-sign-in nang hindi pinagana ang opsyonal na analytics. Gumagamit ang site ng panandalian, na-hash na mga identifier upang limitahan ang mga paulit-ulit na kahilingan at nagpapanatili ng audit entry para sa bawat pag-reset ng password ng administrator.",
+      "Ang mga tala ng bisita ay mananatili sa iyong browser. Maaaring i-save ng mga larong nagsimula habang naka-sign in ang iyong pinakamahusay na marka at ang petsa na nakuha mo ito sa iyong account. Ang mga pampublikong ranggo ay nagpapakita ng nangungunang tatlong mga palayaw ng manlalaro, mga marka at anumang mga flag ng bansa na kanilang pinili. Ang mga dating marka ng bisita ay mananatili sa browser pagkatapos mong mag-sign in."
+    ]
+  },
+  "patterns": {
+    "summary": "Paglalarawan at panuntunan",
+    "select": "Pumili ng isang preset na pattern",
+    "names": {
+      "glider": "Glider",
+      "spaceship": "Magaang spaceship",
+      "middleweightSpaceship": "Middleweight na sasakyang pangalangaang",
+      "heavyweightSpaceship": "Mabigat na sasakyang pangkalawakan",
+      "pentadecathlon": "Pentadecathlon",
+      "koksGalaxy": "Kalawakan ni Kok",
+      "figureEight": "Pigura walo",
+      "pulsar": "Pulsar",
+      "loafer": "Loafer",
+      "unix": "Unix",
+      "mold": "magkaroon ng amag",
+      "loaf": "tinapay",
+      "clock": "orasan",
+      "toad": "palaka",
+      "boat": "Bangka",
+      "block": "I-block",
+      "beacon": "Beacon",
+      "beehive": "bahay-pukyutan",
+      "blinker": "Blinker",
+      "rPentomino": "R-pentomino",
+      "acorn": "Acorn",
+      "gliderGun": "Gosper glider gun"
+    }
+  },
+  "stages": [
+    "Lake Outpost",
+    "Brick Streets",
+    "Mga Pine Track",
+    "Ilog Bend",
+    "Bakuran ng Bakal",
+    "Unang Ice",
+    "Mga Arkong Bato",
+    "Reed Islands",
+    "Midnight Maze",
+    "sangang-daan",
+    "Mga Gate ng Niyebe",
+    "Dry Docks",
+    "Marsh Edge",
+    "Twin Forts",
+    "Ice Maze",
+    "Powder Depot",
+    "Deep Woods",
+    "Singsing ng Tubig",
+    "Huling Linya",
+    "Citadel"
+  ],
+  "game": {
+    "play": "Maglaro",
+    "resume": "Magpatuloy",
+    "pause": "I-pause",
+    "paused": "Naka-pause",
+    "fullscreen": "Buong screen",
+    "exitFullscreen": "Lumabas sa full screen",
+    "fullscreenError": "Hindi available ang buong screen. Maaari kang magpatuloy sa paglalaro dito.",
+    "snakeControls": [
+      "Mga arrow key / WASD",
+      "Mag-swipe o gamitin ang mga pindutan ng direksyon",
+      "Space - huminto"
+    ],
+    "snakeBonus": "barya",
+    "snakeBoost": "Aktibong bonus",
+    "snakeSeconds": "s",
+    "dinoControls": [
+      "Space / ↑ / W para tumalon",
+      "Hawakan ang ↓ / S para duck",
+      "Pindutin: i-tap ang field para tumalon, hawakan ang Duck para duck"
+    ],
+    "dinoCrouch": "Itik",
+    "lifeControls": [
+      "I-set up ang grid",
+      "Pindutin ang Start para patakbuhin ang simulation"
+    ],
+    "flappyControls": [
+      "Space / ↑ / W",
+      "I-click o i-tap ang field para i-flap"
+    ],
+    "nightCircuitControls": [
+      "← / → o A / D para magpalit ng lane",
+      "I-tap o i-drag sa kabila ng kalsada upang makaiwas",
+      "Esc para i-pause"
+    ],
+    "nightCircuitBoard": "Daan ng Night Circuit",
+    "nightCircuitSlow": "Paghina · {value} s",
+    "prismBoard": "Prism Foundry board na may preview ng susunod na piraso",
+    "prismTouch": "I-block ang mga kontrol",
+    "prismActions": {
+      "left": "Lumipat pakaliwa",
+      "right": "Lumipat pakanan",
+      "rotate": "Iikot",
+      "down": "Ibaba",
+      "drop": "Ihulog"
+    },
+    "prismLines": "Na-clear ang mga row: {value}",
+    "prismControls": [
+      "← / → o A / D upang ilipat, ↑ o W upang paikutin",
+      "↓ / S pababa, Space na ibababa",
+      "Gamitin ang mga button sa mga touchscreen. Huminto si Esc."
+    ],
+    "yardBoard": "Bakuran ng tren na may tatlong riles, apat na switch at tatlong terminal",
+    "yardSwitches": "Mga switch ng riles",
+    "yardSwitch": "Lumipat sa {value}",
+    "yardLives": "Mga natitirang pagkakataon: {value}",
+    "yardControls": [
+      "Pindutin ang 1–4 o i-tap ang mga button na may numero upang lumipat ng track.",
+      "Huminto si Esc."
+    ],
+    "emberCourtBoard": "Ember Court tennis court",
+    "emberCourtControls": [
+      "← / → o A / D para ilipat ang raketa",
+      "I-drag sa kabila ng court upang lumipat sa isang touchscreen",
+      "Esc para i-pause"
+    ],
+    "emberCourt": {
+      "board": "Puntos sa tennis",
+      "player": "Ikaw",
+      "opponent": "Karibal {value}",
+      "sets": "Mga set",
+      "games": "Mga laro",
+      "points": "Mga puntos",
+      "returns": "Nagbabalik",
+      "advantage": "AD",
+      "deuce": "Deuce",
+      "tiebreak": "Tiebreak",
+      "seconds": "s",
+      "serving": [
+        "Maglingkod ka",
+        "Nagsisilbi ang karibal"
+      ],
+      "gameWon": "Nanalo ang laro",
+      "gameLost": "Larong makakalaban",
+      "setResult": [
+        "Nanalo ang set · {value}",
+        "Itakda sa karibal · {value}"
+      ],
+      "matchResult": [
+        "Nanalo ang laban · {value}",
+        "Natalo ang laban · {value}"
+      ],
+      "bonuses": {
+        "wide": "Malapad na raketa",
+        "small": "Mas maliit na karibal na raket",
+        "slow": "Mas mabagal na bola",
+        "fast": "Mas mabilis na bola"
+      }
+    },
+    "liveRecordGuestHint": "Mag-sign in bago magsimulang i-save ang iyong iskor sa leaderboard.",
+    "tanksControls": [
+      "Mga arrow key o WASD upang ilipat",
+      "Space para magpaputok",
+      "Gamitin ang mga pindutan ng direksyon at pagpapaputok sa isang touchscreen"
+    ],
+    "tanksLives": "Buhay",
+    "tanksFire": "Sunog",
+    "tanksBoard": "Arena ng labanan sa tangke",
+    "tanksArmor": "baluti",
+    "tanksWeapon": "Pagsabog",
+    "tanksBase": "Base",
+    "tanksShield": "kalasag",
+    "tanksSeconds": "s",
+    "tanksBonuses": {
+      "armor": "Pag-upgrade ng sandata",
+      "weapon": "Pag-upgrade ng armas",
+      "shield": "Pagkainvulnerability",
+      "wipe": "I-clear ang mga kaaway",
+      "repair": "Pag-aayos ng base",
+      "freeze": "I-freeze ang mga kaaway"
+    },
+    "tanksStage": "entablado",
+    "tanksEnemies": "Natitira ang mga kaaway",
+    "tanksPlayerStatus": "Manlalaro at base",
+    "tanksClear": "Nalinis ang entablado",
+    "tanksVictory": "Kumpleto na ang campaign",
+    "flappyFeathers": "Mga balahibo",
+    "flappySeriesComplete": "Kumpleto ang streak",
+    "flappySpareLife": "Mga ekstrang buhay",
+    "sound": "Tunog",
+    "muteSound": "I-mute ang tunog",
+    "unmuteSound": "Paganahin ang tunog",
+    "flappyPassages": "Dumaan ang mga pares ng kawayan",
+    "flappyRegions": {
+      "valley": "Lambak",
+      "waterfall": "Talon",
+      "gorge": "bangin"
+    },
+    "start": "Magsimula",
+    "restart": "Maglaro ulit",
+    "gameOver": "Tapos na ang laro",
+    "score": "Puntos",
+    "record": "Ang iyong pinakamahusay",
+    "generations": "Mga henerasyon",
+    "bestGenerations": "Karamihan sa mga henerasyon",
+    "howToPlay": "Mga kontrol",
+    "finish": "Tapusin",
+    "startHint": "Pindutin ang Start o anumang iba pang key para magsimula",
+    "descriptions": {
+      "signal-yard": "Ipadala ang bawat tren sa terminal na may katumbas na simbolo. Baguhin ang mga switch bago makarating sa kanila ang tren. Ang magkakasunod na paghahatid ay nakakakuha ng mga puntos ng bonus. Tatlong maling delivery ang nagtatapos sa round.",
+      "prism-foundry": "Punan ang mga hilera ng mga bumabagsak na kristal. Kapag nag-clear ang isang hilera, bumabagsak ang mga maluluwag na kristal sa bawat column at maaaring magsimula ng chain. Ang bawat nakalagay na piraso ay kumikita ng mga puntos, at ang mga chain ay kumikita ng higit pa.",
+      "ember-court": [
+        "Manalo ng dalawang maikling set para umabante sa mas mahigpit na karibal.",
+        "Ang isang set ay tumatagal ng apat na laro, na may tiebreak sa 3–3. Pindutin ang mga bonus gamit ang bola. Binibilang ng rekord ang iyong mga pagbabalik."
+      ],
+      "snake": "Kumain ng prutas, balutin ang mga gilid at iwasan ang iyong buntot. Ang prutas ay maaaring magbunga ng barya kapag walang coin o multiplier na aktibo. Pinalaki ng mga prutas at barya ang ahas. Ang mga barya ay nagpaparami ng mga puntos mula sa prutas sa pamamagitan ng 2, 3 o 4 hanggang sa matapos ang timer.",
+      "dino": [
+        "I-clear ang cacti at panoorin kung gaano kataas ang paglipad ng mga pterodactyl.",
+        "Ang bawat balakid na madadaanan mo ay nakakakuha ng puntos."
+      ],
+      "flappy-bird": [
+        "Makakuha ng isang puntos para sa bawat pass at isa para sa bawat balahibo.",
+        "Makatipid ng hanggang 3 puso. Pinoprotektahan ka ng bawat isa mula sa isang banggaan.",
+        "Abutin ang talon pagkatapos ng 10 pass at ang bangin pagkatapos ng 25."
+      ],
+      "game-of-life": "Lumikha ng pattern ng mga buhay na selula at panoorin itong umunlad. Buksan ang mga panuntunan ng Game of Life sa ibaba para sa isang detalyadong paliwanag.",
+      "night-circuit": "Iwasan ang trapiko habang ang bilis ay tumataas. Ang bawat kotseng madadaanan mo ay nakakakuha ng isang puntos. Ang mga gintong baterya ay nagbibigay ng limang puntos at isang one-hit na kalasag. Ang mga asul na orasan ay nagpapabagal sa trapiko sa loob ng apat na segundo.",
+      "tanks": [
+        "Ipagtanggol ang base sa 20 yugto. I-clear ang bawat tangke ng kaaway upang magpatuloy.",
+        "Kunin ang mga upgrade, shield, bomba, base repair, at pansamantalang pag-freeze ng kaaway."
+      ]
+    },
+    "up": "pataas",
+    "down": "Pababa",
+    "left": "Kaliwa",
+    "right": "Tama",
+    "controls": "Mga kontrol sa direksyon"
+  },
+  "portfolio": {
+    "follow": "Sumunod ka sa akin",
+    "roles": [
+      "Full Stack QA Engineer",
+      "Manu-manong QA Engineer"
+    ],
+    "testing": [
+      "Subukan ang automation",
+      "Manu-manong pagsubok",
+      "Pagsubok sa harapan",
+      "Pagsubok sa backend",
+      "Pagsubok sa web",
+      "Pagsubok sa mobile",
+      "Functional na pagsubok",
+      "Pagsubok ng system",
+      "Pagsubok sa pagsasama",
+      "End-to-end na pagsubok",
+      "UI/UX",
+      "API",
+      "Pagsubok sa usok",
+      "Pagsusuri ng regression",
+      "Bumuo ng pag-verify",
+      "Ulat at pagsubok sa lohika ng negosyo"
+    ],
+    "education": [
+      "2024 – 2025 | Automation QA Engineer | Quality Academy.",
+      "2023 – 2024 | Full Stack JavaScript Developer | Elbrus Bootcamp.",
+      "2021 – 2022 | Manual QA Engineer | Quality Academy.",
+      "2020 – kasalukuyan | Mga kurso sa Ingles | SkyEng, Duolingo, LinguaTrip.",
+      "2008 – 2015 | Bauman Moscow State Technical University | Faculty ng Radio Engineering | Disenyo at teknolohiya ng paggawa ng mga radioelectronic na aparato | Karaniwang marka: 4.05."
+    ],
+    "environments": {
+      "production": "Kapaligiran ng produksyon",
+      "development": "Kapaligiran sa pag-unlad"
+    }
+  },
+  "account": {
+    "roundSaving": "Sine-save ang resulta...",
+    "roundSaved": "Na-save ang resulta.",
+    "roundFailed": "Hindi ma-save ang resulta.",
+    "roundUnavailable": "Ang round na ito ay hindi na karapat-dapat para sa pag-save ng server.",
+    "roundGuest": "Gumagamit ang round na ito ng local guest record.",
+    "errors": {
+      "httpsRequired": "Kinakailangan ang isang secure na koneksyon sa HTTPS.",
+      "invalidOrigin": "Hindi ma-verify ang kahilingan. I-reload ang page at subukang muli.",
+      "passwordReused": "Pumili ng ibang bagong password.",
+      "rateLimited": "Masyadong maraming kahilingan. Pakisubukang muli mamaya.",
+      "signedOut": "Natapos na ang iyong session. Mag-sign in muli.",
+      "sessionChanged": "Nagbago ang iyong session. Buksan muli ang menu ng account.",
+      "busy": "Hintaying matapos ang kasalukuyang kahilingan.",
+      "invalidCategory": "Hindi available ang kategoryang ito ng laro.",
+      "invalidScore": "Ang marka ay nasa labas ng pinapayagang hanay."
+    }
+  }
+}

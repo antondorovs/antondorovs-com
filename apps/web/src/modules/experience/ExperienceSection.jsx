@@ -2,6 +2,8 @@ import { useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
 import { renderRichText } from '../../shared/i18n/renderRichText.jsx';
 import './ExperienceSection.css';
 
+const aiTools = ['OpenAI Codex', 'ChatGPT', 'Claude'];
+
 const cvLinks = [
   {
     key: 'en',
@@ -34,7 +36,7 @@ export function ExperienceSection() {
 
         <ExperienceGroup title={copy.experience.groups.work}>
           <div className="experience-section__timeline">
-            {copy.experience.work.map((job) => (
+            {copy.experience.work.map((job, index) => (
               <article className="experience-section__job" key={`${job.company}-${job.period}`}>
                 <div className="experience-section__job-main">
                   <div>
@@ -47,7 +49,7 @@ export function ExperienceSection() {
                 <p className="experience-section__description" dir="auto">{renderRichText(job.description)}</p>
                 <p className="experience-section__stack">
                   <strong>{copy.experience.techStack}</strong>
-                  <span>{job.stack}</span>
+                  <span>{index === 0 ? [job.stack.replace(/[.。]$/, ''), ...aiTools].join(', ') : job.stack}</span>
                 </p>
               </article>
             ))}
@@ -67,7 +69,7 @@ export function ExperienceSection() {
             {copy.experience.skillGroups.map((group) => (
               <section className="experience-section__skill-group" key={group.title}>
                 <h4>{group.title}</h4>
-                <p>{group.items.join(', ')}.</p>
+                <p>{(group.items.includes('WebStorm') ? [...group.items, ...aiTools] : group.items).join(', ')}.</p>
               </section>
             ))}
           </div>

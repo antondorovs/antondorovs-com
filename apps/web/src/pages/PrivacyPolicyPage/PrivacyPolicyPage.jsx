@@ -3,7 +3,6 @@ import { privacyAnalyticsSectionId } from '../../app/routes.js';
 import { Header } from '../../modules/header/Header.jsx';
 import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { useConsent } from '../../modules/privacy/ConsentProvider.jsx';
-import { accountPrivacyNotice } from '../../modules/privacy/privacyNotice.js';
 import '../../modules/privacy/PrivacyActionButton.css';
 import './PrivacyPolicyPage.css';
 
@@ -19,8 +18,7 @@ function PolicySection({ section }) {
 export function PrivacyPolicyPage({ showAnalyticsSection }) {
   const { copy, contentLanguageTag, contentLanguageDirection, privacyCopy } = useLanguage();
   const currentNotice = privacyCopy.notice;
-  const accountLanguage = contentLanguageTag === 'ru' ? 'ru' : 'en';
-  const accountNotice = accountPrivacyNotice[accountLanguage];
+  const accountNotice = copy.interface.notice;
   const { openSettings } = useConsent();
   const analyticsSection = useRef(null);
   const analyticsHeading = useRef(null);
@@ -41,7 +39,7 @@ export function PrivacyPolicyPage({ showAnalyticsSection }) {
         <article className="privacy-policy-page__content">
           <header className="privacy-policy-page__header">
             <h1>{copy.privacy.title}</h1>
-            <p lang={accountLanguage} dir="ltr">{accountNotice.lastUpdated}</p>
+            <p lang={contentLanguageTag} dir={contentLanguageDirection}>{accountNotice.lastUpdated}</p>
           </header>
 
           {copy.privacy.sections.slice(0, 4).map((section) => <PolicySection key={section.title} section={section} />)}
@@ -55,7 +53,7 @@ export function PrivacyPolicyPage({ showAnalyticsSection }) {
             {currentNotice.paragraphs.slice(3).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </section>
 
-          <div lang={accountLanguage} dir="ltr">
+          <div lang={contentLanguageTag} dir={contentLanguageDirection}>
             <PolicySection section={accountNotice} />
           </div>
 

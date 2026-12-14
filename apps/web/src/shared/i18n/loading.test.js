@@ -44,7 +44,7 @@ test('failed loads can be retried without discarding successful dictionaries', a
   assert.equal(await load('en'), english);
 });
 
-test('language preference uses explicit choice, then primary browser language, then English', () => {
+test('language preference uses explicit choice, then supported browser languages, then English', () => {
   const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
   const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
   const saved = new Map();
@@ -63,7 +63,10 @@ test('language preference uses explicit choice, then primary browser language, t
     saved.set(LANGUAGE_STORAGE_KEY, 'invalid');
     assert.equal(getPreferredLanguage(), 'ru');
     navigator.language = 'unsupported'; navigator.languages = ['unsupported', 'ru'];
-    assert.equal(getPreferredLanguage(), 'en', 'do not scan secondary browser languages');
+    assert.equal(getPreferredLanguage(), 'ru', 'use the first supported browser language');
+    navigator.languages = ['unsupported', 'in-ID'];
+    assert.equal(getPreferredLanguage(), 'id');
+    navigator.languages = ['unsupported'];
     window.localStorage.getItem = () => { throw new Error('Denied'); };
     assert.equal(getPreferredLanguage(), 'en');
     window.localStorage.setItem = () => { throw new Error('Denied'); };
