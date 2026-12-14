@@ -32,17 +32,23 @@ async function synthesize(language, toolRoot) {
   const ranges = {};
   let frame = 0;
   for (const [id, definition, example] of cards) {
-    const text = [definition, example].filter(Boolean).join(' ');
-    if (!text) continue;
-    const { samples, sampleRate: rate } = engine.synthesize(text, { rate: 175 });
-    if (rate !== sampleRate || !samples.length) throw new Error('Invalid speech for ' + language + '/' + id);
-    // The silent frames keep the encoder delay and the decoder warm-up outside the spoken text.
-    const frames = Math.ceil(samples.length / frameSamples) + 6;
-    const pcm = Buffer.alloc(frames * frameSamples * 2);
-    Buffer.from(samples.buffer, samples.byteOffset, samples.byteLength).copy(pcm, 3 * frameSamples * 2);
-    ranges[id] = [frame, frame + frames];
-    frame += frames;
-    if (!encoder.stdin.write(pcm)) await once(encoder.stdin, 'drain');
+    const clips = [];
+    for (const text of [definition, example]) {
+      if (!text) {
+        clips.push(null);
+        continue;
+      }
+      const { samples, sampleRate: rate } = engine.synthesize(text, { rate: 175 });
+      if (rate !== sampleRate || !samples.length) throw new Error('Invalid speech for ' + language + '/' + id);
+      // Silence keeps the encoder delay and decoder warm-up outside the speech.
+      const frames = Math.ceil(samples.length / frameSamples) + 6;
+      const pcm = Buffer.alloc(frames * frameSamples * 2);
+      Buffer.from(samples.buffer, samples.byteOffset, samples.byteLength).copy(pcm, 3 * frameSamples * 2);
+      clips.push([frame, frame + frames]);
+      frame += frames;
+      if (!encoder.stdin.write(pcm)) await once(encoder.stdin, 'drain');
+    }
+    ranges[id] = clips;
   }
   encoder.stdin.end();
   const [code] = await exit;
@@ -60,8 +66,8 @@ async function synthesize(language, toolRoot) {
   const revision = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
   const file = language + '-context-' + revision + '.mp3';
   await writeFile(new URL(file, mediaRoot), bytes);
-  const index = Object.fromEntries(Object.entries(ranges).map(([id, [start, end]]) =>
-    [id, [offsets[start], offsets[end] - offsets[start]]]));
+  const index = Object.fromEntries(Object.entries(ranges).map(([id, clips]) =>
+    [id, clips.map(range => range && [offsets[range[0]], offsets[range[1]] - offsets[range[0]]])]));
   await writeFile(new URL(language + '-context.json', textRoot), JSON.stringify({ file, clips: index }) + '\n');
   console.log(language, Object.keys(index).length, file, bytes.length);
 }

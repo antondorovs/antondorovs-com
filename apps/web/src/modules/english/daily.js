@@ -1,8 +1,8 @@
 import { shuffled } from '../../shared/shuffled.js';
 
 export const dailyLimit = 20;
-export const wordGoals = [10, 20, 50, 100];
-export const supportedWordGoal = goal => wordGoals.includes(goal) || goal === 30 || goal === 40;
+export const wordGoals = [10, 20, 30, 50, 100];
+export const supportedWordGoal = goal => wordGoals.includes(goal) || goal === 40;
 export const directions = ['ru-en', 'en-ru'];
 export const ratingLevels = ['Again', 'Hard', 'Good', 'Easy'];
 
@@ -74,29 +74,9 @@ export function startWordRound(cards, history, day, kind = 'daily', ordered = fa
 }
 
 export function adjustWordGoal(round, cards, history, day, goal, ordered) {
-  if (!round || round.goal === goal || round.day !== day) return round;
-  if (round.kind !== 'daily' && round.pending.length) return round;
-  const today = new Set(doneToday(history, day));
-  const remainingGoal = Math.max(0, goal - today.size);
-  if (!round.pending.length) {
-    return remainingGoal ? startWordRound(cards, history, day, 'daily', ordered, goal) : { ...round, goal };
-  }
-
-  // Keep both directions of any word the learner has already started.
-  const outstanding = new Set(round.pending.map(item => item.id));
-  const kept = new Set(round.touched.filter(id => outstanding.has(id)));
-  if (round.revealed || round.wrong.length) kept.add(round.pending[0].id);
-  for (const { id } of round.pending) {
-    if (kept.size >= remainingGoal) break;
-    kept.add(id);
-  }
-  const completed = round.ids.filter(id => !outstanding.has(id));
-  const candidates = cards.map(card => card.id).filter(id => !today.has(id) && !kept.has(id));
-  const newIds = remainingGoal > kept.size
-    ? drawWords(candidates, history, day, remainingGoal - kept.size, ordered, true) : [];
-  const pending = [...round.pending.filter(item => kept.has(item.id)), ...wordQuestions(newIds)];
-  const answer = pending[0] === round.pending[0] ? {} : blankAnswer;
-  return { ...round, ...answer, goal, ids: [...completed, ...kept, ...newIds], pending };
+  if (!round || round.goal === goal) return round;
+  const kind = round.kind === 'new' && round.pending.length ? 'new' : 'daily';
+  return startWordRound(cards, history, day, kind, ordered, goal);
 }
 
 export function restoreWordRound(saved, cards, day) {

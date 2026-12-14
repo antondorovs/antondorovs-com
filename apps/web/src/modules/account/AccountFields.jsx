@@ -1,4 +1,5 @@
-import { useId, useMemo, useRef, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
+import { Dropdown } from '../../shared/ui/Dropdown.jsx';
 import { countryCodes, phoneRegion } from './countryData.js';
 import { CountryFlag, countryName } from './CountryFlag.jsx';
 
@@ -80,8 +81,6 @@ export function CountryGlobe() {
 export function CountryField({ value, onChange, copy, error }) {
   const errorId = useId();
   const [search, setSearch] = useState('');
-  const summary = useRef(null);
-  const panel = useRef(null);
   const options = useMemo(() => {
     const collator = new Intl.Collator(copy.lang, { sensitivity: 'base' });
     return countryCodes.map((code) => ({ code, name: countryName(code, copy.lang) }))
@@ -90,46 +89,35 @@ export function CountryField({ value, onChange, copy, error }) {
   const query = search.trim().toLocaleLowerCase(copy.lang);
   const matches = options.filter(({ code, name }) => !query ||
     name.toLocaleLowerCase(copy.lang).includes(query) || code.toLowerCase().includes(query));
-  const choose = (event, code) => {
-    onChange(code);
-    event.currentTarget.closest('details').open = false;
-    summary.current.focus();
-  };
   return (
     <div className="account-field">
       <span>{copy.country}</span>
-      <details className="account-country" onToggle={(event) => {
-        if (event.currentTarget.open) panel.current?.scrollIntoView({ block: 'nearest' });
-        else setSearch('');
-      }} onKeyDown={(event) => {
-        if (event.key !== 'Escape' || !event.currentTarget.open) return;
-        event.preventDefault();
-        event.stopPropagation();
-        event.currentTarget.open = false;
-        summary.current.focus();
-      }}>
-        <summary ref={summary} aria-label={value ? `${copy.country}: ${countryName(value, copy.lang)}` : copy.country}
-          aria-invalid={error ? true : undefined} aria-describedby={error ? errorId : undefined}>
-          {value ? <><CountryFlag code={value} locale={copy.lang} decorative />
-            <span>{countryName(value, copy.lang)}</span></> : <><CountryGlobe /><span className="account-country__placeholder">{copy.chooseCountry}</span></>}
-        </summary>
-        <div ref={panel} className="account-country__panel">
-          <div className="account-country__search">
-            <input type="search" aria-label={copy.country} placeholder={copy.country}
-              value={search} onChange={(event) => setSearch(event.target.value)} />
-            {value && <button type="button" aria-label={copy.noCountry} title={copy.noCountry}
-              onClick={(event) => choose(event, '')}><CountryGlobe /></button>}
+      <Dropdown className="account-country"
+        label={value ? copy.country + ', ' + countryName(value, copy.lang) : copy.chooseCountry}
+        invalid={error ? true : undefined} describedBy={error ? errorId : undefined}
+        onClose={() => setSearch('')}
+        value={value ? <><CountryFlag code={value} locale={copy.lang} decorative />
+          <span>{countryName(value, copy.lang)}</span></> : <><CountryGlobe /><span className="account-country__placeholder">{copy.chooseCountry}</span></>}>
+        {close => (
+          <div className="account-country__panel">
+            <div className="account-country__search">
+              <input type="search" aria-label={copy.country} placeholder={copy.country} data-dropdown-focus
+                value={search} onChange={event => setSearch(event.target.value)} />
+              {value && <button type="button" aria-label={copy.noCountry} title={copy.noCountry}
+                onClick={() => { onChange(''); close(); }}><CountryGlobe /></button>}
+            </div>
+            <div className="account-country__options">
+              {matches.map(({ code, name }) => (
+                <button key={code} type="button" aria-current={code === value ? 'true' : undefined}
+                  onClick={() => { onChange(code); close(); }}>
+                  <CountryFlag code={code} locale={copy.lang} decorative />
+                  {name}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="account-country__options site-scrollbar">
-            {matches.map(({ code, name }) => (
-              <button key={code} type="button" onClick={(event) => choose(event, code)}>
-                <CountryFlag code={code} locale={copy.lang} decorative />
-                {name}
-              </button>
-            ))}
-          </div>
-        </div>
-      </details>
+        )}
+      </Dropdown>
       <input type="hidden" name="country" value={value} />
       <FieldError id={errorId}>{error}</FieldError>
     </div>

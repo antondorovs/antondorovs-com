@@ -33,7 +33,7 @@ export default [
       ["Nos ___ viajar en tren.","Нам нравится ездить поездом.","gusta","gustan | gustamos | gustáis","Инфинитив viajar требует единственного числа — gusta."],
       ["Invité a las dos vecinas. ___ invité ayer.","Я пригласил обеих соседок. Я пригласил их вчера.","Las","Los | La | Lo","Для прямого дополнения женского рода во множественном числе используется las."],
   ]),
-  grammarTopic("past", "Pretérito indefinido и imperfecto",
+  grammarTopic("past", "Простое и незавершённое прошедшее время",
     "Indefinido описывает отдельное завершённое событие. Imperfecto передаёт обстоятельства, привычки или действие, которое уже шло.", [
       ["Ayer ___ a Ana a las cinco.","Вчера я увидел Ану в пять.","vi","veo | veré | veíamos","Завершённое событие выражено формой vi."],
       ["De niña, Julia ___ al parque cada domingo.","В детстве Хулия ходила в парк каждое воскресенье.","iba","fuiste | irá | va","Для регулярного прошлого используется imperfecto. У ir нужная форма — iba."],
@@ -57,7 +57,7 @@ export default [
       ["Tengo que terminarlo ___ el lunes.","Я должна закончить это к понедельнику.","para","por | sobre | con","Para con fecha указывает на срок."],
       ["Estudio español ___ hablar con mis vecinos.","Я учу испанский, чтобы разговаривать с соседями.","para","por | tras | salvo","Цель действия выражена para + инфинитивом."],
   ]),
-  grammarTopic("subjunctive", "Вводный subjuntivo",
+  grammarTopic("subjunctive", "Введение в сослагательное наклонение",
     "Subjuntivo используется в придаточных с выражением желания, сомнения или необходимости. После quiero que, dudo que и es importante que выбор формы зависит от подлежащего придаточного.", [
       ["Quiero que tú ___ mañana.","Я хочу, чтобы ты завтра пришёл.","vengas","vienes | vengo | vienen","После quiero que нужна форма subjuntivo. Для tú это vengas."],
       ["Es importante que ustedes ___ a tiempo.","Важно, чтобы вы пришли вовремя.","lleguen","llegan | llegamos | llega","В выражении необходимости используется subjuntivo. Для ustedes нужна форма lleguen."],

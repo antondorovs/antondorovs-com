@@ -7,12 +7,10 @@ import './Footer.css';
 const environmentLinks = [
   {
     key: 'production',
-    label: 'Production',
     href: 'https://antondorovs.com/',
   },
   {
     key: 'development',
-    label: 'Development',
     href: 'https://dev.antondorovs.com',
   },
 ];
@@ -37,8 +35,8 @@ export function Footer() {
         <p className="site-footer__env-title">{copy.footer.environmentsTitle}</p>
         <nav className="site-footer__env-links" aria-label={copy.footer.environmentsTitle}>
           {environmentLinks.map((link) => (
-            <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
-              {copy.footer.environments[link.key] ?? link.label}
+            <a key={link.key} href={link.href} target="_blank" rel="noopener noreferrer">
+              {copy.footer.environments[link.key]}
             </a>
           ))}
         </nav>

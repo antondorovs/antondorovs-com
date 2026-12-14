@@ -1,5 +1,5 @@
 import { useVocabularyAudio } from '../languages/useVocabularyAudio.js';
-import { Icon } from './PracticeUI.jsx';
+import { SoundButton } from './PracticeUI.jsx';
 import { ratingLevels } from './daily.js';
 import { vocabulary } from './data/lessons.js';
 import { ipa } from './data/pronunciation.js';
@@ -18,10 +18,7 @@ function WordCard({ card, direction, deck, update, copy, onRate, autoplay }) {
     id: card.id, term: card.term, definition: meaning, example: card.example, lang: 'en-US', language: 'en',
   });
 
-  const playback = (
-    <button className="english__speak" type="button" aria-label={copy.pronounce}
-      title={copy.pronounce} onClick={() => speech.play()}><Icon name="sound" /></button>
-  );
+  const playback = <SoundButton lang={copy.lang} label={copy.pronounce} onPlay={() => speech.play()} />;
   return (
     <>
       <div className="english__word">
@@ -36,8 +33,12 @@ function WordCard({ card, direction, deck, update, copy, onRate, autoplay }) {
           <p className="english__translation" lang={targetLang}>{answer}</p>
           {toEnglish && playback}
         </div>
-        {meaning && <p className="english__definition" lang="en">{meaning}</p>}
-        {card.example && <p className="english__example" lang="en">{card.example}</p>}
+        {meaning && <p className="english__definition" lang="en">
+          {meaning}{' '}<SoundButton lang={copy.lang} label={copy.playDefinition} onPlay={() => speech.play('definition')} />
+        </p>}
+        {card.example && <p className="english__example" lang="en">
+          {card.example}{' '}<SoundButton lang={copy.lang} label={copy.playExample} onPlay={() => speech.play('example')} />
+        </p>}
       </div>
       <AnswerChoices columns lang={targetLang} copy={copy}
         createChoices={() => deck.choices ?? wordChoices(card, direction)}
@@ -49,20 +50,20 @@ function WordCard({ card, direction, deck, update, copy, onRate, autoplay }) {
             return;
           }
           update({ deck: { ...deck, choices, draft: choice, revealed: true } });
-          if (autoplay) void speech.play(true);
+          if (autoplay) void speech.play('all');
         }} />
       <div className="english__rating english__reserved" role="group" aria-label={copy.rate}
         aria-hidden={!deck.revealed} inert={!deck.revealed}>
         {ratingLevels.map(level => (
-          <button key={level} data-rating={level.toLowerCase()} lang="en"
+          <button key={level} data-rating={level.toLowerCase()}
             onClick={() => {
               speech.stop();
               onRate(level);
-            }}>{level}</button>
+            }}>{copy.ratings[level]}</button>
         ))}
       </div>
       {deck.revealed && card.image && <img className="english__word-image" src={card.image} alt="" />}
-      {speech.audioError && <p className="english__muted" role="status">{speech.audioError === 'word' ? copy.audioUnavailable : copy.contextAudioUnavailable}</p>}
+      {speech.audioError && <p className="english__muted" role="status">{copy.audioUnavailable}</p>}
     </>
   );
 }
@@ -72,7 +73,7 @@ export function Words({ copy, deck, update, onRate, autoplay }) {
   const card = vocabulary.find(item => item.id === current.id);
   return (
     <section className="english__panel">
-      <WordCard key={current.id + ':' + current.direction} card={card} direction={current.direction}
+      <WordCard key={deck.goal + ':' + current.id + ':' + current.direction} card={card} direction={current.direction}
         deck={deck} update={update} copy={copy} onRate={onRate} autoplay={autoplay} />
     </section>
   );

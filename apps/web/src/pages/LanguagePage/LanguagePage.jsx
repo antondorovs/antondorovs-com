@@ -1,11 +1,12 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Header } from '../../modules/header/Header.jsx';
+import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { useAccount } from '../../modules/account/AccountProvider.jsx';
 import { AnswerChoices } from '../../modules/english/AnswerChoices.jsx';
 import { Grammar } from '../../modules/english/Grammar.jsx';
-import { Icon } from '../../modules/english/PracticeUI.jsx';
+import { Icon, SoundButton } from '../../modules/english/PracticeUI.jsx';
 import { PracticeStats } from '../../modules/english/WordStats.jsx';
-import { getEnglishCopy } from '../../modules/english/copy.js';
+import { getTrainerCopy } from '../../modules/english/copy.js';
 import { localDay, ratingLevels } from '../../modules/english/daily.js';
 import { recordGrammarChoice, restoreTopic } from '../../modules/english/grammarPractice.js';
 import { languageWordChoices } from '../../modules/languages/deck.js';
@@ -24,16 +25,7 @@ const courseLoaders = {
   zh: () => Promise.all([import('../../modules/languages/decks/zh.json'), import('../../modules/languages/grammar/zh.js')]),
 };
 
-const labels = {
-  fr: 'Французский', sr: 'Сербский · латиница', es: 'Испанский', de: 'Немецкий', zh: 'Китайский',
-};
 const modes = ['words', 'grammar', 'stats'];
-const copy = {
-  ...getEnglishCopy('ru'),
-  words: 'Слова',
-  learnedDefinition: 'Слово засчитывается после всех успешных повторений в обоих направлениях.',
-};
-const ratings = { Again: 'Снова', Hard: 'Трудно', Good: 'Хорошо', Easy: 'Легко' };
 
 const courseViews = Object.fromEntries(Object.entries(courseLoaders).map(([id, load]) => [
   id, lazy(async () => {
@@ -61,17 +53,13 @@ function restore(key, topics) {
   };
 }
 
-function CourseWord({ course, cards, card, item, deck, onAnswer, onRate, autoplay }) {
+function CourseWord({ course, cards, card, item, deck, onAnswer, onRate, autoplay, copy }) {
   const playback = useVocabularyAudio({ ...card, lang: course.speechLang, language: course.id });
   const toTarget = item.direction === 'ru-en';
   const answer = toTarget ? card.term : card.translation;
   const targetLang = toTarget ? course.lang : 'ru';
 
-  const audio = (
-    <button className="english__speak" type="button" aria-label={copy.pronounce} title={copy.pronounce} onClick={() => playback.play()}>
-      <Icon name="sound" />
-    </button>
-  );
+  const audio = <SoundButton lang={copy.lang} label={copy.pronounce} onPlay={() => playback.play()} />;
 
   return (
     <section className="english__panel">
@@ -80,7 +68,7 @@ function CourseWord({ course, cards, card, item, deck, onAnswer, onRate, autopla
           <h2 lang={toTarget ? 'ru' : course.lang}>{toTarget ? card.translation : card.term}</h2>
           {!toTarget && audio}
         </div>
-        {toTarget && card.hint && <p className="english__muted">{card.hint}</p>}
+        {toTarget && card.hint && <p className="english__muted" lang="ru">{card.hint}</p>}
         {!toTarget && card.reading && <p className="english__cue" lang="zh-Latn-pinyin">{card.reading}</p>}
       </div>
       <div className="english__word-answer english__reserved" role="status" aria-hidden={!deck.revealed} inert={!deck.revealed}>
@@ -91,8 +79,12 @@ function CourseWord({ course, cards, card, item, deck, onAnswer, onRate, autopla
         {toTarget && card.reading && <p className="english__cue" lang="zh-Latn-pinyin">{card.reading}</p>}
         {!toTarget && card.hint && <p className="english__muted">{card.hint}</p>}
         {card.ipa && <p className="english__muted" lang="fr">/{card.ipa}/</p>}
-        {card.definition && <p className="english__definition" lang={course.lang}>{card.definition}</p>}
-        {card.example && <p className="english__example" lang={course.lang}>{card.example}</p>}
+        {card.definition && <p className="english__definition" lang={course.lang}>
+          {card.definition}{' '}<SoundButton lang={copy.lang} label={copy.playDefinition} onPlay={() => playback.play('definition')} />
+        </p>}
+        {card.example && <p className="english__example" lang={course.lang}>
+          {card.example}{' '}<SoundButton lang={copy.lang} label={copy.playExample} onPlay={() => playback.play('example')} />
+        </p>}
         {card.exampleTranslation && <p className="english__muted" lang="ru">{card.exampleTranslation}</p>}
       </div>
       <AnswerChoices columns lang={targetLang} copy={copy}
@@ -100,22 +92,22 @@ function CourseWord({ course, cards, card, item, deck, onAnswer, onRate, autopla
         wrong={deck.wrong} correct={deck.revealed ? answer : undefined}
         onAnswer={(choice, choices) => {
           onAnswer(choice, choices, answer);
-          if (autoplay && choice === answer) void playback.play(true);
+          if (autoplay && choice === answer) void playback.play('all');
         }} />
       <div className="english__rating english__reserved" role="group" aria-label={copy.rate}
         aria-hidden={!deck.revealed} inert={!deck.revealed}>
         {ratingLevels.map(level => (
           <button key={level} type="button" data-rating={level.toLowerCase()} onClick={() => { playback.stop(); onRate(level); }}>
-            {ratings[level]}
+            {copy.ratings[level]}
           </button>
         ))}
       </div>
-      {playback.audioError && <p className="english__muted" role="status">{playback.audioError === 'word' ? copy.audioUnavailable : copy.contextAudioUnavailable}</p>}
+      {playback.audioError && <p className="english__muted" role="status">{copy.audioUnavailable}</p>}
     </section>
   );
 }
 
-function LanguagePractice({ course, cards, cardsById, topics, profile, openSettings }) {
+function LanguagePractice({ course, cards, cardsById, topics, profile, openSettings, copy, name }) {
   const key = 'anton-language-practice:v1:' + course.id;
   const [state, setState] = useState(() => restore(key, topics));
   const [unsaved, setUnsaved] = useState(false);
@@ -140,8 +132,8 @@ function LanguagePractice({ course, cards, cardsById, topics, profile, openSetti
 
   return (
     <main className="content-section english language-course">
-      <h1 className="visually-hidden-counter">{labels[course.id]}</h1>
-      <div className="english__modes" role="group" aria-label="Режим занятия">
+      <h1 className="visually-hidden-counter">{name}</h1>
+      <div className="english__modes" role="group" aria-label={copy.heading}>
         {modes.map(option => (
           <button key={option} type="button" aria-pressed={mode === option}
             onClick={() => setState(current => ({ ...current, mode: option }))}>
@@ -152,23 +144,23 @@ function LanguagePractice({ course, cards, cardsById, topics, profile, openSetti
       {(unsaved || words.unsaved) && <p role="alert">{copy.unsaved}</p>}
       {words.syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
       {mode === 'words' && (
-        <WordSession practice={words} language="ru" openSettings={openSettings} signedIn={Boolean(profile.csrf)}>
+        <WordSession practice={words} copy={copy} openSettings={openSettings} signedIn={Boolean(profile.csrf)}>
           {deck => {
             const item = deck.pending[0];
-            return <CourseWord key={item.id + ':' + item.direction} course={course} cards={cards}
-              card={cardsById.get(item.id)} item={item} deck={deck} onAnswer={answerWord} onRate={words.rate} autoplay={profile.autoplay} />;
+            return <CourseWord key={deck.goal + ':' + item.id + ':' + item.direction} course={course} cards={cards}
+              card={cardsById.get(item.id)} item={item} deck={deck} copy={copy} onAnswer={answerWord} onRate={words.rate} autoplay={profile.autoplay} />;
           }}
         </WordSession>
       )}
       {mode === 'grammar' && (
-        <Grammar copy={copy} topics={topics} lang={course.lang} round={grammar.round}
+        <Grammar copy={copy} topics={topics} lang={course.lang} courseId={course.id} round={grammar.round}
           update={patch => setState(current => ({ ...current, grammar: { ...current.grammar, ...patch } }))}
           submit={(task, choice) => setState(current => ({
             ...current, grammar: recordGrammarChoice(current.grammar, task, choice, localDay()),
           }))} />
       )}
       {mode === 'stats' && (
-        <PracticeStats copy={copy} stats={words.stats} grammarHistory={grammar.history} ratingLabels={ratings} />
+        <PracticeStats copy={copy} stats={words.stats} grammarHistory={grammar.history} />
       )}
     </main>
   );
@@ -176,6 +168,8 @@ function LanguagePractice({ course, cards, cardsById, topics, profile, openSetti
 
 export default function LanguagePage({ course }) {
   const { user, csrf, status } = useAccount();
+  const { language, copy: siteCopy } = useLanguage();
+  const copy = getTrainerCopy(language);
   const { openSettings, settingsDialog } = useWordSettings();
   const profile = user && !user.mustChangePassword
     ? { key: 'account:' + (user.id ?? user.nickname), csrf, goal: user.dailyWordGoal, autoplay: user.autoplayWords !== false }
@@ -184,9 +178,10 @@ export default function LanguagePage({ course }) {
   return (
     <>
       <Header activeKey="languages" />
-      <div className="site-page-content" dir="ltr" lang="ru">
-        <Suspense fallback={<LoadingIndicator label="Загружаем тренажёр…" />}>
-          {status !== 'loading' && <Practice key={profile.key} course={course} profile={profile} openSettings={openSettings} />}
+      <div className="site-page-content" dir="ltr" lang={copy.lang}>
+        <Suspense fallback={<LoadingIndicator label={copy.loading} />}>
+          {status !== 'loading' && <Practice key={profile.key} course={course} profile={profile} openSettings={openSettings}
+            copy={copy} name={siteCopy.interface.trainer.names[course.id]} />}
         </Suspense>
       </div>
       {settingsDialog}

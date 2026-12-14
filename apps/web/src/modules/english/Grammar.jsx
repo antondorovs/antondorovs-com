@@ -1,4 +1,6 @@
 import { useId, useState } from 'react';
+import { DropdownChoices } from '../../shared/ui/Dropdown.jsx';
+import { grammarTitle } from '../languages/grammarTitles.js';
 import { solution } from './answers.js';
 import { randomTopic } from './practice.js';
 import { grammarScore, startTopic } from './grammarPractice.js';
@@ -63,9 +65,7 @@ function TopicReview({ copy, tasks, answers, lang }) {
   );
 }
 
-export function Grammar({ copy, round, update, submit, topics, translations, onStart, lang = 'en' }) {
-  const [showTopics, setShowTopics] = useState(false);
-  const topicsId = useId();
+export function Grammar({ copy, round, update, submit, topics, translations, onStart, lang = 'en', courseId = 'en' }) {
   const topic = topics.find(item => item.id === round.seriesId);
   const tasks = round.order.map(id => topic.tasks.find(task => task.id === id));
   const task = tasks[round.page];
@@ -73,7 +73,6 @@ export function Grammar({ copy, round, update, submit, topics, translations, onS
   const move = page => update({ round: { ...round, page } });
 
   function start(selected) {
-    setShowTopics(false);
     if (onStart) onStart(selected);
     else update({ round: startTopic(selected) });
   }
@@ -82,26 +81,16 @@ export function Grammar({ copy, round, update, submit, topics, translations, onS
     <>
       <section className="english__panel english__grammar">
         <div className="english__topic">
-          <h2>
-            <button type="button" aria-expanded={showTopics} aria-controls={topicsId}
-              onClick={() => setShowTopics(!showTopics)}>
-              <span className="visually-hidden-counter">{copy.chooseTopic}: </span>
-              {topic.title[copy.lang]}<Icon name="chevron" />
-            </button>
-          </h2>
-          <ul className="site-scrollbar" id={topicsId} hidden={!showTopics} aria-label={copy.chooseTopic}>
-            {topics.map(item => (
-              <li key={item.id}>
-                <button type="button" aria-current={item.id === topic.id ? 'true' : undefined}
-                  onClick={() => start(item)}>{item.title[copy.lang]}</button>
-              </li>
-            ))}
-          </ul>
+          <DropdownChoices label={copy.chooseTopic} value={topic.id}
+            options={topics.map(item => ({ id: item.id, label: grammarTitle(item, courseId, copy.lang) }))}
+            onChange={id => {
+              if (id !== topic.id) start(topics.find(item => item.id === id));
+            }} />
         </div>
         {topic.rule && (
           <details className="english__review language-course__rule">
-            <summary>Правило</summary>
-            <p>{topic.rule}</p>
+            <summary>{copy.rule}</summary>
+            <p lang="ru">{topic.rule}</p>
           </details>
         )}
         {round.finished ? (

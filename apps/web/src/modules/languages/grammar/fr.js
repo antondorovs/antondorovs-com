@@ -33,7 +33,7 @@ export default [
       ["Elle ___a pas de vélo.","У неё нет велосипеда.","n’","ne | ni | le","Перед a пишется n’. После отрицания un vélo обычно превращается в de vélo."],
       ["Il ne vient ___ le lundi.","По понедельникам он не приходит.","pas","que | rien | de","В обычном отрицании используются ne и pas."],
   ]),
-  grammarTopic("compose", "Passé composé",
+  grammarTopic("compose", "Составное прошедшее время",
     "Для завершённого события используют вспомогательный avoir или être и причастие. С être причастие обычно согласуется с подлежащим.", [
       ["Hier, j’___ regardé ce film.","Вчера я посмотрел этот фильм.","ai","suis | as | avons","Regarder образует passé composé с avoir. Для je нужна форма ai."],
       ["Marie ___ arrivée à huit heures.","Мари приехала в восемь часов.","est","a | ont | sommes","Arriver образует passé composé с être."],

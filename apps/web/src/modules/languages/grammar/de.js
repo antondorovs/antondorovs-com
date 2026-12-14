@@ -49,7 +49,7 @@ export default [
       ["Er ist um sechs Uhr ___.","Он встал в шесть часов.","aufgestanden","geaufstanden | aufstehen | aufsteht","От aufstehen образуется aufgestanden."],
       ["Habt ihr den Film ___?","Вы посмотрели фильм?","gesehen","gesehen seid | sehen | seht","Partizip II от sehen — gesehen."],
   ]),
-  grammarTopic("negation", "Nicht и kein",
+  grammarTopic("negation", "Отрицание с nicht и kein",
     "Kein заменяет неопределённый артикль или отрицает существительное без артикля. Nicht отрицает глагол, качество или другой элемент предложения.", [
       ["Ich habe ___ Auto.","У меня нет машины.","kein","keine | keinen | nicht","Auto среднего рода. Akkusativ среднего рода — kein."],
       ["Sie trinkt ___ Milch.","Она не пьёт молоко.","keine","kein | keinen | keiner","Milch женского рода. Отрицательное дополнение — keine Milch."],

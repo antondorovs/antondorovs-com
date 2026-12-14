@@ -18,7 +18,7 @@ function saveLanguagePreferences(PDO $db, string $userId, array $body): array
     $autoplay = $body['autoplayWords'] ?? null;
     $hasGoal = array_key_exists('dailyWordGoal', $body);
     $hasAutoplay = array_key_exists('autoplayWords', $body);
-    if ((!$hasGoal && !$hasAutoplay) || ($hasGoal && !in_array($goal, [10, 20, 50, 100], true))
+    if ((!$hasGoal && !$hasAutoplay) || ($hasGoal && !in_array($goal, [10, 20, 30, 50, 100], true))
         || ($hasAutoplay && !is_bool($autoplay))) {
         throw new AccountProblem(422, 'invalidRequest');
     }

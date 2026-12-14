@@ -1,8 +1,20 @@
+import { trainerTranslations } from './trainerTranslations.js';
+
 const ru = {
+  playDefinition: 'Прослушать определение', playExample: 'Прослушать пример', rule: 'Правило',
+  loading: 'Загружаем прогресс…',
+  wordProgress: (done, total) => `В этом занятии ${done} из ${total} слов`,
+  wordsToday: count => `Слов за сегодня: ${count}`,
+  sessionResults: 'Отлично! Занятие завершено',
+  settings: ['Дневную цель можно изменить в разделе «', 'Языки', '» в аккаунте.'],
+  accountStorage: 'Оценки слов сохраняются в аккаунте.',
+  keepGoing: 'Хотите позаниматься ещё?',
+  reviewToday: count => `Повторить слова за сегодня (${count})`,
+  practiceMore: count => `Взять ещё ${count} слов`,
+  ratings: { Again: 'Снова', Hard: 'Трудно', Good: 'Хорошо', Easy: 'Легко' },
   lang: 'ru',
-  heading: 'Тренажёр', words: 'Повторить слова', grammar: 'Грамматика', stats: 'Статистика',
+  heading: 'Тренажёр', words: 'Слова', grammar: 'Грамматика', stats: 'Статистика',
   today: 'За сегодня', pronounce: 'Прослушать слово', audioUnavailable: 'Озвучка недоступна в этом браузере.',
-  contextAudioUnavailable: 'Браузеру нужен голос на этом языке, чтобы прочитать пояснение и пример.',
   translate: 'Перевести', hideTranslation: 'Скрыть перевод', rate: 'Оцени сложность',
   chooseTopic: 'Выбрать тему', randomTopic: 'Следующая случайная тема', repeatTopic: 'Повторить тему',
   nextGrammarSet: 'Следующие 10 заданий',
@@ -27,10 +39,20 @@ const ru = {
 };
 
 const en = {
+  playDefinition: 'Play definition', playExample: 'Play example', rule: 'Rule',
+  loading: 'Loading your progress…',
+  wordProgress: (done, total) => `${done} of ${total} words this session`,
+  wordsToday: count => `${count} ${count === 1 ? 'word' : 'words'} practiced today`,
+  sessionResults: 'Well done! Session complete',
+  settings: ['You can change your daily goal under ', 'Languages', ' in your account.'],
+  accountStorage: 'Word ratings are saved to your account.',
+  keepGoing: 'Want to practice some more?',
+  reviewToday: count => `Review today’s words (${count})`,
+  practiceMore: count => `Practice ${count} more words`,
+  ratings: { Again: 'Again', Hard: 'Hard', Good: 'Good', Easy: 'Easy' },
   lang: 'en',
   heading: 'Language Lab', words: 'Review words', grammar: 'Grammar', stats: 'Progress',
   today: 'Today', pronounce: 'Play pronunciation', audioUnavailable: 'Audio is unavailable in this browser.',
-  contextAudioUnavailable: 'Your browser needs an English voice to read the definition and example.',
   translate: 'Translate', hideTranslation: 'Hide translation', rate: 'Rate the difficulty',
   chooseTopic: 'Choose a topic', randomTopic: 'Random next topic', repeatTopic: 'Next set in this topic',
   nextGrammarSet: 'Practice the next 10 questions',
@@ -54,4 +76,6 @@ const en = {
   syncUnavailable: 'Sync is unavailable. Your ratings are saved in this browser.',
 };
 
-export const getEnglishCopy = language => language === 'ru' ? ru : en;
+const copies = { en, ru, ...trainerTranslations };
+
+export const getTrainerCopy = language => Object.hasOwn(copies, language) ? copies[language] : en;

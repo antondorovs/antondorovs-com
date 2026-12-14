@@ -141,10 +141,16 @@
 .english__reserved[aria-hidden='true'] { visibility: hidden; }
 
 .english .english__speak {
-  width: 44px;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  min-height: 32px;
   padding: 0;
-  flex: 0 0 44px;
+  vertical-align: middle;
+  flex: none;
 }
+
+.english__speak svg { width: 16px; height: 16px; }
 
 .english__word-image {
   max-width: min(240px, 100%);
@@ -178,35 +184,6 @@
 }
 
 .english__topic { margin-bottom: 18px; }
-.english__topic h2 { font-size: 1.05em; }
-.english__topic h2 button {
-  justify-content: space-between;
-  width: 100%;
-  font-weight: 700;
-  text-align: left;
-}
-
-.english__topic [aria-expanded='true'] svg { transform: rotate(180deg); }
-
-.english__topic ul {
-  list-style: none;
-  max-height: min(50dvh, 360px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  margin-top: 6px;
-  border: var(--line);
-  border-radius: var(--ui-radius);
-}
-
-.english__topic li + li { border-top: var(--line); }
-.english__topic li button {
-  justify-content: flex-start;
-  width: 100%;
-  border: 0;
-  border-radius: var(--ui-radius);
-  text-align: left;
-}
-.english__topic li button[aria-current='true'] { background: var(--color-surface); font-weight: 700; }
 
 .english__question-nav {
   display: grid;
@@ -435,10 +412,29 @@
 
 .english__word-progress {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
   align-items: center;
   gap: 4px 12px;
   font-size: .9em;
+}
+
+.english__word-progress > :first-child {
+  grid-column: 2;
+  text-align: center;
+}
+
+.english__word-progress > :last-child {
+  grid-column: 3;
+  text-align: right;
+}
+
+@media (max-width: 560px) {
+  .english__word-progress {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .english__word-progress > :first-child { grid-area: 1 / 1 / span 1 / span 2; }
+  .english__word-progress > :last-child { grid-area: 2 / 2; }
 }
 
 .english .english__settings-link {

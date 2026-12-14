@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Header } from '../../modules/header/Header.jsx';
+import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { useAccount } from '../../modules/account/AccountProvider.jsx';
-import { getEnglishCopy } from '../../modules/english/copy.js';
+import { getTrainerCopy } from '../../modules/english/copy.js';
 import { lessons, vocabulary } from '../../modules/english/data/lessons.js';
 import { localDay } from '../../modules/english/daily.js';
 import { WordSession, useWordSettings } from '../../modules/languages/WordSession.jsx';
@@ -101,7 +102,7 @@ function Practice({ copy, profile, openSettings }) {
       {(unsaved || words.unsaved || (state.mode !== 'words' && grammar.unsaved)) && <p role="alert">{copy.unsaved}</p>}
       {words.syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
       {state.mode === 'words' && (
-        <WordSession practice={words} language={copy.lang} openSettings={openSettings} signedIn={Boolean(profile.csrf)}>
+        <WordSession practice={words} copy={copy} openSettings={openSettings} signedIn={Boolean(profile.csrf)}>
           {deck => <Words copy={copy} update={words.update} deck={deck} onRate={words.rate} autoplay={profile.autoplay} />}
         </WordSession>
       )}
@@ -117,6 +118,8 @@ function Practice({ copy, profile, openSettings }) {
 
 export default function EnglishPage() {
   const { user, csrf, status } = useAccount();
+  const { language } = useLanguage();
+  const copy = getTrainerCopy(language);
   const [visitor] = useState(guestId);
   const { openSettings, settingsDialog } = useWordSettings();
   const profile = user && !user.mustChangePassword
@@ -125,8 +128,8 @@ export default function EnglishPage() {
   return (
     <>
       <Header activeKey="languages" />
-      <div className="site-page-content" dir="ltr" lang="en">
-        {status !== 'loading' && <Practice key={profile.key} profile={profile} openSettings={openSettings} copy={getEnglishCopy('en')} />}
+      <div className="site-page-content" dir="ltr" lang={copy.lang}>
+        {status !== 'loading' && <Practice key={profile.key} profile={profile} openSettings={openSettings} copy={copy} />}
       </div>
       {settingsDialog}
     </>

@@ -90,35 +90,48 @@ export function useVocabularyAudio({ audio, term, definition, example, lang, lan
     setAudioError('');
   }
 
-  async function play(withContext = false) {
+  async function play(part = 'word') {
     stop();
     const controller = new AbortController();
     const { signal } = controller;
     run.current = controller;
-    let wordPlayed = false;
-    try {
-      if (audio) {
+
+    async function playback(clip) {
+      if (!clip || signal.aborted) return false;
+      try {
         player.current ??= new Audio();
-        wordPlayed = await playClip(player.current, audio, signal);
+        return await playClip(player.current, clip, signal);
+      } catch {
+        return false;
       }
-    } catch { /* a matching browser voice can play the word */ }
+    }
 
-    if (!signal.aborted && !wordPlayed) wordPlayed = await speak(term, lang, signal);
-    if (signal.aborted) return;
-    if (!wordPlayed) setAudioError('word');
-
-    const context = [definition, example].filter(Boolean).join(' ');
-    if (!withContext || !context || await speak(context, lang, signal) || signal.aborted) return;
-    try {
-      const index = await contexts['./decks/' + language + '-context.json']?.();
-      const clip = index?.clips[id];
+    async function playText(name) {
       if (signal.aborted) return;
-      if (clip) {
-        player.current ??= new Audio();
-        if (await playClip(player.current, [index.file, ...clip], signal)) return;
+      const text = name === 'word' ? term : name === 'definition' ? definition : example;
+      if (!text) return;
+
+      let played;
+      if (name === 'word') {
+        played = await playback(audio) || (!signal.aborted && await speak(text, lang, signal));
+      } else {
+        played = await speak(text, lang, signal);
+        if (!played && !signal.aborted) {
+          try {
+            const index = await contexts['./decks/' + language + '-context.json']?.();
+            const range = index?.clips[id]?.[name === 'definition' ? 0 : 1];
+            played = await playback(range && [index.file, ...range]);
+          } catch { /* the interface reports unavailable audio below */ }
+        }
       }
-    } catch { /* playback errors are shown below */ }
-    if (!signal.aborted && wordPlayed) setAudioError('context');
+      if (!played && !signal.aborted) setAudioError(name);
+    }
+
+    if (part === 'all') {
+      for (const item of ['word', 'definition', 'example']) await playText(item);
+    } else {
+      await playText(part);
+    }
   }
 
   return { play, stop, audioError };

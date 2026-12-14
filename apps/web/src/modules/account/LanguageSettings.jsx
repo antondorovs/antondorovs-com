@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DropdownChoices } from '../../shared/ui/Dropdown.jsx';
 import { useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
 import { dailyLimit, wordGoals } from '../english/daily.js';
 import { useAccount } from './AccountProvider.jsx';
@@ -13,6 +14,8 @@ export function LanguageSettings({ copy, onDone }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const format = new Intl.NumberFormat(copy.lang);
+  const options = wordGoals.map(id => ({ id, label: format.format(id) }));
+  if (!wordGoals.includes(currentGoal)) options.unshift({ id: currentGoal, label: format.format(currentGoal), disabled: true });
 
   async function submit(event) {
     event.preventDefault();
@@ -35,13 +38,11 @@ export function LanguageSettings({ copy, onDone }) {
 
   return (
     <form className="account-form ym-disable-submit" onSubmit={submit} aria-busy={saving}>
-      <label className="account-field">
+      <div className="account-field">
         <span>{trainer.dailyGoal}</span>
-        <select value={goal} disabled={saving} onChange={event => setGoal(Number(event.target.value))} data-initial-focus>
-          {!wordGoals.includes(currentGoal) && <option value={currentGoal} disabled>{format.format(currentGoal)}</option>}
-          {wordGoals.map(value => <option key={value} value={value}>{format.format(value)}</option>)}
-        </select>
-      </label>
+        <DropdownChoices label={trainer.dailyGoal} options={options} value={goal} onChange={setGoal}
+          disabled={saving} initialFocus />
+      </div>
       <label className="account-language-audio">
         <input type="checkbox" checked={autoplay} disabled={saving} onChange={event => setAutoplay(event.target.checked)} />
         <span>{trainer.autoplay ?? 'Play audio after correct answers'}</span>

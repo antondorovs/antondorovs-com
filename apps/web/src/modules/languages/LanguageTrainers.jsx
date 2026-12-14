@@ -15,8 +15,8 @@ export default function LanguageTrainers() {
     <>
       <span className="content-section__divider" aria-hidden="true" />
       <h2 dir="auto">{trainer.title}</h2>
-      <p dir="auto">{trainer.description}</p>
       <p dir="auto" className="trainer-section__audience">{trainer.audience}</p>
+      <p dir="auto">{trainer.description}</p>
       <div className="trainer-section__grid">
         {languageCourses.map(course => (
           <a key={course.id} href={course.route} className="games-section__link trainer-section__card">

@@ -1,6 +1,5 @@
 const paths = {
   words: 'M4 16 2 6l13-3 1 4 M7 9h15v12H7z M11 15h7',
-  chevron: 'm6 9 6 6 6-6',
   back: 'm15 5-7 7 7 7',
   forward: 'm9 5 7 7-7 7',
   grammar: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
@@ -28,5 +27,13 @@ export function Result({ title, rows, children }) {
       </dl>
       <div className="english__actions">{children}</div>
     </div>
+  );
+}
+
+export function SoundButton({ label, onPlay, lang }) {
+  return (
+    <button className="english__speak" lang={lang} type="button" aria-label={label} title={label} onClick={onPlay}>
+      <Icon name="sound" />
+    </button>
   );
 }

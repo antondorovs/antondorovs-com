@@ -1,0 +1,58 @@
+.app-dropdown {
+  min-width: 0;
+}
+
+.app-dropdown .app-dropdown__trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: start;
+  font-weight: 400;
+}
+
+.app-dropdown__value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-dropdown__arrow { flex: none; }
+.app-dropdown:has(.app-dropdown__panel:popover-open) .app-dropdown__arrow { transform: rotate(180deg); }
+
+.app-dropdown__panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: var(--line, 1px solid var(--color-border));
+  border-radius: var(--ui-radius);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
+}
+
+.app-dropdown__panel ul {
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.app-dropdown__panel li + li { border-top: var(--line, 1px solid var(--color-border)); }
+
+.app-dropdown .app-dropdown__panel li > button {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  text-align: start;
+  font-weight: 400;
+}
+
+.app-dropdown__panel button[aria-current='true'] { background-color: var(--color-control-hover); }
