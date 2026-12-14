@@ -4,15 +4,17 @@ import { LoadingIndicator, LoadErrorBoundary } from '../shared/ui/DeferredConten
 import { AnalyticsScripts } from '../modules/analytics/AnalyticsScripts.jsx';
 import { ConsentBanner } from '../modules/privacy/ConsentBanner.jsx';
 import { AccountProvider } from '../modules/account/AccountProvider.jsx';
-import { getGameByRoute, isPrivacyPolicyRoute, privacyAnalyticsRoute } from './routes.js';
+import { englishRoute, getGameByRoute, isPrivacyPolicyRoute, privacyAnalyticsRoute } from './routes.js';
 
 const ROUTE_TRANSITION_DURATION_MS = 300;
+const EnglishPage = lazy(() => import('../pages/EnglishPage/EnglishPage.jsx'));
 const GamePage = lazy(() => import('../pages/GamePage/GamePage.jsx').then((m) => ({ default: m.GamePage })));
 const PrivacyPolicyPage = lazy(() => import('../pages/PrivacyPolicyPage/PrivacyPolicyPage.jsx').then((m) => ({ default: m.PrivacyPolicyPage })));
 
 export function App() {
   const hash = useHashRoute();
   const game = getGameByRoute(hash);
+  const isEnglish = hash === englishRoute;
   const isPrivacyPolicy = isPrivacyPolicyRoute(hash);
   const initialAnchorAligned = useRef(false);
 
@@ -26,10 +28,10 @@ export function App() {
   }, [game, hash, isPrivacyPolicy]);
 
   useEffect(() => {
-    if (game) {
+    if (game || isEnglish) {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }
-  }, [game]);
+  }, [game, isEnglish]);
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -73,9 +75,11 @@ export function App() {
   return (
     <AccountProvider>
       <AnalyticsScripts />
-      <LoadErrorBoundary key={game?.key ?? (isPrivacyPolicy ? 'privacy' : 'home')}>
+      <LoadErrorBoundary key={game?.key ?? (isPrivacyPolicy ? 'privacy' : isEnglish ? 'english' : 'home')}>
         <Suspense fallback={<LoadingIndicator />}>
-          {isPrivacyPolicy ? <PrivacyPolicyPage showAnalyticsSection={hash === privacyAnalyticsRoute} /> : game ? <GamePage game={game} /> : <HomePage />}
+          {isPrivacyPolicy ? <PrivacyPolicyPage showAnalyticsSection={hash === privacyAnalyticsRoute} />
+            : game ? <GamePage game={game} />
+              : isEnglish ? <EnglishPage /> : <HomePage />}
         </Suspense>
       </LoadErrorBoundary>
       <ConsentBanner />

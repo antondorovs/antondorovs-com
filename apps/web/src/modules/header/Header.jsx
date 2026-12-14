@@ -102,7 +102,7 @@ const getCenterPlacement = ({ centerElement, controlsElement, signInElement, use
   };
 };
 
-export function Header({ centerLinkKey, variant = 'default' }) {
+export function Header({ centerLinkKey, variant = 'default', activeKey }) {
   const centerRef = useRef(null);
   const controlsRef = useRef(null);
   const desktopLanguageMenuRef = useRef(null);
@@ -141,8 +141,7 @@ export function Header({ centerLinkKey, variant = 'default' }) {
   const homeItem = navItems.find((item) => item.key === 'home');
   const actionItem = navItems.find((item) => item.key === 'signIn');
   const centerItem = centerLinkKey ? navItems.find((item) => item.key === centerLinkKey) : null;
-  const desktopNavItems = navItems.filter((item) => !['home', 'signIn'].includes(item.key));
-  const mobileNavItems = navItems.filter((item) => !['home', 'signIn'].includes(item.key));
+  const menuItems = navItems.filter((item) => !['home', 'signIn'].includes(item.key));
 
   const updateHeaderLayout = useCallback(() => {
     syncViewportMetrics();
@@ -373,6 +372,13 @@ export function Header({ centerLinkKey, variant = 'default' }) {
     setIsThemeMenuOpen(false);
   };
 
+  const links = menuItems.map((item) => (
+    <a key={item.key} href={item.href} onClick={(event) => handleNavClick(event, item)}
+      aria-current={activeKey === item.key ? 'page' : undefined}>
+      <HeaderLabel text={item.key === 'english' ? (language === 'ru' ? 'Английский' : 'English') : copy.nav[item.key]} />
+    </a>
+  ));
+
   return (
     <header ref={headerRef} className={`site-header${isSimple ? ' site-header--simple' : ''}`} id="up">
       <div className="site-header__bar">
@@ -390,11 +396,7 @@ export function Header({ centerLinkKey, variant = 'default' }) {
 
         {!isSimple && (
           <nav className="site-header__nav" aria-label={copy.header.primaryNavLabel}>
-            {desktopNavItems.map((item) => (
-              <a key={item.key} href={item.href} onClick={(event) => handleNavClick(event, item)}>
-                <HeaderLabel text={copy.nav[item.key]} />
-              </a>
-            ))}
+            {links}
           </nav>
         )}
 
@@ -540,11 +542,7 @@ export function Header({ centerLinkKey, variant = 'default' }) {
 
       {!isSimple && isOpen && (
         <nav className="site-header__mobile-nav" ref={mobileNavRef} aria-label={copy.header.mobileNavLabel}>
-          {mobileNavItems.map((item) => (
-            <a key={item.key} href={item.href} onClick={(event) => handleNavClick(event, item)}>
-              <HeaderLabel text={copy.nav[item.key]} />
-            </a>
-          ))}
+          {links}
         </nav>
       )}
     </header>
