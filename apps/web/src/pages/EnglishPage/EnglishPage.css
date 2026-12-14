@@ -141,7 +141,7 @@
   text-align: center;
 }
 
-.english__word-answer[aria-hidden='true'] { visibility: hidden; }
+.english__reserved[aria-hidden='true'] { visibility: hidden; }
 
 .english .english__speak {
   width: 44px;
@@ -335,7 +335,11 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.english__finish,
+.english .english__finish {
+  width: var(--practice-width);
+  margin-top: 20px;
+}
+
 .english__review { margin-top: 20px; }
 
 .english__review summary {
@@ -399,6 +403,19 @@
   height: 100%;
   background: var(--english-green);
 }
+
+.english__stats + .english__stats { margin-top: 16px; }
+.english__accuracy-today {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-block: 8px;
+}
+.english__accuracy-today strong { font-size: 1.7em; }
+.english__accuracy li { grid-template-columns: 12ch minmax(0, 1fr) minmax(7ch, auto); }
+.english__accuracy-value { text-align: right; }
+.english__accuracy-value small { display: block; color: var(--muted); }
 
 @media (hover: hover) and (pointer: fine) {
   .english button:enabled:hover {

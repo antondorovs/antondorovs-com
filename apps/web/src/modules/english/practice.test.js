@@ -6,7 +6,7 @@ import { isCorrect, solution } from './answers.js';
 import { advance, checkAnswer, newSeries, randomTopic, restore, topicResult, tryGrammarChoice } from './practice.js';
 import { dailyDeck, directions, localDay, rate, rateAndContinue } from './daily.js';
 import { currentWordStats, mergeStats, recordWordRating } from './wordStats.js';
-import { answerQuestion, grammarScore, restoreTopic, startTopic } from './grammarPractice.js';
+import { answerQuestion, grammarScore, grammarWeek, recordGrammarChoice, restoreTopic, startTopic } from './grammarPractice.js';
 import { meanings } from './data/meanings.js';
 import { shuffled, wordChoices } from './choices.js';
 import { wordGroups } from './data/wordGroups.js';
@@ -398,4 +398,33 @@ test('legacy grammar results keep the score without inventing missing choices', 
   assert.deepEqual(grammarScore(migrated), { answered: 10, mistakes: 1, firstTry: 9 });
   assert.deepEqual(migrated.answers[first.id].wrong, []);
   assert.equal(migrated.answers[first.id].hadError, true);
+});
+
+test('grammar history records only the first choice per question on the day it was made', () => {
+  const topic = topics[0];
+  const round = startTopic(topic);
+  const first = topic.tasks.find(task => task.id === round.order[0]);
+  const second = topic.tasks.find(task => task.id === round.order[1]);
+  const [wrong, anotherWrong] = first.choices.filter(choice => !isCorrect(first, choice));
+  let session = recordGrammarChoice({ round, history: {} }, first, wrong, today);
+  assert.deepEqual(grammarWeek(session.history, today).at(-1), { date: today, correct: 0, total: 1, percent: 0 });
+  assert.equal(grammarWeek(session.history, today).at(-2).percent, null);
+  assert.equal(recordGrammarChoice(session, first, wrong, today), session);
+
+  session = JSON.parse(JSON.stringify(session));
+  session = recordGrammarChoice(session, first, anotherWrong, nextDay);
+  session = recordGrammarChoice(session, first, first.answers[0], nextDay);
+  assert.equal(session.history[nextDay], undefined);
+
+  session = { ...session, round: { ...session.round, page: 1 } };
+  session = recordGrammarChoice(session, second, second.answers[0], nextDay);
+  assert.equal(recordGrammarChoice(session, second, second.answers[0], nextDay), session);
+  assert.deepEqual(grammarWeek(session.history, nextDay).slice(-2), [
+    { date: today, correct: 0, total: 1, percent: 0 },
+    { date: nextDay, correct: 1, total: 1, percent: 100 },
+  ]);
+
+  session = { ...session, round };
+  session = recordGrammarChoice(session, first, wrong, nextDay);
+  assert.deepEqual(grammarWeek(session.history, nextDay).at(-1), { date: nextDay, correct: 1, total: 2, percent: 50 });
 });

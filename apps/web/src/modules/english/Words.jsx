@@ -68,7 +68,7 @@ function WordCard({ card, direction, deck, update, copy, onRate }) {
           {!toEnglish && playback}
         </div>
       </div>
-      <div className="english__word-answer" role="status" aria-hidden={!deck.revealed} inert={!deck.revealed}>
+      <div className="english__word-answer english__reserved" role="status" aria-hidden={!deck.revealed} inert={!deck.revealed}>
         {transcription && <p className="english__muted" lang="en">/{transcription}/</p>}
         <div className="english__term">
           <p className="english__translation" lang={targetLang}>{answer}</p>
@@ -89,22 +89,19 @@ function WordCard({ card, direction, deck, update, copy, onRate }) {
           update({ deck: { ...deck, choices, draft: choice, revealed: true } });
           pronounce();
         }} />
-      {deck.revealed && (
-        <>
-          <div className="english__rating" role="group" aria-label={copy.rate}>
-            {ratingLevels.map(level => (
-              <button key={level} data-rating={level.toLowerCase()} lang="en"
-                onClick={() => {
-                  clip.current?.pause();
-                  window.speechSynthesis?.cancel();
-                  setAudioError(false);
-                  onRate(level);
-                }}>{level}</button>
-            ))}
-          </div>
-          {card.image && <img className="english__word-image" src={card.image} alt="" />}
-        </>
-      )}
+      <div className="english__rating english__reserved" role="group" aria-label={copy.rate}
+        aria-hidden={!deck.revealed} inert={!deck.revealed}>
+        {ratingLevels.map(level => (
+          <button key={level} data-rating={level.toLowerCase()} lang="en"
+            onClick={() => {
+              clip.current?.pause();
+              window.speechSynthesis?.cancel();
+              setAudioError(false);
+              onRate(level);
+            }}>{level}</button>
+        ))}
+      </div>
+      {deck.revealed && card.image && <img className="english__word-image" src={card.image} alt="" />}
       {audioError && <p className="english__muted" role="status">{copy.audioUnavailable}</p>}
     </>
   );

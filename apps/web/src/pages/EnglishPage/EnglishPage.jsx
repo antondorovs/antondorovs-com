@@ -7,10 +7,10 @@ import { getEnglishCopy } from '../../modules/english/copy.js';
 import { lessons, vocabulary } from '../../modules/english/data/lessons.js';
 import { dailyDeck, localDay, rateAndContinue } from '../../modules/english/daily.js';
 import { restore } from '../../modules/english/practice.js';
-import { restoreTopic, startTopic } from '../../modules/english/grammarPractice.js';
+import { recordGrammarChoice, restoreTopic, startTopic } from '../../modules/english/grammarPractice.js';
 import { topics } from '../../modules/english/data/topics.js';
 import { mergeStats, recordWordRating, statsKey } from '../../modules/english/wordStats.js';
-import { WordStats } from '../../modules/english/WordStats.jsx';
+import { PracticeStats } from '../../modules/english/WordStats.jsx';
 import { Words } from '../../modules/english/Words.jsx';
 import { Grammar } from '../../modules/english/Grammar.jsx';
 import { Icon } from '../../modules/english/PracticeUI.jsx';
@@ -64,27 +64,16 @@ function startGrammar(raw, legacyLessonId, guest) {
   const saved = parse(raw ?? (guest ? read('grammar') : null));
   if (saved?.round) {
     const topic = topics.find(item => item.id === saved.round.seriesId) ?? topics[0];
-    return { round: restoreTopic(topic, saved.round) };
+    return { round: restoreTopic(topic, saved.round), history: saved.history ?? {} };
   }
 
   const lesson = guest && lessons.find(item => item.id === legacyLessonId);
   const previous = lesson ? restore(lesson, read(lesson.id)).round : null;
   const sameTopic = topics.find(topic => topic.id === previous?.seriesId);
-  if (sameTopic) return { round: restoreTopic(sameTopic, previous) };
+  if (sameTopic) return { round: restoreTopic(sameTopic, previous), history: {} };
 
   const topic = topics.find(item => item.tasks.some(task => task.id === previous?.pending[0])) ?? topics[0];
-  return { round: startTopic(topic) };
-}
-
-function GrammarPractice({ copy, legacyLessonId, profile }) {
-  const { state, update, unsaved } = useProgress(profile.key + ':grammar',
-    raw => startGrammar(raw, legacyLessonId, profile.guest));
-  return (
-    <>
-      {unsaved && <p role="alert">{copy.unsaved}</p>}
-      <Grammar copy={copy} {...state} update={update} />
-    </>
-  );
+  return { round: startTopic(topic), history: {} };
 }
 
 function useStatsSync(csrf, mode, pendingRatings, setState) {
@@ -148,7 +137,14 @@ function useStatsSync(csrf, mode, pendingRatings, setState) {
 function Practice({ copy, profile }) {
   const { state, update, setState, unsaved } = useProgress(profile.key + ':practice',
     raw => startSession(raw, profile.guest));
+  const grammar = useProgress(profile.key + ':grammar',
+    raw => startGrammar(raw, state.legacyLessonId, profile.guest));
   const syncFailed = useStatsSync(profile.csrf, state.mode, state.pendingRatings, setState);
+
+  function submitGrammar(task, choice) {
+    const day = localDay();
+    grammar.setState(current => recordGrammarChoice(current, task, choice, day));
+  }
 
   function rateWord(level) {
     const at = Date.now();
@@ -180,13 +176,15 @@ function Practice({ copy, profile }) {
           </button>
         ))}
       </div>
-      {unsaved && <p role="alert">{copy.unsaved}</p>}
+      {(unsaved || (state.mode !== 'words' && grammar.unsaved)) && <p role="alert">{copy.unsaved}</p>}
       {state.mode === 'words' && <Words copy={copy} update={update} deck={state.deck} onRate={rateWord} />}
-      {state.mode === 'grammar' && <GrammarPractice copy={copy} profile={profile} legacyLessonId={state.legacyLessonId} />}
+      {state.mode === 'grammar' && (
+        <Grammar copy={copy} round={grammar.state.round} update={grammar.update} submit={submitGrammar} />
+      )}
       {state.mode === 'stats' && (
         <>
           {syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
-          <WordStats copy={copy} stats={state.stats} />
+          <PracticeStats copy={copy} stats={state.stats} grammarHistory={grammar.state.history} />
         </>
       )}
     </main>

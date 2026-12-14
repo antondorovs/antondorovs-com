@@ -15,6 +15,11 @@ const ru = {
   vocabulary: 'Словарный запас', learnedTotal: 'Освоено всего', learnedToday: 'Из них сегодня',
   learnedDefinition: 'Слово считается освоенным после Good или Easy в обоих направлениях.',
   week: 'Словарный запас за 7 дней',
+  grammarAccuracy: 'Точность в грамматике',
+  grammarWeek: 'Верные ответы за 7 дней',
+  firstTryCount: (correct, total) => correct + ' из ' + total + ' с первой попытки',
+  firstTryDefinition: 'В зачёт идёт первый выбранный вариант в каждом задании.',
+  noGrammarAnswers: 'Пока нет ответов',
   unsaved: 'Браузер не сохраняет прогресс. Он доступен только до закрытия раздела.',
   syncUnavailable: 'Синхронизация пока недоступна. Оценки сохранены в этом браузере.',
 };
@@ -36,6 +41,11 @@ const en = {
   vocabulary: 'Vocabulary', learnedTotal: 'Words learned', learnedToday: 'New today',
   learnedDefinition: 'A word counts as learned after Good or Easy in both directions.',
   week: 'Vocabulary over 7 days',
+  grammarAccuracy: 'Grammar accuracy',
+  grammarWeek: 'Correct answers over 7 days',
+  firstTryCount: (correct, total) => correct + ' of ' + total + ' on the first try',
+  firstTryDefinition: 'Only your first choice for each question counts.',
+  noGrammarAnswers: 'No answers yet',
   unsaved: 'Browser storage is unavailable. Progress will be lost when you leave this section.',
   syncUnavailable: 'Sync is unavailable. Your ratings are saved in this browser.',
 };

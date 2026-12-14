@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import { solution } from './answers.js';
 import { randomTopic } from './practice.js';
-import { answerQuestion, grammarScore, startTopic } from './grammarPractice.js';
+import { grammarScore, startTopic } from './grammarPractice.js';
 import { Icon, Result } from './PracticeUI.jsx';
 import { AnswerChoices } from './AnswerChoices.jsx';
 import { topics } from './data/topics.js';
@@ -29,12 +29,10 @@ function Question({ task, copy, answer, submit }) {
       <AnswerChoices lang="en" copy={copy} createChoices={() => answer.choices}
         wrong={answer.wrong} correct={answer.solved ? task.answers[0] : undefined}
         translate={translated ? translate : undefined} onAnswer={submit} />
-      {answer.solved && (
-        <div role="status" className="english__reason">
-          <p className="english__sentence" lang="en">{solution(task)}</p>
-          <p lang="ru">{task.reason}</p>
-        </div>
-      )}
+      <div role="status" className="english__reason english__reserved" aria-hidden={!answer.solved}>
+        <p className="english__sentence" lang="en">{solution(task)}</p>
+        <p lang="ru">{task.reason}</p>
+      </div>
     </>
   );
 }
@@ -67,7 +65,7 @@ function TopicReview({ copy, tasks, answers }) {
   );
 }
 
-export function Grammar({ copy, round, update }) {
+export function Grammar({ copy, round, update, submit }) {
   const [showTopics, setShowTopics] = useState(false);
   const topicsId = useId();
   const topic = topics.find(item => item.id === round.seriesId);
@@ -82,52 +80,54 @@ export function Grammar({ copy, round, update }) {
   }
 
   return (
-    <section className="english__panel english__grammar">
-      <div className="english__topic">
-        <h2>
-          <button type="button" aria-expanded={showTopics} aria-controls={topicsId}
-            onClick={() => setShowTopics(!showTopics)}>
-            <span className="visually-hidden-counter">{copy.chooseTopic}: </span>
-            {topic.title[copy.lang]}<Icon name="chevron" />
-          </button>
-        </h2>
-        <ul className="site-scrollbar" id={topicsId} hidden={!showTopics} aria-label={copy.chooseTopic}>
-          {topics.map(item => (
-            <li key={item.id}>
-              <button type="button" aria-current={item.id === topic.id ? 'true' : undefined}
-                onClick={() => start(item)}>{item.title[copy.lang]}</button>
-            </li>
-          ))}
-        </ul>
-      </div>
-      {round.finished ? (
-        <>
-          <Result title={copy.topicResults} rows={[[copy.firstCorrect, score.firstTry], [copy.withErrors, score.mistakes]]}>
-            <button type="button" onClick={() => start(topic)}>{copy.repeatTopic}</button>
-            <button type="button" onClick={() => start(randomTopic(topics, topic.id))}>{copy.randomTopic}</button>
-          </Result>
-          <TopicReview copy={copy} tasks={tasks} answers={round.answers} />
-        </>
-      ) : (
-        <>
-          <nav className="english__question-nav" aria-label={copy.questionNav}>
-            <button type="button" aria-label={copy.previousQuestion} title={copy.previousQuestion}
-              disabled={round.page === 0} onClick={() => move(round.page - 1)}><Icon name="back" /></button>
-            <p aria-live="polite">
-              <strong>{copy.questionNumber(round.page + 1, tasks.length)}</strong>
-              <span>{copy.answeredCount(score.answered, tasks.length)}</span>
-            </p>
-            <button type="button" aria-label={copy.nextQuestion} title={copy.nextQuestion}
-              disabled={round.page === tasks.length - 1} onClick={() => move(round.page + 1)}><Icon name="forward" /></button>
-          </nav>
-          <Question key={task.id} task={task} copy={copy} answer={round.answers[task.id]}
-            submit={choice => update({ round: answerQuestion(round, task, choice) })} />
-          {score.answered === tasks.length && (
-            <button className="primary english__finish" type="button"
-              onClick={() => update({ round: { ...round, finished: true } })}>{copy.showResults}</button>
-          )}
-        </>
+    <>
+      <section className="english__panel english__grammar">
+        <div className="english__topic">
+          <h2>
+            <button type="button" aria-expanded={showTopics} aria-controls={topicsId}
+              onClick={() => setShowTopics(!showTopics)}>
+              <span className="visually-hidden-counter">{copy.chooseTopic}: </span>
+              {topic.title[copy.lang]}<Icon name="chevron" />
+            </button>
+          </h2>
+          <ul className="site-scrollbar" id={topicsId} hidden={!showTopics} aria-label={copy.chooseTopic}>
+            {topics.map(item => (
+              <li key={item.id}>
+                <button type="button" aria-current={item.id === topic.id ? 'true' : undefined}
+                  onClick={() => start(item)}>{item.title[copy.lang]}</button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {round.finished ? (
+          <>
+            <Result title={copy.topicResults} rows={[[copy.firstCorrect, score.firstTry], [copy.withErrors, score.mistakes]]}>
+              <button type="button" onClick={() => start(topic)}>{copy.repeatTopic}</button>
+              <button type="button" onClick={() => start(randomTopic(topics, topic.id))}>{copy.randomTopic}</button>
+            </Result>
+            <TopicReview copy={copy} tasks={tasks} answers={round.answers} />
+          </>
+        ) : (
+          <>
+            <nav className="english__question-nav" aria-label={copy.questionNav}>
+              <button type="button" aria-label={copy.previousQuestion} title={copy.previousQuestion}
+                disabled={round.page === 0} onClick={() => move(round.page - 1)}><Icon name="back" /></button>
+              <p aria-live="polite">
+                <strong>{copy.questionNumber(round.page + 1, tasks.length)}</strong>
+                <span>{copy.answeredCount(score.answered, tasks.length)}</span>
+              </p>
+              <button type="button" aria-label={copy.nextQuestion} title={copy.nextQuestion}
+                disabled={round.page === tasks.length - 1} onClick={() => move(round.page + 1)}><Icon name="forward" /></button>
+            </nav>
+            <Question key={task.id} task={task} copy={copy} answer={round.answers[task.id]}
+              submit={choice => submit(task, choice)} />
+          </>
+        )}
+      </section>
+      {!round.finished && score.answered === tasks.length && (
+        <button className="primary english__finish" type="button"
+          onClick={() => update({ round: { ...round, finished: true } })}>{copy.showResults}</button>
       )}
-    </section>
+    </>
   );
 }

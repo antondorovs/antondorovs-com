@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { localDay, ratingLevels } from './daily.js';
+import { grammarWeek } from './grammarPractice.js';
 import { currentWordStats } from './wordStats.js';
 
-export function WordStats({ copy, stats }) {
+export function PracticeStats({ copy, stats, grammarHistory }) {
   const [day, setDay] = useState(localDay);
   useEffect(() => {
     const refresh = () => setDay(localDay());
@@ -13,8 +14,18 @@ export function WordStats({ copy, stats }) {
       window.removeEventListener('focus', refresh);
     };
   }, []);
-  const { counts, history, learned, today } = currentWordStats(stats, day);
   const format = new Intl.DateTimeFormat(copy.lang, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const formatDate = date => format.format(new Date(date + 'T12:00:00Z'));
+  return (
+    <>
+      <WordStats copy={copy} stats={stats} day={day} formatDate={formatDate} />
+      <GrammarStats copy={copy} history={grammarWeek(grammarHistory, day)} formatDate={formatDate} />
+    </>
+  );
+}
+
+function WordStats({ copy, stats, day, formatDate }) {
+  const { counts, history, learned, today } = currentWordStats(stats, day);
   return (
     <section className="english__panel english__stats">
       <h2>{copy.today}</h2>
@@ -35,11 +46,47 @@ export function WordStats({ copy, stats }) {
         <ol>
           {history.map(({ date, total }) => (
             <li key={date}>
-              <time dateTime={date}>{format.format(new Date(date + 'T12:00:00Z'))}</time>
+              <time dateTime={date}>{formatDate(date)}</time>
               <div className="english__history-track" aria-hidden="true">
                 <span style={{ '--bar-size': (learned ? total / learned * 100 : 0) + '%' }} />
               </div>
               <strong>{total}</strong>
+            </li>
+          ))}
+        </ol>
+      </figure>
+    </section>
+  );
+}
+
+function GrammarStats({ copy, history, formatDate }) {
+  const today = history.at(-1);
+  const formatPercent = new Intl.NumberFormat(copy.lang, { style: 'percent' });
+  return (
+    <section className="english__panel english__stats">
+      <h2>{copy.grammarAccuracy}</h2>
+      <div className="english__accuracy-today">
+        {today.total > 0 && <strong>{formatPercent.format(today.percent / 100)}</strong>}
+        <span>{copy.today} · {today.total ? copy.firstTryCount(today.correct, today.total) : copy.noGrammarAnswers}</span>
+      </div>
+      <p className="english__muted">{copy.firstTryDefinition}</p>
+      <figure className="english__history english__accuracy">
+        <figcaption>{copy.grammarWeek}</figcaption>
+        <ol>
+          {history.map(({ date, correct, total, percent }) => (
+            <li key={date}>
+              <time dateTime={date}>{formatDate(date)}</time>
+              <div className="english__history-track" aria-hidden="true">
+                <span style={{ '--bar-size': (percent ?? 0) + '%' }} />
+              </div>
+              <div className="english__accuracy-value">
+                {total ? (
+                  <>
+                    <strong>{formatPercent.format(percent / 100)}</strong>
+                    <small>{correct}/{total}</small>
+                  </>
+                ) : <span aria-label={copy.noGrammarAnswers}>·</span>}
+              </div>
             </li>
           ))}
         </ol>

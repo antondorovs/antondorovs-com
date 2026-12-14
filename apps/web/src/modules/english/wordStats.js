@@ -1,21 +1,15 @@
-import { localDay, ratingLevels } from './daily.js';
+import { daysAfter, localDay, ratingLevels } from './daily.js';
 
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const idPattern = /^[a-z0-9][a-z0-9-]{0,127}$/;
 const windowDays = 14;
-
-function dayOffset(day, offset) {
-  const date = new Date(day + 'T12:00:00Z');
-  date.setUTCDate(date.getUTCDate() + offset);
-  return date.toISOString().slice(0, 10);
-}
 
 export function statsKey(entry) {
   return entry.day + ':' + entry.id;
 }
 
 function mergeRatings(previous, entries, now) {
-  const minDay = dayOffset(now, 1 - windowDays);
+  const minDay = daysAfter(now, 1 - windowDays);
   const ratings = {};
   for (const entry of [...Object.values(previous ?? {}), ...entries]) {
     if (!entry || !datePattern.test(entry.day) || entry.day < minDay
@@ -51,7 +45,7 @@ export function currentWordStats(stats, day = localDay()) {
   }
   const dates = Object.values(stats.learned);
   const history = Array.from({ length: 7 }, (_, index) => {
-    const date = dayOffset(day, index - 6);
+    const date = daysAfter(day, index - 6);
     return { date, total: dates.filter(first => first <= date).length };
   });
   return {

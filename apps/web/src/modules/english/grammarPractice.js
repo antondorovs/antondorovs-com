@@ -1,5 +1,6 @@
 import { isCorrect } from './answers.js';
 import { shuffled } from './choices.js';
+import { daysAfter } from './daily.js';
 
 export function startTopic(topic) {
   return {
@@ -29,6 +30,36 @@ export function grammarScore(round) {
   const solved = Object.values(round.answers).filter(answer => answer.solved);
   const mistakes = solved.filter(answer => answer.hadError || answer.wrong.length).length;
   return { answered: solved.length, mistakes, firstTry: solved.length - mistakes };
+}
+
+export function recordGrammarChoice(session, task, choice, day) {
+  const round = answerQuestion(session.round, task, choice);
+  if (round === session.round) return session;
+
+  const previous = session.round.answers[task.id];
+  if (previous.wrong.length || previous.hadError) return { ...session, round };
+
+  const counts = session.history[day] ?? { correct: 0, total: 0 };
+  return {
+    ...session,
+    round,
+    history: {
+      ...session.history,
+      [day]: {
+        correct: counts.correct + (round.answers[task.id].solved ? 1 : 0),
+        total: counts.total + 1,
+      },
+    },
+  };
+}
+
+export function grammarWeek(history, day) {
+  return Array.from({ length: 7 }, (_, index) => {
+    const date = daysAfter(day, index - 6);
+    const { correct = 0, total = 0 } = history[date] ?? {};
+    const percent = total ? Math.round(correct / total * 100) : null;
+    return { date, correct, total, percent };
+  });
 }
 
 function sameQuestions(ids, expected) {
