@@ -5,6 +5,7 @@ const copy = {
     today: count => `Слов за сегодня: ${count}`,
     success: 'Отлично! Занятие завершено',
     settings: 'Дневную цель можно изменить в разделе «Языки» в аккаунте.',
+    accountStorage: 'Оценки слов сохраняются в аккаунте.',
     keepGoing: 'Хотите позаниматься ещё?',
     review: count => `Повторить слова за сегодня (${count})`,
     next: count => `Взять ещё ${count} слов`,
@@ -15,13 +16,14 @@ const copy = {
     today: count => `${count} ${count === 1 ? 'word' : 'words'} practiced today`,
     success: 'Well done! Session complete',
     settings: 'You can change your daily goal under Languages in your account.',
+    accountStorage: 'Word ratings are saved to your account.',
     keepGoing: 'Want to practice some more?',
     review: count => `Review today’s words (${count})`,
     next: count => `Practice ${count} more words`,
   },
 };
 
-export function WordSession({ practice, language, children }) {
+export function WordSession({ practice, language, signedIn, children }) {
   const { round, todayCount, additional, start } = practice;
   const text = copy[language];
   if (!round) return <p className="english__muted" role="status">{text.loading}</p>;
@@ -39,6 +41,7 @@ export function WordSession({ practice, language, children }) {
           {todayCount > 0 && <button type="button" onClick={() => start('review')}>{text.review(todayCount)}</button>}
           {additional > 0 && <button type="button" onClick={() => start('new')}>{text.next(additional)}</button>}
         </div>
+        {signedIn && <p className="english__muted">{text.accountStorage}</p>}
       </section>
     );
   }

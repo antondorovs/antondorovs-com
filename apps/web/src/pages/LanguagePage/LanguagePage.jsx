@@ -168,7 +168,7 @@ function LanguagePractice({ course, cards, cardsById, topics, profile }) {
       {(unsaved || words.unsaved) && <p role="alert">{copy.unsaved}</p>}
       {words.syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
       {mode === 'words' && (
-        <WordSession practice={words} language="ru">
+        <WordSession practice={words} language="ru" signedIn={Boolean(profile.csrf)}>
           {deck => {
             const item = deck.pending[0];
             return <CourseWord key={item.id + ':' + item.direction} course={course} cards={cards}
@@ -186,9 +186,6 @@ function LanguagePractice({ course, cards, cardsById, topics, profile }) {
       {mode === 'stats' && (
         <PracticeStats copy={copy} stats={words.stats} grammarHistory={grammar.history} ratingLabels={ratings} />
       )}
-      <p className="english__muted language-course__source">
-        {profile.csrf ? 'Оценки слов сохраняются в аккаунте.' : 'Прогресс сохраняется в этом браузере.'}
-      </p>
     </main>
   );
 }

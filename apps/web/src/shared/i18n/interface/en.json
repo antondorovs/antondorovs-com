@@ -16,6 +16,7 @@
     "nav": "Languages",
     "title": "Language trainers",
     "description": "Practice vocabulary and grammar in short exercises.",
+    "audience": "These exercises are currently designed for Russian speakers.",
     "dailyGoal": "Words per day",
     "names": {
       "en": "English",

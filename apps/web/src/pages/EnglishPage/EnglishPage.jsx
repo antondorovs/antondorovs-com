@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Header } from '../../modules/header/Header.jsx';
 import { useAccount } from '../../modules/account/AccountProvider.jsx';
-import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { getEnglishCopy } from '../../modules/english/copy.js';
 import { lessons, vocabulary } from '../../modules/english/data/lessons.js';
 import { localDay } from '../../modules/english/daily.js';
@@ -102,7 +101,7 @@ function Practice({ copy, profile }) {
       {(unsaved || words.unsaved || (state.mode !== 'words' && grammar.unsaved)) && <p role="alert">{copy.unsaved}</p>}
       {words.syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
       {state.mode === 'words' && (
-        <WordSession practice={words} language={copy.lang}>
+        <WordSession practice={words} language={copy.lang} signedIn={Boolean(profile.csrf)}>
           {deck => <Words copy={copy} update={words.update} deck={deck} onRate={words.rate} />}
         </WordSession>
       )}
@@ -115,7 +114,6 @@ function Practice({ copy, profile }) {
 }
 
 export default function EnglishPage() {
-  const { language } = useLanguage();
   const { user, csrf, status } = useAccount();
   const [visitor] = useState(guestId);
   const profile = user && !user.mustChangePassword
@@ -124,8 +122,8 @@ export default function EnglishPage() {
   return (
     <>
       <Header activeKey="languages" />
-      <div className="site-page-content" dir="ltr" lang={language === 'ru' ? 'ru' : 'en'}>
-        {status !== 'loading' && <Practice key={profile.key} profile={profile} copy={getEnglishCopy(language)} />}
+      <div className="site-page-content" dir="ltr" lang="en">
+        {status !== 'loading' && <Practice key={profile.key} profile={profile} copy={getEnglishCopy('en')} />}
       </div>
     </>
   );

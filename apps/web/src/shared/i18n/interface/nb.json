@@ -16,6 +16,7 @@
     "nav": "Språk",
     "title": "Språktrening",
     "description": "Tren på ordforråd og grammatikk i korte øvelser.",
+    "audience": "Øvelsene er foreløpig laget for russisktalende.",
     "dailyGoal": "Ord per dag",
     "names": {
       "en": "Engelsk",
