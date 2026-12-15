@@ -25,8 +25,6 @@ export function Footer() {
         <span className="site-footer__resources" dir="auto">
           {copy.footer.notice.privacyPrefix.trim()}{' '}
           <a href={privacyPolicyRoute.route}>{withoutFinalStop(copy.footer.notice.privacyLink)}</a>
-          <span aria-hidden="true"> · </span>
-          <a href="/language-credits.html">{copy.interface.sources}</a>
         </span>
       </p>
 

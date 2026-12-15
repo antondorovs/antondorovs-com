@@ -19,6 +19,7 @@ export const privacyPolicyRoute = {
 
 export const privacyAnalyticsSectionId = 'visit-counts-cookies-and-analytics';
 export const privacyAnalyticsRoute = `${privacyPolicyRoute.route}#${privacyAnalyticsSectionId}`;
+export const privacySourcesRoute = `${privacyPolicyRoute.route}#sources`;
 
 export const gameRoutes = [
   ['dino', 'Dino'],
@@ -50,5 +51,5 @@ export function getCourseByRoute(path) {
 }
 
 export function isPrivacyPolicyRoute(hash) {
-  return hash === privacyPolicyRoute.route || hash === privacyAnalyticsRoute;
+  return hash === privacyPolicyRoute.route || hash === privacyAnalyticsRoute || hash === privacySourcesRoute;
 }

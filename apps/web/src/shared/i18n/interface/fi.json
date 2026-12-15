@@ -1,4 +1,5 @@
 {
+  "sourcesDescription": "Ranskan, serbian, espanjan, saksan ja kiinan opiskelukortit perustuvat Phil Filippakin teokseen {work}, ja ne julkaistaan lisenssillä {license}. Valitsimme sanaston, yhdistimme hakusanat venäjänkielisiin käännöksiin, siirsimme serbiankielisen tekstin latinalaiseen kirjaimistoon ja lisäsimme määritelmien ja esimerkkien kuuntelua varten puhesynteesin.",
   "sources": "Lähteet",
   "themeScenes": {
     "underwater": "Vedenalainen maailma",

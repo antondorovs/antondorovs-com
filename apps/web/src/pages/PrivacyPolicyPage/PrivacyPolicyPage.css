@@ -49,6 +49,11 @@
   justify-self: start;
 }
 
+.privacy-policy-page__section a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 359px) {
   .privacy-policy-page {
     padding-inline: 10px;

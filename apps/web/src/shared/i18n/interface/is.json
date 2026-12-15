@@ -1,4 +1,5 @@
 {
+  "sourcesDescription": "Námsspjöldin fyrir frönsku, serbnesku, spænsku, þýsku og kínversku eru byggð á verkinu {work} eftir Phil Filippak og gefin út með leyfinu {license}. Við völdum orðaforðann, tengdum færslurnar við rússneskar þýðingar, færðum serbneska textann yfir í latneskt letur og bættum við talgervli sem les upp skilgreiningar og dæmi.",
   "sources": "Heimildir",
   "themeScenes": {
     "underwater": "Undir sjónum",

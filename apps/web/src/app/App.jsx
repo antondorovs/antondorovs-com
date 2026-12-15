@@ -6,7 +6,7 @@ import { ConsentBanner } from '../modules/privacy/ConsentBanner.jsx';
 import { AccountProvider } from '../modules/account/AccountProvider.jsx';
 import { PageScrollbar } from '../shared/ui/PageScrollbar.jsx';
 import { ThemeContext, useThemePreferences } from '../shared/theme/useThemeMode.js';
-import { getCourseByRoute, getGameByRoute, getPagePath, isPrivacyPolicyRoute, privacyAnalyticsRoute } from './routes.js';
+import { getCourseByRoute, getGameByRoute, getPagePath, isPrivacyPolicyRoute } from './routes.js';
 
 import { useSiteCopy } from '../shared/i18n/LanguageProvider.jsx';
 
@@ -86,7 +86,7 @@ export function App() {
         <AnalyticsScripts />
         <LoadErrorBoundary feedback={feedback} key={game?.key ?? (isPrivacyPolicy ? 'privacy' : course?.slug ?? 'home')}>
           <Suspense fallback={<LoadingIndicator label={feedback.loading} />}>
-            {isPrivacyPolicy ? <PrivacyPolicyPage showAnalyticsSection={hash === privacyAnalyticsRoute} />
+            {isPrivacyPolicy ? <PrivacyPolicyPage sectionId={hash.split('#')[2]} />
               : game ? <GamePage game={game} />
                 : course?.id === 'en' ? <EnglishPage />
                   : course ? <LanguagePage course={course} /> : <HomePage />}

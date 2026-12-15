@@ -1,4 +1,5 @@
 {
+  "sourcesDescription": "Kartičky pro francouzštinu, srbštinu, španělštinu, němčinu a čínštinu vycházejí z projektu {work} od Phila Filippaka a jsou dostupné pod licencí {license}. Vybrali jsme slovní zásobu, přiřadili k heslům ruské překlady, přepsali srbský text do latinky a přidali hlasovou syntézu pro čtení definic a příkladů.",
   "sources": "Zdroje",
   "themeScenes": {
     "underwater": "Podmořský svět",

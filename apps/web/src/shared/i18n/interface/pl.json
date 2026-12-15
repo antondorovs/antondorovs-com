@@ -1,4 +1,5 @@
 {
+  "sourcesDescription": "Fiszki do nauki francuskiego, serbskiego, hiszpańskiego, niemieckiego i chińskiego opracowaliśmy na podstawie projektu {work} Phila Filippaka. Udostępniamy je na licencji {license}. Wybraliśmy słownictwo, przypisaliśmy hasłom rosyjskie tłumaczenia, zapisaliśmy serbski tekst alfabetem łacińskim i dodaliśmy odczyt definicji i przykładów za pomocą syntezatora mowy.",
   "sources": "Źródła",
   "themeScenes": {
     "underwater": "Podwodny świat",

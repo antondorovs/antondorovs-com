@@ -1,4 +1,5 @@
 {
+  "sourcesDescription": "法语、塞尔维亚语、西班牙语、德语和中文学习卡片改编自 Phil Filippak 的 {work} 项目，按 {license} 许可协议发布。我们筛选了词汇，为每个词条配上俄语译文，将塞尔维亚语文本转写为拉丁字母，并为释义和例句添加了合成语音朗读。",
   "sources": "来源",
   "themeScenes": {
     "underwater": "海底世界",

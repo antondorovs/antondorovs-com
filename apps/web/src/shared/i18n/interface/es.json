@@ -1,4 +1,5 @@
 {
+  "sourcesDescription": "Las tarjetas de francés, serbio, español, alemán y chino se han adaptado a partir de {work}, de Phil Filippak, y se distribuyen bajo la licencia {license}. Seleccionamos el vocabulario, asociamos las entradas con sus traducciones al ruso, transcribimos el texto serbio al alfabeto latino y añadimos voz sintetizada para leer las definiciones y los ejemplos.",
   "sources": "Fuentes",
   "themeScenes": {
     "underwater": "Mundo submarino",
