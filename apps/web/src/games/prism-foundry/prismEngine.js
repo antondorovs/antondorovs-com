@@ -35,7 +35,7 @@ export function createFoundry(random = Math.random) {
   const [next, bag] = drawPiece(remaining, random);
   return {
     board: Array.from({ length: ROWS }, () => Array(COLUMNS).fill(0)),
-    piece, next, bag,
+    piece, next, bag, reserve: null, reservedThisTurn: false,
     score: 0,
     lines: 0,
     chain: 0,
@@ -86,15 +86,26 @@ function settlePiece(game, random) {
   const result = clearAndSettle(board);
   const [next, bag] = drawPiece(game.bag, random);
   return {
-    ...game, board: result.board, piece: game.next, next, bag,
+    ...game, board: result.board, piece: game.next, next, bag, reservedThisTurn: false,
     score: Math.min(1000000, game.score + 2 + result.bonus),
     lines: game.lines + result.lines, chain: result.chain,
     over: !fits(result.board, game.next),
   };
 }
 
+function reservePiece(game, random) {
+  const incoming = game.reserve ?? game.next;
+  if (game.reservedThisTurn || !fits(game.board, incoming)) return game;
+  const [next, bag] = game.reserve ? [game.next, game.bag] : drawPiece(game.bag, random);
+  return {
+    ...game, piece: incoming, next, bag,
+    reserve: spawn(game.piece.kind), reservedThisTurn: true,
+  };
+}
+
 export function stepFoundry(game, action, random = Math.random) {
   if (game.over) return game;
+  if (action === 'reserve') return reservePiece(game, random);
   const { board, piece } = game;
   if (action === 'drop') {
     return settlePiece({ ...game, piece: { ...piece, y: landingRow(board, piece) } }, random);

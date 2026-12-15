@@ -136,6 +136,7 @@
     "prismBoard": "Papan Tetris dengan pratinjau bagian berikutnya",
     "prismTouch": "Kontrol blok",
     "prismActions": {
+      "reserve": "Cadangan",
       "left": "Pindah ke kiri",
       "right": "Bergerak ke kanan",
       "rotate": "Putar",

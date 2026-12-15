@@ -136,6 +136,7 @@
     "prismBoard": "अगले टुकड़े के पूर्वावलोकन के साथ Tetris बोर्ड",
     "prismTouch": "ब्लॉक नियंत्रण",
     "prismActions": {
+      "reserve": "आरक्षित",
       "left": "बाएँ ले जाएँ",
       "right": "दाईं ओर बढ़ें",
       "rotate": "घुमाएँ",

@@ -136,6 +136,7 @@
     "prismBoard": "Keyingi qismni oldindan ko'rish bilan Tetris taxtasi",
     "prismTouch": "Blok boshqaruvlari",
     "prismActions": {
+      "reserve": "Zaxira",
       "left": "Chapga siljiting",
       "right": "O'ngga siljiting",
       "rotate": "Aylantirish",

@@ -136,6 +136,7 @@
     "prismBoard": "Tetris allon tare da samfoti na yanki na gaba",
     "prismTouch": "Abubuwan toshewa",
     "prismActions": {
+      "reserve": "Ajiya",
       "left": "Matsa hagu",
       "right": "Matsa dama",
       "rotate": "Juyawa",

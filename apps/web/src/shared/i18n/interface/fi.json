@@ -136,6 +136,7 @@
     "prismBoard": "Tetris -levy, jossa on esikatselu seuraavasta kappaleesta",
     "prismTouch": "Estä ohjaimet",
     "prismActions": {
+      "reserve": "Varalla",
       "left": "Siirrä vasemmalle",
       "right": "Siirrä oikealle",
       "rotate": "Kierrä",

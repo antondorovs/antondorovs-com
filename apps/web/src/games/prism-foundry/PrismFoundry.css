@@ -18,13 +18,14 @@
 }
 
 .prism-foundry__buttons {
-  display: flex;
-  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  width: min(100%, 284px);
   gap: 4px;
 }
 
 .game-session .prism-foundry__buttons button {
-  min-width: 44px;
+  min-width: 0;
   padding: 4px;
 }
 

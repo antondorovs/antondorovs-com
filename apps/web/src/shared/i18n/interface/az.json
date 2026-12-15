@@ -136,6 +136,7 @@
     "prismBoard": "Növbəti parçanın önizləməsi ilə Tetris lövhəsi",
     "prismTouch": "Blok nəzarətləri",
     "prismActions": {
+      "reserve": "Ehtiyat",
       "left": "Sola keçin",
       "right": "Sağa hərəkət edin",
       "rotate": "Döndürün",

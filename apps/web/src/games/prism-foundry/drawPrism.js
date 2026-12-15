@@ -18,7 +18,7 @@ const COLORS = [
   ['#a3592d', '#f69b3c', '#ffd194'], // L
 ];
 
-export function drawPrism(context, game) {
+export function drawPrism(context, game, reserveLabel) {
   const rect = (color, x, y, w, h) => {
     context.fillStyle = color;
     context.fillRect(x, y, w, h);
@@ -49,6 +49,13 @@ export function drawPrism(context, game) {
     rect(shine, x + 2, y + 2, SIZE - 4, 2);
     rect('#ffffff42', x + 3, y + 4, 2, 2);
   };
+  const preview = (piece, centerY) => {
+    const xs = piece.cells.map(([x]) => x);
+    const ys = piece.cells.map(([, y]) => y);
+    const xOffset = PANEL_LEFT + (PANEL_WIDTH - (Math.min(...xs) + Math.max(...xs) + 1) * SIZE) / 2;
+    const yOffset = centerY - (Math.min(...ys) + Math.max(...ys) + 1) * SIZE / 2;
+    for (const [x, y] of piece.cells) block(xOffset + x * SIZE, yOffset + y * SIZE, piece.kind + 1);
+  };
 
   game.board.forEach((row, y) => row.forEach((color, x) => {
     if (color) block(LEFT + x * SIZE, TOP + y * SIZE, color);
@@ -65,11 +72,7 @@ export function drawPrism(context, game) {
 
   rect('#27364a', PANEL_LEFT, 18, PANEL_WIDTH, 64);
   rect('#172531', PANEL_LEFT + 3, 21, PANEL_WIDTH - 6, 58);
-  const xs = game.next.cells.map(([x]) => x);
-  const ys = game.next.cells.map(([, y]) => y);
-  const previewX = PANEL_LEFT + PANEL_WIDTH / 2 - (Math.min(...xs) + Math.max(...xs) + 1) * SIZE / 2;
-  const previewY = 50 - (Math.min(...ys) + Math.max(...ys) + 1) * SIZE / 2;
-  for (const [x, y] of game.next.cells) block(previewX + x * SIZE, previewY + y * SIZE, game.next.kind + 1);
+  preview(game.next, 50);
   rect('#26354b', PANEL_LEFT, 92, PANEL_WIDTH, 116);
   rect('#172531', PANEL_LEFT + 3, 95, PANEL_WIDTH - 6, 110);
   for (let i = 0; i < 5; i += 1) {
@@ -84,4 +87,13 @@ export function drawPrism(context, game) {
   context.fillStyle = '#b9d6e1';
   context.font = '8px "Inter Variable", sans-serif';
   context.fillText(String(game.lines).padStart(2, '0'), PANEL_LEFT + 13, 192);
+
+  rect(game.reservedThisTurn ? '#27364a' : '#486d80', PANEL_LEFT, 220, PANEL_WIDTH, 98);
+  rect('#172531', PANEL_LEFT + 3, 223, PANEL_WIDTH - 6, 92);
+  if (game.reserve) preview(game.reserve, 281);
+  context.fillStyle = '#b9d6e1';
+  context.font = '10px sans-serif';
+  context.textAlign = 'center';
+  context.fillText(reserveLabel, PANEL_LEFT + PANEL_WIDTH / 2, 243, PANEL_WIDTH - 10);
+  context.textAlign = 'start';
 }

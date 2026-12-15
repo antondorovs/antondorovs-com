@@ -136,6 +136,7 @@
     "prismBoard": "Plošča Tetris s predogledom naslednjega dela",
     "prismTouch": "Kontrole blokov",
     "prismActions": {
+      "reserve": "Rezerva",
       "left": "Premakni se levo",
       "right": "Premakni se desno",
       "rotate": "Zasukaj",

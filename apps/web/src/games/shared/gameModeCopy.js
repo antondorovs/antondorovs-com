@@ -6,6 +6,7 @@ export function getGameModeCopy(strings) {
     ...strings,
     nightCircuitSlow: seconds => insertValue(strings.nightCircuitSlow, seconds),
     prismLines: rows => insertValue(strings.prismLines, rows),
+    prismControls: [...strings.prismControls, `C · ${strings.prismActions.reserve}`],
     yardSwitch: number => insertValue(strings.yardSwitch, number),
     yardLives: lives => insertValue(strings.yardLives, lives),
     emberCourt: {

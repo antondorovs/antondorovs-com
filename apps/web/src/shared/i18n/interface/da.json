@@ -136,6 +136,7 @@
     "prismBoard": "Tetris board med en forhåndsvisning af det næste stykke",
     "prismTouch": "Bloker kontroller",
     "prismActions": {
+      "reserve": "Reserve",
       "left": "Flyt til venstre",
       "right": "Flyt til højre",
       "rotate": "Roter",

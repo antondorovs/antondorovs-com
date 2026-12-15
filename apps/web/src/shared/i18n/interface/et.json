@@ -136,6 +136,7 @@
     "prismBoard": "Tetris tahvel järgmise tüki eelvaatega",
     "prismTouch": "Blokeeri juhtnupud",
     "prismActions": {
+      "reserve": "Varu",
       "left": "Liigu vasakule",
       "right": "Liigu paremale",
       "rotate": "Pöörake",

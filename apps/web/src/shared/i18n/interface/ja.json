@@ -136,6 +136,7 @@
     "prismBoard": "次の作品のプレビューを含む Tetris ボード",
     "prismTouch": "ブロックコントロール",
     "prismActions": {
+      "reserve": "ストック",
       "left": "左に移動",
       "right": "右に移動",
       "rotate": "回転",

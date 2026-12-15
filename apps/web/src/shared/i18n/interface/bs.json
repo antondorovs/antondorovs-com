@@ -136,6 +136,7 @@
     "prismBoard": "Tetris ploča s pregledom sljedećeg komada",
     "prismTouch": "Blokirajte kontrole",
     "prismActions": {
+      "reserve": "Rezerva",
       "left": "Pomakni lijevo",
       "right": "Kreni desno",
       "rotate": "Rotiraj",

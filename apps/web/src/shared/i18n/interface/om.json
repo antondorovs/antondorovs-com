@@ -136,6 +136,7 @@
     "prismBoard": "Boordii Tetris kan dursee ilaaluu kutaa itti aanuu wajjin",
     "prismTouch": "To'annoo ugguraa",
     "prismActions": {
+      "reserve": "Kuusaa",
       "left": "Gara bitaatti socho'aa",
       "right": "Gara mirgaatti socho'aa",
       "rotate": "Naanna'aa",

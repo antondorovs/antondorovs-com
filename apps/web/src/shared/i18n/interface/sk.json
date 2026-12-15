@@ -136,6 +136,7 @@
     "prismBoard": "Tetris doska s náhľadom na ďalší kus",
     "prismTouch": "Blokové ovládacie prvky",
     "prismActions": {
+      "reserve": "Rezerva",
       "left": "Presuňte sa doľava",
       "right": "Presuňte sa doprava",
       "rotate": "Otočiť",

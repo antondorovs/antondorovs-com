@@ -136,6 +136,7 @@
     "prismBoard": "Ubao wa Tetris wenye hakikisho la kipande kinachofuata",
     "prismTouch": "Vidhibiti vya kuzuia",
     "prismActions": {
+      "reserve": "Akiba",
       "left": "Sogeza kushoto",
       "right": "Sogeza kulia",
       "rotate": "Zungusha",

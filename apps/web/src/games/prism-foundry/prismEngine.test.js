@@ -53,6 +53,36 @@ test('rotation keeps the piece on the board against the right wall', () => {
   assert.equal(stepFoundry(square, 'rotate'), square);
 });
 
+test('reserve stores the initial shape and can swap again after a piece is locked', () => {
+  const start = createFoundry(inOrder);
+  const moved = stepFoundry(stepFoundry(start, 'rotate'), 'right');
+  const reserved = stepFoundry(moved, 'reserve', inOrder);
+  assert.deepEqual(reserved.reserve, start.piece);
+  assert.equal(reserved.piece, start.next);
+  assert.equal(reserved.next.kind, 2);
+  assert.deepEqual(reserved.bag, start.bag.slice(1));
+  assert.equal(reserved.score, 0);
+  assert.equal(reserved.board, start.board);
+  assert.equal(stepFoundry(reserved, 'reserve', inOrder), reserved);
+
+  const placed = stepFoundry(reserved, 'drop', inOrder);
+  const swapped = stepFoundry(placed, 'reserve', inOrder);
+  assert.equal(placed.reservedThisTurn, false);
+  assert.deepEqual(swapped.piece, start.piece);
+  assert.equal(swapped.reserve.kind, 2);
+  assert.equal(swapped.next, placed.next);
+  assert.equal(swapped.bag, placed.bag);
+  assert.equal(swapped.score, placed.score);
+  assert.equal(swapped.reservedThisTurn, true);
+});
+
+test('reserve keeps the current piece when the replacement spawn is occupied', () => {
+  let game = createFoundry(inOrder);
+  for (let i = 0; i < 4; i += 1) game = stepFoundry(game, 'down');
+  game.board[0][4] = 1;
+  assert.equal(stepFoundry(game, 'reserve', inOrder), game);
+});
+
 test('column settlement creates a second scored clear when gaps realign', () => {
   const board = createFoundry().board;
   board[ROWS - 1].fill(1);

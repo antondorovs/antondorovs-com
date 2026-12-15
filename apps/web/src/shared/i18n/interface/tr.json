@@ -136,6 +136,7 @@
     "prismBoard": "Bir sonraki parçanın ön izlemesini içeren Tetris panosu",
     "prismTouch": "Kontrolleri engelle",
     "prismActions": {
+      "reserve": "Yedek",
       "left": "Sola taşı",
       "right": "Sağa hareket et",
       "rotate": "Döndür",

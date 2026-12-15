@@ -136,6 +136,7 @@
     "prismBoard": "Pllaka Tetris me një pamje paraprake të pjesës tjetër",
     "prismTouch": "Blloko kontrollet",
     "prismActions": {
+      "reserve": "Rezervë",
       "left": "Lëviz majtas",
       "right": "Lëviz djathtas",
       "rotate": "Rrotulloje",

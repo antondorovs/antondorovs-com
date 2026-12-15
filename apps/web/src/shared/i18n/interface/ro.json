@@ -136,6 +136,7 @@
     "prismBoard": "Placă Tetris cu o previzualizare a piesei următoare",
     "prismTouch": "Blocați controalele",
     "prismActions": {
+      "reserve": "Rezervă",
       "left": "Deplasați-vă la stânga",
       "right": "Deplasați-vă la dreapta",
       "rotate": "Rotiți",

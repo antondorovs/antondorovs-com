@@ -136,6 +136,7 @@
     "prismBoard": "Tetris dēlis ar nākamā gabala priekšskatījumu",
     "prismTouch": "Bloku vadīklas",
     "prismActions": {
+      "reserve": "Rezerve",
       "left": "Pārvietojieties pa kreisi",
       "right": "Pārvietojieties pa labi",
       "rotate": "Pagriezt",

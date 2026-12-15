@@ -136,6 +136,7 @@
     "prismBoard": "Tetris bord met een preview van het volgende stuk",
     "prismTouch": "Blokkeer controles",
     "prismActions": {
+      "reserve": "Reserve",
       "left": "Ga naar links",
       "right": "Ga naar rechts",
       "rotate": "Draaien",

@@ -136,6 +136,7 @@
     "prismBoard": "Tetris տախտակ հաջորդ կտորի նախադիտմամբ",
     "prismTouch": "Արգելափակել հսկիչները",
     "prismActions": {
+      "reserve": "Պահուստ",
       "left": "Շարժվեք ձախ",
       "right": "Տեղափոխեք աջ",
       "rotate": "Պտտել",

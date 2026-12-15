@@ -136,6 +136,7 @@
     "prismBoard": "Tetris board na may preview ng susunod na piraso",
     "prismTouch": "I-block ang mga kontrol",
     "prismActions": {
+      "reserve": "Reserba",
       "left": "Lumipat pakaliwa",
       "right": "Lumipat pakanan",
       "rotate": "Iikot",

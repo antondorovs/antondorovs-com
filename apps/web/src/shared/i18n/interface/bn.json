@@ -136,6 +136,7 @@
     "prismBoard": "পরবর্তী অংশের একটি পূর্বরূপ সহ Tetris বোর্ড",
     "prismTouch": "ব্লক নিয়ন্ত্রণ",
     "prismActions": {
+      "reserve": "মজুত",
       "left": "বামে সরান",
       "right": "ডানদিকে সরান",
       "rotate": "ঘোরান",

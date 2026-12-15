@@ -136,6 +136,7 @@
     "prismBoard": "اگلے ٹکڑے کے پیش نظارہ کے ساتھ Tetris بورڈ",
     "prismTouch": "بلاک کنٹرولز",
     "prismActions": {
+      "reserve": "ذخیرہ",
       "left": "بائیں منتقل کریں۔",
       "right": "دائیں طرف بڑھیں۔",
       "rotate": "گھمائیں۔",

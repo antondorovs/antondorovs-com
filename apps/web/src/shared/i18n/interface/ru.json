@@ -136,6 +136,7 @@
     "prismBoard": "Поле Tetris с предпросмотром следующей фигуры",
     "prismTouch": "Управление блоками",
     "prismActions": {
+      "reserve": "Запас",
       "left": "Влево",
       "right": "Вправо",
       "rotate": "Повернуть",

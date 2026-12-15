@@ -136,6 +136,7 @@
     "prismBoard": "Tetris borð með forsýningu á næsta verki",
     "prismTouch": "Loka stýringar",
     "prismActions": {
+      "reserve": "Varabútur",
       "left": "Færðu til vinstri",
       "right": "Færðu til hægri",
       "rotate": "Snúa",

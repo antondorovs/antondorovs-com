@@ -136,6 +136,7 @@
     "prismBoard": "Bảng Tetris với bản xem trước của tác phẩm tiếp theo",
     "prismTouch": "Chặn điều khiển",
     "prismActions": {
+      "reserve": "Dự trữ",
       "left": "Di chuyển sang trái",
       "right": "Di chuyển sang phải",
       "rotate": "Xoay",

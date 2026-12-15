@@ -136,6 +136,7 @@
     "prismBoard": "Tetris lenta su kito kūrinio peržiūra",
     "prismTouch": "Blokų valdikliai",
     "prismActions": {
+      "reserve": "Atsarga",
       "left": "Pereiti į kairę",
       "right": "Judėti į dešinę",
       "rotate": "Pasukti",

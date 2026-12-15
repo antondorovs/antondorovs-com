@@ -136,6 +136,7 @@
     "prismBoard": "لوحة Tetris مع معاينة للقطعة التالية",
     "prismTouch": "ضوابط الكتلة",
     "prismActions": {
+      "reserve": "احتياط",
       "left": "تحرك لليسار",
       "right": "تحرك لليمين",
       "rotate": "تدوير",

@@ -136,6 +136,7 @@
     "prismBoard": "Scheda Tetris con un'anteprima del pezzo successivo",
     "prismTouch": "Blocca i controlli",
     "prismActions": {
+      "reserve": "Riserva",
       "left": "Spostati a sinistra",
       "right": "Muoviti a destra",
       "rotate": "Ruota",

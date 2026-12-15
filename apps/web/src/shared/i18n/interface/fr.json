@@ -136,6 +136,7 @@
     "prismBoard": "Tableau Tetris avec un aperçu de la pièce suivante",
     "prismTouch": "Bloquer les contrôles",
     "prismActions": {
+      "reserve": "Réserve",
       "left": "Déplacer vers la gauche",
       "right": "Déplacer à droite",
       "rotate": "Rotation",

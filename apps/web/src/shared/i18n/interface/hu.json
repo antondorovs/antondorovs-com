@@ -136,6 +136,7 @@
     "prismBoard": "Tetris tábla a következő darab előnézetével",
     "prismTouch": "Blokkvezérlők",
     "prismActions": {
+      "reserve": "Tartalék",
       "left": "Mozgás balra",
       "right": "Mozgás jobbra",
       "rotate": "Forgatás",

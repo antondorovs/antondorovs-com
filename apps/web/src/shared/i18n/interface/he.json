@@ -136,6 +136,7 @@
     "prismBoard": "לוח Tetris עם תצוגה מקדימה של היצירה הבאה",
     "prismTouch": "פקדים לחסום",
     "prismActions": {
+      "reserve": "עתודה",
       "left": "זז שמאלה",
       "right": "זז ימינה",
       "rotate": "סובב",
