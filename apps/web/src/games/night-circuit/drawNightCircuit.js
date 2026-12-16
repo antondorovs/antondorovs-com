@@ -2,6 +2,9 @@ import { HEIGHT, LANES, LANE_WIDTH, PLAYER_Y, ROAD_LEFT, WIDTH, trafficX } from 
 
 const ROAD_RIGHT = ROAD_LEFT + LANES * LANE_WIDTH;
 const SCENERY_REPEAT = 176;
+const BRIDGE_START = 720;
+const DOCK_START = 1104;
+const SCENERY_LOOP = 1824;
 const PLAYER_PAINT = ['#14656b', '#39d4d1', '#befcf0'];
 const TRAFFIC_PAINT = [
   ['#883b59', '#ed6482', '#fcb0b9'],
@@ -55,6 +58,25 @@ export function drawNightCircuit(context, race) {
 }
 
 function drawScenery(rect, distance) {
+  // The top of the canvas is farther along the route than the bottom.
+  const worldTop = Math.floor(distance) + HEIGHT - 1;
+  for (let top = 0; top < HEIGHT;) {
+    const position = (worldTop - top) % SCENERY_LOOP;
+    const start = position >= DOCK_START ? DOCK_START : position >= BRIDGE_START ? BRIDGE_START : 0;
+    const bottom = Math.min(HEIGHT, top + position - start + 1);
+    const clipped = (color, x, y, width, height) => {
+      const visibleTop = Math.max(top, Math.round(y));
+      const visibleBottom = Math.min(bottom, Math.round(y) + height);
+      if (visibleBottom > visibleTop) rect(color, x, visibleTop, width, visibleBottom - visibleTop);
+    };
+    if (start === DOCK_START) drawDocks(clipped, distance);
+    else if (start === BRIDGE_START) drawBridge(clipped, distance);
+    else drawRiverbank(clipped, distance);
+    top = bottom;
+  }
+}
+
+function drawRiverbank(rect, distance) {
   const riverOffset = Math.floor(distance) % 128;
   for (let worldY = -16; worldY < HEIGHT; worldY += 4) {
     const bank = 19 + Math.round(7 * Math.sin((worldY - riverOffset) * Math.PI / 64));
@@ -79,6 +101,64 @@ function drawScenery(rect, distance) {
     drawLamp(rect, ROAD_LEFT - 11, y + 31, 1);
     drawLamp(rect, ROAD_RIGHT + 11, y + 83, -1);
     drawLamp(rect, ROAD_LEFT - 11, y + 137, 1);
+  }
+}
+
+function drawBridge(rect, distance) {
+  rect('#13293e', 0, 0, ROAD_LEFT - 5, HEIGHT);
+  rect('#13293e', ROAD_RIGHT + 5, 0, WIDTH - ROAD_RIGHT - 5, HEIGHT);
+  rect('#204052', ROAD_LEFT - 17, 0, 12, HEIGHT);
+  rect('#204052', ROAD_RIGHT + 5, 0, 12, HEIGHT);
+  for (const x of [ROAD_LEFT - 9, ROAD_RIGHT + 5]) {
+    rect('#63768a', x, 0, 4, HEIGHT);
+    rect('#afbdc3', x, 0, 1, HEIGHT);
+  }
+  const offset = Math.floor(distance) % 72;
+  for (let y = offset - 72; y < HEIGHT; y += 72) {
+    for (const x of [ROAD_LEFT - 14, ROAD_RIGHT + 5]) {
+      rect('#29354b', x, y, 9, 10);
+      rect('#7d8b9c', x, y + 1, 9, 2);
+      rect('#a3e9f3', x + 3, y + 2, 3, 4);
+      rect('#52afcd35', x - 3, y + 6, 15, 9);
+    }
+    for (let ripple = 0; ripple < 6; ripple += 1) {
+      const x = 7 + ripple * 19 % 48;
+      const row = y + ripple * 11;
+      rect('#2f5267', x, row, 11 + ripple % 4, 1);
+      rect('#29465e', WIDTH - x - 11, row + 5, 11, 1);
+    }
+  }
+}
+
+function drawDocks(rect, distance) {
+  rect('#2b2939', 0, 0, ROAD_LEFT - 5, HEIGHT);
+  rect('#2b2939', ROAD_RIGHT + 5, 0, WIDTH - ROAD_RIGHT - 5, HEIGHT);
+  rect('#36374a', ROAD_LEFT - 22, 0, 17, HEIGHT);
+  rect('#36374a', ROAD_RIGHT + 5, 0, 17, HEIGHT);
+  const offset = Math.floor(distance) % 112;
+  for (let y = offset - 112; y < HEIGHT; y += 112) {
+    rect('#121827', 9, y + 10, 41, 74);
+    rect('#4a5268', 8, y + 8, 39, 70);
+    rect('#343d54', 11, y + 13, 32, 61);
+    rect('#657181', 8, y + 8, 39, 3);
+    for (let panel = 0; panel < 4; panel += 1) {
+      rect('#47546a', 11, y + 20 + panel * 13, 32, 2);
+    }
+    rect('#ffd380', 45, y + 29, 3, 6);
+    rect('#f7a74540', 48, y + 26, 9, 13);
+
+    const containerX = ROAD_RIGHT + 26;
+    rect('#161927', containerX - 2, y + 8, 47, 77);
+    rect('#9d695d', containerX, y + 10, 42, 18);
+    rect('#52768b', containerX + 3, y + 36, 39, 17);
+    rect('#957653', containerX, y + 62, 42, 17);
+    for (let rib = 0; rib < 6; rib += 1) {
+      rect('#c08a74', containerX + 3 + rib * 6, y + 11, 1, 15);
+      rect('#7da6b0', containerX + 5 + rib * 6, y + 37, 1, 14);
+      rect('#c6a068', containerX + 3 + rib * 6, y + 63, 1, 14);
+    }
+    drawLamp(rect, ROAD_RIGHT + 11, y + 38, -1);
+    drawLamp(rect, ROAD_LEFT - 11, y + 92, 1);
   }
 }
 
