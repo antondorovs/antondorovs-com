@@ -154,6 +154,7 @@
     "yardSwitches": "Релсови стрелки",
     "yardSwitch": "Превключвател {value}",
     "yardLives": "Оставащи шансове: {value}",
+    "relayCharge": "Заряд · {value}",
     "yardControls": [
       "Натиснете 1–4 или докоснете бутоните с цифри, за да превключите песните.",
       "Esc прави пауза."
@@ -251,6 +252,7 @@
     "finish": "Завършете",
     "startHint": "Натиснете Старт или друг клавиш, за да започнете",
     "descriptions": {
+      "lantern-relay": "Занеси зелената искра до фенера, преди да угасне. Избягвай червените пазачи и очертаните полета.",
       "signal-yard": "Send each train to the terminal with the matching symbol. Change the switches before the train reaches them. Последователните доставки печелят бонус точки. Три грешни доставки завършват рунда.",
       "prism-foundry": "Попълнете редовете с падащи кристали. When a row clears, loose crystals drop in each column and can start a chain. Each placed piece earns points, and chains earn more.",
       "ember-court": [

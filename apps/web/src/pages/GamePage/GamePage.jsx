@@ -16,13 +16,13 @@ const gameComponents = {
   'ember-court': lazy(() => import('../../games/ember-court/EmberCourt.jsx').then((m) => ({ default: m.EmberCourt }))),
   'prism-foundry': lazy(() => import('../../games/prism-foundry/PrismFoundry.jsx').then((m) => ({ default: m.PrismFoundry }))),
   'signal-yard': lazy(() => import('../../games/signal-yard/SignalYard.jsx').then((m) => ({ default: m.SignalYard }))),
+  'lantern-relay': lazy(() => import('../../games/lantern-relay/LanternRelay.jsx').then((m) => ({ default: m.LanternRelay }))),
 };
 
 export function GamePage({ game }) {
   const GameComponent = gameComponents[game.key];
   const copy = useSiteCopy();
   const title = getGameTitle(game, copy);
-  const playable = ['snake', 'dino', 'flappy-bird', 'game-of-life', 'tanks', 'night-circuit', 'ember-court', 'prism-foundry', 'signal-yard'].includes(game.key);
   const content = (
     <LoadErrorBoundary feedback={copy.interface.feedback} key={game.key}>
       <Suspense fallback={<LoadingIndicator label={copy.interface.feedback.loading} />}>
@@ -34,13 +34,10 @@ export function GamePage({ game }) {
   return (
     <>
       <Header centerLinkKey="games" variant="simple" />
-      <main className={`game-page${playable ? ' game-page--playable' : ''}`} dir="ltr">
-        {!playable && <h1>{title}</h1>}
-        {playable ? (
-          <GameSession key={game.key} gameKey={game.key} title={title}>
-            {content}
-          </GameSession>
-        ) : content}
+      <main className="game-page game-page--playable" dir="ltr">
+        <GameSession key={game.key} gameKey={game.key} title={title}>
+          {content}
+        </GameSession>
       </main>
     </>
   );

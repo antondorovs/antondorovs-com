@@ -154,6 +154,7 @@
     "yardSwitches": "Mga switch ng riles",
     "yardSwitch": "Lumipat sa {value}",
     "yardLives": "Mga natitirang pagkakataon: {value}",
+    "relayCharge": "Karga · {value}",
     "yardControls": [
       "Pindutin ang 1–4 o i-tap ang mga button na may numero upang lumipat ng track.",
       "Huminto si Esc."
@@ -251,6 +252,7 @@
     "finish": "Tapusin",
     "startHint": "Pindutin ang Start o anumang iba pang key para magsimula",
     "descriptions": {
+      "lantern-relay": "Dalhin ang berdeng kislap sa parol bago ito mamatay. Iwasan ang mga pulang bantay at ang mga minarkahang kahon.",
       "signal-yard": "Ipadala ang bawat tren sa terminal na may katumbas na simbolo. Baguhin ang mga switch bago makarating sa kanila ang tren. Ang magkakasunod na paghahatid ay nakakakuha ng mga puntos ng bonus. Tatlong maling delivery ang nagtatapos sa round.",
       "prism-foundry": "Punan ang mga hilera ng mga bumabagsak na kristal. Kapag nag-clear ang isang hilera, bumabagsak ang mga maluluwag na kristal sa bawat column at maaaring magsimula ng chain. Ang bawat nakalagay na piraso ay kumikita ng mga puntos, at ang mga chain ay kumikita ng higit pa.",
       "ember-court": [

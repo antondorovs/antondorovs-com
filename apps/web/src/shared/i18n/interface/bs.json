@@ -154,6 +154,7 @@
     "yardSwitches": "Rail skretnice",
     "yardSwitch": "Prekidač {value}",
     "yardLives": "Preostale šanse: {value}",
+    "relayCharge": "Naboj · {value}",
     "yardControls": [
       "Pritisnite 1–4 ili dodirnite numerisana dugmad da biste promenili numere.",
       "Esc pauzira."
@@ -251,6 +252,7 @@
     "finish": "Završi",
     "startHint": "Pritisnite Start ili bilo koji drugi taster da započnete",
     "descriptions": {
+      "lantern-relay": "Odnesi zelenu iskru do fenjera prije nego što se ugasi. Izbjegavaj crvene stražare i označena polja na koja prelaze.",
       "signal-yard": "Pošaljite svaki voz na terminal sa odgovarajućim simbolom. Promijenite skretnice prije nego što ih vlak stigne. Uzastopne isporuke donose bonus bodove. Tri pogrešne isporuke završavaju rundu.",
       "prism-foundry": "Ispunite redove kristalima koji padaju. Kada se red očisti, labavi kristali padaju u svaku kolonu i mogu započeti lanac. Svaki postavljeni komad zarađuje bodove, a lanci zarađuju više.",
       "ember-court": [

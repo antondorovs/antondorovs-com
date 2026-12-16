@@ -48,6 +48,12 @@ const CUES = {
     miss: [[284, .12, 0, 'triangle', .095], [159, .18, .09, 'triangle', .095]],
     crash: [[140, .25, 0, 'square', .075, [[.24, 54]]]],
   },
+  'lantern-relay': {
+    gather: [[584, .075, 0, 'sine', .078], [850, .12, .055, 'sine', .06]],
+    light: [[392, .13], [587, .16, .09], [784, .26, .18, 'sine', .08]],
+    fade: [[423, .18, 0, 'triangle', .065, [[.17, 239]]]],
+    hit: [[145, .21, 0, 'square', .07, [[.2, 59]]], [245, .1, .02, 'triangle', .04]],
+  },
 };
 
 function createPlayer(cues, initiallyMuted) {

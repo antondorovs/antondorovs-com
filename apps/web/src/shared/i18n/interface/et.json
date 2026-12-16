@@ -154,6 +154,7 @@
     "yardSwitches": "Rööpalülitid",
     "yardSwitch": "Lüliti {value}",
     "yardLives": "Võimalusi veel: {value}",
+    "relayCharge": "Laeng · {value}",
     "yardControls": [
       "Lugude vahetamiseks vajutage nuppe 1–4 või puudutage numbrinuppe.",
       "Esc peatub."
@@ -251,6 +252,7 @@
     "finish": "Lõpeta",
     "startHint": "Alustamiseks vajutage Start või mõnda muud klahvi",
     "descriptions": {
+      "lantern-relay": "Vii roheline säde laternasse enne, kui see kustub. Väldi punaseid valvureid ja märgitud ruute, kuhu nad liiguvad.",
       "signal-yard": "Saatke iga rong vastava sümboliga terminali. Vahetage lülitid enne, kui rong nendeni jõuab. Järjestikused tarned teenivad boonuspunkte. Kolm vale tarnet lõpetavad vooru.",
       "prism-foundry": "Täitke read langevate kristallidega. Kui rida tühjeneb, kukuvad lahtised kristallid igasse veergu ja võivad alustada ahelat. Iga asetatud tükk teenib punkte ja ketid teenivad rohkem.",
       "ember-court": [

@@ -154,6 +154,7 @@
     "yardSwitches": "Công tắc đường sắt",
     "yardSwitch": "Chuyển đổi {value}",
     "yardLives": "Cơ hội còn lại: {value}",
+    "relayCharge": "Năng lượng · {value}",
     "yardControls": [
       "Nhấn 1–4 hoặc nhấn vào các nút được đánh số để chuyển bài.",
       "Esc tạm dừng."
@@ -251,6 +252,7 @@
     "finish": "Kết thúc",
     "startHint": "Nhấn Start hoặc bất kỳ phím nào khác để bắt đầu",
     "descriptions": {
+      "lantern-relay": "Mang tia lửa xanh lá đến đèn lồng trước khi nó tắt. Tránh lính gác đỏ và các ô được đánh dấu mà chúng sắp đi tới.",
       "signal-yard": "Gửi mỗi chuyến tàu đến nhà ga có biểu tượng phù hợp. Thay đổi công tắc trước khi tàu đến chỗ họ. Giao hàng liên tiếp kiếm được điểm thưởng. Ba lần giao hàng sai kết thúc vòng đấu.",
       "prism-foundry": "Điền vào các hàng tinh thể rơi. Khi một hàng bị xóa, các tinh thể lỏng lẻo sẽ rơi vào mỗi cột và có thể bắt đầu một chuỗi. Mỗi mảnh được đặt sẽ kiếm được điểm và chuỗi kiếm được nhiều tiền hơn.",
       "ember-court": [

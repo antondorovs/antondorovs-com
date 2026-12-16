@@ -154,6 +154,7 @@
     "yardSwitches": "Çelësat hekurudhor",
     "yardSwitch": "Ndërprerësi {value}",
     "yardLives": "Shanset e mbetura: {value}",
+    "relayCharge": "Ngarkesa · {value}",
     "yardControls": [
       "Shtypni 1–4 ose prekni butonat me numër për të ndërruar titujt.",
       "Esc ndalon."
@@ -251,6 +252,7 @@
     "finish": "Përfundo",
     "startHint": "Shtypni Start ose ndonjë çelës tjetër për të filluar",
     "descriptions": {
+      "lantern-relay": "Çoje shkëndijën e gjelbër te feneri para se të shuhet. Shmang rojat e kuqe dhe kuadratet e shënuara ku do të lëvizin.",
       "signal-yard": "Dërgoni çdo tren në terminal me simbolin që përputhet. Ndërroni çelsat përpara se treni t'i arrijë. Dërgesat e njëpasnjëshme fitojnë pikë bonus. Tre dërgesa të gabuara përfundojnë raundin.",
       "prism-foundry": "Mbushni rreshtat me kristale që bien. Kur një rresht pastrohet, kristalet e lirshme bien në secilën kolonë dhe mund të fillojnë një zinxhir. Çdo pjesë e vendosur fiton pikë, dhe zinxhirët fitojnë më shumë.",
       "ember-court": [

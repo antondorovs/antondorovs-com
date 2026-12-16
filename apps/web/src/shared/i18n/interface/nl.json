@@ -154,6 +154,7 @@
     "yardSwitches": "Spoorschakelaars",
     "yardSwitch": "Schakelaar {value}",
     "yardLives": "Resterende kansen: {value}",
+    "relayCharge": "Lading · {value}",
     "yardControls": [
       "Druk op 1–4 of tik op de nummerknoppen om van nummer te wisselen.",
       "Esc pauzeert."
@@ -251,6 +252,7 @@
     "finish": "Afwerking",
     "startHint": "Druk op Start of een andere toets om te beginnen",
     "descriptions": {
+      "lantern-relay": "Breng de groene vonk naar de lantaarn voordat hij dooft. Ontwijk de rode wachters en de gemarkeerde vakjes waar ze heen gaan.",
       "signal-yard": "Stuur elke trein naar de terminal met het bijbehorende symbool. Verander de schakelaars voordat de trein ze bereikt. Opeenvolgende leveringen leveren bonuspunten op. Drie verkeerde leveringen beëindigen de ronde.",
       "prism-foundry": "Vul rijen met vallende kristallen. Wanneer een rij leeg raakt, vallen er losse kristallen in elke kolom en kunnen een ketting beginnen. Elk geplaatst stuk levert punten op, en kettingen verdienen meer.",
       "ember-court": [

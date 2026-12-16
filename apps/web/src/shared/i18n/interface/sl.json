@@ -154,6 +154,7 @@
     "yardSwitches": "Tirna kretnica",
     "yardSwitch": "Stikalo {value}",
     "yardLives": "Ostale možnosti: {value}",
+    "relayCharge": "Naboj · {value}",
     "yardControls": [
       "Za zamenjavo skladb pritisnite 1–4 ali se dotaknite oštevilčenih gumbov.",
       "Esc začasno ustavi."
@@ -251,6 +252,7 @@
     "finish": "Končaj",
     "startHint": "Za začetek pritisnite Start ali katero koli drugo tipko",
     "descriptions": {
+      "lantern-relay": "Odnesi zeleno iskro do svetilke, preden ugasne. Izogibaj se rdečim stražarjem in označenim poljem, kamor bodo stopili.",
       "signal-yard": "Vsak vlak pošljite na terminal z ustreznim simbolom. Zamenjajte kretnice, preden jih doseže vlak. Zaporedne dostave zaslužijo bonus točke. Tri napačne dostave končajo krog.",
       "prism-foundry": "Napolnite vrstice s padajočimi kristali. Ko se vrstica počisti, ohlapni kristali padejo v vsak stolpec in lahko začnejo verigo. Vsak postavljen kos zasluži točke, verige pa zaslužijo več.",
       "ember-court": [

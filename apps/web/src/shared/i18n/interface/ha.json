@@ -154,6 +154,7 @@
     "yardSwitches": "Makullin dogo",
     "yardSwitch": "Farashin {value}",
     "yardLives": "Saukewa: {value}",
+    "relayCharge": "Caji · {value}",
     "yardControls": [
       "Danna 1-4 ko matsa maɓallan masu lamba don canza waƙoƙi.",
       "Esc ya dakata."
@@ -251,6 +252,7 @@
     "finish": "Gama",
     "startHint": "Danna Fara ko kowane maɓalli don farawa",
     "descriptions": {
+      "lantern-relay": "Kai tartsatsin kore zuwa fitila kafin ya mutu. Ka guji jajayen masu gadi da akwatunan da aka yi wa alama.",
       "signal-yard": "Aika kowane jirgin ƙasa zuwa tashar tashar tare da alamar da ta dace. Canja maɓallai kafin jirgin ya isa gare su. Bayarwa a jere suna samun maki bonus. Isarwa mara kyau guda uku sun ƙare zagaye.",
       "prism-foundry": "Cika layuka da lu'ulu'u masu faɗuwa. Lokacin da jeri ya share, lu'ulu'u masu sako-sako suna raguwa a kowane shafi kuma suna iya fara sarka. Kowane yanki da aka sanya yana samun maki, kuma sarƙoƙi suna samun ƙari.",
       "ember-court": [

@@ -87,6 +87,7 @@ export function GameSession({ title, gameKey, children }) {
     'ember-court': copy.emberCourtControls,
     'prism-foundry': copy.prismControls,
     'signal-yard': copy.yardControls,
+    'lantern-relay': [copy.snakeControls[0]],
   }[gameKey];
   const panelState = roundOver ? 'over' : started ? 'paused' : 'start';
   const endMessage = resultMessage || (won ? copy.tanksVictory : copy.gameOver);

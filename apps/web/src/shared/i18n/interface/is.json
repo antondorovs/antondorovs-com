@@ -154,6 +154,7 @@
     "yardSwitches": "Járnbrautarrofar",
     "yardSwitch": "Skipti {value}",
     "yardLives": "Líkur eftir: {value}",
+    "relayCharge": "Hleðsla · {value}",
     "yardControls": [
       "Ýttu á 1–4 eða bankaðu á töluhnappana til að skipta um lag.",
       "Esc gerir hlé."
@@ -251,6 +252,7 @@
     "finish": "Ljúktu",
     "startHint": "Ýttu á Start eða einhvern annan takka til að byrja",
     "descriptions": {
+      "lantern-relay": "Komdu græna neistanum að luktinni áður en hann slokknar. Forðastu rauðu verðina og merktu reitina sem þeir færa sig á.",
       "signal-yard": "Sendu hverja lest til flugstöðvarinnar með samsvarandi tákni. Skiptu um rofana áður en lestin nær þeim. Samfelldar sendingar vinna sér inn bónuspunkta. Þrjár rangar sendingar enda lotuna.",
       "prism-foundry": "Fylltu raðir með fallandi kristöllum. Þegar röð hreinsar falla lausir kristallar í hvern dálk og geta stofnað keðju. Hver hluti sem settur er fær stig og keðjur fá fleiri.",
       "ember-court": [

@@ -154,6 +154,7 @@
     "yardSwitches": "Rozjazdy kolejowe",
     "yardSwitch": "Przełącznik {value}",
     "yardLives": "Pozostałe szanse: {value}",
+    "relayCharge": "Ładunek · {value}",
     "yardControls": [
       "Naciśnij 1–4 lub dotknij przycisków numerycznych, aby przełączyć utwory.",
       "Esc pauzuje."
@@ -251,6 +252,7 @@
     "finish": "Zakończ",
     "startHint": "Naciśnij Start lub inny klawisz, aby rozpocząć",
     "descriptions": {
+      "lantern-relay": "Zanieś zieloną iskrę do latarni, zanim zgaśnie. Omijaj czerwonych strażników i obramowane pola, na które zaraz wejdą.",
       "signal-yard": "Wyślij każdy pociąg do terminala z pasującym symbolem. Zmień przełączniki, zanim pociąg do nich dotrze. Kolejne dostawy zapewniają dodatkowe punkty. Trzy błędne dostawy kończą rundę.",
       "prism-foundry": "Wypełnij rzędy spadającymi kryształami. Kiedy rząd się oczyści, w każdej kolumnie wpadną luźne kryształy i mogą rozpocząć łańcuch. Każdy umieszczony element zdobywa punkty, a łańcuchy zarabiają więcej.",
       "ember-court": [

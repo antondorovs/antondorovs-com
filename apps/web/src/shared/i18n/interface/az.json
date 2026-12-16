@@ -154,6 +154,7 @@
     "yardSwitches": "Dəmir yolu açarları",
     "yardSwitch": "{value} açarı",
     "yardLives": "Qalan şanslar: {value}",
+    "relayCharge": "Enerji · {value}",
     "yardControls": [
       "Trekləri dəyişmək üçün 1–4 basın və ya nömrələnmiş düymələrə toxunun.",
       "Esc fasilə verir."
@@ -251,6 +252,7 @@
     "finish": "Bitir",
     "startHint": "Press Start or any other key to begin",
     "descriptions": {
+      "lantern-relay": "Yaşıl qığılcımı sönməmiş fənərə apar. Qırmızı keşikçilərdən və işarəli xanalardan uzaq dur.",
       "signal-yard": "Hər qatarı uyğun simvolla terminala göndərin. Qatar onlara çatmazdan əvvəl açarları dəyişdirin. Ardıcıl çatdırılmalar bonus xalları qazanır. Üç səhv çatdırılma turu bitirir.",
       "prism-foundry": "Düşən kristallarla sıraları doldurun. Bir sıra təmizləndikdə, hər sütunda boş kristallar düşür və zənciri başlaya bilər. Yerləşdirilmiş hər bir parça xal qazanır və zəncirlər daha çox qazanır.",
       "ember-court": [

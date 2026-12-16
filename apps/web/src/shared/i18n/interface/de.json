@@ -154,6 +154,7 @@
     "yardSwitches": "Schienenschalter",
     "yardSwitch": "Schalter {value}",
     "yardLives": "Verbleibende Chancen: {value}",
+    "relayCharge": "Ladung · {value}",
     "yardControls": [
       "Drücken Sie 1–4 oder tippen Sie auf die Zifferntasten, um den Titel zu wechseln.",
       "Esc pausiert."
@@ -251,6 +252,7 @@
     "finish": "Fertig",
     "startHint": "Drücken Sie Start oder eine andere Taste, um zu beginnen",
     "descriptions": {
+      "lantern-relay": "Bring den grünen Funken zur Laterne, bevor er erlischt. Weiche den roten Wächtern und ihren markierten Zielfeldern aus.",
       "signal-yard": "Schicken Sie jeden Zug mit dem passenden Symbol zum Terminal. Wechseln Sie die Weichen, bevor der Zug sie erreicht. Für aufeinanderfolgende Lieferungen erhalten Sie Bonuspunkte. Drei falsche Lieferungen beenden die Runde.",
       "prism-foundry": "Füllen Sie Reihen mit fallenden Kristallen. Wenn sich eine Reihe auflöst, fallen lose Kristalle in jede Spalte und können eine Kette beginnen. Für jedes platzierte Stück gibt es Punkte, für Ketten mehr.",
       "ember-court": [

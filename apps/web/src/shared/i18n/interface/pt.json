@@ -154,6 +154,7 @@
     "yardSwitches": "Interruptores ferroviários",
     "yardSwitch": "Interruptor {value}",
     "yardLives": "Chances restantes: {value}",
+    "relayCharge": "Carga · {value}",
     "yardControls": [
       "Pressione 1–4 ou toque nos botões numerados para mudar de faixa.",
       "Esc faz uma pausa."
@@ -251,6 +252,7 @@
     "finish": "Concluir",
     "startHint": "Pressione Iniciar ou qualquer outra tecla para começar",
     "descriptions": {
+      "lantern-relay": "Leva a faísca verde até à lanterna antes que se apague. Evita os guardas vermelhos e as casas marcadas para onde se deslocam.",
       "signal-yard": "Envie cada trem para o terminal com o símbolo correspondente. Mude os interruptores antes que o trem chegue até eles. Entregas consecutivas ganham pontos de bônus. Três entregas erradas encerram a rodada.",
       "prism-foundry": "Preencha as linhas com cristais caindo. Quando uma linha é eliminada, cristais soltos caem em cada coluna e podem iniciar uma cadeia. Cada peça colocada ganha pontos e as correntes ganham mais.",
       "ember-court": [

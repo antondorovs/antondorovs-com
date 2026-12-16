@@ -154,6 +154,7 @@
     "yardSwitches": "Scambi ferroviari",
     "yardSwitch": "Cambia {value}",
     "yardLives": "Possibilità rimaste: {value}",
+    "relayCharge": "Carica · {value}",
     "yardControls": [
       "Premi 1–4 o tocca i pulsanti numerici per cambiare traccia.",
       "Esc fa una pausa."
@@ -251,6 +252,7 @@
     "finish": "Finisci",
     "startHint": "Premi Start o qualsiasi altro tasto per iniziare",
     "descriptions": {
+      "lantern-relay": "Porta la scintilla verde alla lanterna prima che si spenga. Evita le guardie rosse e le caselle evidenziate verso cui si muovono.",
       "signal-yard": "Invia ogni treno al terminal con il simbolo corrispondente. Cambia gli scambi prima che il treno li raggiunga. Le consegne consecutive guadagnano punti bonus. Tre consegne sbagliate chiudono il round.",
       "prism-foundry": "Riempi le file con i cristalli che cadono. Quando una riga viene cancellata, i cristalli sciolti cadono in ciascuna colonna e possono iniziare una catena. Ogni pezzo posizionato guadagna punti e le catene ne guadagnano di più.",
       "ember-court": [

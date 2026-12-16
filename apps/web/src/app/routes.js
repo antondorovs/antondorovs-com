@@ -31,6 +31,7 @@ export const gameRoutes = [
   ['ember-court', 'Tennis', 'tennis'],
   ['prism-foundry', 'Tetris', 'tetris'],
   ['signal-yard', 'Signal Yard'],
+  ['lantern-relay', 'Lantern Relay'],
 ].map(([key, title, slug = key]) => ({ key, title, route: `/games/${slug}` }));
 
 export function getGameTitle(game, copy) {

@@ -56,6 +56,8 @@ php apps/accounts/manage.php /absolute/site/account-config.php reset-password Pl
 
 Для Signal Yard примените `008_signal_yard_records.sql` до обновления API в каждом окружении.
 
+Для [Lantern Relay](https://antondorovs.com/games/lantern-relay) примените `012_lantern_relay_records.sql` до обновления API в каждом окружении.
+
 Для истории языковых тренажёров примените `009_language_word_attempts.sql` в целевом окружении перед обновлением API.
 
 Для настройки дневной цели примените `010_language_preferences.sql` перед обновлением API. Для переключателя автоозвучки примените также `011_language_audio.sql`.

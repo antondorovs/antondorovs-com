@@ -154,6 +154,7 @@
     "yardSwitches": "Kiskojen kytkimet",
     "yardSwitch": "Kytkin {value}",
     "yardLives": "Jäljellä olevat mahdollisuudet: {value}",
+    "relayCharge": "Varaus · {value}",
     "yardControls": [
       "Vaihda raitoja painamalla 1–4 tai napauttamalla numeropainikkeita.",
       "Esc pysähtyy."
@@ -251,6 +252,7 @@
     "finish": "Valmis",
     "startHint": "Aloita painamalla Start tai mitä tahansa muuta näppäintä",
     "descriptions": {
+      "lantern-relay": "Vie vihreä kipinä lyhtyyn ennen kuin se sammuu. Vältä punaisia vartijoita ja ruutuja, joihin ne ovat siirtymässä.",
       "signal-yard": "Lähetä jokainen juna terminaaliin vastaavalla symbolilla. Vaihda vaihteet ennen kuin juna saavuttaa ne. Peräkkäiset toimitukset ansaitsevat bonuspisteitä. Kolme väärää toimitusta päättää kierroksen.",
       "prism-foundry": "Täytä rivit putoavilla kiteillä. Kun rivi tyhjenee, irralliset kiteet putoavat jokaiseen sarakkeeseen ja voivat aloittaa ketjun. Jokainen sijoitettu pala ansaitsee pisteitä ja ketjut ansaitsevat enemmän.",
       "ember-court": [

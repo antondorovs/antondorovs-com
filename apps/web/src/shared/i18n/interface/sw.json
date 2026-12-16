@@ -154,6 +154,7 @@
     "yardSwitches": "Swichi za reli",
     "yardSwitch": "Badilisha {value}",
     "yardLives": "Nafasi zilizobaki: {value}",
+    "relayCharge": "Chaji · {value}",
     "yardControls": [
       "Bonyeza 1–4 au uguse vitufe vilivyo na nambari ili kubadilisha nyimbo.",
       "Esc inasitisha."
@@ -251,6 +252,7 @@
     "finish": "Maliza",
     "startHint": "Bonyeza Anza au kitufe kingine chochote ili kuanza",
     "descriptions": {
+      "lantern-relay": "Peleka cheche ya kijani kwenye taa kabla haijazimika. Epuka walinzi wekundu na visanduku vilivyowekwa alama.",
       "signal-yard": "Tuma kila treni hadi kwenye kituo chenye alama inayolingana. Badilisha swichi kabla ya treni kuzifikia. Usafirishaji mfululizo hupata pointi za bonasi. Uwasilishaji tatu usio sahihi unamaliza mzunguko.",
       "prism-foundry": "Jaza safu na fuwele zinazoanguka. Safu mlalo ikiondolewa, fuwele zilizolegea huanguka katika kila safu na zinaweza kuanzisha msururu. Kila kipande kilichowekwa kinapata pointi, na minyororo hupata zaidi.",
       "ember-court": [

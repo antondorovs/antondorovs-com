@@ -154,6 +154,7 @@
     "yardSwitches": "Comutatoare pe șină",
     "yardSwitch": "Comutator {value}",
     "yardLives": "Au rămas șanse: {value}",
+    "relayCharge": "Energie · {value}",
     "yardControls": [
       "Apăsați 1–4 sau atingeți butoanele numerotate pentru a schimba melodiile.",
       "Esc se întrerupe."
@@ -251,6 +252,7 @@
     "finish": "Termină",
     "startHint": "Apăsați Start sau orice altă tastă pentru a începe",
     "descriptions": {
+      "lantern-relay": "Du scânteia verde la felinar înainte să se stingă. Evită paznicii roșii și căsuțele marcate în care urmează să intre.",
       "signal-yard": "Trimiteți fiecare tren la terminal cu simbolul potrivit. Schimbați comutatoarele înainte ca trenul să ajungă la ele. Livrările consecutive câștigă puncte bonus. Trei livrări greșite încheie runda.",
       "prism-foundry": "Umpleți rândurile cu cristale care cad. Când un rând se eliberează, cristalele libere cad în fiecare coloană și pot începe un lanț. Fiecare piesă plasată câștigă puncte, iar lanțurile câștigă mai mult.",
       "ember-court": [

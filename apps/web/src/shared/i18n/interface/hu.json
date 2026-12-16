@@ -154,6 +154,7 @@
     "yardSwitches": "Sínváltók",
     "yardSwitch": "Kapcsoló {value}",
     "yardLives": "Maradt esély: {value}",
+    "relayCharge": "Töltés · {value}",
     "yardControls": [
       "Nyomja meg az 1–4 gombot, vagy érintse meg a számozott gombokat a számok váltásához.",
       "Az Esc szünetel."
@@ -251,6 +252,7 @@
     "finish": "Befejezés",
     "startHint": "A kezdéshez nyomja meg a Start gombot vagy bármely más gombot",
     "descriptions": {
+      "lantern-relay": "Vidd a zöld szikrát a lámpáshoz, mielőtt kialszik. Kerüld a vörös járőröket és a megjelölt mezőket, ahová lépni fognak.",
       "signal-yard": "Minden vonatot küldjön a terminálra a megfelelő szimbólummal. Változtassa meg a váltókat, mielőtt a vonat elérné őket. Az egymást követő szállítások bónuszpontokat szereznek. Három rossz kézbesítés fejezi be a kört.",
       "prism-foundry": "Töltsd meg a sorokat leeső kristályokkal. Amikor egy sor kitisztul, minden oszlopban laza kristályok hullanak le, és láncot indíthatnak. Minden elhelyezett darab pontot szerez, a láncok pedig többet.",
       "ember-court": [

@@ -154,6 +154,7 @@
     "yardSwitches": "Ray anahtarları",
     "yardSwitch": "Anahtar {value}",
     "yardLives": "Kalan şanslar: {value}",
+    "relayCharge": "Enerji · {value}",
     "yardControls": [
       "Parçaları değiştirmek için 1-4 tuşlarına basın veya numaralı düğmelere dokunun.",
       "Esc duraklar."
@@ -251,6 +252,7 @@
     "finish": "Bitiş",
     "startHint": "Başlamak için Başlat'a veya başka bir tuşa basın",
     "descriptions": {
+      "lantern-relay": "Yeşil kıvılcımı sönmeden fenere götür. Kırmızı nöbetçilerden ve gidecekleri işaretli karelerden kaçın.",
       "signal-yard": "Her treni eşleşen sembolle birlikte terminale gönderin. Tren onlara ulaşmadan önce anahtarları değiştirin. Ardışık teslimatlar bonus puan kazandırır. Üç yanlış teslimat turu bitirir.",
       "prism-foundry": "Satırları düşen kristallerle doldurun. Bir sıra temizlendiğinde, her sütuna gevşek kristaller düşer ve bir zincir başlatabilir. Yerleştirilen her parça puan kazandırır, zincirler ise daha fazla kazanır.",
       "ember-court": [

@@ -154,6 +154,7 @@
     "yardSwitches": "Rälsväxlar",
     "yardSwitch": "Switch {value}",
     "yardLives": "Chanser kvar: {value}",
+    "relayCharge": "Laddning · {value}",
     "yardControls": [
       "Tryck på 1–4 eller tryck på sifferknapparna för att byta spår.",
       "Esc pausar."
@@ -251,6 +252,7 @@
     "finish": "Avsluta",
     "startHint": "Tryck på Start eller någon annan knapp för att börja",
     "descriptions": {
+      "lantern-relay": "Bär den gröna gnistan till lyktan innan den slocknar. Undvik de röda vakterna och de markerade rutor de ska flytta till.",
       "signal-yard": "Skicka varje tåg till terminalen med den matchande symbolen. Byt växlarna innan tåget når dem. På varandra följande leveranser tjänar bonuspoäng. Tre felleveranser avslutar omgången.",
       "prism-foundry": "Fyll rader med fallande kristaller. När en rad rensas faller lösa kristaller i varje kolumn och kan starta en kedja. Varje placerad pjäs tjänar poäng, och kedjor tjänar mer.",
       "ember-court": [

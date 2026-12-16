@@ -154,6 +154,7 @@
     "yardSwitches": "Koľajové výhybky",
     "yardSwitch": "Prepínač {value}",
     "yardLives": "Zostávajúce šance: {value}",
+    "relayCharge": "Náboj · {value}",
     "yardControls": [
       "Stlačením 1–4 alebo klepnutím na očíslované tlačidlá prepínate skladby.",
       "Esc sa pozastaví."
@@ -251,6 +252,7 @@
     "finish": "Dokončiť",
     "startHint": "Začnite stlačením tlačidla Štart alebo iného tlačidla",
     "descriptions": {
+      "lantern-relay": "Dones zelenú iskru k lampášu, kým nezhasne. Vyhýbaj sa červeným strážcom a označeným políčkam, na ktoré sa chystajú.",
       "signal-yard": "Pošlite každý vlak do terminálu so zodpovedajúcim symbolom. Vymeňte výhybky skôr, ako k nim vlak dorazí. Po sebe idúce dodávky získavajú bonusové body. Tri nesprávne dodávky končia kolo.",
       "prism-foundry": "Vyplňte riadky padajúcimi kryštálmi. Keď sa riadok vyčistí, voľné kryštály padajú v každom stĺpci a môžu začať reťaz. Každý umiestnený kus získava body a reťaze zarábajú viac.",
       "ember-court": [

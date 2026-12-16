@@ -154,6 +154,7 @@
     "yardSwitches": "Bėgių jungikliai",
     "yardSwitch": "Jungiklis {value}",
     "yardLives": "Liko šansų: {value}",
+    "relayCharge": "Įkrova · {value}",
     "yardControls": [
       "Norėdami perjungti takelius, paspauskite 1–4 arba palieskite sunumeruotus mygtukus.",
       "Esc pristabdo."
@@ -251,6 +252,7 @@
     "finish": "Baigti",
     "startHint": "Norėdami pradėti, paspauskite Pradėti arba bet kurį kitą mygtuką",
     "descriptions": {
+      "lantern-relay": "Nunešk žalią kibirkštį į žibintą, kol ji neužgeso. Venk raudonų sargų ir pažymėtų langelių, į kuriuos jie juda.",
       "signal-yard": "Nusiųskite kiekvieną traukinį į terminalą su atitinkamu simboliu. Pakeiskite jungiklius, kol traukinys juos pasiekia. Iš eilės pristatymas uždirba papildomų taškų. Raundą užbaigia trys neteisingi pristatymai.",
       "prism-foundry": "Užpildykite eilutes krentančiais kristalais. Kai eilutė išvaloma, palaidi kristalai nukrenta kiekviename stulpelyje ir gali pradėti grandinę. Kiekviena padėta gabalėlis uždirba taškų, o grandinės uždirba daugiau.",
       "ember-court": [

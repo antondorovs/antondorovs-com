@@ -154,6 +154,7 @@
     "yardSwitches": "Aiguillages ferroviaires",
     "yardSwitch": "Commutateur {value}",
     "yardLives": "Chances restantes : {value}",
+    "relayCharge": "Charge · {value}",
     "yardControls": [
       "Appuyez sur 1 à 4 ou appuyez sur les touches numériques pour changer de piste.",
       "L'échap fait une pause."
@@ -251,6 +252,7 @@
     "finish": "Terminer",
     "startHint": "Appuyez sur Démarrer ou sur toute autre touche pour commencer",
     "descriptions": {
+      "lantern-relay": "Porte l’étincelle verte jusqu’à la lanterne avant qu’elle ne s’éteigne. Évite les gardiens rouges et les cases encadrées où ils vont se déplacer.",
       "signal-yard": "Envoyez chaque train au terminal avec le symbole correspondant. Changez les aiguillages avant que le train les atteigne. Les livraisons consécutives rapportent des points bonus. Trois fausses livraisons mettent fin au tour.",
       "prism-foundry": "Remplissez les rangées de cristaux qui tombent. Lorsqu'une ligne est effacée, des cristaux lâches tombent dans chaque colonne et peuvent démarrer une chaîne. Chaque pièce placée rapporte des points et les chaînes en gagnent davantage.",
       "ember-court": [

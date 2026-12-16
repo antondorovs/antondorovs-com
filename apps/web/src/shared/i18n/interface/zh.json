@@ -154,6 +154,7 @@
     "yardSwitches": "轨道道岔",
     "yardSwitch": "开关{value}",
     "yardLives": "剩余机会：{value}",
+    "relayCharge": "能量 · {value}",
     "yardControls": [
       "按 1–4 或点击数字按钮可切换曲目。",
       "Esc 暂停。"
@@ -251,6 +252,7 @@
     "finish": "完成",
     "startHint": "按开始或任何其他键开始",
     "descriptions": {
+      "lantern-relay": "在绿色火花熄灭前把它带到灯笼处。避开红色巡逻者，以及它们下一步会进入的描边格。",
       "signal-yard": "将每列火车发送到带有匹配符号的终点站。在火车到达之前更换道岔。连续交付可获得奖励积分。三次错误的投球结束了本轮比赛。",
       "prism-foundry": "用掉落的水晶填满行。当一行被清除时，松散的晶体会掉落在每一列中，并可以形成一条链。每个放置的棋子都会赚取积分，连锁棋子会赚取更多积分。",
       "ember-court": [

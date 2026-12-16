@@ -9,6 +9,7 @@ import nightCircuitImage from '../../assets/games/previews/night-circuit.png';
 import emberCourtImage from '../../assets/games/previews/ember-court.webp';
 import tetrisImage from '../../assets/games/previews/tetris.webp';
 import signalYardImage from '../../assets/games/previews/signal-yard.png';
+import lanternRelayImage from '../../assets/games/previews/lantern-relay.png?no-inline';
 
 const gameImages = {
   dino: dinoImage,
@@ -20,6 +21,7 @@ const gameImages = {
   'ember-court': emberCourtImage,
   'prism-foundry': tetrisImage,
   'signal-yard': signalYardImage,
+  'lantern-relay': lanternRelayImage,
 };
 
 export const games = gameRoutes.map((game) => ({

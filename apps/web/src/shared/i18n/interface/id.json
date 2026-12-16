@@ -154,6 +154,7 @@
     "yardSwitches": "Sakelar rel",
     "yardSwitch": "Beralih {value}",
     "yardLives": "Peluang tersisa: {value}",
+    "relayCharge": "Daya · {value}",
     "yardControls": [
       "Tekan 1–4 atau ketuk tombol bernomor untuk berpindah trek.",
       "Esc berhenti."
@@ -251,6 +252,7 @@
     "finish": "Selesai",
     "startHint": "Tekan Mulai atau tombol lainnya untuk memulai",
     "descriptions": {
+      "lantern-relay": "Bawa percikan hijau ke lentera sebelum padam. Hindari penjaga merah dan petak bertanda yang akan mereka datangi.",
       "signal-yard": "Kirim setiap kereta ke terminal dengan simbol yang cocok. Ganti saklar sebelum kereta mencapainya. Pengiriman berturut-turut mendapatkan poin bonus. Tiga pengiriman yang salah mengakhiri ronde tersebut.",
       "prism-foundry": "Isi baris dengan kristal yang jatuh. Saat satu baris selesai, kristal lepas akan berjatuhan di setiap kolom dan dapat memulai sebuah rantai. Setiap bidak yang ditempatkan mendapat poin, dan rantai mendapat lebih banyak.",
       "ember-court": [

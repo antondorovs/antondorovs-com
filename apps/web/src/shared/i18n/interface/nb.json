@@ -154,6 +154,7 @@
     "yardSwitches": "Skinnebrytere",
     "yardSwitch": "Bryter {value}",
     "yardLives": "Sjanser igjen: {value}",
+    "relayCharge": "Ladning · {value}",
     "yardControls": [
       "Trykk 1–4 eller trykk på nummerknappene for å bytte spor.",
       "Esc tar pause."
@@ -251,6 +252,7 @@
     "finish": "Fullfør",
     "startHint": "Trykk på Start eller en annen tast for å begynne",
     "descriptions": {
+      "lantern-relay": "Bær den grønne gnisten til lykta før den slukner. Unngå de røde vaktene og de markerte rutene de flytter til.",
       "signal-yard": "Send hvert tog til terminalen med det tilhørende symbolet. Bytt bryterne før toget når dem. Påfølgende leveranser gir bonuspoeng. Tre feilleveringer avslutter runden.",
       "prism-foundry": "Fyll rader med fallende krystaller. Når en rad forsvinner, faller løse krystaller i hver kolonne og kan starte en kjede. Hver plassert brikke tjener poeng, og kjeder tjener mer.",
       "ember-court": [

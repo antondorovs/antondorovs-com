@@ -9,6 +9,7 @@ export function getGameModeCopy(strings) {
     prismControls: [...strings.prismControls, `C · ${strings.prismActions.reserve}`],
     yardSwitch: number => insertValue(strings.yardSwitch, number),
     yardLives: lives => insertValue(strings.yardLives, lives),
+    relayCharge: energy => insertValue(strings.relayCharge, energy),
     emberCourt: {
       ...tennis,
       opponentLabel: tennis.opponent.replace('{value}', '').trim(),

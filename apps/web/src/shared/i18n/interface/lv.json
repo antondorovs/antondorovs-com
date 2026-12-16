@@ -154,6 +154,7 @@
     "yardSwitches": "Sliežu slēdži",
     "yardSwitch": "Slēdzis {value}",
     "yardLives": "Atlikušās iespējas: {value}",
+    "relayCharge": "Uzlāde · {value}",
     "yardControls": [
       "Nospiediet 1–4 vai pieskarieties numurētajām pogām, lai pārslēgtu ierakstus.",
       "Esc pauzes."
@@ -251,6 +252,7 @@
     "finish": "Pabeigt",
     "startHint": "Lai sāktu, nospiediet Sākt vai jebkuru citu taustiņu",
     "descriptions": {
+      "lantern-relay": "Nogādā zaļo dzirksti līdz laternai, pirms tā nodziest. Izvairies no sarkanajiem sargiem un atzīmētajām rūtiņām.",
       "signal-yard": "Nosūtiet katru vilcienu uz termināli ar atbilstošo simbolu. Mainiet slēdžus, pirms vilciens tos sasniedz. Secīgas piegādes nopelna bonusa punktus. Trīs nepareizas piegādes beidzas.",
       "prism-foundry": "Aizpildiet rindas ar krītošiem kristāliem. Kad rinda ir notīrīta, brīvi kristāli nokrīt katrā kolonnā un var sākt ķēdi. Katrs ievietotais gabals nopelna punktus, un ķēdes nopelna vairāk.",
       "ember-court": [

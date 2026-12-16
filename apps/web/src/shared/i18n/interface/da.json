@@ -154,6 +154,7 @@
     "yardSwitches": "Sporskifter",
     "yardSwitch": "Switch {value}",
     "yardLives": "Chancer tilbage: {value}",
+    "relayCharge": "Energi · {value}",
     "yardControls": [
       "Tryk på 1–4, eller tryk på nummerknapperne for at skifte spor.",
       "Esc holder pause."
@@ -251,6 +252,7 @@
     "finish": "Afslut",
     "startHint": "Tryk på Start eller en anden tast for at begynde",
     "descriptions": {
+      "lantern-relay": "Bring den grønne gnist til lanternen, før den slukkes. Undgå de røde vagter og de markerede felter, de rykker til.",
       "signal-yard": "Send hvert tog til terminalen med det tilhørende symbol. Skift sporskifterne, før toget når dem. På hinanden følgende leverancer optjener bonuspoint. Tre forkerte leveringer afslutter runden.",
       "prism-foundry": "Fyld rækker med faldende krystaller. Når en række rydder, falder løse krystaller i hver søjle og kan starte en kæde. Hver placeret brik optjener point, og kæder tjener mere.",
       "ember-court": [

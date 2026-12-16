@@ -1,0 +1,43 @@
+.lantern-relay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  height: 100%;
+  container-type: size;
+}
+
+.lantern-relay__field {
+  display: block;
+  width: min(100cqw, (100cqh - 54px) * 327 / 222);
+  height: auto;
+  background: #10121d;
+  image-rendering: pixelated;
+}
+
+.lantern-relay__buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: min(100%, 280px);
+}
+
+.game-session .lantern-relay__buttons button {
+  min-height: 44px;
+  padding: 5px;
+  touch-action: manipulation;
+}
+
+.lantern-relay__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.game-session--lantern-relay:fullscreen .game-session__content {
+  padding-top: 90px;
+}

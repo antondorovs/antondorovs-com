@@ -10,6 +10,7 @@ export const featuredRecordCategory = {
   'ember-court': 'returns',
   'prism-foundry': 'standard',
   'signal-yard': 'standard',
+  'lantern-relay': 'standard',
 };
 
 export const liveRecordGames = new Set(['night-circuit', 'ember-court', 'prism-foundry', 'signal-yard']);

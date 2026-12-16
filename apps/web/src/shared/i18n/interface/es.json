@@ -154,6 +154,7 @@
     "yardSwitches": "Interruptores de carril",
     "yardSwitch": "Interruptor {value}",
     "yardLives": "Posibilidades restantes: {value}",
+    "relayCharge": "Carga · {value}",
     "yardControls": [
       "Presione 1–4 o toque los botones numerados para cambiar de pista.",
       "Esc hace una pausa."
@@ -251,6 +252,7 @@
     "finish": "terminar",
     "startHint": "Presione Inicio o cualquier otra tecla para comenzar",
     "descriptions": {
+      "lantern-relay": "Lleva la chispa verde al farol antes de que se apague. Evita a los guardianes rojos y las casillas marcadas hacia las que avanzan.",
       "signal-yard": "Envía cada tren a la terminal con el símbolo correspondiente. Cambie los interruptores antes de que el tren los alcance. Las entregas consecutivas ganan puntos de bonificación. Tres entregas equivocadas ponen fin a la ronda.",
       "prism-foundry": "Llena filas con cristales que caen. Cuando se borra una fila, los cristales sueltos caen en cada columna y pueden iniciar una cadena. Cada pieza colocada gana puntos y las cadenas ganan más.",
       "ember-court": [

@@ -154,6 +154,7 @@
     "yardSwitches": "Jijjiirraa baaburaa",
     "yardSwitch": "Jijjiirraa {value}",
     "yardLives": "Carraan hafe: {value}",
+    "relayCharge": "Humna · {value}",
     "yardControls": [
       "1–4 dhiibi ykn qaree lakkoofsa qaban tuquun track jijjiiruu dandeessu.",
       "Esc yeroo muraasaaf dhaabata."
@@ -251,6 +252,7 @@
     "finish": "Xumura",
     "startHint": "Jalqabuuf Jalqaba ykn furtuu biraa kamiyyuu dhiibi",
     "descriptions": {
+      "lantern-relay": "Qaanqee magariisaa utuu hin dhaamin gara ibsaatti geessi. Eegdotaa diimaa fi bakka mallatteeffame irraa fagaadhu.",
       "signal-yard": "Tokkoon tokkoon baaburaa mallattoo walsimsiisuun gara tarminaalaatti ergi. Baaburri osoo isaan hin ga'iin swiichota jijjiiri. Walitti aansuun geejjibni qabxii bonasii argatu. Geejjibni dogoggoraa sadii marsaa xumura.",
       "prism-foundry": "Tarreewwan kiristallii kufaatiin guuti. Yeroo tarreen tokko qulqullaa’u, kiristaalonni laaftoo tokkoon tokkoon tarjaa keessatti gadi bu’anii sansalata jalqabuu danda’u. Tokkoon tokkoon kutaa kaa'ame qabxii argatu, sansalatni immoo kana caalaa argatu.",
       "ember-court": [

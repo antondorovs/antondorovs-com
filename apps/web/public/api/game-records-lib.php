@@ -17,6 +17,7 @@ const RECORD_GAMES = [
     'ember-court' => ['ember_court_records', ['standard', 'returns'], 1000000],
     'prism-foundry' => ['prism_foundry_records', ['standard'], 1000000],
     'signal-yard' => ['signal_yard_records', ['standard'], 1000000],
+    'lantern-relay' => ['lantern_relay_records', ['standard'], 1000000],
 ];
 
 const LIVE_RECORD_GAMES = ['night-circuit', 'ember-court', 'prism-foundry', 'signal-yard'];

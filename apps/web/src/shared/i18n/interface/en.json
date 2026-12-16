@@ -154,6 +154,7 @@
     "yardSwitches": "Rail switches",
     "yardSwitch": "Switch {value}",
     "yardLives": "Chances left: {value}",
+    "relayCharge": "Charge · {value}",
     "yardControls": [
       "Press 1–4 or tap the numbered buttons to switch tracks.",
       "Esc pauses."
@@ -251,6 +252,7 @@
     "finish": "Finish",
     "startHint": "Press Start or any other key to begin",
     "descriptions": {
+      "lantern-relay": "Carry the green spark to the lantern before it fades. Avoid the red patrols and the outlined tiles they’ll move to next.",
       "signal-yard": "Send each train to the terminal with the matching symbol. Change the switches before the train reaches them. Consecutive deliveries earn bonus points. Three wrong deliveries end the round.",
       "prism-foundry": "Fill rows with falling crystals. When a row clears, loose crystals drop in each column and can start a chain. Each placed piece earns points, and chains earn more.",
       "ember-court": [
