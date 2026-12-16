@@ -104,7 +104,7 @@ export function DinoGame() {
   const [obstacles, setObstacles] = useState([]);
   const { muted, toggle, play } = useArcadeAudio('dino');
   const copy = useSiteCopy();
-  const { running, fieldRef, copy: gameCopy } = useGameSession();
+  const { running, copy: gameCopy } = useGameSession();
   const pose = isJumping ? 'jump' : crouchControls.length > 0 ? 'crouch' : 'run';
   const beginJump = useCallback(() => {
     if (jumpMotion.current) return;
@@ -270,14 +270,9 @@ export function DinoGame() {
   }, [beginJump, holdCrouch, isGameOver, restartGame]);
   useGamePlay(startGame, isGameOver, score, restartGame);
 
-  const toggleSound = () => {
-    toggle();
-    if (running) fieldRef.current?.focus({ preventScroll: true });
-  };
-
   return (
     <section className="dino-game" aria-label={copy.games.dino.ariaLabel}>
-      <GameSoundButton muted={muted} onToggle={toggleSound} />
+      <GameSoundButton muted={muted} onToggle={toggle} />
       <div key={round} ref={stageRef} className={`dino-game__stage ${!running || isGameOver ? 'dino-game__stage--paused' : ''}`}
         tabIndex={0} aria-label={copy.games.dino.ariaLabel}
         onPointerDown={(event) => {

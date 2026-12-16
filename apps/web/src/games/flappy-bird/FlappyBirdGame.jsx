@@ -31,7 +31,7 @@ export function FlappyBirdGame() {
   const [feathers, setFeathers] = useState(EMPTY_FEATHER_PROGRESS);
   const [muted, setMuted] = useState(readFlappyMute);
   const [audio] = useState(() => createFlappyAudio(muted));
-  const { running, copy, fieldRef } = useGameSession();
+  const { running, copy } = useGameSession();
   const regionIndex = getFlightRegionIndex(passedPairs);
   const { id: regionId } = FLIGHT_REGIONS[regionIndex];
   const nextRegion = FLIGHT_REGIONS[regionIndex + 1];
@@ -164,7 +164,6 @@ export function FlappyBirdGame() {
     audio.setMuted(nextMuted);
     saveFlappyMute(nextMuted);
     setMuted(nextMuted);
-    if (running) fieldRef.current?.focus({ preventScroll: true });
   };
 
   return (

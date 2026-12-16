@@ -246,7 +246,6 @@ export function EmberCourt() {
     saveCourtMute(muteRef.current);
     if (muteRef.current) audio.stop();
     else audio.unlock();
-    if (running) fieldRef.current?.focus({ preventScroll: true });
   };
 
   const betweenGames = status.notice && status.notice.result !== 'point' && !status.over;
