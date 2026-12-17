@@ -1,0 +1,68 @@
+name: Prepare Dev grammar audio
+
+on:
+  push:
+    branches: [codex/prepare-grammar-audio]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.plan.outputs.parts }}
+    steps:
+      - id: plan
+        run: |
+          node --input-type=module <<'NODE' >> "$GITHUB_OUTPUT"
+          const parts = [];
+          for (const [language, shards] of Object.entries({ en: 6, fr: 3, sr: 3, es: 1, de: 1, zh: 1 })) {
+            for (const voice of ['male', 'female']) {
+              for (let shard = 1; shard <= shards; shard++) parts.push({ language, voice, shard, shards });
+            }
+          }
+          console.log('parts=' + JSON.stringify(parts));
+          NODE
+
+  render:
+    name: ${{ matrix.language }}-${{ matrix.voice }}-${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.parts) }}
+    env:
+      TRAINER_LANGUAGE: ${{ matrix.language }}
+      TRAINER_VOICE: ${{ matrix.voice }}
+      TRAINER_SHARD: ${{ matrix.shard }}
+      TRAINER_SHARDS: ${{ matrix.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            apps/web/scripts
+            apps/web/src/modules
+            apps/web/src/shared
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install encoder and voice
+        working-directory: apps/web
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          npm run voices:setup -- "$TRAINER_LANGUAGE" "$TRAINER_VOICE"
+      - name: Render grammar
+        working-directory: apps/web
+        run: node scripts/build-grammar-audio.mjs "$TRAINER_LANGUAGE" "$TRAINER_VOICE" "$RUNNER_TEMP/grammar-audio" "$TRAINER_SHARD" "$TRAINER_SHARDS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grammar-${{ matrix.language }}-${{ matrix.voice }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/grammar-audio/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
