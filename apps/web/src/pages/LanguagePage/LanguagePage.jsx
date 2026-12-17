@@ -4,7 +4,8 @@ import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { useAccount } from '../../modules/account/AccountProvider.jsx';
 import { AnswerChoices } from '../../modules/english/AnswerChoices.jsx';
 import { Grammar } from '../../modules/english/Grammar.jsx';
-import { Icon, SoundButton } from '../../modules/english/PracticeUI.jsx';
+import { TrainerNavigation } from '../../modules/languages/TrainerHelp.jsx';
+import { SoundButton } from '../../modules/english/PracticeUI.jsx';
 import { PracticeStats } from '../../modules/english/WordStats.jsx';
 import { getTrainerCopy } from '../../modules/english/copy.js';
 import { localDay, ratingLevels } from '../../modules/english/daily.js';
@@ -12,6 +13,7 @@ import { nextGrammarSet, recordGrammarChoice, restoreTopic } from '../../modules
 import { languageWordChoices } from '../../modules/languages/deck.js';
 import { WordSession, useWordSettings } from '../../modules/languages/WordSession.jsx';
 import { useVocabularyAudio } from '../../modules/languages/useVocabularyAudio.js';
+import { coursePreferences, voiceForCard } from '../../modules/languages/languagePreferences.js';
 import { useWordPractice } from '../../modules/languages/useWordPractice.js';
 import { LoadingIndicator } from '../../shared/ui/DeferredContent.jsx';
 import '../EnglishPage/EnglishPage.css';
@@ -54,13 +56,15 @@ function restore(key, topics) {
   };
 }
 
-function CourseWord({ course, cards, card, item, deck, onAnswer, onRate, autoplay, copy }) {
-  const playback = useVocabularyAudio({ ...card, lang: course.speechLang, language: course.id });
+function CourseWord({ course, cards, card, item, deck, onAnswer, onRate, autoplay, copy, voice, nextVoice }) {
+  const playback = useVocabularyAudio({
+    ...card, lang: course.speechLang, language: course.id, autoplay, voice, nextId: deck.pending[1]?.id, nextVoice,
+  });
   const toTarget = item.direction === 'ru-en';
   const answer = toTarget ? card.term : card.translation;
   const targetLang = toTarget ? course.lang : 'ru';
 
-  const audio = <SoundButton lang={copy.lang} label={copy.pronounce} onPlay={() => playback.play()} />;
+  const audio = <SoundButton lang={copy.lang} label={copy.pronounce} {...playback.speaker('word')} />;
 
   return (
     <section className="english__panel">
@@ -81,14 +85,14 @@ function CourseWord({ course, cards, card, item, deck, onAnswer, onRate, autopla
         {!toTarget && card.hint && <p className="english__muted">{card.hint}</p>}
         {card.ipa && <p className="english__muted" lang="fr">/{card.ipa}/</p>}
         {card.definition && <p className="english__definition" lang={course.lang}>
-          {card.definition}{' '}<SoundButton lang={copy.lang} label={copy.playDefinition} onPlay={() => playback.play('definition')} />
+          {card.definition}{' '}<SoundButton lang={copy.lang} label={copy.playDefinition} {...playback.speaker('definition')} />
         </p>}
         {card.example && <p className="english__example" lang={course.lang}>
-          {card.example}{' '}<SoundButton lang={copy.lang} label={copy.playExample} onPlay={() => playback.play('example')} />
+          {card.example}{' '}<SoundButton lang={copy.lang} label={copy.playExample} {...playback.speaker('example')} />
         </p>}
         {card.exampleTranslation && <p className="english__muted" lang="ru">{card.exampleTranslation}</p>}
       </div>
-      <AnswerChoices columns lang={targetLang} copy={copy}
+      <AnswerChoices columns lang={targetLang} copy={copy} prepareAnswer={playback.prepareAnswer}
         createChoices={() => deck.choices ?? languageWordChoices(cards, card, toTarget)}
         wrong={deck.wrong} correct={deck.revealed ? answer : undefined}
         onAnswer={(choice, choices) => {
@@ -134,27 +138,24 @@ function LanguagePractice({ course, cards, cardsById, topics, profile, openSetti
   return (
     <main className="content-section english language-course">
       <h1 className="visually-hidden-counter">{name}</h1>
-      <div className="english__modes" role="group" aria-label={copy.heading}>
-        {modes.map(option => (
-          <button key={option} type="button" aria-pressed={mode === option}
-            onClick={() => setState(current => ({ ...current, mode: option }))}>
-            <Icon name={option === 'stats' ? 'history' : option} />{copy[option]}
-          </button>
-        ))}
-      </div>
+      <TrainerNavigation mode={mode} onChange={mode => setState(current => ({ ...current, mode }))}
+        copy={copy} courseId={course.id} count={cards.length} signedIn={Boolean(profile.csrf)} openSettings={openSettings} />
       {(unsaved || words.unsaved) && <p role="alert">{copy.unsaved}</p>}
       {words.syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
       {mode === 'words' && (
         <WordSession practice={words} copy={copy} openSettings={openSettings} signedIn={Boolean(profile.csrf)}>
           {deck => {
             const item = deck.pending[0];
-            return <CourseWord key={deck.goal + ':' + item.id + ':' + item.direction} course={course} cards={cards}
-              card={cardsById.get(item.id)} item={item} deck={deck} copy={copy} onAnswer={answerWord} onRate={words.rate} autoplay={profile.autoplay} />;
+            return <CourseWord key={deck.goal + ':' + deck.turn + ':' + item.id + ':' + item.direction} course={course} cards={cards}
+              card={cardsById.get(item.id)} item={item} deck={deck} copy={copy} onAnswer={answerWord} onRate={words.rate}
+              autoplay={profile.autoplay} voice={voiceForCard(course.id, profile.voiceMode, deck.turn)}
+              nextVoice={voiceForCard(course.id, profile.voiceMode, deck.turn + 1)} />;
           }}
         </WordSession>
       )}
       {mode === 'grammar' && (
         <Grammar copy={copy} topics={topics} lang={course.lang} courseId={course.id} round={grammar.round}
+          autoplay={profile.autoplay} voiceMode={profile.voiceMode}
           onStart={topics[0].batchSize ? topic => setState(current => ({
             ...current, grammar: nextGrammarSet(current.grammar, topic),
           })) : undefined}
@@ -171,13 +172,13 @@ function LanguagePractice({ course, cards, cardsById, topics, profile, openSetti
 }
 
 export default function LanguagePage({ course }) {
-  const { user, csrf, status } = useAccount();
+  const { user, csrf, status, guestPreferences } = useAccount();
   const { language, copy: siteCopy } = useLanguage();
   const copy = getTrainerCopy(language);
-  const { openSettings, settingsDialog } = useWordSettings();
+  const { openSettings, settingsDialog } = useWordSettings(course.id);
   const profile = user && !user.mustChangePassword
-    ? { key: 'account:' + (user.id ?? user.nickname), csrf, goal: user.dailyWordGoal, autoplay: user.autoplayWords !== false }
-    : { key: 'guest', csrf: null, autoplay: true };
+    ? { key: 'account:' + (user.id ?? user.nickname), csrf, ...coursePreferences(user, course.id) }
+    : { key: 'guest', csrf: null, ...coursePreferences(guestPreferences, course.id) };
   const Practice = courseViews[course.id];
   return (
     <>

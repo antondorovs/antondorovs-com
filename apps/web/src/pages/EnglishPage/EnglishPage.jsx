@@ -7,6 +7,7 @@ import { lessons, vocabulary } from '../../modules/english/data/lessons.js';
 import { localDay } from '../../modules/english/daily.js';
 import { WordSession, useWordSettings } from '../../modules/languages/WordSession.jsx';
 import { useWordPractice } from '../../modules/languages/useWordPractice.js';
+import { coursePreferences } from '../../modules/languages/languagePreferences.js';
 import { restore } from '../../modules/english/practice.js';
 import { nextGrammarSet, recordGrammarChoice, restoreTopic, startTopic } from '../../modules/english/grammarPractice.js';
 import { translations } from '../../modules/english/data/translations.js';
@@ -14,7 +15,7 @@ import { topics } from '../../modules/english/data/topics.js';
 import { PracticeStats } from '../../modules/english/WordStats.jsx';
 import { Words } from '../../modules/english/Words.jsx';
 import { Grammar } from '../../modules/english/Grammar.jsx';
-import { Icon } from '../../modules/english/PracticeUI.jsx';
+import { TrainerNavigation } from '../../modules/languages/TrainerHelp.jsx';
 import './EnglishPage.css';
 
 const prefix = 'anton-english:v1:';
@@ -92,23 +93,19 @@ function Practice({ copy, profile, openSettings }) {
   return (
     <main className="content-section english">
       <h1 className="visually-hidden-counter">{copy.heading}</h1>
-      <div className="english__modes" role="group" aria-label={copy.heading}>
-        {['words', 'grammar', 'stats'].map(mode => (
-          <button key={mode} aria-pressed={state.mode === mode} onClick={() => update({ mode })}>
-            <Icon name={mode === 'stats' ? 'history' : mode} />{copy[mode]}
-          </button>
-        ))}
-      </div>
+      <TrainerNavigation mode={state.mode} onChange={mode => update({ mode })} copy={copy} courseId="en"
+        count={vocabulary.length} signedIn={Boolean(profile.csrf)} openSettings={openSettings} />
       {(unsaved || words.unsaved || (state.mode !== 'words' && grammar.unsaved)) && <p role="alert">{copy.unsaved}</p>}
       {words.syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
       {state.mode === 'words' && (
         <WordSession practice={words} copy={copy} openSettings={openSettings} signedIn={Boolean(profile.csrf)}>
-          {deck => <Words copy={copy} update={words.update} deck={deck} onRate={words.rate} autoplay={profile.autoplay} />}
+          {deck => <Words copy={copy} update={words.update} deck={deck} onRate={words.rate}
+            autoplay={profile.autoplay} voiceMode={profile.voiceMode} />}
         </WordSession>
       )}
       {state.mode === 'grammar' && (
         <Grammar copy={copy} topics={topics} translations={translations} round={grammar.state.round}
-          update={grammar.update} submit={submitGrammar}
+          update={grammar.update} submit={submitGrammar} autoplay={profile.autoplay} voiceMode={profile.voiceMode}
           onStart={topic => grammar.setState(current => nextGrammarSet(current, topic))} />
       )}
       {state.mode === 'stats' && <PracticeStats copy={copy} stats={words.stats} grammarHistory={grammar.state.history} />}
@@ -117,14 +114,14 @@ function Practice({ copy, profile, openSettings }) {
 }
 
 export default function EnglishPage() {
-  const { user, csrf, status } = useAccount();
+  const { user, csrf, status, guestPreferences } = useAccount();
   const { language } = useLanguage();
   const copy = getTrainerCopy(language);
   const [visitor] = useState(guestId);
-  const { openSettings, settingsDialog } = useWordSettings();
+  const { openSettings, settingsDialog } = useWordSettings('en');
   const profile = user && !user.mustChangePassword
-    ? { key: 'account:' + (user.id ?? user.nickname), guest: false, csrf, goal: user.dailyWordGoal, autoplay: user.autoplayWords !== false }
-    : { key: 'guest:' + visitor, guest: true, csrf: null, autoplay: true };
+    ? { key: 'account:' + (user.id ?? user.nickname), guest: false, csrf, ...coursePreferences(user, 'en') }
+    : { key: 'guest:' + visitor, guest: true, csrf: null, ...coursePreferences(guestPreferences, 'en') };
   return (
     <>
       <Header activeKey="languages" />

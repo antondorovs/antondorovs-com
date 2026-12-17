@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { accountRequest } from './accountApi.js';
+import { guestLanguagePreferencesKey, readGuestLanguagePreferences } from '../languages/guestLanguagePreferences.js';
 
 const AccountContext = createContext(null);
 const guest = { user: null, csrf: null, minimumPasswordLength: 1 };
@@ -7,6 +8,7 @@ const guest = { user: null, csrf: null, minimumPasswordLength: 1 };
 export function AccountProvider({ children }) {
   const [session, setSession] = useState(guest);
   const [status, setStatus] = useState('loading');
+  const [guestPreferences, setGuestPreferences] = useState(readGuestLanguagePreferences);
   const version = useRef(0);
   const mutation = useRef(false);
   const channel = useRef(null);
@@ -39,6 +41,16 @@ export function AccountProvider({ children }) {
     };
   }, [refresh]);
 
+  useEffect(() => {
+    const refreshPreferences = event => {
+      if (event.key === guestLanguagePreferencesKey || event.key === null) {
+        setGuestPreferences(readGuestLanguagePreferences());
+      }
+    };
+    window.addEventListener('storage', refreshPreferences);
+    return () => window.removeEventListener('storage', refreshPreferences);
+  }, []);
+
   const mutate = async (action, body = {}) => {
     if (mutation.current) throw new Error('busy');
     mutation.current = true;
@@ -65,7 +77,26 @@ export function AccountProvider({ children }) {
     }
   };
 
-  return <AccountContext.Provider value={{ ...session, status, refresh, mutate }}>{children}</AccountContext.Provider>;
+  async function saveLanguageSettings(body) {
+    if (session.user) return mutate('languageGoal', body);
+    const previous = readGuestLanguagePreferences();
+    const languageSettings = { ...previous.languageSettings };
+    for (const { language, ...change } of body.languageSettings ?? []) {
+      languageSettings[language] = { ...languageSettings[language], ...change };
+    }
+    const updated = { ...previous, languageSettings };
+    if (typeof body.autoplayWords === 'boolean') updated.autoplayWords = body.autoplayWords;
+    try {
+      localStorage.setItem(guestLanguagePreferencesKey, JSON.stringify(updated));
+    } catch {
+      throw new Error('unavailable');
+    }
+    setGuestPreferences(updated);
+  }
+
+  return <AccountContext.Provider value={{ ...session, status, refresh, mutate, guestPreferences, saveLanguageSettings }}>
+    {children}
+  </AccountContext.Provider>;
 }
 
 export function useAccount() {

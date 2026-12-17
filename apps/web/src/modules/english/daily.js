@@ -70,7 +70,7 @@ export function startWordRound(cards, history, day, kind = 'daily', ordered = fa
   const count = kind === 'daily' ? Math.max(0, goal - today.size) : goal;
   const ids = kind === 'review' ? [...today]
     : drawWords(candidates, history, day, count, ordered, kind === 'daily');
-  return { day, kind, goal, ids, pending: wordQuestions(ids), touched: [], ...blankAnswer };
+  return { day, kind, goal, ids, pending: wordQuestions(ids), touched: [], turn: 0, ...blankAnswer };
 }
 
 export function adjustWordGoal(round, cards, history, day, goal, ordered) {
@@ -102,6 +102,7 @@ export function restoreWordRound(saved, cards, day) {
     });
   return {
     day: saved.day, kind: saved.kind, touched, goal: supportedWordGoal(saved.goal) ? saved.goal : dailyLimit, ids: saved.ids, pending: saved.pending,
+    turn: Number.isSafeInteger(saved.turn) && saved.turn >= 0 ? saved.turn : 0,
     revealed: choices !== null && choices.includes(saved.draft) && saved.revealed === true,
     draft: typeof saved.draft === 'string' ? saved.draft : '',
     wrong: Array.isArray(saved.wrong) ? saved.wrong.filter(choice => choices?.includes(choice)) : [],
@@ -128,7 +129,7 @@ export function rateWordRound(round, level, day, history, random = Math.random) 
     pending.push({ ...current, needed: current.needed - 1 });
   }
   const touched = round.touched.includes(current.id) ? round.touched : [...round.touched, current.id];
-  return { ...round, ...blankAnswer, day, pending, touched };
+  return { ...round, ...blankAnswer, day, pending, touched, turn: (round.turn ?? 0) + 1 };
 }
 
 export function legacyWordAttempts(cards, saved) {

@@ -1,4 +1,6 @@
 const paths = {
+  help: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17h.01',
+  close: 'M5 5l14 14M19 5 5 19',
   words: 'M4 16 2 6l13-3 1 4 M7 9h15v12H7z M11 15h7',
   back: 'm15 5-7 7 7 7',
   forward: 'm9 5 7 7-7 7',
@@ -8,6 +10,16 @@ const paths = {
 };
 
 export function Icon({ name }) {
+  if (name === 'translate') {
+    return (
+      <svg width="16" height="16" viewBox="0 0 160 160" fill="currentColor" aria-hidden="true">
+        <path d="M16 51A70 70 0 0 1 86 11L87 3l19 18-23 7 2-8A61 61 0 0 0 24 55Z
+          M146 99a70 70 0 0 1-65 50v8l-21-15 22-11v9a61 61 0 0 0 55-44Z" />
+        <path fillRule="evenodd" d="M95 81l28-69h9l28 69h-11l-9-23h-26l-9 23Zm23-33h18l-9-22Z" />
+        <path d="M1 71h30V60h9v11h30v9H59q-6 19-18 32 6 6 14 9l-4 9q-10-4-17-11-12 9-26 10l-1-9q12-1 21-8-9-10-15-25l9-3q5 13 13 22 10-11 14-26H1Z" />
+      </svg>
+    );
+  }
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
       strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -30,10 +42,11 @@ export function Result({ title, rows, children }) {
   );
 }
 
-export function SoundButton({ label, onPlay, lang }) {
+export function SoundButton({ label, onPlay, onPrepare, lang, busy }) {
   return (
-    <button className="english__speak" lang={lang} type="button" aria-label={label} title={label} onClick={onPlay}>
-      <Icon name="sound" />
+    <button className="english__speak" lang={lang} type="button" aria-label={label} aria-busy={busy || undefined}
+      title={label} onPointerDown={onPrepare} onClick={onPlay}>
+      {busy ? <span className="english__audio-loading" aria-hidden="true" /> : <Icon name="sound" />}
     </button>
   );
 }

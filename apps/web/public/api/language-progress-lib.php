@@ -6,10 +6,24 @@ if (PHP_SAPI !== 'cli' && realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE
     exit;
 }
 
+const TRAINER_LANGUAGES = ['en', 'fr', 'sr', 'es', 'de', 'zh'];
+
 function languagePreferences(PDO $db, string $userId): array
 {
     $row = query($db, 'SELECT daily_word_goal, autoplay FROM language_preferences WHERE user_id = ?', $userId)->fetch(PDO::FETCH_ASSOC);
-    return ['dailyWordGoal' => (int) ($row['daily_word_goal'] ?? 20), 'autoplayWords' => (bool) ($row['autoplay'] ?? 1)];
+    $courses = [];
+    $saved = query($db, 'SELECT language, daily_word_goal, voice_mode FROM language_course_preferences WHERE user_id = ?', $userId);
+    foreach ($saved->fetchAll(PDO::FETCH_ASSOC) as $course) {
+        $courses[$course['language']] = array_filter([
+            'dailyWordGoal' => $course['daily_word_goal'] === null ? null : (int) $course['daily_word_goal'],
+            'voiceMode' => $course['voice_mode'],
+        ], static fn ($value) => $value !== null);
+    }
+    return [
+        'dailyWordGoal' => (int) ($row['daily_word_goal'] ?? 20),
+        'autoplayWords' => (bool) ($row['autoplay'] ?? 1),
+        'languageSettings' => (object) $courses,
+    ];
 }
 
 function saveLanguagePreferences(PDO $db, string $userId, array $body): array
@@ -18,14 +32,39 @@ function saveLanguagePreferences(PDO $db, string $userId, array $body): array
     $autoplay = $body['autoplayWords'] ?? null;
     $hasGoal = array_key_exists('dailyWordGoal', $body);
     $hasAutoplay = array_key_exists('autoplayWords', $body);
-    if ((!$hasGoal && !$hasAutoplay) || ($hasGoal && !in_array($goal, [10, 20, 30, 50, 100], true))
+    $wordGoals = [10, 20, 30, 50, 100];
+    $settings = array_key_exists('languageSettings', $body) ? $body['languageSettings'] : [];
+    if (!is_array($settings) || !array_is_list($settings) || count($settings) > count(TRAINER_LANGUAGES)
+        || (!$settings && !$hasGoal && !$hasAutoplay) || ($hasGoal && !in_array($goal, $wordGoals, true))
         || ($hasAutoplay && !is_bool($autoplay))) {
         throw new AccountProblem(422, 'invalidRequest');
     }
-    $autoplay = $autoplay === null ? null : (int) $autoplay;
-    query($db, 'INSERT INTO language_preferences (user_id, daily_word_goal, autoplay) VALUES (?, COALESCE(?, 20), COALESCE(?, 1))
-        ON DUPLICATE KEY UPDATE daily_word_goal = COALESCE(?, daily_word_goal), autoplay = COALESCE(?, autoplay)',
-        $userId, $goal, $autoplay, $goal, $autoplay);
+    $courses = [];
+    foreach ($settings as $course) {
+        if (!$course instanceof stdClass || !in_array($course->language ?? null, TRAINER_LANGUAGES, true)
+            || isset($courses[$course->language])) {
+            throw new AccountProblem(422, 'invalidRequest');
+        }
+        $courseGoal = $course->dailyWordGoal ?? null;
+        $voice = $course->voiceMode ?? null;
+        if (($courseGoal === null && $voice === null)
+            || (property_exists($course, 'dailyWordGoal') && !in_array($courseGoal, $wordGoals, true))
+            || (property_exists($course, 'voiceMode') && !in_array($voice, ['male', 'female', 'combo'], true))) {
+            throw new AccountProblem(422, 'invalidRequest');
+        }
+        $courses[$course->language] = [$courseGoal, $voice];
+    }
+    if ($hasGoal || $hasAutoplay) {
+        $autoplay = $autoplay === null ? null : (int) $autoplay;
+        query($db, 'INSERT INTO language_preferences (user_id, daily_word_goal, autoplay) VALUES (?, COALESCE(?, 20), COALESCE(?, 1))
+            ON DUPLICATE KEY UPDATE daily_word_goal = COALESCE(?, daily_word_goal), autoplay = COALESCE(?, autoplay)',
+            $userId, $goal, $autoplay, $goal, $autoplay);
+    }
+    foreach ($courses as $language => [$courseGoal, $voice]) {
+        query($db, 'INSERT INTO language_course_preferences (user_id, language, daily_word_goal, voice_mode) VALUES (?, ?, ?, ?)
+            ON DUPLICATE KEY UPDATE daily_word_goal = COALESCE(?, daily_word_goal), voice_mode = COALESCE(?, voice_mode)',
+            $userId, $language, $courseGoal, $voice, $courseGoal, $voice);
+    }
     return languagePreferences($db, $userId);
 }
 
@@ -45,7 +84,7 @@ function languageProgress(PDO $db, string $userId, array $body): array
     $language = $body['language'] ?? null;
     $attempts = $body['attempts'] ?? null;
     $full = $body['full'] ?? null;
-    if (!in_array($language, ['en', 'fr', 'sr', 'es', 'de', 'zh'], true)
+    if (!in_array($language, TRAINER_LANGUAGES, true)
         || !is_array($attempts) || !array_is_list($attempts) || count($attempts) > 50 || !is_bool($full)) {
         throw new AccountProblem(422, 'invalidRequest');
     }

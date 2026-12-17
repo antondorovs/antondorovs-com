@@ -685,10 +685,12 @@ function AccountMenu({ className, copy, menuRef, style, onOpen, signingOut, sign
       lang={copy.lang}
       dir={copy.direction}
     >
-      {[['account', copy.account], ['languages', trainer.nav], ['records', copy.menuRecords]].map(([view, label]) => (
-        <button key={view} type="button" onClick={() => onOpen(view)}>{label}</button>
-      ))}
-      <button type="button" disabled={signingOut} onClick={signOut}>{signingOut ? copy.loading : copy.signOut}</button>
+      <div className="site-header__menu-options">
+        {[['account', copy.account], ['languages', trainer.nav], ['records', copy.menuRecords]].map(([view, label]) => (
+          <button key={view} type="button" onClick={() => onOpen(view)}>{label}</button>
+        ))}
+        <button type="button" disabled={signingOut} onClick={signOut}>{signingOut ? copy.loading : copy.signOut}</button>
+      </div>
       {error && <p role="alert">{accountErrorText(copy, error)}</p>}
     </div>
   );

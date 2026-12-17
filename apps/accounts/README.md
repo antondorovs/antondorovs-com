@@ -60,7 +60,7 @@ php apps/accounts/manage.php /absolute/site/account-config.php reset-password Pl
 
 Для истории языковых тренажёров примените `009_language_word_attempts.sql` в целевом окружении перед обновлением API.
 
-Для настройки дневной цели примените `010_language_preferences.sql` перед обновлением API. Для переключателя автоозвучки примените также `011_language_audio.sql`.
+Для настройки дневной цели примените `010_language_preferences.sql` перед обновлением API. Для переключателя автоозвучки примените также `011_language_audio.sql`. Для отдельных целей и режима озвучки каждого языка примените `013_language_course_preferences.sql`. Существующая общая цель используется для языков без отдельной настройки.
 
 ## Схема и правила
 
@@ -71,6 +71,7 @@ php apps/accounts/manage.php /absolute/site/account-config.php reset-password Pl
 | `game_rounds` | Хеш идентификатора партии, исходная сессия, игра, категория, срок и принятый счёт |
 | `dino_records`, `snake_records`, `flappy_bird_records`, `game_of_life_records`, `tanks_records`, `night_circuit_records`, `ember_court_records`, `prism_foundry_records`, `signal_yard_records` | По одному лучшему результату на пользователя и категорию с датой установки |
 | `language_preferences` | Дневная цель по словам для аккаунта |
+| `language_course_preferences` | Дневная цель и режим озвучки для конкретного языка |
 | `language_word_attempts` | Оценки слов по аккаунту и языку с ключом попытки для повторной отправки без дублей |
 | `account_rate_limits`, `password_reset_audit`, `advs_account_migrations` | Краткосрочные счётчики запросов, аудит сбросов и версии миграций |
 

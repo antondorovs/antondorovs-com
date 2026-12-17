@@ -2,20 +2,21 @@ import { lazy, Suspense, useRef, useState } from 'react';
 import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 
 const AccountDialog = lazy(() => import('../account/AccountDialog.jsx').then(module => ({ default: module.AccountDialog })));
+const sessionLabels = { en: 'Session', ru: 'Занятие', fr: 'Séance', sr: 'Sesija', es: 'Sesión', de: 'Einheit', zh: '本次' };
 
-export function useWordSettings() {
+export function useWordSettings(language) {
   const { accountCopy } = useLanguage();
   const [view, setView] = useState(null);
   const triggerRef = useRef(null);
   return {
-    openSettings(event) {
-      triggerRef.current = event.currentTarget;
-      setView('languages');
+    openSettings(trigger, screen = 'languages') {
+      triggerRef.current = trigger;
+      setView(screen);
     },
     settingsDialog: view && (
       <Suspense>
         <AccountDialog view={view} setView={next => setView(next === 'account' ? 'languages' : next)}
-          copy={accountCopy} triggerRef={triggerRef} />
+          copy={accountCopy} triggerRef={triggerRef} initialCourse={language} />
       </Suspense>
     ),
   };
@@ -34,7 +35,7 @@ export function WordSession({ practice, copy, signedIn, openSettings, children }
         </div>
         <p className="english__muted">
           {copy.settings[0]}
-          <button type="button" className="english__settings-link" onClick={openSettings}>
+          <button type="button" className="english__settings-link" onClick={event => openSettings(event.currentTarget)}>
             {copy.settings[1]}
           </button>
           {copy.settings[2]}
@@ -51,11 +52,18 @@ export function WordSession({ practice, copy, signedIn, openSettings, children }
 
   const total = round.ids.length;
   const completed = total - new Set(round.pending.map(item => item.id)).size;
+  const sessionLabel = sessionLabels[copy.lang] ?? sessionLabels.en;
   return (
     <>
       <div className="english__word-progress english__progress-row">
-        <span className="english__muted" aria-live="polite">{copy.wordProgress(completed, total)}</span>
-        <span className="english__muted">{copy.wordsToday(todayCount)}</span>
+        <span className="english__muted" aria-live="polite">
+          <span className="english__counter-full">{copy.wordProgress(completed, total)}</span>
+          <span className="english__counter-short">{sessionLabel} · {completed}/{total}</span>
+        </span>
+        <span className="english__muted">
+          <span className="english__counter-full">{copy.wordsToday(todayCount)}</span>
+          <span className="english__counter-short">{copy.today} · {todayCount}</span>
+        </span>
       </div>
       {children(round)}
     </>
