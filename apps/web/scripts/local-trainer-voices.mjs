@@ -46,7 +46,7 @@ async function readDeck(language) {
     [id, { word, definition, example }]));
 }
 
-function makeEngine(language, voice) {
+function makeEngine(language, voice, numThreads) {
   const { OfflineTts } = requireVoice('sherpa-onnx-node');
   const [folder, file] = voices[language][voice];
   const fanchen = folder === 'chinese-fanchen';
@@ -58,7 +58,7 @@ function makeEngine(language, voice) {
     vits.noiseScaleW = 0.67;
   }
   return OfflineTts.createAsync({
-    model: { vits, numThreads: 2, provider: 'cpu' },
+    model: { vits, numThreads, provider: 'cpu' },
     maxNumSentences: 1,
     ...(fanchen && { ruleFsts: ['new_heteronym', 'date', 'phone', 'number'].map(name => modelFile(folder + '/' + name + '.fst')).join(',') }),
   });
@@ -213,11 +213,20 @@ function joinSpeech(clips, pauseMs = sentencePauseMs) {
   return { pcm, sampleRate };
 }
 
-async function speak(engine, language, voice, text) {
+async function speak(engine, language, voice, text, grammarFragments) {
   if (Array.isArray(text)) {
     const fragments = [];
     for (const fragment of text) {
-      fragments.push(fragment ? await speak(engine, language, voice, fragment) : null);
+      if (!fragment) {
+        fragments.push(null);
+        continue;
+      }
+      let audio = grammarFragments?.get(fragment);
+      if (!audio) {
+        audio = await speak(engine, language, voice, fragment);
+        grammarFragments?.set(fragment, audio);
+      }
+      fragments.push(audio);
     }
     const sampleRate = fragments.find(Boolean).sampleRate;
     const silence = { pcm: Buffer.alloc(0), sampleRate };
@@ -257,11 +266,12 @@ function wavClip(clips) {
   return wav;
 }
 
-export function createTrainerVoiceRenderer() {
+export function createTrainerVoiceRenderer({ numThreads = 2, reuseGrammarFragments = false } = {}) {
   const decks = new Map();
   const grammar = new Map();
   const engines = new Map();
   const clips = new Map();
+  const grammarFragments = new Map();
   // The voices share eSpeak's phonemizer in this process.
   let queue = Promise.resolve();
 
@@ -274,8 +284,9 @@ export function createTrainerVoiceRenderer() {
     }
     const clip = queue.then(async () => {
       const voiceKey = language + '/' + voice;
-      if (!engines.has(voiceKey)) engines.set(voiceKey, await makeEngine(language, voice));
-      return speak(engines.get(voiceKey), language, voice, text);
+      if (!engines.has(voiceKey)) engines.set(voiceKey, await makeEngine(language, voice, numThreads));
+      if (reuseGrammarFragments && Array.isArray(text) && !grammarFragments.has(voiceKey)) grammarFragments.set(voiceKey, new Map());
+      return speak(engines.get(voiceKey), language, voice, text, grammarFragments.get(voiceKey));
     });
     queue = clip.catch(() => {});
     clips.set(key, clip);
@@ -303,7 +314,7 @@ export function createTrainerVoiceRenderer() {
     }
     let text;
     if (grammarPath) {
-      if (!grammar.has(language)) grammar.set(language, loadTopics[language]().then(topics => new Map(
+      if (!grammar.has(language)) grammar.set(language, trainerGrammarTopics(language).then(topics => new Map(
         topics.flatMap(topic => topic.tasks.map(task => [topic.id + ':' + task.id, task])),
       )));
       const task = (await grammar.get(language)).get(id);
@@ -321,6 +332,14 @@ export function createTrainerVoiceRenderer() {
     }
     return wavClip(audio);
   };
+}
+
+export function trainerGrammarTopics(language) {
+  return loadTopics[language]();
+}
+
+export function trainerVoiceModel(language, voice) {
+  return voices[language]?.[voice]?.[0];
 }
 
 export function localTrainerVoices() {

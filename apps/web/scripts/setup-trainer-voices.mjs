@@ -5,9 +5,13 @@ import { appendFile, copyFile, mkdir, readFile, rename, rm, stat, writeFile } fr
 import { dirname, join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
+import { trainerVoiceModel } from './local-trainer-voices.mjs';
 
 const voiceRoot = fileURLToPath(new URL('../node_modules/.trainer-voices/', import.meta.url));
 const runtimeVersion = '1.13.8';
+const [language, voice] = process.argv.slice(2);
+const selectedModel = language && trainerVoiceModel(language, voice);
+if (language && !selectedModel) throw new Error('Usage: npm run voices:setup -- [LANGUAGE VOICE]');
 const models = [
   {
     folder: 'phonemes',
@@ -195,6 +199,7 @@ if (installedRuntime?.version !== runtimeVersion) {
 }
 
 for (const { folder, source, files } of models) {
+  if (selectedModel && folder !== selectedModel && folder !== 'phonemes') continue;
   for (const [file, size, checksum] of files) {
     const target = join(voiceRoot, folder, file);
     if (await matches(target, size, checksum)) continue;
@@ -214,5 +219,5 @@ for (const { folder, source, files } of models) {
     }
   }
 }
-await prepareMarkoModel();
+if (!selectedModel || selectedModel === 'serbian-marko') await prepareMarkoModel();
 console.log('Trainer voices are ready. Run npm run dev:voices.');
