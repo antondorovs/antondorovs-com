@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { DropdownChoices } from '../../shared/ui/Dropdown.jsx';
+import { HelpButton } from '../languages/TrainerHelp.jsx';
 import { grammarTitle } from '../languages/grammarTitles.js';
 import { voiceForCard } from '../languages/languagePreferences.js';
 import { useGrammarAudioPreload, useVocabularyAudio } from '../languages/useVocabularyAudio.js';
@@ -10,13 +11,18 @@ import { grammarScore, startTopic } from './grammarPractice.js';
 import { Icon, Result, SoundButton } from './PracticeUI.jsx';
 import { AnswerChoices } from './AnswerChoices.jsx';
 
-function Question({ task, copy, answer, submit, lang, translations, courseId, topicId, voice, autoplay, prepareGrammarAudio }) {
+const shortCounters = {
+  en: ['Question', 'Answered'], ru: ['Вопрос', 'Ответов'], fr: ['Question', 'Réponses'],
+  'sr-Latn': ['Pitanje', 'Odgovori'], es: ['Pregunta', 'Respuestas'], de: ['Frage', 'Antworten'], zh: ['题目', '已答'],
+};
+
+function Question({ task, copy, answer, submit, lang, translations, courseId, topic, voice, autoplay, prepareGrammarAudio }) {
   const [translated, setTranslated] = useState(false);
   const translationId = useId();
   const [prompt, ...glosses] = translations?.[task.id] ?? [task.translation];
   const translate = choice => glosses[task.choices.indexOf(choice)] ?? glosses[0] ?? prompt;
   const audio = useVocabularyAudio({
-    grammarTask: task, language: courseId, lang: vocabularySpeechLocales[courseId], voice, id: topicId + ':' + task.id,
+    grammarTask: task, language: courseId, lang: vocabularySpeechLocales[courseId], voice, id: topic.id + ':' + task.id,
     prepareGrammarAudio,
   });
 
@@ -38,6 +44,9 @@ function Question({ task, copy, answer, submit, lang, translations, courseId, to
             onClick={() => setTranslated(!translated)}>
             <Icon name="translate" />
           </button>
+          <HelpButton label={copy.rule} icon="grammar" title={grammarTitle(topic, courseId)}>
+            <p lang="ru">{topic.rule}</p>
+          </HelpButton>
         </div>
       </div>
       {task.cue && <p className="english__cue" lang={lang}>({task.cue})</p>}
@@ -94,6 +103,7 @@ export function Grammar({ copy, round, update, submit, topics, translations, onS
     nextSolved: nextTask && round.answers[nextTask.id].solved,
   });
   const score = grammarScore(round);
+  const [question, answered] = shortCounters[copy.lang] ?? shortCounters.en;
   const move = page => update({ round: { ...round, page } });
 
   function start(selected) {
@@ -111,12 +121,6 @@ export function Grammar({ copy, round, update, submit, topics, translations, onS
               if (id !== topic.id) start(topics.find(item => item.id === id));
             }} />
         </div>
-        {topic.rule && (
-          <details className="english__rule">
-            <summary>{copy.rule}</summary>
-            <p lang="ru">{topic.rule}</p>
-          </details>
-        )}
         {round.finished ? (
           <>
             <Result title={copy.topicResults} rows={[[copy.firstCorrect, score.firstTry], [copy.withErrors, score.mistakes]]}>
@@ -131,14 +135,20 @@ export function Grammar({ copy, round, update, submit, topics, translations, onS
               <button type="button" aria-label={copy.previousQuestion} title={copy.previousQuestion}
                 disabled={round.page === 0} onClick={() => move(round.page - 1)}><Icon name="back" /></button>
               <p className="english__progress-row" aria-live="polite">
-                <span className="english__muted">{copy.questionNumber(round.page + 1, tasks.length)}</span>
-                <span className="english__muted">{copy.answeredCount(score.answered, tasks.length)}</span>
+                <span className="english__muted">
+                  <span className="english__counter-full">{copy.questionNumber(round.page + 1, tasks.length)}</span>
+                  <span className="english__counter-short">{question} {round.page + 1}/{tasks.length}</span>
+                </span>
+                <span className="english__muted">
+                  <span className="english__counter-full">{copy.answeredCount(score.answered, tasks.length)}</span>
+                  <span className="english__counter-short">{answered} {score.answered}/{tasks.length}</span>
+                </span>
               </p>
               <button type="button" aria-label={copy.nextQuestion} title={copy.nextQuestion}
                 disabled={round.page === tasks.length - 1} onClick={() => move(round.page + 1)}><Icon name="forward" /></button>
             </nav>
             <Question key={topic.id + ':' + task.id} task={task} copy={copy} answer={round.answers[task.id]} lang={lang} translations={translations}
-              courseId={courseId} topicId={topic.id} voice={voice} autoplay={autoplay} prepareGrammarAudio={prepareGrammarAudio}
+              courseId={courseId} topic={topic} voice={voice} autoplay={autoplay} prepareGrammarAudio={prepareGrammarAudio}
               submit={choice => submit(task, choice)} />
           </>
         )}

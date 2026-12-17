@@ -4,7 +4,8 @@ import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { useAccount } from '../../modules/account/AccountProvider.jsx';
 import { AnswerChoices } from '../../modules/english/AnswerChoices.jsx';
 import { Grammar } from '../../modules/english/Grammar.jsx';
-import { Icon, SoundButton } from '../../modules/english/PracticeUI.jsx';
+import { TrainerNavigation } from '../../modules/languages/TrainerHelp.jsx';
+import { SoundButton } from '../../modules/english/PracticeUI.jsx';
 import { PracticeStats } from '../../modules/english/WordStats.jsx';
 import { getTrainerCopy } from '../../modules/english/copy.js';
 import { localDay, ratingLevels } from '../../modules/english/daily.js';
@@ -137,14 +138,8 @@ function LanguagePractice({ course, cards, cardsById, topics, profile, openSetti
   return (
     <main className="content-section english language-course">
       <h1 className="visually-hidden-counter">{name}</h1>
-      <div className="english__modes" role="group" aria-label={copy.heading}>
-        {modes.map(option => (
-          <button key={option} type="button" aria-pressed={mode === option}
-            onClick={() => setState(current => ({ ...current, mode: option }))}>
-            <Icon name={option === 'stats' ? 'history' : option} />{copy[option]}
-          </button>
-        ))}
-      </div>
+      <TrainerNavigation mode={mode} onChange={mode => setState(current => ({ ...current, mode }))}
+        copy={copy} courseId={course.id} count={cards.length} signedIn={Boolean(profile.csrf)} openSettings={openSettings} />
       {(unsaved || words.unsaved) && <p role="alert">{copy.unsaved}</p>}
       {words.syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
       {mode === 'words' && (

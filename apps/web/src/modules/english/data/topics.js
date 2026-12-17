@@ -1,3 +1,4 @@
+import { grammarRules } from './grammarRules.js';
 import { lessons } from './lessons.js';
 import { grammarVariants } from './grammarVariants.js';
 
@@ -58,6 +59,7 @@ export const coreTopics = lessons.flatMap(lesson => {
 
 export const topics = coreTopics.map(topic => ({
   ...topic,
+  rule: grammarRules[topic.id],
   batchSize: topic.tasks.length,
   tasks: [...topic.tasks, ...grammarVariants(topic.id)],
 }));

@@ -9,7 +9,7 @@ const contexts = import.meta.glob('./decks/*-context.json', { import: 'default' 
 const useLocalVoices = import.meta.env.DEV && import.meta.env.MODE === 'trainer-voices';
 const devVoiceEndpoint = import.meta.env.VITE_DEV_TRAINER_VOICES === '1' && '/api/trainer-voice.php';
 
-const recordings = devVoiceEndpoint && createVocabularyPlayer();
+const recordings = import.meta.env.PROD && createVocabularyPlayer();
 
 function vocabularyUrl(language, id, voice) {
   if (!recordings || !id || !Object.hasOwn(vocabularySpeechLocales, language)) return null;
@@ -17,12 +17,13 @@ function vocabularyUrl(language, id, voice) {
 }
 
 function trainerVoiceUrl(language, id, voice, part, grammar, useRecording = true) {
-  if (!(useLocalVoices || devVoiceEndpoint) || !Object.hasOwn(vocabularySpeechLocales, language)) return null;
+  if (!Object.hasOwn(vocabularySpeechLocales, language)) return null;
   const selectedVoice = voice ?? firstVoices[language];
-  if (devVoiceEndpoint && grammar && useRecording) {
+  if (import.meta.env.PROD && grammar && useRecording) {
     const [topic, question] = id.split(':');
     return base + 'grammar-audio/v1/' + [language, selectedVoice, topic, question + '-' + part + '.mp3'].map(encodeURIComponent).join('/');
   }
+  if (!useLocalVoices && !devVoiceEndpoint) return null;
   const clip = '__trainer-voice/' + language + '/' + (grammar ? 'grammar/' : '') + encodeURIComponent(id) + '/' + part + '.wav';
   const query = '?v=11&voice=' + selectedVoice;
   return devVoiceEndpoint ? devVoiceEndpoint + query + '&clip=' + encodeURIComponent('/' + clip) : base + clip + query;
@@ -288,6 +289,7 @@ export function useVocabularyAudio({ audio, term, definition, example, lang, lan
       return;
     }
 
+    markPlaying();
     const texts = { word: term, definition, example };
     async function playText(name) {
       if (signal.aborted) return;

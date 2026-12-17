@@ -15,7 +15,7 @@ import { topics } from '../../modules/english/data/topics.js';
 import { PracticeStats } from '../../modules/english/WordStats.jsx';
 import { Words } from '../../modules/english/Words.jsx';
 import { Grammar } from '../../modules/english/Grammar.jsx';
-import { Icon } from '../../modules/english/PracticeUI.jsx';
+import { TrainerNavigation } from '../../modules/languages/TrainerHelp.jsx';
 import './EnglishPage.css';
 
 const prefix = 'anton-english:v1:';
@@ -93,13 +93,8 @@ function Practice({ copy, profile, openSettings }) {
   return (
     <main className="content-section english">
       <h1 className="visually-hidden-counter">{copy.heading}</h1>
-      <div className="english__modes" role="group" aria-label={copy.heading}>
-        {['words', 'grammar', 'stats'].map(mode => (
-          <button key={mode} aria-pressed={state.mode === mode} onClick={() => update({ mode })}>
-            <Icon name={mode === 'stats' ? 'history' : mode} />{copy[mode]}
-          </button>
-        ))}
-      </div>
+      <TrainerNavigation mode={state.mode} onChange={mode => update({ mode })} copy={copy} courseId="en"
+        count={vocabulary.length} signedIn={Boolean(profile.csrf)} openSettings={openSettings} />
       {(unsaved || words.unsaved || (state.mode !== 'words' && grammar.unsaved)) && <p role="alert">{copy.unsaved}</p>}
       {words.syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
       {state.mode === 'words' && (

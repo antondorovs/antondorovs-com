@@ -9,9 +9,9 @@ export function useWordSettings(language) {
   const [view, setView] = useState(null);
   const triggerRef = useRef(null);
   return {
-    openSettings(event) {
-      triggerRef.current = event.currentTarget;
-      setView('languages');
+    openSettings(trigger, screen = 'languages') {
+      triggerRef.current = trigger;
+      setView(screen);
     },
     settingsDialog: view && (
       <Suspense>
@@ -35,7 +35,7 @@ export function WordSession({ practice, copy, signedIn, openSettings, children }
         </div>
         <p className="english__muted">
           {copy.settings[0]}
-          <button type="button" className="english__settings-link" onClick={openSettings}>
+          <button type="button" className="english__settings-link" onClick={event => openSettings(event.currentTarget)}>
             {copy.settings[1]}
           </button>
           {copy.settings[2]}
