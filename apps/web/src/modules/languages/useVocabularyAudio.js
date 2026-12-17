@@ -1,10 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
+import { grammarGapMs, grammarPromptParts, sentencePauseMs, spokenSentences, vocabularySpeechLocales } from './vocabularySpeech.js';
+import { firstVoices } from './languagePreferences.js';
+import { solution } from '../english/answers.js';
 
 const base = import.meta.env.BASE_URL;
 const contexts = import.meta.glob('./decks/*-context.json', { import: 'default' });
+const useLocalVoices = import.meta.env.DEV && import.meta.env.MODE === 'trainer-voices';
+const devVoiceEndpoint = import.meta.env.VITE_DEV_TRAINER_VOICES === '1' && '/api/trainer-voice.php';
 
 async function clipUrl(audio, signal) {
   if (typeof audio === 'string') return { url: audio, revoke: false };
+  if (audio instanceof Blob) return { url: URL.createObjectURL(audio), revoke: true };
   const [file, offset, length] = audio;
   const response = await fetch(base + 'assets/language-audio/' + file, {
     headers: { Range: 'bytes=' + offset + '-' + (offset + length - 1) }, signal,
@@ -25,10 +31,21 @@ function matchingVoice(speech, lang) {
     ?? voices.find(voice => voice.lang.split('-')[0].toLowerCase() === language);
 }
 
-function speak(text, lang, signal) {
-  const speech = window.speechSynthesis;
-  const voice = matchingVoice(speech, lang);
-  if (!voice || !window.SpeechSynthesisUtterance) return Promise.resolve(false);
+function waitForSpeechPause(signal, delay = sentencePauseMs) {
+  if (signal.aborted) return Promise.resolve(false);
+  return new Promise(resolve => {
+    const finish = played => {
+      window.clearTimeout(timer);
+      signal.removeEventListener('abort', cancel);
+      resolve(played);
+    };
+    const cancel = () => finish(false);
+    const timer = window.setTimeout(() => finish(true), delay);
+    signal.addEventListener('abort', cancel, { once: true });
+  });
+}
+
+function speakUtterance(text, lang, speech, voice, signal) {
   return new Promise(resolve => {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.voice = voice;
@@ -47,6 +64,18 @@ function speak(text, lang, signal) {
     utterance.onerror = () => settle(false);
     speech.speak(utterance);
   });
+}
+
+async function speak(text, lang, signal) {
+  const speech = window.speechSynthesis;
+  const voice = matchingVoice(speech, lang);
+  if (signal.aborted || !voice || !window.SpeechSynthesisUtterance) return false;
+  const sentences = spokenSentences(text, lang);
+  for (const [index, sentence] of sentences.entries()) {
+    if (index && !(await waitForSpeechPause(signal))) return false;
+    if (!(await speakUtterance(sentence, lang, speech, voice, signal))) return false;
+  }
+  return sentences.length > 0;
 }
 
 async function playClip(player, audio, signal) {
@@ -75,15 +104,41 @@ async function playClip(player, audio, signal) {
   }
 }
 
-export function useVocabularyAudio({ audio, term, definition, example, lang, language, id }) {
+export function useVocabularyAudio({ audio, term, definition, example, lang, language, id, autoplay, voice, grammarTask }) {
   const run = useRef(null);
   const player = useRef(null);
+  const prefetched = useRef(null);
   const [audioError, setAudioError] = useState('');
+  const voiceQuery = '?v=11&voice=' + (voice ?? firstVoices[language]);
+  const voicePath = (useLocalVoices || devVoiceEndpoint) && Object.hasOwn(vocabularySpeechLocales, language)
+    ? '__trainer-voice/' + language + '/' + (grammarTask ? 'grammar/' : '') + encodeURIComponent(id) + '/'
+    : null;
+  function voiceUrl(part) {
+    const path = voicePath + part + '.wav';
+    return devVoiceEndpoint ? devVoiceEndpoint + voiceQuery + '&clip=' + encodeURIComponent('/' + path) : base + path + voiceQuery;
+  }
+  const sequenceUrl = voicePath && !grammarTask && voiceUrl('all');
 
   useEffect(() => {
     window.speechSynthesis?.getVoices();
-    return () => run.current?.abort();
   }, []);
+  useEffect(() => () => run.current?.abort(), [id, voice]);
+
+  useEffect(() => {
+    if (!useLocalVoices || !sequenceUrl || !autoplay) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      const clip = fetch(sequenceUrl, { signal: controller.signal })
+        .then(response => response.ok ? response.blob() : null)
+        .catch(() => null);
+      prefetched.current = { url: sequenceUrl, clip };
+    }, 150);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+      prefetched.current = null;
+    };
+  }, [sequenceUrl, autoplay]);
 
   function stop() {
     run.current?.abort();
@@ -106,9 +161,33 @@ export function useVocabularyAudio({ audio, term, definition, example, lang, lan
       }
     }
 
+    if (voicePath) {
+      const url = part === 'all' ? sequenceUrl : voiceUrl(part);
+      const pending = prefetched.current?.url === url ? prefetched.current.clip : null;
+      const played = await playback(pending ? (await pending) ?? url : url);
+      if (played || signal.aborted) return;
+      if (useLocalVoices) {
+        setAudioError(part);
+        return;
+      }
+    }
+
+    if (grammarTask) {
+      const fragments = part === 'answer' ? [solution(grammarTask)] : grammarPromptParts(grammarTask);
+      for (const [index, fragment] of fragments.entries()) {
+        if (index && !(await waitForSpeechPause(signal, grammarGapMs))) return;
+        if (fragment && !(await speak(fragment, lang, signal))) {
+          if (!signal.aborted) setAudioError(part);
+          return;
+        }
+      }
+      return;
+    }
+
+    const texts = { word: term, definition, example };
     async function playText(name) {
       if (signal.aborted) return;
-      const text = name === 'word' ? term : name === 'definition' ? definition : example;
+      const text = texts[name];
       if (!text) return;
 
       let played;
@@ -125,10 +204,16 @@ export function useVocabularyAudio({ audio, term, definition, example, lang, lan
         }
       }
       if (!played && !signal.aborted) setAudioError(name);
+      return played;
     }
 
     if (part === 'all') {
-      for (const item of ['word', 'definition', 'example']) await playText(item);
+      let heard = false;
+      for (const item of Object.keys(texts)) {
+        if (!texts[item]) continue;
+        if (heard && !(await waitForSpeechPause(signal))) break;
+        heard = (await playText(item)) || heard;
+      }
     } else {
       await playText(part);
     }

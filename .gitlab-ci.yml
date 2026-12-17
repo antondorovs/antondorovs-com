@@ -54,6 +54,9 @@ ci_checks:
 
       total=$((total + 1))
       echo "Build React app"
+      if [ "$CI_COMMIT_BRANCH" = "dev" ]; then
+        export VITE_DEV_TRAINER_VOICES=1
+      fi
       npm run build --prefix apps/web > react-build.log 2>&1
       build_result=$?
 

@@ -1,4 +1,5 @@
 import { useVocabularyAudio } from '../languages/useVocabularyAudio.js';
+import { voiceForCard } from '../languages/languagePreferences.js';
 import { SoundButton } from './PracticeUI.jsx';
 import { ratingLevels } from './daily.js';
 import { vocabulary } from './data/lessons.js';
@@ -7,7 +8,7 @@ import { meanings } from './data/meanings.js';
 import { AnswerChoices } from './AnswerChoices.jsx';
 import { wordChoices } from './choices.js';
 
-function WordCard({ card, direction, deck, update, copy, onRate, autoplay }) {
+function WordCard({ card, direction, deck, update, copy, onRate, autoplay, voice }) {
   const toEnglish = direction === 'ru-en';
   const answer = toEnglish ? card.term : card.translation;
   const targetLang = toEnglish ? 'en' : 'ru';
@@ -15,7 +16,7 @@ function WordCard({ card, direction, deck, update, copy, onRate, autoplay }) {
   const meaning = card.meaning || meanings[card.id];
   const speech = useVocabularyAudio({
     audio: card.audio ?? (import.meta.env.BASE_URL + 'english-audio/' + card.id + '.wav'),
-    id: card.id, term: card.term, definition: meaning, example: card.example, lang: 'en-US', language: 'en',
+    id: card.id, term: card.term, definition: meaning, example: card.example, lang: 'en-US', language: 'en', autoplay, voice,
   });
 
   const playback = <SoundButton lang={copy.lang} label={copy.pronounce} onPlay={() => speech.play()} />;
@@ -68,13 +69,14 @@ function WordCard({ card, direction, deck, update, copy, onRate, autoplay }) {
   );
 }
 
-export function Words({ copy, deck, update, onRate, autoplay }) {
+export function Words({ copy, deck, update, onRate, autoplay, voiceMode }) {
   const current = deck.pending[0];
   const card = vocabulary.find(item => item.id === current.id);
   return (
     <section className="english__panel">
-      <WordCard key={deck.goal + ':' + current.id + ':' + current.direction} card={card} direction={current.direction}
-        deck={deck} update={update} copy={copy} onRate={onRate} autoplay={autoplay} />
+      <WordCard key={deck.goal + ':' + deck.turn + ':' + current.id + ':' + current.direction}
+        card={card} direction={current.direction} deck={deck} update={update} copy={copy}
+        onRate={onRate} autoplay={autoplay} voice={voiceForCard('en', voiceMode, deck.turn)} />
     </section>
   );
 }

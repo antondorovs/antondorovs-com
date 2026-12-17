@@ -12,6 +12,7 @@ import { nextGrammarSet, recordGrammarChoice, restoreTopic } from '../../modules
 import { languageWordChoices } from '../../modules/languages/deck.js';
 import { WordSession, useWordSettings } from '../../modules/languages/WordSession.jsx';
 import { useVocabularyAudio } from '../../modules/languages/useVocabularyAudio.js';
+import { coursePreferences, voiceForCard } from '../../modules/languages/languagePreferences.js';
 import { useWordPractice } from '../../modules/languages/useWordPractice.js';
 import { LoadingIndicator } from '../../shared/ui/DeferredContent.jsx';
 import '../EnglishPage/EnglishPage.css';
@@ -54,8 +55,8 @@ function restore(key, topics) {
   };
 }
 
-function CourseWord({ course, cards, card, item, deck, onAnswer, onRate, autoplay, copy }) {
-  const playback = useVocabularyAudio({ ...card, lang: course.speechLang, language: course.id });
+function CourseWord({ course, cards, card, item, deck, onAnswer, onRate, autoplay, copy, voice }) {
+  const playback = useVocabularyAudio({ ...card, lang: course.speechLang, language: course.id, autoplay, voice });
   const toTarget = item.direction === 'ru-en';
   const answer = toTarget ? card.term : card.translation;
   const targetLang = toTarget ? course.lang : 'ru';
@@ -148,13 +149,15 @@ function LanguagePractice({ course, cards, cardsById, topics, profile, openSetti
         <WordSession practice={words} copy={copy} openSettings={openSettings} signedIn={Boolean(profile.csrf)}>
           {deck => {
             const item = deck.pending[0];
-            return <CourseWord key={deck.goal + ':' + item.id + ':' + item.direction} course={course} cards={cards}
-              card={cardsById.get(item.id)} item={item} deck={deck} copy={copy} onAnswer={answerWord} onRate={words.rate} autoplay={profile.autoplay} />;
+            return <CourseWord key={deck.goal + ':' + deck.turn + ':' + item.id + ':' + item.direction} course={course} cards={cards}
+              card={cardsById.get(item.id)} item={item} deck={deck} copy={copy} onAnswer={answerWord} onRate={words.rate}
+              autoplay={profile.autoplay} voice={voiceForCard(course.id, profile.voiceMode, deck.turn)} />;
           }}
         </WordSession>
       )}
       {mode === 'grammar' && (
         <Grammar copy={copy} topics={topics} lang={course.lang} courseId={course.id} round={grammar.round}
+          autoplay={profile.autoplay} voiceMode={profile.voiceMode}
           onStart={topics[0].batchSize ? topic => setState(current => ({
             ...current, grammar: nextGrammarSet(current.grammar, topic),
           })) : undefined}
@@ -171,13 +174,13 @@ function LanguagePractice({ course, cards, cardsById, topics, profile, openSetti
 }
 
 export default function LanguagePage({ course }) {
-  const { user, csrf, status } = useAccount();
+  const { user, csrf, status, guestPreferences } = useAccount();
   const { language, copy: siteCopy } = useLanguage();
   const copy = getTrainerCopy(language);
-  const { openSettings, settingsDialog } = useWordSettings();
+  const { openSettings, settingsDialog } = useWordSettings(course.id);
   const profile = user && !user.mustChangePassword
-    ? { key: 'account:' + (user.id ?? user.nickname), csrf, goal: user.dailyWordGoal, autoplay: user.autoplayWords !== false }
-    : { key: 'guest', csrf: null, autoplay: true };
+    ? { key: 'account:' + (user.id ?? user.nickname), csrf, ...coursePreferences(user, course.id) }
+    : { key: 'guest', csrf: null, ...coursePreferences(guestPreferences, course.id) };
   const Practice = courseViews[course.id];
   return (
     <>

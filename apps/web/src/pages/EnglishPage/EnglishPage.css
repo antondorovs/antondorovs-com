@@ -434,13 +434,26 @@
   text-align: right;
 }
 
+.english__counter-short { display: none; }
+
 @media (max-width: 560px) {
   .english__word-progress {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .english__word-progress > :first-child { grid-area: 1 / 1 / span 1 / span 2; }
-  .english__word-progress > :last-child { grid-area: 2 / 2; }
+  .english__word-progress > :first-child { grid-area: 1 / 1; text-align: left; }
+  .english__word-progress > :last-child { grid-area: 1 / 2; }
+}
+
+@media (max-width: 380px) {
+  .english__counter-full { display: none; }
+  .english__counter-short { display: inline; white-space: nowrap; }
+}
+
+.english__prompt-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .english .english__settings-link {

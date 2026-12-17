@@ -34,15 +34,15 @@ const errorFields = {
   passwordReused: 'password',
 };
 
-export function AccountDialog({ view, setView, copy, triggerRef }) {
+export function AccountDialog({ view, setView, copy, triggerRef, initialCourse }) {
   const { user, csrf } = useAccount();
   const { trainer } = useSiteCopy().interface;
   const dialog = useRef(null);
   const titleId = useId();
   const [passwordChanged, setPasswordChanged] = useState(false);
   const close = () => setView(null);
-  const screen = user?.mustChangePassword ? 'password'
-    : user ? (['records', 'languages'].includes(view) ? view : 'account') : (view === 'register' ? view : 'signIn');
+  const screen = user?.mustChangePassword ? 'password' : view === 'languages' ? 'languages'
+    : user ? (view === 'records' ? view : 'account') : (view === 'register' ? view : 'signIn');
   const title = { password: copy.changePassword, register: copy.registration, languages: trainer.nav }[screen] ?? copy[screen];
 
   useEffect(() => {
@@ -70,13 +70,14 @@ export function AccountDialog({ view, setView, copy, triggerRef }) {
       </div>
       {(screen === 'signIn' || screen === 'register') &&
         <AuthForm key={screen} screen={screen} setView={setView} copy={copy} />}
+      {screen === 'signIn' && <button type="button" onClick={() => setView('languages')}>{trainer.nav}</button>}
       {screen === 'account' && <Profile key={csrf} user={user} copy={copy} onDeleted={close} passwordChanged={passwordChanged}
         onPasswordChanged={() => setPasswordChanged(true)} />}
       {screen === 'password' && <PasswordForm key={csrf} copy={copy} forced onSuccess={() => {
         setPasswordChanged(true);
         setView('account');
       }} />}
-      {screen === 'languages' && <LanguageSettings key={csrf} copy={copy} onDone={close} />}
+      {screen === 'languages' && <LanguageSettings key={csrf} copy={copy} onDone={close} initialCourse={initialCourse} />}
       {screen === 'records' && <PersonalRecords key={csrf} copy={copy} csrf={csrf} />}
     </dialog>,
     document.body,
