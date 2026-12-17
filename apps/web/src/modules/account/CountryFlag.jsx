@@ -1,4 +1,4 @@
-import { countryCodes } from './countryData.js';
+import { countryCodes } from './countryCodes.js';
 import './CountryFlag.css';
 
 const positions = new Map(countryCodes.map((code, index) => [code, index]));

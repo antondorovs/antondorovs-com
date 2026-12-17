@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { accountRequest } from './accountApi.js';
-import { guestLanguagePreferencesKey, readGuestLanguagePreferences } from '../languages/languagePreferences.js';
+import { guestLanguagePreferencesKey, readGuestLanguagePreferences } from '../languages/guestLanguagePreferences.js';
 
 const AccountContext = createContext(null);
 const guest = { user: null, csrf: null, minimumPasswordLength: 1 };
