@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Sum mynstur þurfa {value} reita borð.",
     "summary": "Lýsing og reglur",
     "select": "Veldu forstillt mynstur",
     "names": {

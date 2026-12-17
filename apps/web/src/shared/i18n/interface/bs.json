@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Neki uzorci zahtijevaju polje {value}.",
     "summary": "Opis i pravila",
     "select": "Odaberite unaprijed postavljeni uzorak",
     "names": {

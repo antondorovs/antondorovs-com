@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Algunos patrones requieren un tablero de {value}.",
     "summary": "Descripción y reglas",
     "select": "Elige un patrón preestablecido",
     "names": {

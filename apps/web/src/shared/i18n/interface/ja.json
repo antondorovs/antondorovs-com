@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "一部のパターンには {value} の盤面が必要です。",
     "summary": "説明とルール",
     "select": "プリセットパターンを選択する",
     "names": {

@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Nekateri vzorci zahtevajo polje {value}.",
     "summary": "Opis in pravila",
     "select": "Izberite prednastavljen vzorec",
     "names": {

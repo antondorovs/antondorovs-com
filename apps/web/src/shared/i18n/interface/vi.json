@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Một số mẫu cần bảng kích thước {value}.",
     "summary": "Mô tả và quy tắc",
     "select": "Chọn một mẫu cài sẵn",
     "names": {

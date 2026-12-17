@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Alcuni schemi richiedono una griglia da {value}.",
     "summary": "Descrizione e regole",
     "select": "Scegli un modello preimpostato",
     "names": {

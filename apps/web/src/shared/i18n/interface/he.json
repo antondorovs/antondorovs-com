@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "חלק מהתבניות דורשות לוח בגודל {value}.",
     "summary": "תיאור וכללים",
     "select": "בחר תבנית מוגדרת מראש",
     "names": {

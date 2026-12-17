@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Beberapa pola memerlukan papan {value}.",
     "summary": "Deskripsi dan aturan",
     "select": "Pilih pola yang telah ditetapkan",
     "names": {

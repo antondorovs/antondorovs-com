@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Some patterns require a {value} board.",
     "summary": "Description and rules",
     "select": "Choose a preset pattern",
     "names": {

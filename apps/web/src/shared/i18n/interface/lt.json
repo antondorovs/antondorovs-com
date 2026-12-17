@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Kai kuriems šablonams reikia {value} dydžio lentos.",
     "summary": "Aprašymas ir taisyklės",
     "select": "Pasirinkite iš anksto nustatytą šabloną",
     "names": {

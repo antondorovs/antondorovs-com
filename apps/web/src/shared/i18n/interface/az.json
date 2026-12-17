@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Bəzi naxışlar üçün {value} ölçülü sahə lazımdır.",
     "summary": "Təsvir və qaydalar",
     "select": "Əvvəlcədən qurulmuş nümunə seçin",
     "names": {

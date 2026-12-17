@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Jotkin kuviot vaativat {value} ruudun kentän.",
     "summary": "Kuvaus ja säännöt",
     "select": "Valitse esiasetettu kuvio",
     "names": {

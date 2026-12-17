@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Baadhi ya ruwaza zinahitaji ubao wa {value}.",
     "summary": "Maelezo na sheria",
     "select": "Chagua muundo uliowekwa mapema",
     "names": {

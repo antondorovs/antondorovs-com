@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Ba’zi andazalar uchun {value} o‘lchamli maydon kerak.",
     "summary": "Tavsif va qoidalar",
     "select": "Oldindan o'rnatilgan naqshni tanlang",
     "names": {

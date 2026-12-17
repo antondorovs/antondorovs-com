@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Egyes mintákhoz {value} méretű mező kell.",
     "summary": "Leírás és szabályok",
     "select": "Válasszon egy előre beállított mintát",
     "names": {

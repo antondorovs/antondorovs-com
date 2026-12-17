@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Niektóre wzory wymagają planszy {value}.",
     "summary": "Opis i zasady",
     "select": "Wybierz gotowy wzór",
     "names": {

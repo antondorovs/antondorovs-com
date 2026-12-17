@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Neki uzorci zahtevaju polje {value}.",
     "summary": "Опис и правила",
     "select": "Изаберите унапред подешени образац",
     "names": {

@@ -60,6 +60,13 @@
   width: var(--life-controls-width);
 }
 
+.life-game__field-hint {
+  width: var(--life-controls-width);
+  margin: 0;
+  font-size: .85rem;
+  text-align: center;
+}
+
 .life-game__patterns,
 .life-game__controls select,
 .life-game__actions button {

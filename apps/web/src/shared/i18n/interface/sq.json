@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Disa modele kërkojnë një fushë {value}.",
     "summary": "Përshkrimi dhe rregullat",
     "select": "Zgjidhni një model të paracaktuar",
     "names": {

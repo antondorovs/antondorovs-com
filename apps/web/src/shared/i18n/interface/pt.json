@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Alguns padrões precisam de um tabuleiro de {value}.",
     "summary": "Descrição e regras",
     "select": "Escolha um padrão predefinido",
     "names": {

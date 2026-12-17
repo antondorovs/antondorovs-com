@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Certains motifs nécessitent une grille de {value}.",
     "summary": "Description et règles",
     "select": "Choisissez un motif prédéfini",
     "names": {

@@ -50,6 +50,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Kailangan ng ilang pattern ang {value} na board.",
     "summary": "Paglalarawan at panuntunan",
     "select": "Pumili ng isang preset na pattern",
     "names": {
