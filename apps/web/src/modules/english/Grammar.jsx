@@ -36,7 +36,7 @@ function Question({ task, copy, answer, submit, lang, translations, courseId, to
             aria-controls={translationId} aria-label={translated ? copy.hideTranslation : copy.translate}
             title={translated ? copy.hideTranslation : copy.translate}
             onClick={() => setTranslated(!translated)}>
-            <span aria-hidden="true">A / Я</span>
+            <Icon name="translate" />
           </button>
         </div>
       </div>

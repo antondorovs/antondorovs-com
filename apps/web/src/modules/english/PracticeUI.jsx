@@ -8,6 +8,16 @@ const paths = {
 };
 
 export function Icon({ name }) {
+  if (name === 'translate') {
+    return (
+      <svg width="16" height="16" viewBox="0 0 160 160" fill="currentColor" aria-hidden="true">
+        <path d="M16 51A70 70 0 0 1 86 11L87 3l19 18-23 7 2-8A61 61 0 0 0 24 55Z
+          M146 99a70 70 0 0 1-65 50v8l-21-15 22-11v9a61 61 0 0 0 55-44Z" />
+        <path fillRule="evenodd" d="M95 81l28-69h9l28 69h-11l-9-23h-26l-9 23Zm23-33h18l-9-22Z" />
+        <path d="M1 71h30V60h9v11h30v9H59q-6 19-18 32 6 6 14 9l-4 9q-10-4-17-11-12 9-26 10l-1-9q12-1 21-8-9-10-15-25l9-3q5 13 13 22 10-11 14-26H1Z" />
+      </svg>
+    );
+  }
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
       strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
