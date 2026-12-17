@@ -1,0 +1,83 @@
+name: Prepare Dev vocabulary audio
+
+on:
+  push:
+    branches: [codex/prepare-vocabulary-audio]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.plan.outputs.parts }}
+    steps:
+      - id: plan
+        run: |
+          node --input-type=module <<'NODE' >> "$GITHUB_OUTPUT"
+          const parts = [];
+          for (const [language, shards] of Object.entries({ sr: 3, de: 3, fr: 3, es: 3, zh: 3, en: 1 })) {
+            for (const voice of ['male', 'female']) {
+              for (let shard = 1; shard <= shards; shard++) parts.push({ language, voice, shard, shards });
+            }
+          }
+          console.log('parts=' + JSON.stringify(parts));
+          NODE
+
+  render:
+    name: ${{ matrix.language }}-${{ matrix.voice }}-${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.parts) }}
+    env:
+      TRAINER_LANGUAGE: ${{ matrix.language }}
+      TRAINER_VOICE: ${{ matrix.voice }}
+      TRAINER_SHARD: ${{ matrix.shard }}
+      TRAINER_SHARDS: ${{ matrix.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            apps/web/scripts
+            apps/web/src/modules
+            apps/web/src/shared
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install encoder and voice
+        working-directory: apps/web
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          for attempt in 1 2 3; do
+            npm run voices:setup -- "$TRAINER_LANGUAGE" "$TRAINER_VOICE" && exit 0
+            sleep 8
+          done
+          exit 1
+      - name: Render vocabulary
+        working-directory: apps/web
+        run: |
+          workers=4
+          pids=()
+          for ((n=1; n<=workers; n++)); do
+            part=$(( (TRAINER_SHARD-1)*workers+n ))
+            node scripts/build-vocabulary-audio.mjs "$TRAINER_LANGUAGE" "$TRAINER_VOICE" "$RUNNER_TEMP/vocabulary-audio" "$part" "$((TRAINER_SHARDS*workers))" &
+            pids+=($!)
+          done
+          status=0
+          for pid in "${pids[@]}"; do wait "$pid" || status=1; done
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: success() || failure()
+        with:
+          name: vocabulary-${{ matrix.language }}-${{ matrix.voice }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/vocabulary-audio/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
