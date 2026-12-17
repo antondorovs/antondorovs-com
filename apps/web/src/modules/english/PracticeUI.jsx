@@ -30,10 +30,10 @@ export function Result({ title, rows, children }) {
   );
 }
 
-export function SoundButton({ label, onPlay, lang, busy }) {
+export function SoundButton({ label, onPlay, onPrepare, lang, busy }) {
   return (
     <button className="english__speak" lang={lang} type="button" aria-label={label} aria-busy={busy || undefined}
-      title={label} onClick={onPlay}>
+      title={label} onPointerDown={onPrepare} onClick={onPlay}>
       {busy ? <span className="english__audio-loading" aria-hidden="true" /> : <Icon name="sound" />}
     </button>
   );

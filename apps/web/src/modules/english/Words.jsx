@@ -8,7 +8,7 @@ import { meanings } from './data/meanings.js';
 import { AnswerChoices } from './AnswerChoices.jsx';
 import { wordChoices } from './choices.js';
 
-function WordCard({ card, direction, deck, update, copy, onRate, autoplay, voice }) {
+function WordCard({ card, direction, deck, update, copy, onRate, autoplay, voice, nextVoice }) {
   const toEnglish = direction === 'ru-en';
   const answer = toEnglish ? card.term : card.translation;
   const targetLang = toEnglish ? 'en' : 'ru';
@@ -17,9 +17,10 @@ function WordCard({ card, direction, deck, update, copy, onRate, autoplay, voice
   const speech = useVocabularyAudio({
     audio: card.audio ?? (import.meta.env.BASE_URL + 'english-audio/' + card.id + '.wav'),
     id: card.id, term: card.term, definition: meaning, example: card.example, lang: 'en-US', language: 'en', autoplay, voice,
+    nextId: deck.pending[1]?.id, nextVoice,
   });
 
-  const playback = <SoundButton lang={copy.lang} label={copy.pronounce} onPlay={() => speech.play()} />;
+  const playback = <SoundButton lang={copy.lang} label={copy.pronounce} {...speech.speaker('word')} />;
   return (
     <>
       <div className="english__word">
@@ -35,13 +36,13 @@ function WordCard({ card, direction, deck, update, copy, onRate, autoplay, voice
           {toEnglish && playback}
         </div>
         {meaning && <p className="english__definition" lang="en">
-          {meaning}{' '}<SoundButton lang={copy.lang} label={copy.playDefinition} onPlay={() => speech.play('definition')} />
+          {meaning}{' '}<SoundButton lang={copy.lang} label={copy.playDefinition} {...speech.speaker('definition')} />
         </p>}
         {card.example && <p className="english__example" lang="en">
-          {card.example}{' '}<SoundButton lang={copy.lang} label={copy.playExample} onPlay={() => speech.play('example')} />
+          {card.example}{' '}<SoundButton lang={copy.lang} label={copy.playExample} {...speech.speaker('example')} />
         </p>}
       </div>
-      <AnswerChoices columns lang={targetLang} copy={copy}
+      <AnswerChoices columns lang={targetLang} copy={copy} prepareAnswer={speech.prepareAnswer}
         createChoices={() => deck.choices ?? wordChoices(card, direction)}
         wrong={deck.wrong} correct={deck.revealed ? answer : undefined}
         onAnswer={(choice, choices) => {
@@ -76,7 +77,8 @@ export function Words({ copy, deck, update, onRate, autoplay, voiceMode }) {
     <section className="english__panel">
       <WordCard key={deck.goal + ':' + deck.turn + ':' + current.id + ':' + current.direction}
         card={card} direction={current.direction} deck={deck} update={update} copy={copy}
-        onRate={onRate} autoplay={autoplay} voice={voiceForCard('en', voiceMode, deck.turn)} />
+        onRate={onRate} autoplay={autoplay} voice={voiceForCard('en', voiceMode, deck.turn)}
+        nextVoice={voiceForCard('en', voiceMode, deck.turn + 1)} />
     </section>
   );
 }

@@ -55,13 +55,15 @@ function restore(key, topics) {
   };
 }
 
-function CourseWord({ course, cards, card, item, deck, onAnswer, onRate, autoplay, copy, voice }) {
-  const playback = useVocabularyAudio({ ...card, lang: course.speechLang, language: course.id, autoplay, voice });
+function CourseWord({ course, cards, card, item, deck, onAnswer, onRate, autoplay, copy, voice, nextVoice }) {
+  const playback = useVocabularyAudio({
+    ...card, lang: course.speechLang, language: course.id, autoplay, voice, nextId: deck.pending[1]?.id, nextVoice,
+  });
   const toTarget = item.direction === 'ru-en';
   const answer = toTarget ? card.term : card.translation;
   const targetLang = toTarget ? course.lang : 'ru';
 
-  const audio = <SoundButton lang={copy.lang} label={copy.pronounce} onPlay={() => playback.play()} />;
+  const audio = <SoundButton lang={copy.lang} label={copy.pronounce} {...playback.speaker('word')} />;
 
   return (
     <section className="english__panel">
@@ -82,14 +84,14 @@ function CourseWord({ course, cards, card, item, deck, onAnswer, onRate, autopla
         {!toTarget && card.hint && <p className="english__muted">{card.hint}</p>}
         {card.ipa && <p className="english__muted" lang="fr">/{card.ipa}/</p>}
         {card.definition && <p className="english__definition" lang={course.lang}>
-          {card.definition}{' '}<SoundButton lang={copy.lang} label={copy.playDefinition} onPlay={() => playback.play('definition')} />
+          {card.definition}{' '}<SoundButton lang={copy.lang} label={copy.playDefinition} {...playback.speaker('definition')} />
         </p>}
         {card.example && <p className="english__example" lang={course.lang}>
-          {card.example}{' '}<SoundButton lang={copy.lang} label={copy.playExample} onPlay={() => playback.play('example')} />
+          {card.example}{' '}<SoundButton lang={copy.lang} label={copy.playExample} {...playback.speaker('example')} />
         </p>}
         {card.exampleTranslation && <p className="english__muted" lang="ru">{card.exampleTranslation}</p>}
       </div>
-      <AnswerChoices columns lang={targetLang} copy={copy}
+      <AnswerChoices columns lang={targetLang} copy={copy} prepareAnswer={playback.prepareAnswer}
         createChoices={() => deck.choices ?? languageWordChoices(cards, card, toTarget)}
         wrong={deck.wrong} correct={deck.revealed ? answer : undefined}
         onAnswer={(choice, choices) => {
@@ -151,7 +153,8 @@ function LanguagePractice({ course, cards, cardsById, topics, profile, openSetti
             const item = deck.pending[0];
             return <CourseWord key={deck.goal + ':' + deck.turn + ':' + item.id + ':' + item.direction} course={course} cards={cards}
               card={cardsById.get(item.id)} item={item} deck={deck} copy={copy} onAnswer={answerWord} onRate={words.rate}
-              autoplay={profile.autoplay} voice={voiceForCard(course.id, profile.voiceMode, deck.turn)} />;
+              autoplay={profile.autoplay} voice={voiceForCard(course.id, profile.voiceMode, deck.turn)}
+              nextVoice={voiceForCard(course.id, profile.voiceMode, deck.turn + 1)} />;
           }}
         </WordSession>
       )}

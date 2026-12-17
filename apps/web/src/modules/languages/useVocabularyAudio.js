@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { grammarGapMs, grammarPromptParts, sentencePauseMs, spokenSentences, vocabularySpeechLocales } from './vocabularySpeech.js';
+import { createVocabularyPlayer } from './vocabularyRecordings.js';
 import { firstVoices } from './languagePreferences.js';
 import { solution } from '../english/answers.js';
 
@@ -7,6 +8,13 @@ const base = import.meta.env.BASE_URL;
 const contexts = import.meta.glob('./decks/*-context.json', { import: 'default' });
 const useLocalVoices = import.meta.env.DEV && import.meta.env.MODE === 'trainer-voices';
 const devVoiceEndpoint = import.meta.env.VITE_DEV_TRAINER_VOICES === '1' && '/api/trainer-voice.php';
+
+const recordings = devVoiceEndpoint && createVocabularyPlayer();
+
+function vocabularyUrl(language, id, voice) {
+  if (!recordings || !id || !Object.hasOwn(vocabularySpeechLocales, language)) return null;
+  return base + 'vocabulary-audio/v1/' + language + '/' + (voice ?? firstVoices[language]) + '/' + encodeURIComponent(id) + '.bin';
+}
 
 function trainerVoiceUrl(language, id, voice, part, grammar, useRecording = true) {
   if (!(useLocalVoices || devVoiceEndpoint) || !Object.hasOwn(vocabularySpeechLocales, language)) return null;
@@ -173,12 +181,14 @@ async function playClip(player, audio, signal, onPlaying) {
   }
 }
 
-export function useVocabularyAudio({ audio, term, definition, example, lang, language, id, autoplay, voice, grammarTask, prepareGrammarAudio }) {
+export function useVocabularyAudio({ audio, term, definition, example, lang, language, id, autoplay, voice, nextId, nextVoice, grammarTask, prepareGrammarAudio }) {
   const run = useRef(null);
   const player = useRef(null);
   const prefetched = useRef(null);
   const [audioError, setAudioError] = useState('');
   const [audioLoading, setAudioLoading] = useState(false);
+  const recording = !grammarTask && vocabularyUrl(language, id, voice);
+  const nextRecording = !grammarTask && vocabularyUrl(language, nextId, nextVoice);
   const sequenceUrl = !grammarTask && trainerVoiceUrl(language, id, voice, 'all', false);
 
   useEffect(() => {
@@ -187,7 +197,16 @@ export function useVocabularyAudio({ audio, term, definition, example, lang, lan
   useEffect(() => {
     setAudioLoading(false);
     return () => run.current?.abort();
-  }, [id, voice]);
+  }, [language, id, voice]);
+
+  useEffect(() => {
+    if (!recording) return;
+    let cancelled = false;
+    void recordings.prepare(recording).then(() => {
+      if (!cancelled && nextRecording) void recordings.prepare(nextRecording, 'low');
+    });
+    return () => { cancelled = true; };
+  }, [recording, nextRecording]);
 
   useEffect(() => {
     if (!useLocalVoices || !sequenceUrl || !autoplay) return;
@@ -227,20 +246,30 @@ export function useVocabularyAudio({ audio, term, definition, example, lang, lan
       }
     }
 
+    const markPlaying = () => { if (!signal.aborted) setAudioLoading(false); };
+    if (recording) {
+      setAudioLoading(part === 'all' ? 'word' : part);
+      const started = await recordings.play(recording, part, signal);
+      if (signal.aborted) return;
+      if (started) {
+        markPlaying();
+        return;
+      }
+    }
+
     const url = part === 'all' ? sequenceUrl : trainerVoiceUrl(language, id, voice, part, Boolean(grammarTask));
     if (url) {
       const pending = prefetched.current?.url === url ? prefetched.current.clip : null;
-      const markPlaying = () => { if (!signal.aborted) setAudioLoading(false); };
       if (grammarTask) setAudioLoading(true);
       const played = grammarTask && prepareGrammarAudio
         ? await playMedia(prepareGrammarAudio(url), signal, markPlaying)
-        : await playback(pending ? (await pending) ?? url : url, grammarTask ? markPlaying : undefined);
+        : await playback(pending ? (await pending) ?? url : url, markPlaying);
       if (played || signal.aborted) return;
       if (grammarTask && devVoiceEndpoint) {
         const generated = await playback(trainerVoiceUrl(language, id, voice, part, true, false), markPlaying);
         if (generated || signal.aborted) return;
       }
-      if (grammarTask) markPlaying();
+      markPlaying();
       if (useLocalVoices) {
         setAudioError(part);
         return;
@@ -294,5 +323,11 @@ export function useVocabularyAudio({ audio, term, definition, example, lang, lan
     }
   }
 
-  return { play, stop, audioError, audioLoading };
+  const warmUp = recording ? recordings.warmUp : undefined;
+  const speaker = (part = 'word') => ({
+    onPlay: () => play(part),
+    onPrepare: warmUp,
+    busy: audioLoading === part,
+  });
+  return { play, stop, speaker, prepareAnswer: autoplay ? warmUp : undefined, audioError, audioLoading: Boolean(audioLoading) };
 }
