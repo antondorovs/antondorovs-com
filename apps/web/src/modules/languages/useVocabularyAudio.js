@@ -8,6 +8,59 @@ const contexts = import.meta.glob('./decks/*-context.json', { import: 'default' 
 const useLocalVoices = import.meta.env.DEV && import.meta.env.MODE === 'trainer-voices';
 const devVoiceEndpoint = import.meta.env.VITE_DEV_TRAINER_VOICES === '1' && '/api/trainer-voice.php';
 
+function trainerVoiceUrl(language, id, voice, part, grammar) {
+  if (!(useLocalVoices || devVoiceEndpoint) || !Object.hasOwn(vocabularySpeechLocales, language)) return null;
+  const clip = '__trainer-voice/' + language + '/' + (grammar ? 'grammar/' : '') + encodeURIComponent(id) + '/' + part + '.wav';
+  const query = '?v=11&voice=' + (voice ?? firstVoices[language]);
+  return devVoiceEndpoint ? devVoiceEndpoint + query + '&clip=' + encodeURIComponent('/' + clip) : base + clip + query;
+}
+
+export function useGrammarAudioPreload({ language, topicId, task, voice, solved, autoplay, nextTask, nextVoice, nextSolved }) {
+  const [clips] = useState(() => new Map());
+  const queue = useRef(Promise.resolve());
+  const current = task && trainerVoiceUrl(language, topicId + ':' + task.id, voice, solved ? 'answer' : 'prompt', true);
+  const answer = task && !solved && autoplay && trainerVoiceUrl(language, topicId + ':' + task.id, voice, 'answer', true);
+  const next = nextTask && trainerVoiceUrl(language, topicId + ':' + nextTask.id, nextVoice, nextSolved ? 'answer' : 'prompt', true);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function preload() {
+      for (const url of [current, answer, next]) {
+        if (cancelled) return;
+        if (url) await grammarMedia(clips, url).ready;
+      }
+    }
+    // A fast change of topic must not start several speculative renders at once.
+    queue.current = queue.current.then(preload);
+    return () => { cancelled = true; };
+  }, [clips, current, answer, next]);
+
+  return url => grammarMedia(clips, url).player;
+}
+
+function grammarMedia(clips, url) {
+  let entry = clips.get(url);
+  clips.delete(url);
+  if (!entry || entry.player.error) {
+    const player = new Audio();
+    const ready = new Promise(resolve => {
+      function finish() {
+        player.removeEventListener('canplay', finish);
+        player.removeEventListener('error', finish);
+        resolve();
+      }
+      player.addEventListener('canplay', finish);
+      player.addEventListener('error', finish);
+    });
+    player.preload = 'auto';
+    player.src = url;
+    entry = { player, ready };
+  }
+  clips.set(url, entry);
+  if (clips.size > 8) clips.delete(clips.keys().next().value);
+  return entry;
+}
+
 async function clipUrl(audio, signal) {
   if (typeof audio === 'string') return { url: audio, revoke: false };
   if (audio instanceof Blob) return { url: URL.createObjectURL(audio), revoke: true };
@@ -78,51 +131,58 @@ async function speak(text, lang, signal) {
   return sentences.length > 0;
 }
 
-async function playClip(player, audio, signal) {
+function playMedia(player, signal, onPlaying) {
+  if (signal.aborted) return false;
+  if (player.currentTime) player.currentTime = 0;
+  return new Promise(resolve => {
+    let settled = false;
+    const finish = played => {
+      if (settled) return;
+      settled = true;
+      player.onended = null;
+      player.onerror = null;
+      player.onplaying = null;
+      signal.removeEventListener('abort', cancel);
+      resolve(played);
+    };
+    const cancel = () => {
+      player.pause();
+      finish(false);
+    };
+    player.onplaying = onPlaying ?? null;
+    player.onended = () => finish(true);
+    player.onerror = () => finish(false);
+    signal.addEventListener('abort', cancel, { once: true });
+    player.play().catch(() => finish(false));
+  });
+}
+
+async function playClip(player, audio, signal, onPlaying) {
   const { url, revoke } = await clipUrl(audio, signal);
   try {
     if (signal.aborted) return false;
     player.src = url;
-    return await new Promise(resolve => {
-      const finish = played => {
-        player.onended = null;
-        player.onerror = null;
-        signal.removeEventListener('abort', cancel);
-        resolve(played);
-      };
-      const cancel = () => {
-        player.pause();
-        finish(false);
-      };
-      player.onended = () => finish(true);
-      player.onerror = () => finish(false);
-      signal.addEventListener('abort', cancel, { once: true });
-      player.play().catch(() => finish(false));
-    });
+    return await playMedia(player, signal, onPlaying);
   } finally {
     if (revoke) URL.revokeObjectURL(url);
   }
 }
 
-export function useVocabularyAudio({ audio, term, definition, example, lang, language, id, autoplay, voice, grammarTask }) {
+export function useVocabularyAudio({ audio, term, definition, example, lang, language, id, autoplay, voice, grammarTask, prepareGrammarAudio }) {
   const run = useRef(null);
   const player = useRef(null);
   const prefetched = useRef(null);
   const [audioError, setAudioError] = useState('');
-  const voiceQuery = '?v=11&voice=' + (voice ?? firstVoices[language]);
-  const voicePath = (useLocalVoices || devVoiceEndpoint) && Object.hasOwn(vocabularySpeechLocales, language)
-    ? '__trainer-voice/' + language + '/' + (grammarTask ? 'grammar/' : '') + encodeURIComponent(id) + '/'
-    : null;
-  function voiceUrl(part) {
-    const path = voicePath + part + '.wav';
-    return devVoiceEndpoint ? devVoiceEndpoint + voiceQuery + '&clip=' + encodeURIComponent('/' + path) : base + path + voiceQuery;
-  }
-  const sequenceUrl = voicePath && !grammarTask && voiceUrl('all');
+  const [audioLoading, setAudioLoading] = useState(false);
+  const sequenceUrl = !grammarTask && trainerVoiceUrl(language, id, voice, 'all', false);
 
   useEffect(() => {
     window.speechSynthesis?.getVoices();
   }, []);
-  useEffect(() => () => run.current?.abort(), [id, voice]);
+  useEffect(() => {
+    setAudioLoading(false);
+    return () => run.current?.abort();
+  }, [id, voice]);
 
   useEffect(() => {
     if (!useLocalVoices || !sequenceUrl || !autoplay) return;
@@ -143,6 +203,7 @@ export function useVocabularyAudio({ audio, term, definition, example, lang, lan
   function stop() {
     run.current?.abort();
     setAudioError('');
+    setAudioLoading(false);
   }
 
   async function play(part = 'word') {
@@ -151,20 +212,25 @@ export function useVocabularyAudio({ audio, term, definition, example, lang, lan
     const { signal } = controller;
     run.current = controller;
 
-    async function playback(clip) {
+    async function playback(clip, onPlaying) {
       if (!clip || signal.aborted) return false;
       try {
         player.current ??= new Audio();
-        return await playClip(player.current, clip, signal);
+        return await playClip(player.current, clip, signal, onPlaying);
       } catch {
         return false;
       }
     }
 
-    if (voicePath) {
-      const url = part === 'all' ? sequenceUrl : voiceUrl(part);
+    const url = part === 'all' ? sequenceUrl : trainerVoiceUrl(language, id, voice, part, Boolean(grammarTask));
+    if (url) {
       const pending = prefetched.current?.url === url ? prefetched.current.clip : null;
-      const played = await playback(pending ? (await pending) ?? url : url);
+      const markPlaying = () => { if (!signal.aborted) setAudioLoading(false); };
+      if (grammarTask) setAudioLoading(true);
+      const played = grammarTask && prepareGrammarAudio
+        ? await playMedia(prepareGrammarAudio(url), signal, markPlaying)
+        : await playback(pending ? (await pending) ?? url : url, grammarTask ? markPlaying : undefined);
+      if (grammarTask) markPlaying();
       if (played || signal.aborted) return;
       if (useLocalVoices) {
         setAudioError(part);
@@ -219,5 +285,5 @@ export function useVocabularyAudio({ audio, term, definition, example, lang, lan
     }
   }
 
-  return { play, stop, audioError };
+  return { play, stop, audioError, audioLoading };
 }

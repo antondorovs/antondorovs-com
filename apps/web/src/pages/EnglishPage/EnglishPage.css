@@ -152,6 +152,22 @@
 
 .english__speak svg { width: 16px; height: 16px; }
 
+.english__audio-loading {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .english__audio-loading { animation: english-audio-loading 750ms linear infinite; }
+}
+
+@keyframes english-audio-loading {
+  to { transform: rotate(1turn); }
+}
+
 .english__word-image {
   max-width: min(240px, 100%);
   max-height: 180px;

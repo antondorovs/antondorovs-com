@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { DropdownChoices } from '../../shared/ui/Dropdown.jsx';
 import { grammarTitle } from '../languages/grammarTitles.js';
 import { voiceForCard } from '../languages/languagePreferences.js';
-import { useVocabularyAudio } from '../languages/useVocabularyAudio.js';
+import { useGrammarAudioPreload, useVocabularyAudio } from '../languages/useVocabularyAudio.js';
 import { vocabularySpeechLocales } from '../languages/vocabularySpeech.js';
 import { isCorrect, solution } from './answers.js';
 import { randomTopic } from './practice.js';
@@ -10,13 +10,14 @@ import { grammarScore, startTopic } from './grammarPractice.js';
 import { Icon, Result, SoundButton } from './PracticeUI.jsx';
 import { AnswerChoices } from './AnswerChoices.jsx';
 
-function Question({ task, copy, answer, submit, lang, translations, courseId, topicId, voice, autoplay }) {
+function Question({ task, copy, answer, submit, lang, translations, courseId, topicId, voice, autoplay, prepareGrammarAudio }) {
   const [translated, setTranslated] = useState(false);
   const translationId = useId();
   const [prompt, ...glosses] = translations?.[task.id] ?? [task.translation];
   const translate = choice => glosses[task.choices.indexOf(choice)] ?? glosses[0] ?? prompt;
   const audio = useVocabularyAudio({
     grammarTask: task, language: courseId, lang: vocabularySpeechLocales[courseId], voice, id: topicId + ':' + task.id,
+    prepareGrammarAudio,
   });
 
   function choose(choice) {
@@ -29,7 +30,8 @@ function Question({ task, copy, answer, submit, lang, translations, courseId, to
       <div className="english__prompt">
         <p className="english__sentence" lang={lang}>{task.prompt}</p>
         <div className="english__prompt-controls">
-          <SoundButton lang={copy.lang} label={copy.playExample} onPlay={() => audio.play(answer.solved ? 'answer' : 'prompt')} />
+          <SoundButton lang={copy.lang} label={copy.playExample} busy={audio.audioLoading}
+            onPlay={() => audio.play(answer.solved ? 'answer' : 'prompt')} />
           <button className="english__translate" type="button" aria-expanded={translated}
             aria-controls={translationId} aria-label={translated ? copy.hideTranslation : copy.translate}
             title={translated ? copy.hideTranslation : copy.translate}
@@ -84,6 +86,13 @@ export function Grammar({ copy, round, update, submit, topics, translations, onS
   const topic = topics.find(item => item.id === round.seriesId);
   const tasks = round.order.map(id => topic.tasks.find(task => task.id === id));
   const task = tasks[round.page];
+  const nextTask = tasks[round.page + 1];
+  const voice = voiceForCard(courseId, voiceMode, round.page);
+  const prepareGrammarAudio = useGrammarAudioPreload({
+    language: courseId, topicId: topic.id, task: !round.finished && task, voice, solved: round.answers[task.id].solved, autoplay,
+    nextTask: !round.finished && nextTask, nextVoice: voiceForCard(courseId, voiceMode, round.page + 1),
+    nextSolved: nextTask && round.answers[nextTask.id].solved,
+  });
   const score = grammarScore(round);
   const move = page => update({ round: { ...round, page } });
 
@@ -129,7 +138,7 @@ export function Grammar({ copy, round, update, submit, topics, translations, onS
                 disabled={round.page === tasks.length - 1} onClick={() => move(round.page + 1)}><Icon name="forward" /></button>
             </nav>
             <Question key={topic.id + ':' + task.id} task={task} copy={copy} answer={round.answers[task.id]} lang={lang} translations={translations}
-              courseId={courseId} topicId={topic.id} voice={voiceForCard(courseId, voiceMode, round.page)} autoplay={autoplay}
+              courseId={courseId} topicId={topic.id} voice={voice} autoplay={autoplay} prepareGrammarAudio={prepareGrammarAudio}
               submit={choice => submit(task, choice)} />
           </>
         )}

@@ -46,8 +46,11 @@ try {
     if (!is_file($file)) {
         $lock = fopen($cache . '/render.lock', 'c');
         if (!$lock) trainerVoiceResponse(503);
+        $maxAttempts = str_contains($clip, '/grammar/') ? 140 : 40;
         for ($attempt = 0; !flock($lock, LOCK_EX | LOCK_NB); ++$attempt) {
-            if ($attempt === 40) {
+            clearstatcache(true, $file);
+            if (is_file($file)) break;
+            if ($attempt === $maxAttempts) {
                 fclose($lock);
                 header('Retry-After: 1');
                 trainerVoiceResponse(503);
