@@ -8,10 +8,15 @@ const contexts = import.meta.glob('./decks/*-context.json', { import: 'default' 
 const useLocalVoices = import.meta.env.DEV && import.meta.env.MODE === 'trainer-voices';
 const devVoiceEndpoint = import.meta.env.VITE_DEV_TRAINER_VOICES === '1' && '/api/trainer-voice.php';
 
-function trainerVoiceUrl(language, id, voice, part, grammar) {
+function trainerVoiceUrl(language, id, voice, part, grammar, useRecording = true) {
   if (!(useLocalVoices || devVoiceEndpoint) || !Object.hasOwn(vocabularySpeechLocales, language)) return null;
+  const selectedVoice = voice ?? firstVoices[language];
+  if (devVoiceEndpoint && grammar && useRecording) {
+    const [topic, question] = id.split(':');
+    return base + 'grammar-audio/v1/' + [language, selectedVoice, topic, question + '-' + part + '.mp3'].map(encodeURIComponent).join('/');
+  }
   const clip = '__trainer-voice/' + language + '/' + (grammar ? 'grammar/' : '') + encodeURIComponent(id) + '/' + part + '.wav';
-  const query = '?v=11&voice=' + (voice ?? firstVoices[language]);
+  const query = '?v=11&voice=' + selectedVoice;
   return devVoiceEndpoint ? devVoiceEndpoint + query + '&clip=' + encodeURIComponent('/' + clip) : base + clip + query;
 }
 
@@ -230,8 +235,12 @@ export function useVocabularyAudio({ audio, term, definition, example, lang, lan
       const played = grammarTask && prepareGrammarAudio
         ? await playMedia(prepareGrammarAudio(url), signal, markPlaying)
         : await playback(pending ? (await pending) ?? url : url, grammarTask ? markPlaying : undefined);
-      if (grammarTask) markPlaying();
       if (played || signal.aborted) return;
+      if (grammarTask && devVoiceEndpoint) {
+        const generated = await playback(trainerVoiceUrl(language, id, voice, part, true, false), markPlaying);
+        if (generated || signal.aborted) return;
+      }
+      if (grammarTask) markPlaying();
       if (useLocalVoices) {
         setAudioError(part);
         return;
