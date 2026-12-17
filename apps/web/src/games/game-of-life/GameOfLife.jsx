@@ -168,6 +168,8 @@ export function GameOfLife() {
     cycleTime: localizedCycleTime,
   };
   const patternCopy = copy.interface.patterns;
+  const largeFieldLabel = `${largestFieldSize} × ${largestFieldSize}`;
+  const largePatternsUnavailable = fieldSize < largestFieldSize;
   const standardPatternOptions = [];
   const largePatternOptions = [];
   for (const [key, name] of Object.entries(patternCopy.names)) {
@@ -230,17 +232,15 @@ export function GameOfLife() {
 
   const applyPattern = (patternKey) => {
     const pattern = patterns[patternKey];
-    if (!pattern) return;
+    if (!pattern || getPatternFieldSize(pattern) > fieldSize) return;
     play('pattern');
     stopGame();
     setCycleCounter(0);
     setStatus('');
-    const nextSize = getPatternFieldSize(pattern);
-    const nextGrid = createEmptyGrid(nextSize, nextSize);
-    const rowOffset = Math.floor((nextSize - pattern.height) / 2);
-    const colOffset = Math.floor((nextSize - pattern.width) / 2);
+    const nextGrid = createEmptyGrid(fieldSize, fieldSize);
+    const rowOffset = Math.floor((fieldSize - pattern.height) / 2);
+    const colOffset = Math.floor((fieldSize - pattern.width) / 2);
     pattern.cells.forEach(([row, col]) => { nextGrid[row + rowOffset][col + colOffset] = 1; });
-    setFieldSize(nextSize);
     setSelectedPattern(patternKey);
     gridRef.current = nextGrid;
     initialGridRef.current = nextGrid;
@@ -322,16 +322,22 @@ export function GameOfLife() {
       <select
         className="life-game__patterns"
         aria-label={patternCopy.select}
+        aria-describedby={largePatternsUnavailable ? 'life-pattern-field-hint' : undefined}
         value={selectedPattern}
         disabled={simulationStarted}
         onChange={(event) => applyPattern(event.target.value)}
       >
         <option value="" hidden disabled />
         {standardPatternOptions}
-        <optgroup label={`${largestFieldSize} × ${largestFieldSize}`}>
+        <optgroup label={largeFieldLabel} disabled={largePatternsUnavailable}>
           {largePatternOptions}
         </optgroup>
       </select>
+      {largePatternsUnavailable && (
+        <p id="life-pattern-field-hint" className="life-game__field-hint">
+          {patternCopy.largeFieldHint.replace('{value}', largeFieldLabel)}
+        </p>
+      )}
 
       <div className="life-game__controls">
         <select

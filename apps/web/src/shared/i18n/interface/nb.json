@@ -48,6 +48,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Noen mønstre krever et felt på {value}.",
     "summary": "Beskrivelse og regler",
     "select": "Velg et forhåndsinnstilt mønster",
     "names": {

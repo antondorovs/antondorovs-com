@@ -48,6 +48,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Niektoré vzory vyžadujú pole {value}.",
     "summary": "Popis a pravidlá",
     "select": "Vyberte prednastavený vzor",
     "names": {

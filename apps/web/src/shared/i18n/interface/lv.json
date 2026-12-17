@@ -48,6 +48,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Dažiem paraugiem vajadzīgs {value} laukums.",
     "summary": "Apraksts un noteikumi",
     "select": "Izvēlieties iepriekš iestatītu modeli",
     "names": {

@@ -48,6 +48,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Einige Muster benötigen ein Feld mit {value} Zellen.",
     "summary": "Beschreibung und Regeln",
     "select": "Wählen Sie ein voreingestelltes Muster",
     "names": {

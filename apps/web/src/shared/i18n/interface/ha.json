@@ -48,6 +48,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Wasu samfura suna buƙatar filin {value}.",
     "summary": "Bayani da dokoki",
     "select": "Zaɓi tsarin saiti",
     "names": {

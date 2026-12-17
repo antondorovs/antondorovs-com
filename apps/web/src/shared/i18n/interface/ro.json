@@ -48,6 +48,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Unele modele necesită o tablă de {value}.",
     "summary": "Descriere și reguli",
     "select": "Alegeți un model prestabilit",
     "names": {

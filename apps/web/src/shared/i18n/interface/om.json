@@ -48,6 +48,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Fakkiiwwan tokko tokko dirree {value} barbaadu.",
     "summary": "Ibsaa fi seera",
     "select": "Shaakala durtii filadhu",
     "names": {

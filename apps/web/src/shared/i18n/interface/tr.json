@@ -48,6 +48,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Bazı desenler {value} boyutunda bir alan gerektirir.",
     "summary": "Açıklama ve kurallar",
     "select": "Önceden ayarlanmış bir desen seçin",
     "names": {

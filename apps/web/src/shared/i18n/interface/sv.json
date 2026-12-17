@@ -48,6 +48,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Vissa mönster kräver ett fält på {value}.",
     "summary": "Beskrivning och regler",
     "select": "Välj ett förinställt mönster",
     "names": {

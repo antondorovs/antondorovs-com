@@ -48,6 +48,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Mõned mustrid vajavad {value} suurust mängulauda.",
     "summary": "Kirjeldus ja reeglid",
     "select": "Valige eelseadistatud muster",
     "names": {

@@ -48,6 +48,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "部分图案需要 {value} 的棋盘。",
     "summary": "说明和规则",
     "select": "选择预设模式",
     "names": {

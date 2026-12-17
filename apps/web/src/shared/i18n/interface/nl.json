@@ -48,6 +48,7 @@
     ]
   },
   "patterns": {
+    "largeFieldHint": "Sommige patronen vereisen een bord van {value}.",
     "summary": "Beschrijving en regels",
     "select": "Kies een vooraf ingesteld patroon",
     "names": {
