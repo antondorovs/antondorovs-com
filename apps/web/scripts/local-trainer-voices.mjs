@@ -31,7 +31,7 @@ const ringingProfiles = {
   es: { lowerHz: 3330, upperHz: 5250, lowerCut: -4.5, upperCut: -2.5, lowerPeakCut: -3.5, upperPeakCut: -2.5 },
 };
 
-async function readDeck(language) {
+export async function readDeck(language) {
   if (language === 'en') {
     const [{ vocabulary }, { meanings }] = await Promise.all([
       import('../src/modules/english/data/lessons.js'),
