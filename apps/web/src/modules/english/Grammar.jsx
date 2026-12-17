@@ -144,7 +144,7 @@ export function Grammar({ copy, round, update, submit, topics, translations, onS
         )}
       </section>
       {!round.finished && score.answered === tasks.length && (
-        <button className="primary english__finish" type="button"
+        <button className="english__finish" type="button"
           onClick={() => update({ round: { ...round, finished: true } })}>{copy.showResults}</button>
       )}
     </>
