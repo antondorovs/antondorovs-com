@@ -58,7 +58,32 @@ function Particle({ kind, size, seconds, second = false }) {
   );
 }
 
+// The columns in each lane fall and burst together.
+const streams = [
+  ['A7/10', '1:0F79+1', '09B17E', '8D01/4', '5:117'],
+  ['09A1E0', '01A5/0', 'C0+17', '1/3B90F', '021F1'],
+  ['B70:1', 'E71:00B', 'A110/7', '41+E9', 'F007/1'],
+  ['7F1/09', '91/0C112', 'E2:01', '0A5/1B', '11+C0'],
+];
+function CodeStream({ lane }) {
+  const [turn, setTurn] = useState(0);
+  const columns = streams[(lane + turn) % streams.length];
+  return (
+    <span className="scene-particle matrix-stream"
+      onAnimationIteration={() => setTurn(n => (n + 1) % streams.length)}
+      style={{ animationDelay: -(2 + lane * 5) + 's' }}>
+      {columns.map((code, index) => (
+        <span className="matrix-column" key={index}>
+          <span className="matrix-trail">{code.slice(0, -1).split('').join('\n')}</span>
+          <span className="particle-face" data-response="burst">{code.at(-1)}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function Particles({ scene }) {
+  if (scene === 'matrix') return streams.map((_, lane) => <CodeStream key={lane} lane={lane} />);
   if (scene === 'underwater') {
     // Stagger the original bubble tracks and a fourth small one near the edge.
     return [0, 1, 2, 3].map(i => (

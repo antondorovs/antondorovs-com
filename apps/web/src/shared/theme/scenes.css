@@ -132,3 +132,15 @@
   --color-control-hover: #412e50;
   --color-icon: #ffae61;
 }
+
+:root[data-scene='matrix'] {
+  --color-bg: #060f0c;
+  --color-surface: #0d1e17;
+  --color-text: #b8d8c6;
+  --color-text-strong: #a0f9bc;
+  --color-border: #204232;
+  --color-control-hover: #163627;
+  --color-icon: #64e99b;
+  --color-scrollbar-thumb: #37694f;
+  --color-scrollbar-thumb-hover: #56ac76;
+}

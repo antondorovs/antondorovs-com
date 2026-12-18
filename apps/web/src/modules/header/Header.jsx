@@ -4,6 +4,7 @@ import autoIcon from '../../assets/icons/auto.svg?raw';
 import closeIcon from '../../assets/icons/close.svg?raw';
 import darkIcon from '../../assets/icons/dark.svg?raw';
 import lightIcon from '../../assets/icons/light.svg?raw';
+import matrixIcon from '../../assets/icons/matrix.svg';
 import navigationIcon from '../../assets/icons/navigation.svg?raw';
 import { SvgIcon } from '../../shared/icons/SvgIcon.jsx';
 import { useLanguage, useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
@@ -24,6 +25,7 @@ const themeModeIcons = {
 };
 
 function ThemeIcon({ mode, className }) {
+  if (mode === 'matrix') return <img className={className} src={matrixIcon} alt="" />;
   if (themeModeIcons[mode]) return <SvgIcon className={className} markup={themeModeIcons[mode]} />;
   return <span className={`${className} site-header__scene-icon`} aria-hidden="true">{themeScenes[mode].symbol}</span>;
 }
