@@ -338,6 +338,10 @@
   text-align: start;
 }
 
+.english__guide:has(.english__guide-ratings) {
+  width: min(var(--practice-width), calc(100% - 24px));
+}
+
 .english__guide::backdrop { background: rgb(0 0 0 / 55%); }
 
 .english__guide-body {
