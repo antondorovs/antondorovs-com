@@ -8,11 +8,13 @@
     "summer": "Yoz",
     "autumn": "Kuz",
     "mountain": "Tog‘lar",
-    "caribbean": "Karib yelkanli kemalari",
+    "caribbean": "Yelkanli kemalar",
     "yachting": "Yaxtalar",
     "cycling": "Velosport",
     "motorcycling": "Mototsikllar",
-    "aviation": "Aviatsiya"
+    "aviation": "Aviatsiya",
+    "christmas": "Rojdestvo muborak",
+    "halloween": "Hellouin"
   },
   "trainer": {
     "nav": "Tillar",

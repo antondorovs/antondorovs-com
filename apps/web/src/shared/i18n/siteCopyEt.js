@@ -37,9 +37,6 @@ export const etTranslation = {
       "message": "See funktsioon on praegu väljatöötamisel"
     }
   },
-  "homeBanner": {
-    "greeting": "Tere kõigile!"
-  },
   "intro": {
     "ariaLabel": "Profiili tutvustus",
     "socialAriaLabel": "Sotsiaalsed sidemed",

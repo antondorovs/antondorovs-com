@@ -37,9 +37,6 @@ export const kaTranslation = {
       "message": "ეს ფუნქცია ამჟამად დამუშავების პროცესშია"
     }
   },
-  "homeBanner": {
-    "greeting": "მოგესალმებით ყველას!"
-  },
   "intro": {
     "ariaLabel": "პროფილის შესავალი",
     "socialAriaLabel": "სოციალური ბმულები",

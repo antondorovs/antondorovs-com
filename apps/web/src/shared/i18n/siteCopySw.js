@@ -37,9 +37,6 @@ export const swTranslation = {
       "message": "Kipengele hiki kinatengenezwa kwa sasa"
     }
   },
-  "homeBanner": {
-    "greeting": "Jambo kila mtu!"
-  },
   "intro": {
     "ariaLabel": "Utangulizi wa wasifu",
     "socialAriaLabel": "Viungo vya kijamii",

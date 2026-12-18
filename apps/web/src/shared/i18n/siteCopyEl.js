@@ -37,9 +37,6 @@ export const elTranslation = {
       "message": "Αυτή η δυνατότητα είναι υπό ανάπτυξη"
     }
   },
-  "homeBanner": {
-    "greeting": "Γεια σε όλους!"
-  },
   "intro": {
     "ariaLabel": "Εισαγωγή προφίλ",
     "socialAriaLabel": "Κοινωνικοί σύνδεσμοι",

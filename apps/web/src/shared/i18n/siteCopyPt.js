@@ -6,7 +6,6 @@ export const ptTranslation = {
     language: { buttonLabel: ({ selectedLanguage }) => `Alterar idioma. Idioma selecionado: ${selectedLanguage}.`, menuLabel: 'Idioma', menuTitle: 'Idioma' },
     signIn: { buttonLabel: 'Abrir informações de acesso', menuLabel: 'Informações de acesso', menuTitle: 'Acesso', message: 'Esta função está em desenvolvimento' },
   },
-  homeBanner: { greeting: 'Olá a todos!' },
   intro: { ariaLabel: 'Breve apresentação', socialAriaLabel: 'Links das redes sociais', socialLabels: { telegram: 'Perfil no Telegram', linkedin: 'Perfil no LinkedIn', x: 'Perfil no X', github: 'Perfil no GitHub', gitlab: 'Perfil no GitLab' } },
   summary: { ariaLabel: 'Resumo profissional', lines: ['Sou Full Stack QA Engineer, especializado em testes manuais e automatizados de aplicações frontend, backend, web e móveis. Aqui você encontra meu currículo, informações sobre minha experiência profissional, formação, cursos concluídos e meus contatos.', 'Você também pode jogar os jogos de navegador que crio no tempo livre como parte dos meus experimentos técnicos. Espero que goste do site.'] },
   about: { title: 'Sobre mim', lines: [

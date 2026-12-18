@@ -8,11 +8,13 @@
     "summer": "Лято",
     "autumn": "Есен",
     "mountain": "Планини",
-    "caribbean": "Карибски платноходи",
+    "caribbean": "Платноходи",
     "yachting": "Яхтинг",
     "cycling": "Колоездене",
     "motorcycling": "Мотоциклети",
-    "aviation": "Авиация"
+    "aviation": "Авиация",
+    "christmas": "Весела Коледа",
+    "halloween": "Хелоуин"
   },
   "trainer": {
     "nav": "Езици",

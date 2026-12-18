@@ -37,9 +37,6 @@ export const mkTranslation = {
       "message": "Оваа функција е моментално во развој"
     }
   },
-  "homeBanner": {
-    "greeting": "Здраво на сите!"
-  },
   "intro": {
     "ariaLabel": "Вовед во профилот",
     "socialAriaLabel": "Социјални врски",

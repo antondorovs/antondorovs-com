@@ -6,7 +6,6 @@ export const viTranslation = {
     language: { buttonLabel: ({ selectedLanguage }) => `Đổi ngôn ngữ. Ngôn ngữ đã chọn: ${selectedLanguage}.`, menuLabel: 'Ngôn ngữ', menuTitle: 'Ngôn ngữ' },
     signIn: { buttonLabel: 'Mở thông tin đăng nhập', menuLabel: 'Thông tin đăng nhập', menuTitle: 'Đăng nhập', message: 'Tính năng này đang được phát triển' },
   },
-  homeBanner: { greeting: 'Xin chào mọi người!' },
   intro: { ariaLabel: 'Giới thiệu cá nhân', socialAriaLabel: 'Liên kết mạng xã hội', socialLabels: { telegram: 'Hồ sơ Telegram', linkedin: 'Hồ sơ LinkedIn', x: 'Hồ sơ X', github: 'Hồ sơ GitHub', gitlab: 'Hồ sơ GitLab' } },
   summary: { ariaLabel: 'Tóm tắt chuyên môn', lines: ['Tôi là một Full Stack QA Engineer, chuyên kiểm thử thủ công và tự động cho các ứng dụng frontend, backend, web và di động. Tại đây, bạn có thể tìm thấy CV, thông tin về kinh nghiệm làm việc, học vấn, các khóa học đã hoàn thành và thông tin liên hệ của tôi.', 'Bạn cũng có thể chơi những trò chơi trên trình duyệt mà tôi tạo trong thời gian rảnh để thử nghiệm kỹ thuật. Hy vọng bạn sẽ thích trang web này.'] },
   about: { title: 'Giới thiệu', lines: [

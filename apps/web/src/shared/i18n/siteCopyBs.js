@@ -37,9 +37,6 @@ export const bsTranslation = {
       "message": "Ova funkcija je trenutno u razvoju"
     }
   },
-  "homeBanner": {
-    "greeting": "Pozdrav svima!"
-  },
   "intro": {
     "ariaLabel": "Uvod u profil",
     "socialAriaLabel": "Društvene veze",

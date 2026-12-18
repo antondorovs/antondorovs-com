@@ -6,7 +6,6 @@ export const bnTranslation = {
     language: { buttonLabel: ({ selectedLanguage }) => `ভাষা বদলান। নির্বাচিত ভাষা: ${selectedLanguage}।`, menuLabel: 'ভাষা', menuTitle: 'ভাষা' },
     signIn: { buttonLabel: 'লগইন সংক্রান্ত তথ্য খুলুন', menuLabel: 'লগইন সংক্রান্ত তথ্য', menuTitle: 'লগইন', message: 'এই সুবিধাটি বর্তমানে তৈরি করা হচ্ছে' },
   },
-  homeBanner: { greeting: 'সবাইকে শুভেচ্ছা!' },
   intro: { ariaLabel: 'ব্যক্তিগত পরিচয়', socialAriaLabel: 'সামাজিক যোগাযোগমাধ্যমের লিংক', socialLabels: { telegram: 'Telegram প্রোফাইল', linkedin: 'LinkedIn প্রোফাইল', x: 'X প্রোফাইল', github: 'GitHub প্রোফাইল', gitlab: 'GitLab প্রোফাইল' } },
   summary: { ariaLabel: 'পেশাগত পরিচিতি', lines: ['আমি একজন Full Stack QA Engineer। ফ্রন্টএন্ড, ব্যাকএন্ড, ওয়েব ও মোবাইল অ্যাপ্লিকেশনের ম্যানুয়াল এবং অটোমেটেড টেস্টিংয়ে কাজ করি। এখানে আমার CV, কাজের অভিজ্ঞতা, শিক্ষাগত যোগ্যতা, সম্পন্ন করা কোর্স এবং যোগাযোগের তথ্য পাবেন।', 'এখানে আপনি আমার তৈরি ব্রাউজার গেমও খেলতে পারবেন। অবসর সময়ে প্রযুক্তিগত পরীক্ষা-নিরীক্ষার অংশ হিসেবে গেমগুলো বানাই। আশা করি সাইটটি আপনার ভালো লাগবে।'] },
   about: { title: 'আমার সম্পর্কে', lines: [

@@ -14,7 +14,7 @@ const dynamic = {
   'games.life.toggleCell': ['({ row, col })', { row: 'ZXQ9006ZXQ', col: 'ZXQ9007ZXQ' }],
 };
 const source = {
-  nav: en.nav, header: en.header, homeBanner: en.homeBanner,
+  nav: en.nav, header: en.header,
   intro: { ariaLabel: en.intro.ariaLabel, socialAriaLabel: en.intro.socialAriaLabel, socialLabels: en.intro.socialLabels },
   summary: en.summary, about: en.about,
   experience: {

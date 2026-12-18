@@ -37,9 +37,6 @@ export const svTranslation = {
       "message": "Denna funktion är för närvarande under utveckling"
     }
   },
-  "homeBanner": {
-    "greeting": "Hej alla!"
-  },
   "intro": {
     "ariaLabel": "Profilintroduktion",
     "socialAriaLabel": "Sociala länkar",

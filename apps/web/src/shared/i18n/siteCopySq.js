@@ -37,9 +37,6 @@ export const sqTranslation = {
       "message": "Kjo veçori është aktualisht në zhvillim e sipër"
     }
   },
-  "homeBanner": {
-    "greeting": "Përshëndetje të gjithëve!"
-  },
   "intro": {
     "ariaLabel": "Prezantimi i profilit",
     "socialAriaLabel": "Lidhje sociale",

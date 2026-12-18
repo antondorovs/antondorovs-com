@@ -7,7 +7,6 @@ export const jaTranslation = {
     language: { buttonLabel: ({ selectedLanguage }) => `言語を変更。選択中の言語：${selectedLanguage}。`, menuLabel: '言語', menuTitle: '言語' },
     signIn: { buttonLabel: 'ログインに関する情報を開く', menuLabel: 'ログイン情報', menuTitle: 'ログイン', message: 'この機能は現在開発中です' },
   },
-  homeBanner: { greeting: '皆さん、こんにちは！' },
   intro: { ariaLabel: 'プロフィール紹介', socialAriaLabel: 'ソーシャルリンク', socialLabels: { telegram: 'Telegramのプロフィール', linkedin: 'LinkedInのプロフィール', x: 'Xのプロフィール', github: 'GitHubのプロフィール', gitlab: 'GitLabのプロフィール' } },
   summary: { ariaLabel: '専門分野の概要', lines: [
     '私は、フロントエンド、バックエンド、Web、モバイルアプリケーションの手動テストと自動テストを専門とするFull Stack QA Engineerです。このサイトでは、履歴書、職歴、学歴、修了した講座、連絡先をご覧いただけます。',

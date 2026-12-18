@@ -37,9 +37,6 @@ export const csTranslation = {
       "message": "Tato funkce je v současné době ve vývoji"
     }
   },
-  "homeBanner": {
-    "greeting": "Ahoj všichni!"
-  },
   "intro": {
     "ariaLabel": "Představení profilu",
     "socialAriaLabel": "Sociální odkazy",

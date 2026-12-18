@@ -8,11 +8,13 @@
     "summer": "Mùa hè",
     "autumn": "Mùa thu",
     "mountain": "Núi non",
-    "caribbean": "Thuyền buồm Caribe",
+    "caribbean": "Thuyền buồm",
     "yachting": "Du thuyền",
     "cycling": "Đạp xe",
     "motorcycling": "Mô tô",
-    "aviation": "Hàng không"
+    "aviation": "Hàng không",
+    "christmas": "Giáng sinh vui vẻ",
+    "halloween": "Halloween"
   },
   "trainer": {
     "nav": "Ngôn ngữ",

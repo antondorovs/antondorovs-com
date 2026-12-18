@@ -8,11 +8,13 @@
     "summer": "Καλοκαίρι",
     "autumn": "Φθινόπωρο",
     "mountain": "Βουνά",
-    "caribbean": "Ιστιοφόρα της Καραϊβικής",
+    "caribbean": "Ιστιοφόρα",
     "yachting": "Γιοτ",
     "cycling": "Ποδηλασία",
     "motorcycling": "Μοτοσικλέτες",
-    "aviation": "Αεροπορία"
+    "aviation": "Αεροπορία",
+    "christmas": "Καλά Χριστούγεννα",
+    "halloween": "Χάλοουιν"
   },
   "trainer": {
     "nav": "Γλώσσες",

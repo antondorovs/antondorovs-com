@@ -8,11 +8,13 @@
     "summer": "Літо",
     "autumn": "Осінь",
     "mountain": "Гори",
-    "caribbean": "Карибські вітрильники",
+    "caribbean": "Вітрильники",
     "yachting": "Яхтинг",
     "cycling": "Велоспорт",
     "motorcycling": "Мотоцикли",
-    "aviation": "Авіація"
+    "aviation": "Авіація",
+    "christmas": "З Різдвом",
+    "halloween": "Гелловін"
   },
   "trainer": {
     "nav": "Мови",

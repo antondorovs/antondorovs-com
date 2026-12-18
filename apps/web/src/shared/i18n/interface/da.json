@@ -8,11 +8,13 @@
     "summer": "Sommer",
     "autumn": "Efterår",
     "mountain": "Bjerge",
-    "caribbean": "Caribiske sejlskibe",
+    "caribbean": "Sejlskibe",
     "yachting": "Lystsejlads",
     "cycling": "Cykling",
     "motorcycling": "Motorcykler",
-    "aviation": "Luftfart"
+    "aviation": "Luftfart",
+    "christmas": "Glædelig jul",
+    "halloween": "Halloween"
   },
   "trainer": {
     "nav": "Sprog",

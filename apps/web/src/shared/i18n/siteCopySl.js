@@ -37,9 +37,6 @@ export const slTranslation = {
       "message": "This feature is currently under development"
     }
   },
-  "homeBanner": {
-    "greeting": "Pozdravljeni vsi!"
-  },
   "intro": {
     "ariaLabel": "Uvod v profil",
     "socialAriaLabel": "Socialne povezave",

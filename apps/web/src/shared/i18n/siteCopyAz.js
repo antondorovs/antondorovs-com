@@ -37,9 +37,6 @@ export const azTranslation = {
       "message": "Bu xüsusiyyət hazırda inkişaf mərhələsindədir"
     }
   },
-  "homeBanner": {
-    "greeting": "Hamıya salam!"
-  },
   "intro": {
     "ariaLabel": "Profilə giriş",
     "socialAriaLabel": "Sosial bağlantılar",

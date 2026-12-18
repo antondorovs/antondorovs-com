@@ -8,11 +8,13 @@
     "summer": "Majira ya joto",
     "autumn": "Majira ya kupukutika",
     "mountain": "Milima",
-    "caribbean": "Meli za matanga za Karibiani",
+    "caribbean": "Meli za matanga",
     "yachting": "Boti za starehe",
     "cycling": "Uendeshaji baiskeli",
     "motorcycling": "Pikipiki",
-    "aviation": "Usafiri wa anga"
+    "aviation": "Usafiri wa anga",
+    "christmas": "Heri ya Krismasi",
+    "halloween": "Halloween"
   },
   "trainer": {
     "nav": "Lugha",

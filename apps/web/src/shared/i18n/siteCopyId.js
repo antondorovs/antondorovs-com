@@ -37,9 +37,6 @@ export const idTranslation = {
       "message": "Fitur ini sedang dalam pengembangan"
     }
   },
-  "homeBanner": {
-    "greeting": "Halo semuanya!"
-  },
   "intro": {
     "ariaLabel": "Pengenalan profil",
     "socialAriaLabel": "Tautan sosial",

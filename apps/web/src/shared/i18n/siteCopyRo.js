@@ -37,9 +37,6 @@ export const roTranslation = {
       "message": "Această caracteristică este în prezent în curs de dezvoltare"
     }
   },
-  "homeBanner": {
-    "greeting": "Bună tuturor!"
-  },
   "intro": {
     "ariaLabel": "Introducerea profilului",
     "socialAriaLabel": "Legături sociale",

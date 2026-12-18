@@ -8,11 +8,13 @@
     "summer": "Ganna",
     "autumn": "Birraa",
     "mountain": "Gaarreen",
-    "caribbean": "Dooniiwwan sharaa Kaaribiyaan",
+    "caribbean": "Dooniiwwan sharaa",
     "yachting": "Dooniiwwan bashannanaa",
     "cycling": "Biskileetii oofuu",
     "motorcycling": "Mootorsaayikilii",
-    "aviation": "Balalii"
+    "aviation": "Balalii",
+    "christmas": "Baga Ayyaana Qillee geessan",
+    "halloween": "Halloween"
   },
   "trainer": {
     "nav": "Afaanota",

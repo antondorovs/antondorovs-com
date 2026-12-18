@@ -102,14 +102,13 @@ test('requested country-style menu codes preserve language IDs and Georgian copy
     assert.ok(siteCopy[id]);
   }
   assert.equal(getLanguageOption('ka').nativeName, 'ქართული');
-  assert.match(siteCopy.ka.homeBanner.greeting, /[\u10A0-\u10FF]/u);
+  assert.match(siteCopy.ka.nav.home, /[\u10A0-\u10FF]/u);
 });
 
 test('new translations cover all localizable fields instead of falling back to English', async () => {
   const required = {
     nav: siteCopy.en.nav,
     header: siteCopy.en.header,
-    homeBanner: siteCopy.en.homeBanner,
     intro: { ariaLabel: '', socialAriaLabel: '', socialLabels: siteCopy.en.intro.socialLabels },
     summary: siteCopy.en.summary,
     about: siteCopy.en.about,

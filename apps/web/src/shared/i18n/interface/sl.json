@@ -8,11 +8,13 @@
     "summer": "Poletje",
     "autumn": "Jesen",
     "mountain": "Gore",
-    "caribbean": "Karibske jadrnice",
+    "caribbean": "Jadrnice",
     "yachting": "Jadranje z jahto",
     "cycling": "Kolesarjenje",
     "motorcycling": "Motocikli",
-    "aviation": "Letalstvo"
+    "aviation": "Letalstvo",
+    "christmas": "Vesel božič",
+    "halloween": "Noč čarovnic"
   },
   "trainer": {
     "nav": "Jeziki",

@@ -8,11 +8,13 @@
     "summer": "קיץ",
     "autumn": "סתיו",
     "mountain": "הרים",
-    "caribbean": "ספינות מפרש בקריביים",
+    "caribbean": "ספינות מפרש",
     "yachting": "יאכטות",
     "cycling": "רכיבה על אופניים",
     "motorcycling": "אופנועים",
-    "aviation": "תעופה"
+    "aviation": "תעופה",
+    "christmas": "חג מולד שמח",
+    "halloween": "ליל כל הקדושים"
   },
   "trainer": {
     "nav": "שפות",

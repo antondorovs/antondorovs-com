@@ -37,9 +37,6 @@ export const skTranslation = {
       "message": "Táto vlastnosť je v súčasnosti vo vývoji"
     }
   },
-  "homeBanner": {
-    "greeting": "Ahojte všetci!"
-  },
   "intro": {
     "ariaLabel": "Predstavenie profilu",
     "socialAriaLabel": "Sociálne prepojenia",

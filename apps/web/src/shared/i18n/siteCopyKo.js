@@ -6,7 +6,6 @@ export const koTranslation = {
     language: { buttonLabel: ({ selectedLanguage }) => `언어 변경. 선택한 언어: ${selectedLanguage}.`, menuLabel: '언어', menuTitle: '언어' },
     signIn: { buttonLabel: '로그인 안내 열기', menuLabel: '로그인 안내', menuTitle: '로그인', message: '현재 개발 중인 기능입니다' },
   },
-  homeBanner: { greeting: '여러분, 안녕하세요!' },
   intro: { ariaLabel: '프로필 소개', socialAriaLabel: '소셜 링크', socialLabels: { telegram: 'Telegram 프로필', linkedin: 'LinkedIn 프로필', x: 'X 프로필', github: 'GitHub 프로필', gitlab: 'GitLab 프로필' } },
   summary: { ariaLabel: '전문 분야 요약', lines: ['저는 프런트엔드, 백엔드, 웹 및 모바일 애플리케이션의 수동 테스트와 자동화 테스트를 전문으로 하는 Full Stack QA Engineer입니다. 이곳에서 제 이력서, 경력, 학력, 수료한 과정 및 연락처를 확인하실 수 있습니다.', '여가 시간에 기술 실험의 일환으로 만드는 브라우저 게임도 즐기실 수 있습니다. 이 사이트가 마음에 드셨으면 좋겠습니다.'] },
   about: { title: '소개', lines: [

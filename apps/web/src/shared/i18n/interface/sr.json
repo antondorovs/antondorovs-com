@@ -8,11 +8,13 @@
     "summer": "Лето",
     "autumn": "Јесен",
     "mountain": "Планине",
-    "caribbean": "Карипски једрењаци",
+    "caribbean": "Једрењаци",
     "yachting": "Јахте",
     "cycling": "Бициклизам",
     "motorcycling": "Мотоцикли",
-    "aviation": "Ваздухопловство"
+    "aviation": "Ваздухопловство",
+    "christmas": "Срећан Божић",
+    "halloween": "Ноћ вештица"
   },
   "trainer": {
     "nav": "Језици",

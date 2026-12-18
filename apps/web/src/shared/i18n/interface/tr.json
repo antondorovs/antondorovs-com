@@ -8,11 +8,13 @@
     "summer": "Yaz",
     "autumn": "Sonbahar",
     "mountain": "Dağlar",
-    "caribbean": "Karayip yelkenlileri",
+    "caribbean": "Yelkenliler",
     "yachting": "Yatçılık",
     "cycling": "Bisiklet",
     "motorcycling": "Motosiklet",
-    "aviation": "Havacılık"
+    "aviation": "Havacılık",
+    "christmas": "Mutlu Noeller",
+    "halloween": "Cadılar Bayramı"
   },
   "trainer": {
     "nav": "Diller",

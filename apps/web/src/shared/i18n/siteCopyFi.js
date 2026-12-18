@@ -37,9 +37,6 @@ export const fiTranslation = {
       "message": "Tämä ominaisuus on parhaillaan kehitteillä"
     }
   },
-  "homeBanner": {
-    "greeting": "Hei kaikille!"
-  },
   "intro": {
     "ariaLabel": "Profiilin esittely",
     "socialAriaLabel": "Sosiaaliset linkit",

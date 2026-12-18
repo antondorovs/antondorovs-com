@@ -40,9 +40,6 @@ export const enCopy = {
       message: 'This feature is currently under development',
     },
   },
-  homeBanner: {
-    greeting: 'Hello everyone!',
-  },
   intro: {
     ariaLabel: 'Profile introduction',
     photoAlt: 'Anton Dorovskikh',

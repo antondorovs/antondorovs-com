@@ -8,11 +8,13 @@
     "summer": "Summer",
     "autumn": "Autumn",
     "mountain": "Mountains",
-    "caribbean": "Caribbean sails",
+    "caribbean": "Sails",
     "yachting": "Yachting",
     "cycling": "Cycling",
     "motorcycling": "Motorcycling",
-    "aviation": "Aviation"
+    "aviation": "Aviation",
+    "christmas": "Merry Christmas",
+    "halloween": "Halloween"
   },
   "trainer": {
     "nav": "Languages",

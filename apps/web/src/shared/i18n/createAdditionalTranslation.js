@@ -19,7 +19,6 @@ export function createAdditionalTranslation(id, data) {
       },
       signIn: { buttonLabel: l.signInInfo, menuLabel: l.signInInfo, menuTitle: '', message: l.underDevelopment },
     },
-    homeBanner: { greeting: data.greeting },
     intro: {
       ariaLabel: l.profile, socialAriaLabel: l.social,
       socialLabels: Object.fromEntries(['Telegram', 'LinkedIn', 'X', 'GitHub', 'GitLab'].map((name) => [name.toLowerCase(), `${l.profile}: ${name}`])),

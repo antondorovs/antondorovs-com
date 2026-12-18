@@ -8,11 +8,13 @@
     "summer": "Жаз",
     "autumn": "Күз",
     "mountain": "Таулар",
-    "caribbean": "Кариб желкенді кемелері",
+    "caribbean": "Желкенді кемелер",
     "yachting": "Яхталар",
     "cycling": "Велоспорт",
     "motorcycling": "Мотоциклдер",
-    "aviation": "Авиация"
+    "aviation": "Авиация",
+    "christmas": "Рождество құтты болсын",
+    "halloween": "Хэллоуин"
   },
   "trainer": {
     "nav": "Тілдер",

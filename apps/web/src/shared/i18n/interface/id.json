@@ -8,11 +8,13 @@
     "summer": "Musim panas",
     "autumn": "Musim gugur",
     "mountain": "Pegunungan",
-    "caribbean": "Kapal layar Karibia",
+    "caribbean": "Kapal layar",
     "yachting": "Kapal pesiar",
     "cycling": "Bersepeda",
     "motorcycling": "Sepeda motor",
-    "aviation": "Penerbangan"
+    "aviation": "Penerbangan",
+    "christmas": "Selamat Natal",
+    "halloween": "Halloween"
   },
   "trainer": {
     "nav": "Bahasa",

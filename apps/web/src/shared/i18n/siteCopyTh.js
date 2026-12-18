@@ -37,9 +37,6 @@ export const thTranslation = {
       "message": "คุณลักษณะนี้อยู่ระหว่างการพัฒนา"
     }
   },
-  "homeBanner": {
-    "greeting": "สวัสดีทุกคน!"
-  },
   "intro": {
     "ariaLabel": "การแนะนำโปรไฟล์",
     "socialAriaLabel": "ลิงก์โซเชียล",

@@ -8,11 +8,13 @@
     "summer": "গ্রীষ্ম",
     "autumn": "শরৎ",
     "mountain": "পর্বতমালা",
-    "caribbean": "ক্যারিবীয় পালতোলা জাহাজ",
+    "caribbean": "পালতোলা জাহাজ",
     "yachting": "ইয়ট ভ্রমণ",
     "cycling": "সাইক্লিং",
     "motorcycling": "মোটরসাইকেল",
-    "aviation": "বিমান চলাচল"
+    "aviation": "বিমান চলাচল",
+    "christmas": "শুভ বড়দিন",
+    "halloween": "হ্যালোইন"
   },
   "trainer": {
     "nav": "ভাষা",

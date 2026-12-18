@@ -8,11 +8,13 @@
     "summer": "Verão",
     "autumn": "Outono",
     "mountain": "Montanhas",
-    "caribbean": "Veleiros do Caribe",
+    "caribbean": "Veleiros",
     "yachting": "Iatismo",
     "cycling": "Ciclismo",
     "motorcycling": "Motociclismo",
-    "aviation": "Aviação"
+    "aviation": "Aviação",
+    "christmas": "Feliz Natal",
+    "halloween": "Halloween"
   },
   "trainer": {
     "nav": "Idiomas",

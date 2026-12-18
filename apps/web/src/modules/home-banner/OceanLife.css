@@ -1,0 +1,66 @@
+.swimmer {
+  position: absolute;
+  left: 0;
+  opacity: 0;
+  animation: swim-across var(--period) linear var(--delay) infinite;
+}
+
+.swimmer svg {
+  display: block;
+  width: 100%;
+  animation: swim-glide 4s ease-in-out infinite alternate;
+}
+
+.swimmer--whale-shark {
+  animation-name: shark-pass;
+  --period: 56s;
+  --delay: -3s;
+  --visibility: .67;
+  top: 75%;
+  width: clamp(142px, 16vw, 218px);
+}
+
+.swimmer--manta {
+  --period: 38s;
+  --delay: 16s;
+  --visibility: .68;
+  top: 45%;
+  width: clamp(84px, 9vw, 124px);
+}
+
+.whale-shark-tail,
+.manta-wings {
+  transform-box: fill-box;
+  transform-origin: right center;
+}
+
+.whale-shark-tail { animation: tail-beat 1.35s ease-in-out infinite alternate; }
+.manta-wings { animation: manta-stroke 1.75s ease-in-out infinite alternate; }
+
+/* Leave a pause offscreen between passes. */
+@keyframes swim-across {
+  0% { transform: translateX(-100%); }
+  5%, 66% { opacity: var(--visibility); }
+  74%, 100% { transform: translateX(100vw); opacity: 0; }
+}
+
+@keyframes shark-pass {
+  0% { transform: translateX(-100%); }
+  3%, 38% { opacity: var(--visibility); }
+  43%, 100% { transform: translateX(100vw); opacity: 0; }
+}
+
+@keyframes swim-glide {
+  from { transform: translateY(-5px) rotate(-3deg); }
+  to { transform: translateY(5px) rotate(3deg); }
+}
+
+@keyframes tail-beat {
+  from { transform: scaleX(.68) skewY(6deg); }
+  to { transform: scaleX(1) skewY(-5deg); }
+}
+
+@keyframes manta-stroke {
+  from { transform: scaleY(.72) skewX(-6deg); }
+  to { transform: scaleY(1) skewX(4deg); }
+}
