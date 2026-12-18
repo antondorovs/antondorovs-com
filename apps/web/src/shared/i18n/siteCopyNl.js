@@ -37,9 +37,6 @@ export const nlTranslation = {
       "message": "Deze functie is momenteel in ontwikkeling"
     }
   },
-  "homeBanner": {
-    "greeting": "Hallo allemaal!"
-  },
   "intro": {
     "ariaLabel": "Profielintroductie",
     "socialAriaLabel": "Sociale banden",

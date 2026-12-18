@@ -8,11 +8,13 @@
     "summer": "Vasara",
     "autumn": "Ruduo",
     "mountain": "Kalnai",
-    "caribbean": "Karibų burlaiviai",
+    "caribbean": "Burlaiviai",
     "yachting": "Buriavimas jachtomis",
     "cycling": "Dviračių sportas",
     "motorcycling": "Motociklai",
-    "aviation": "Aviacija"
+    "aviation": "Aviacija",
+    "christmas": "Linksmų Kalėdų",
+    "halloween": "Helovinas"
   },
   "trainer": {
     "nav": "Kalbos",

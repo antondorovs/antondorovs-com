@@ -37,9 +37,6 @@ export const huTranslation = {
       "message": "Ez a funkció jelenleg fejlesztés alatt áll"
     }
   },
-  "homeBanner": {
-    "greeting": "Üdv mindenkinek!"
-  },
   "intro": {
     "ariaLabel": "Profilbevezetés",
     "socialAriaLabel": "Közösségi kapcsolatok",

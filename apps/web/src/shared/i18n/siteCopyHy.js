@@ -37,9 +37,6 @@ export const hyTranslation = {
       "message": "Այս հատկությունը ներկայումս մշակման փուլում է"
     }
   },
-  "homeBanner": {
-    "greeting": "Բարև բոլորին:"
-  },
   "intro": {
     "ariaLabel": "Պրոֆիլի ներածություն",
     "socialAriaLabel": "Սոցիալական հղումներ",

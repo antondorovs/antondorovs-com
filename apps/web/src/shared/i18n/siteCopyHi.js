@@ -6,7 +6,6 @@ export const hiTranslation = {
     language: { buttonLabel: ({ selectedLanguage }) => `भाषा बदलें। चुनी गई भाषा: ${selectedLanguage}।`, menuLabel: 'भाषा', menuTitle: 'भाषा' },
     signIn: { buttonLabel: 'लॉगिन की जानकारी खोलें', menuLabel: 'लॉगिन की जानकारी', menuTitle: 'लॉगिन', message: 'इस सुविधा पर अभी काम चल रहा है' },
   },
-  homeBanner: { greeting: 'सभी को नमस्ते!' },
   intro: { ariaLabel: 'व्यक्तिगत परिचय', socialAriaLabel: 'सोशल मीडिया लिंक', socialLabels: { telegram: 'Telegram प्रोफ़ाइल', linkedin: 'LinkedIn प्रोफ़ाइल', x: 'X प्रोफ़ाइल', github: 'GitHub प्रोफ़ाइल', gitlab: 'GitLab प्रोफ़ाइल' } },
   summary: { ariaLabel: 'पेशेवर परिचय', lines: ['मैं एक Full Stack QA Engineer हूँ और फ़्रंटएंड, बैकएंड, वेब और मोबाइल एप्लिकेशन की मैन्युअल और ऑटोमेटेड टेस्टिंग में विशेषज्ञता रखता हूँ। यहाँ आपको मेरा CV, मेरे कार्य अनुभव, शिक्षा, पूरे किए गए कोर्स और संपर्क विवरण मिलेंगे।', 'यहाँ आप वे ब्राउज़र गेम भी खेल सकते हैं जिन्हें मैं अपने खाली समय में तकनीकी प्रयोगों के रूप में बनाता हूँ। आशा है कि आपको यह वेबसाइट पसंद आएगी।'] },
   about: { title: 'मेरे बारे में', lines: [

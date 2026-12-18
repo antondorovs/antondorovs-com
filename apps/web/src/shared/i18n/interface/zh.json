@@ -8,11 +8,13 @@
     "summer": "夏季",
     "autumn": "秋季",
     "mountain": "山岳",
-    "caribbean": "加勒比帆船",
+    "caribbean": "帆船",
     "yachting": "游艇",
     "cycling": "骑行",
     "motorcycling": "摩托车",
-    "aviation": "航空"
+    "aviation": "航空",
+    "christmas": "圣诞快乐",
+    "halloween": "万圣节"
   },
   "trainer": {
     "nav": "语言",

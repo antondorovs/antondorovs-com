@@ -8,11 +8,13 @@
     "summer": "Sumar",
     "autumn": "Haust",
     "mountain": "Fjöll",
-    "caribbean": "Seglskip Karíbahafsins",
+    "caribbean": "Seglskip",
     "yachting": "Skútusiglingar",
     "cycling": "Hjólreiðar",
     "motorcycling": "Mótorhjól",
-    "aviation": "Flug"
+    "aviation": "Flug",
+    "christmas": "Gleðileg jól",
+    "halloween": "Hrekkjavaka"
   },
   "trainer": {
     "nav": "Tungumál",

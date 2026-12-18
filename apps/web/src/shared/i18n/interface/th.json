@@ -8,11 +8,13 @@
     "summer": "ฤดูร้อน",
     "autumn": "ฤดูใบไม้ร่วง",
     "mountain": "ภูเขา",
-    "caribbean": "เรือใบแคริบเบียน",
+    "caribbean": "เรือใบ",
     "yachting": "เรือยอชต์",
     "cycling": "จักรยาน",
     "motorcycling": "มอเตอร์ไซค์",
-    "aviation": "การบิน"
+    "aviation": "การบิน",
+    "christmas": "สุขสันต์วันคริสต์มาส",
+    "halloween": "ฮาโลวีน"
   },
   "trainer": {
     "nav": "ภาษา",

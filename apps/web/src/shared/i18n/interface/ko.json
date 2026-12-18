@@ -8,11 +8,13 @@
     "summer": "여름",
     "autumn": "가을",
     "mountain": "산악",
-    "caribbean": "카리브해의 범선",
+    "caribbean": "범선",
     "yachting": "요트",
     "cycling": "사이클링",
     "motorcycling": "모터사이클",
-    "aviation": "항공"
+    "aviation": "항공",
+    "christmas": "메리 크리스마스",
+    "halloween": "핼러윈"
   },
   "trainer": {
     "nav": "언어",

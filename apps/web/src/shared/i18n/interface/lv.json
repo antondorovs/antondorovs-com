@@ -8,11 +8,13 @@
     "summer": "Vasara",
     "autumn": "Rudens",
     "mountain": "Kalni",
-    "caribbean": "Karību burinieki",
+    "caribbean": "Burinieki",
     "yachting": "Jahtas",
     "cycling": "Riteņbraukšana",
     "motorcycling": "Motocikli",
-    "aviation": "Aviācija"
+    "aviation": "Aviācija",
+    "christmas": "Priecīgus Ziemassvētkus",
+    "halloween": "Helovīns"
   },
   "trainer": {
     "nav": "Valodas",

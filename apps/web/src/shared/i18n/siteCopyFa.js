@@ -37,9 +37,6 @@ export const faTranslation = {
       "message": "این ویژگی در حال حاضر در حال توسعه است"
     }
   },
-  "homeBanner": {
-    "greeting": "سلام به همه!"
-  },
   "intro": {
     "ariaLabel": "معرفی نمایه",
     "socialAriaLabel": "پیوندهای اجتماعی",

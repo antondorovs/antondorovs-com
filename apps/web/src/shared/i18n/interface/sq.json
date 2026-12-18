@@ -8,11 +8,13 @@
     "summer": "Verë",
     "autumn": "Vjeshtë",
     "mountain": "Male",
-    "caribbean": "Anije me vela të Karaibeve",
+    "caribbean": "Anije me vela",
     "yachting": "Jahte",
     "cycling": "Çiklizëm",
     "motorcycling": "Motoçikleta",
-    "aviation": "Aviacion"
+    "aviation": "Aviacion",
+    "christmas": "Gëzuar Krishtlindjet",
+    "halloween": "Halloween"
   },
   "trainer": {
     "nav": "Gjuhët",

@@ -112,3 +112,23 @@
   --color-control-hover: #e1eafa;
   --color-icon: #607aa0;
 }
+
+:root[data-scene='christmas'] {
+  --color-bg: #0e2627;
+  --color-surface: #183736;
+  --color-text: #dce8df;
+  --color-text-strong: #ffeac2;
+  --color-border: #34524b;
+  --color-control-hover: #25483f;
+  --color-icon: #efc78a;
+}
+
+:root[data-scene='halloween'] {
+  --color-bg: #211a30;
+  --color-surface: #30243f;
+  --color-text: #e7d9ec;
+  --color-text-strong: #ffd3a4;
+  --color-border: #4b3a57;
+  --color-control-hover: #412e50;
+  --color-icon: #ffae61;
+}

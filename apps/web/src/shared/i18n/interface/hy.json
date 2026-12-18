@@ -8,11 +8,13 @@
     "summer": "Ամառ",
     "autumn": "Աշուն",
     "mountain": "Լեռներ",
-    "caribbean": "Կարիբյան առագաստանավեր",
+    "caribbean": "Առագաստանավեր",
     "yachting": "Զբոսանավեր",
     "cycling": "Հեծանվասպորտ",
     "motorcycling": "Մոտոցիկլներ",
-    "aviation": "Ավիացիա"
+    "aviation": "Ավիացիա",
+    "christmas": "Շնորհավոր Սուրբ Ծնունդ",
+    "halloween": "Հելոուին"
   },
   "trainer": {
     "nav": "Լեզուներ",

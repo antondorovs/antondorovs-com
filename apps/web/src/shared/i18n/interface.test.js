@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { themeScenes } from '../theme/themeScenes.js';
 import { getGameModeCopy } from '../../games/shared/gameModeCopy.js';
 import { getLanguageMenuOptions, languageOptions, resolveBrowserLanguage } from './languages.js';
 
@@ -25,6 +26,7 @@ test('every interface dictionary covers the English labels and retains dynamic g
   for (const { id } of languageOptions) {
     const labels = await read(id);
     check(english, labels, id);
+    assert.deepEqual(Object.keys(labels.themeScenes).sort(), Object.keys(themeScenes).sort(), id);
     const game = getGameModeCopy(labels.game);
     assert.ok(game.emberCourt.matchResult(1, '4–3').includes('4–3'), id);
     assert.ok(game.yardSwitch(2).includes('2'), id);

@@ -6,6 +6,12 @@
   z-index: 2;
   color: var(--color-icon);
 }
+[data-scene='underwater'] .scene-effects { z-index: 0; }
+[data-scene='underwater'] .intro-section { position: relative; }
+/* Keep passing fish behind text and reduce their contrast below the banner. */
+[data-scene='underwater'] .home-banner ~ :is(.intro-section, .content-section) {
+  background-color: color-mix(in srgb, var(--color-bg) 32%, transparent);
+}
 .scene-effects__item {
   position: absolute;
   width: var(--size);
@@ -25,6 +31,8 @@
 .scene-effects__item--sail { top: auto; bottom: 6%; }
 .scene-effects__item--ride { top: auto; bottom: 3%; }
 .scene-effects__item--sail svg { animation: scene-bob 3.5s ease-in-out infinite alternate; }
+[data-scene='halloween'] .scene-effects__item--cross svg { animation: bat-flap .32s ease-in-out infinite alternate; }
+@keyframes bat-flap { to { transform: scaleY(.5); } }
 @keyframes scene-fall {
   0% { transform: translate(0, 0) rotate(-12deg); }
   8%, 83% { opacity: .52; }

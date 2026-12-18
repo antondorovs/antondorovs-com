@@ -40,9 +40,6 @@ export const ruCopy = {
       message: 'Эта функция сейчас находится в разработке',
     },
   },
-  homeBanner: {
-    greeting: 'Всем привет!',
-  },
   intro: {
     ariaLabel: 'Краткое представление профиля',
     photoAlt: 'Anton Dorovskikh',

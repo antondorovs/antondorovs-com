@@ -8,11 +8,13 @@
     "summer": "تابستان",
     "autumn": "پاییز",
     "mountain": "کوهستان",
-    "caribbean": "کشتی‌های بادبانی کارائیب",
+    "caribbean": "کشتی‌های بادبانی",
     "yachting": "قایق‌های تفریحی",
     "cycling": "دوچرخه‌سواری",
     "motorcycling": "موتورسواری",
-    "aviation": "هوانوردی"
+    "aviation": "هوانوردی",
+    "christmas": "کریسمس مبارک",
+    "halloween": "هالووین"
   },
   "trainer": {
     "nav": "زبان‌ها",

@@ -37,9 +37,6 @@ export const uzTranslation = {
       "message": "Bu xususiyat hozirda ishlab chiqilmoqda"
     }
   },
-  "homeBanner": {
-    "greeting": "Hammaga salom!"
-  },
   "intro": {
     "ariaLabel": "Profilga kirish",
     "socialAriaLabel": "Ijtimoiy havolalar",

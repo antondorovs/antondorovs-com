@@ -31,7 +31,6 @@ export const zhCopy = {
       message: '此功能目前正在开发中',
     },
   },
-  homeBanner: { greeting: '大家好！' },
   intro: {
     ariaLabel: '个人简介',
     photoAlt: 'Anton Dorovskikh',

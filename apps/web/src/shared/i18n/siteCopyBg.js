@@ -37,9 +37,6 @@ export const bgTranslation = {
       "message": "Тази функция в момента е в процес на разработка"
     }
   },
-  "homeBanner": {
-    "greeting": "Здравейте на всички!"
-  },
   "intro": {
     "ariaLabel": "Въведение в профила",
     "socialAriaLabel": "Социални връзки",

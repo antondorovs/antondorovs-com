@@ -31,7 +31,6 @@ export const esCopy = {
       message: 'Esta función se encuentra actualmente en desarrollo',
     },
   },
-  homeBanner: { greeting: '¡Hola a todos!' },
   intro: {
     ariaLabel: 'Presentación del perfil',
     photoAlt: 'Anton Dorovskikh',

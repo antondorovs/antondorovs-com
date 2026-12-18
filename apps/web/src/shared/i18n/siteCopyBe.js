@@ -37,9 +37,6 @@ export const beTranslation = {
       "message": "Гэтая функцыя зараз знаходзіцца ў стадыі распрацоўкі"
     }
   },
-  "homeBanner": {
-    "greeting": "Усім прывітанне!"
-  },
   "intro": {
     "ariaLabel": "Увядзенне ў профіль",
     "socialAriaLabel": "Сацыяльныя спасылкі",

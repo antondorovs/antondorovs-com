@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { OceanLife } from './OceanLife.jsx';
 import './SceneEffects.css';
 
 const snow = ['fall', 'snow'];
@@ -7,8 +8,10 @@ const bubble = ['rise', 'bubble'];
 const petal = ['fall', 'petal'];
 const firefly = ['rise', 'firefly'];
 const scenes = {
-  underwater: [['cross', 'ray'], bubble, bubble, bubble],
+  underwater: [bubble, bubble, bubble],
   winter: [snow, snow, snow, snow, snow, snow],
+  christmas: [snow, snow, snow, snow, snow, snow],
+  halloween: [['cross', 'bat'], firefly, firefly, ['cross', 'bat']],
   spring: [petal, petal, petal, petal],
   summer: [firefly, firefly, firefly, firefly],
   autumn: [leaf, leaf, leaf, leaf],
@@ -26,7 +29,7 @@ const art = {
   leaf: <><path fill="#ba5d26" d="m24 2 4 9 5-4-1 9 9-2-4 7 4 2-13 5-3-1-2 7-2-1 2-7-12-3 3-3-7-7 10 2-1-8 6 5z"/><path stroke="#f4bb60" fill="none" d="m24 7-1 20m0-6 9-6m-9 7-8-5"/></>,
   petal: <path fill="#e8a5b8" stroke="#a76583" strokeWidth=".8" d="M10 26C9 15 17 5 31 5l-1 5 5-1c-1 11-13 19-25 17Z"/>,
   bubble: <><circle cx="24" cy="18" r="12" fill="#8ce3ee" fillOpacity=".13" stroke="#8ce3ee" strokeWidth="1.2"/><path d="M16 15q1-5 6-6" fill="none" stroke="#e1ffff" strokeLinecap="round" strokeWidth="2"/></>,
-  ray: <><path fill="currentColor" d="M3 9q8 6 18 5c9-1 13-8 23-10-6 6-8 16-15 18-7 3-12-1-15-4Z"/><path d="M23 20q-8 8-20 11" fill="none" stroke="currentColor" strokeWidth="1.6"/></>,
+  bat: <path fill="#ad95cf" d="M1 6Q13 7 20 15L21 10L24 13L27 10L28 15Q36 7 47 6Q40 11 43 20Q34 17 34 24Q26 21 24 30Q21 21 14 24Q14 17 5 20Q8 11 1 6Z" />,
   firefly: <><circle cx="24" cy="18" r="8" fill="#e8af25" fillOpacity=".22"/><circle cx="24" cy="18" r="3.2" fill="#ecb51b"/></>,
   bird: <path fill="currentColor" d="M1 10q12 2 21 10 12-9 25-10-12 5-22 15l-4-1Q11 15 1 10Z"/>,
   yacht: <><path fill="#f6ede0" stroke="currentColor" strokeWidth="1.2" d="M25 3v21H9ZM28 8l9 16h-9Z"/><path fill="currentColor" d="M4 26h39l-7 6H13Z"/></>,
@@ -40,7 +43,7 @@ const art = {
 export default function SceneEffects({ scene }) {
   const layer = useRef(null);
   useEffect(() => {
-    if (scene !== 'winter') return;
+    if (scene !== 'winter' && scene !== 'christmas') return;
     function popSnow(event) {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       for (const flake of layer.current.children) {
@@ -59,6 +62,7 @@ export default function SceneEffects({ scene }) {
 
   return (
     <div ref={layer} className="scene-effects" aria-hidden="true">
+      {scene === 'underwater' && <OceanLife />}
       {scenes[scene].map(([motion, motif], index) => (
         <span key={index} className={`scene-effects__item scene-effects__item--${motion}`}
           style={{ '--slot': `${(13 + index * 29) % 97}%`, '--lane': `${22 + (index * 23) % 52}%`,

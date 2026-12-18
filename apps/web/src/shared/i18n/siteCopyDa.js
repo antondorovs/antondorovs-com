@@ -6,7 +6,6 @@ export const daTranslation = createAdditionalTranslation('da', {
   labels: {
     navigation: 'Hovednavigation', mobileNavigation: 'Mobilnavigation', openMenu: 'Åbn menuen', closeMenu: 'Luk menuen', theme: 'Tema', system: 'System', language: 'Sprog', signInInfo: 'Oplysninger om login', underDevelopment: 'Denne funktion er under udvikling', profile: 'Profil', social: 'Links til sociale medier', summary: 'Faglig profil', cv: 'CV', work: 'Erhvervserfaring', education: 'Uddannelse og kurser', skills: 'Kompetencer og værktøjer', cvEn: 'Åbn CV på engelsk (PDF)', cvRu: 'Åbn CV på russisk (PDF)', stack: 'Teknologier', gameBoard: 'Spillefelt', score: 'Point', gameOver: 'Spillet er slut.', restart: 'Start forfra', counter: 'Besøgstæller', personalSite: 'Personlig, ikke-kommerciel hjemmeside.', details: 'Læs mere:', environments: 'Miljøer',
   },
-  greeting: 'Hej alle sammen!',
   summary: ['Jeg er Full Stack QA Engineer med speciale i manuel og automatiseret test af frontend, backend samt web- og mobilapplikationer. Her finder du mit CV, oplysninger om min erhvervserfaring, uddannelse og gennemførte kurser samt mine kontaktoplysninger.', 'Du kan også spille browserspil, som jeg laver i min fritid som led i mine tekniske eksperimenter. Jeg håber, du vil synes om siden.'],
   about: [
     'Jeg har en ingeniørfaglig baggrund. Jeg er uddannet fra Bauman Moskva Statslige Tekniske Universitet med fokus på konstruktion og programmering af elektroniske enheder.',

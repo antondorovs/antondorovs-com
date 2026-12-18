@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { languageOptions } from '../src/shared/i18n/languages.js';
+import { themeScenes } from '../src/shared/theme/themeScenes.js';
 
 const dist = new URL('../dist/', import.meta.url);
 const manifest = JSON.parse(await readFile(new URL('.vite/manifest.json', dist), 'utf8'));
@@ -38,12 +39,20 @@ for (const key of initial) {
   bytes += content.length; gzip += gzipSync(content).length;
 }
 assert.ok(bytes < 300_000, `Initial JavaScript too large: ${bytes}`);
-let imageBytes = 0;
-for (const image of ['wall_quality.webp', 'AntonDorovs.webp']) {
-  const key = `src/assets/site/${image}`;
-  const size = (await stat(new URL(manifest[key].file, dist))).size;
-  imageBytes += size;
+async function imageSize(name) {
+  const key = `src/assets/site/${name}.webp`;
+  assert.ok(manifest[key], `Missing image: ${key}`);
+  return (await stat(new URL(manifest[key].file, dist))).size;
 }
-assert.ok(imageBytes < 650_000, `Home images too large: ${imageBytes}`);
+const avatarBytes = await imageSize('AntonDorovs');
+const banners = ['wall_quality', 'quality-dawn', 'quality-dawn-wide', ...Object.keys(themeScenes).flatMap(name => [
+  `themes/${name}`, `themes/${name}-compact`, `themes/${name}-wide`,
+])];
+let maxHomeImageBytes = 0;
+for (const banner of banners) {
+  const size = avatarBytes + await imageSize(banner);
+  assert.ok(size < 650_000, `Home images too large for ${banner}: ${size}`);
+  maxHomeImageBytes = Math.max(maxHomeImageBytes, size);
+}
 assert.ok(!Object.keys(manifest).some((key) => /assets\/site\/.*\.(png|PNG)$/.test(key)), 'Unoptimized site PNG included');
-console.log(JSON.stringify({ initialJavaScriptBytes: bytes, initialJavaScriptGzipBytes: gzip, homeImageBytes: imageBytes, independentlyLoadedLanguages: languageOptions.length, independentlyLoadedGames: gameComponents.length }, null, 2));
+console.log(JSON.stringify({ initialJavaScriptBytes: bytes, initialJavaScriptGzipBytes: gzip, homeImageBytes: avatarBytes + await imageSize('wall_quality'), maxHomeImageBytes, independentlyLoadedLanguages: languageOptions.length, independentlyLoadedGames: gameComponents.length }, null, 2));

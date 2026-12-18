@@ -10,7 +10,6 @@ export const itTranslation = {
     language: { buttonLabel: ({ selectedLanguage }) => `Cambia lingua. Lingua selezionata: ${selectedLanguage}.`, menuLabel: 'Lingua', menuTitle: 'Lingua' },
     signIn: { buttonLabel: 'Apri le informazioni di accesso', menuLabel: 'Informazioni di accesso', menuTitle: 'Accesso', message: 'Questa funzione è attualmente in sviluppo' },
   },
-  homeBanner: { greeting: 'Ciao a tutti!' },
   intro: { ariaLabel: 'Breve presentazione', socialAriaLabel: 'Link ai social network', socialLabels: { telegram: 'Profilo Telegram', linkedin: 'Profilo LinkedIn', x: 'Profilo X', github: 'Profilo GitHub', gitlab: 'Profilo GitLab' } },
   summary: { ariaLabel: 'Profilo professionale', lines: [
     'Sono un Full Stack QA Engineer specializzato nel testing manuale e automatizzato di applicazioni frontend, backend, web e mobile. Qui trovate il mio CV, informazioni sulla mia esperienza lavorativa, formazione e corsi completati, oltre ai miei contatti.',

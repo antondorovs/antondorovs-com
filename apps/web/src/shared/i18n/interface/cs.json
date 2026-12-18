@@ -8,11 +8,13 @@
     "summer": "Léto",
     "autumn": "Podzim",
     "mountain": "Hory",
-    "caribbean": "Karibské plachetnice",
+    "caribbean": "Plachetnice",
     "yachting": "Jachting",
     "cycling": "Cyklistika",
     "motorcycling": "Motocykly",
-    "aviation": "Letectví"
+    "aviation": "Letectví",
+    "christmas": "Veselé Vánoce",
+    "halloween": "Halloween"
   },
   "trainer": {
     "nav": "Jazyky",

@@ -40,9 +40,6 @@ export const srCopy = {
       message: 'Ова функција је тренутно у развоју',
     },
   },
-  homeBanner: {
-    greeting: 'Здраво свима!',
-  },
   intro: {
     ariaLabel: 'Кратко представљање профила',
     photoAlt: 'Anton Dorovskikh',

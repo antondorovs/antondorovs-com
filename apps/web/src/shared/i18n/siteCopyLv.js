@@ -37,9 +37,6 @@ export const lvTranslation = {
       "message": "Šī funkcija pašlaik tiek izstrādāta"
     }
   },
-  "homeBanner": {
-    "greeting": "Sveiki visiem!"
-  },
   "intro": {
     "ariaLabel": "Profila ievads",
     "socialAriaLabel": "Sociālās saites",

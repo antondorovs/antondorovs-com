@@ -8,11 +8,13 @@
     "summer": "Tag-init",
     "autumn": "Taglagas",
     "mountain": "Kabundukan",
-    "caribbean": "Mga barkong de-layag ng Caribbean",
+    "caribbean": "Mga barkong de-layag",
     "yachting": "Mga yate",
     "cycling": "Pagbibisikleta",
     "motorcycling": "Mga motorsiklo",
-    "aviation": "Abyasyon"
+    "aviation": "Abyasyon",
+    "christmas": "Maligayang Pasko",
+    "halloween": "Halloween"
   },
   "trainer": {
     "nav": "Mga wika",

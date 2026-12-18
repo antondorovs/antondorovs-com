@@ -8,11 +8,13 @@
     "summer": "Zomer",
     "autumn": "Herfst",
     "mountain": "Bergen",
-    "caribbean": "Caribische zeilschepen",
+    "caribbean": "Zeilschepen",
     "yachting": "Pleziervaart",
     "cycling": "Wielrennen",
     "motorcycling": "Motorrijden",
-    "aviation": "Luchtvaart"
+    "aviation": "Luchtvaart",
+    "christmas": "Vrolijk kerstfeest",
+    "halloween": "Halloween"
   },
   "trainer": {
     "nav": "Talen",

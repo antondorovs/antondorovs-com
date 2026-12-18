@@ -31,7 +31,6 @@ export const deCopy = {
       message: 'Diese Funktion befindet sich derzeit in Entwicklung',
     },
   },
-  homeBanner: { greeting: 'Hallo zusammen!' },
   intro: {
     ariaLabel: 'Kurze Profilvorstellung',
     photoAlt: 'Anton Dorovskikh',

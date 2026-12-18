@@ -8,11 +8,13 @@
     "summer": "Лета",
     "autumn": "Восень",
     "mountain": "Горы",
-    "caribbean": "Карыбскія ветразнікі",
+    "caribbean": "Ветразнікі",
     "yachting": "Яхтынг",
     "cycling": "Веласпорт",
     "motorcycling": "Матацыклы",
-    "aviation": "Авіяцыя"
+    "aviation": "Авіяцыя",
+    "christmas": "З Калядамі",
+    "halloween": "Хэлоўін"
   },
   "trainer": {
     "nav": "Мовы",

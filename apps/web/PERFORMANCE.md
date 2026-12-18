@@ -20,8 +20,12 @@ Route/component loading has a waiting state and a reload option on failure.
 
 Site display images are WebP. Original PNGs stay in `src/assets/site` and are not
 imported by the app. The avatar is 390 × 390 (3× its largest 130px CSS size);
-the banner retains its original dimensions. Both use WebP quality 88. Recreate
-them with `node scripts/optimize-site-images.mjs [path-to-sharp]`; conversion is
+the dark banner retains its original dimensions. Both use WebP quality 88.
+Themed panoramas use a 1080px-wide variant up to 800px. At 1024px and
+above, wide compositions keep the subject within the 300px-high banner.
+The image budget covers the avatar plus any one selected banner, including
+compact versions. Recreate the dark banner and avatar with
+`node scripts/optimize-site-images.mjs [path-to-sharp]`. Conversion is
 an offline development step and requires no browser or runtime dependency.
 
 Checks:

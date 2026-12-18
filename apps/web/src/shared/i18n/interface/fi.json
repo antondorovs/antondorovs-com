@@ -8,11 +8,13 @@
     "summer": "Kesä",
     "autumn": "Syksy",
     "mountain": "Vuoret",
-    "caribbean": "Karibian purjelaivat",
+    "caribbean": "Purjelaivat",
     "yachting": "Huvipurjehdus",
     "cycling": "Pyöräily",
     "motorcycling": "Moottoripyöräily",
-    "aviation": "Ilmailu"
+    "aviation": "Ilmailu",
+    "christmas": "Hyvää joulua",
+    "halloween": "Halloween"
   },
   "trainer": {
     "nav": "Kielet",

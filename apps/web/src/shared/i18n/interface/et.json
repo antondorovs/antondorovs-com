@@ -8,11 +8,13 @@
     "summer": "Suvi",
     "autumn": "Sügis",
     "mountain": "Mäed",
-    "caribbean": "Kariibi purjelaevad",
+    "caribbean": "Purjelaevad",
     "yachting": "Jahtpurjetamine",
     "cycling": "Jalgrattasõit",
     "motorcycling": "Mootorrattad",
-    "aviation": "Lennundus"
+    "aviation": "Lennundus",
+    "christmas": "Häid jõule",
+    "halloween": "Halloween"
   },
   "trainer": {
     "nav": "Keeled",

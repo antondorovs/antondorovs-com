@@ -8,11 +8,13 @@
     "summer": "Nyár",
     "autumn": "Ősz",
     "mountain": "Hegyek",
-    "caribbean": "Karibi vitorlások",
+    "caribbean": "Vitorlások",
     "yachting": "Jachtozás",
     "cycling": "Kerékpározás",
     "motorcycling": "Motorozás",
-    "aviation": "Repülés"
+    "aviation": "Repülés",
+    "christmas": "Boldog karácsonyt",
+    "halloween": "Halloween"
   },
   "trainer": {
     "nav": "Nyelvek",

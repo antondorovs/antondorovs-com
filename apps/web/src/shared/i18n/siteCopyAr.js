@@ -31,7 +31,6 @@ export const arCopy = {
       message: 'هذه الميزة قيد التطوير حاليًا',
     },
   },
-  homeBanner: { greeting: 'مرحبًا بالجميع!' },
   intro: {
     ariaLabel: 'مقدمة موجزة عن الملف الشخصي',
     photoAlt: 'Anton Dorovskikh',

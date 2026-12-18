@@ -8,11 +8,13 @@
     "summer": "गर्मी",
     "autumn": "पतझड़",
     "mountain": "पहाड़",
-    "caribbean": "कैरिबियाई पालदार जहाज़",
+    "caribbean": "पालदार जहाज़",
     "yachting": "यॉटिंग",
     "cycling": "साइक्लिंग",
     "motorcycling": "मोटरसाइकिलें",
-    "aviation": "विमानन"
+    "aviation": "विमानन",
+    "christmas": "क्रिसमस मुबारक",
+    "halloween": "हैलोवीन"
   },
   "trainer": {
     "nav": "भाषाएँ",

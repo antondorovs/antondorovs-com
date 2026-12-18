@@ -8,11 +8,13 @@
     "summer": "Vară",
     "autumn": "Toamnă",
     "mountain": "Munți",
-    "caribbean": "Corăbii din Caraibe",
+    "caribbean": "Corăbii",
     "yachting": "Iahturi",
     "cycling": "Ciclism",
     "motorcycling": "Motociclism",
-    "aviation": "Aviație"
+    "aviation": "Aviație",
+    "christmas": "Crăciun fericit",
+    "halloween": "Halloween"
   },
   "trainer": {
     "nav": "Limbi",

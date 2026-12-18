@@ -8,11 +8,13 @@
     "summer": "ზაფხული",
     "autumn": "შემოდგომა",
     "mountain": "მთები",
-    "caribbean": "კარიბის იალქნიანი გემები",
+    "caribbean": "იალქნიანი გემები",
     "yachting": "იახტები",
     "cycling": "ველოსპორტი",
     "motorcycling": "მოტოციკლები",
-    "aviation": "ავიაცია"
+    "aviation": "ავიაცია",
+    "christmas": "გილოცავთ შობას",
+    "halloween": "ჰელოუინი"
   },
   "trainer": {
     "nav": "ენები",

@@ -31,7 +31,6 @@ export const frCopy = {
       message: 'Cette fonctionnalité est actuellement en cours de développement',
     },
   },
-  homeBanner: { greeting: 'Bonjour à tous !' },
   intro: {
     ariaLabel: 'Présentation du profil',
     photoAlt: 'Anton Dorovskikh',

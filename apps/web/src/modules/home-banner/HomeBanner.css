@@ -1,132 +1,129 @@
 .home-banner {
-  --banner-height: 140px;
-  min-height: var(--banner-height);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* Keep the lettering inside the crop on wide screens in both themes. */
-  background-position: center min(50%, calc(var(--banner-height) - 12px - 47.4vw));
-  background-size: cover;
-  background-repeat: no-repeat;
+  /* Limit the height on desktops. Keep enough of the panorama visible on phones. */
+  width: 100%;
+  height: clamp(min(40vw, 220px), 100vw / 3, 300px);
+  --banner: url('../../assets/site/wall_quality.webp');
+  background: var(--banner) var(--focus, center) / cover no-repeat;
 }
 
-.home-banner__text {
-  padding: 0 20px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.18;
-  color: var(--color-text);
-  letter-spacing: 0;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
+[data-theme='light']:not([data-scene]) .home-banner {
+  --banner: url('../../assets/site/quality-dawn.webp');
+  --focus: 8% 43%;
+  --wide: url('../../assets/site/quality-dawn-wide.webp');
+  --wide-focus: left center;
 }
 
-@media (min-width: 320px) {
-  .home-banner__text {
-    font-size: 16px;
-  }
-  .home-banner {
-    --banner-height: 160px;
-  }
+[data-scene='underwater'] .home-banner {
+  --banner: url('../../assets/site/themes/underwater.webp');
+  --compact: url('../../assets/site/themes/underwater-compact.webp');
+  --wide: url('../../assets/site/themes/underwater-wide.webp');
+  --focus: 95% 45%;
+  --wide-focus: 70% 71%;
 }
 
-@media (min-width: 360px) {
-  .home-banner__text {
-    font-size: 18px;
-  }
-  .home-banner {
-    --banner-height: 180px;
-  }
+[data-scene='winter'] .home-banner {
+  --banner: url('../../assets/site/themes/winter.webp');
+  --compact: url('../../assets/site/themes/winter-compact.webp');
+  --wide: url('../../assets/site/themes/winter-wide.webp');
+  --focus: 30% 33%;
+  --wide-focus: 42% center;
 }
 
-@media (min-width: 480px) {
-  .home-banner__text {
-    font-size: 20px;
-  }
-  .home-banner {
-    --banner-height: 220px;
-  }
+[data-scene='spring'] .home-banner {
+  --banner: url('../../assets/site/themes/spring.webp');
+  --compact: url('../../assets/site/themes/spring-compact.webp');
+  --focus: center 60%;
+  --wide-focus: 46% 72%;
 }
 
-@media (min-width: 768px) {
-  .home-banner__text {
-    font-size: 22px;
-  }
-  .home-banner {
-    --banner-height: 260px;
-  }
+[data-scene='summer'] .home-banner {
+  --banner: url('../../assets/site/themes/summer.webp');
+  --compact: url('../../assets/site/themes/summer-compact.webp');
+  --wide: url('../../assets/site/themes/summer-wide.webp');
 }
 
-@media (min-width: 1024px) {
-  .home-banner__text {
-    font-size: 24px;
-  }
-  .home-banner {
-    --banner-height: 300px;
-  }
+[data-scene='autumn'] .home-banner {
+  --banner: url('../../assets/site/themes/autumn.webp');
+  --compact: url('../../assets/site/themes/autumn-compact.webp');
+  --wide: url('../../assets/site/themes/autumn-wide.webp');
+  --focus: 35% 60%;
+  --wide-focus: 62% 62%;
 }
 
-@media (min-width: 1280px) {
-  .home-banner__text {
-    font-size: 26px;
-  }
+[data-scene='mountain'] .home-banner {
+  --banner: url('../../assets/site/themes/mountain.webp');
+  --compact: url('../../assets/site/themes/mountain-compact.webp');
+  --wide: url('../../assets/site/themes/mountain-wide.webp');
+  --focus: 20% 8%;
+  --wide-focus: 35% 14%;
 }
 
-.home-banner {
-  position: relative;
-  background-image: url('../../assets/site/wall_quality.webp');
-}
-[data-theme='light'] .home-banner {
-  background-image: url('../../assets/site/quality-dawn.webp');
-}
-[data-theme='light'] .home-banner__text {
-  text-shadow: 0 1px 10px #fff;
+[data-scene='caribbean'] .home-banner {
+  --banner: url('../../assets/site/themes/caribbean.webp');
+  --compact: url('../../assets/site/themes/caribbean-compact.webp');
+  --wide: url('../../assets/site/themes/caribbean-wide.webp');
+  --focus: 22% center;
 }
 
-[data-scene] .home-banner {
-  /* Keep the lettering aligned with the original 1536 × 1024 banner after cropping. */
-  background-position: center min(50%, calc(var(--banner-height) - 12px - 30.733vw));
+[data-scene='yachting'] .home-banner {
+  --banner: url('../../assets/site/themes/yachting.webp');
+  --compact: url('../../assets/site/themes/yachting-compact.webp');
+  --wide: url('../../assets/site/themes/yachting-wide.webp');
+  --focus: center 30%;
+  --wide-focus: center 76%;
 }
 
-[data-scene] .home-banner__text {
-  text-shadow: 0 1px 4px #17232b, 0 0 12px #17232b;
+[data-scene='cycling'] .home-banner {
+  --banner: url('../../assets/site/themes/cycling.webp');
+  --compact: url('../../assets/site/themes/cycling-compact.webp');
+  --wide: url('../../assets/site/themes/cycling-wide.webp');
+  --focus: 62% 63%;
+  --wide-focus: 54% 87%;
 }
 
-[data-scene='underwater'] .home-banner { background-image: url('../../assets/site/themes/underwater.webp'); }
+[data-scene='motorcycling'] .home-banner {
+  --banner: url('../../assets/site/themes/motorcycling.webp');
+  --compact: url('../../assets/site/themes/motorcycling-compact.webp');
+  --wide: url('../../assets/site/themes/motorcycling-wide.webp');
+  --focus: center 40%;
+}
 
-[data-scene='winter'] .home-banner { background-image: url('../../assets/site/themes/winter.webp'); }
+[data-scene='aviation'] .home-banner {
+  --banner: url('../../assets/site/themes/aviation.webp');
+  --compact: url('../../assets/site/themes/aviation-compact.webp');
+  --wide: url('../../assets/site/themes/aviation-wide.webp');
+  --focus: 32% 20%;
+}
 
-[data-scene='spring'] .home-banner { background-image: url('../../assets/site/themes/spring.webp'); }
+[data-scene='christmas'] .home-banner {
+  --banner: url('../../assets/site/themes/christmas.webp');
+  --compact: url('../../assets/site/themes/christmas-compact.webp');
+  --wide: url('../../assets/site/themes/christmas-wide.webp');
+}
 
-[data-scene='summer'] .home-banner { background-image: url('../../assets/site/themes/summer.webp'); }
-
-[data-scene='autumn'] .home-banner { background-image: url('../../assets/site/themes/autumn.webp'); }
-
-[data-scene='mountain'] .home-banner { background-image: url('../../assets/site/themes/mountain.webp'); }
-
-[data-scene='caribbean'] .home-banner { background-image: url('../../assets/site/themes/caribbean.webp'); }
-
-[data-scene='yachting'] .home-banner { background-image: url('../../assets/site/themes/yachting.webp'); }
-
-[data-scene='cycling'] .home-banner { background-image: url('../../assets/site/themes/cycling.webp'); }
-
-[data-scene='motorcycling'] .home-banner { background-image: url('../../assets/site/themes/motorcycling.webp'); }
-
-[data-scene='aviation'] .home-banner { background-image: url('../../assets/site/themes/aviation.webp'); }
+[data-scene='halloween'] .home-banner {
+  --banner: url('../../assets/site/themes/halloween.webp');
+  --compact: url('../../assets/site/themes/halloween-compact.webp');
+  --wide: url('../../assets/site/themes/halloween-wide.webp');
+  --focus: left 66%;
+  --wide-focus: center 73%;
+}
 
 @media (max-width: 800px) {
-  [data-scene] .home-banner {
-    background-position: center min(50%, calc(var(--banner-height) - 12px - 42.192vw));
+  .home-banner { background-image: var(--compact, var(--banner)); }
+}
+
+/* The shallow desktop crop uses panoramas with more scenery beside the subject. */
+@media (min-width: 1024px) {
+  .home-banner {
+    background-image: var(--wide, var(--banner));
+    background-position: var(--wide-focus, center);
   }
-  [data-scene='underwater'] .home-banner { background-image: url('../../assets/site/themes/underwater-compact.webp'); }
-  [data-scene='winter'] .home-banner { background-image: url('../../assets/site/themes/winter-compact.webp'); }
-  [data-scene='spring'] .home-banner { background-image: url('../../assets/site/themes/spring-compact.webp'); }
-  [data-scene='summer'] .home-banner { background-image: url('../../assets/site/themes/summer-compact.webp'); }
-  [data-scene='autumn'] .home-banner { background-image: url('../../assets/site/themes/autumn-compact.webp'); }
-  [data-scene='mountain'] .home-banner { background-image: url('../../assets/site/themes/mountain-compact.webp'); }
-  [data-scene='caribbean'] .home-banner { background-image: url('../../assets/site/themes/caribbean-compact.webp'); }
-  [data-scene='yachting'] .home-banner { background-image: url('../../assets/site/themes/yachting-compact.webp'); }
-  [data-scene='cycling'] .home-banner { background-image: url('../../assets/site/themes/cycling-compact.webp'); }
-  [data-scene='motorcycling'] .home-banner { background-image: url('../../assets/site/themes/motorcycling-compact.webp'); }
-  [data-scene='aviation'] .home-banner { background-image: url('../../assets/site/themes/aviation-compact.webp'); }
+}
+
+/* Keep both cherry tree trunks in frame on smaller laptops. */
+@media (min-width: 1180px) {
+  [data-scene='spring'] .home-banner {
+    --wide: url('../../assets/site/themes/spring-wide.webp');
+  }
 }
