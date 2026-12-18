@@ -7,7 +7,7 @@ const ru = {
   wordsToday: count => `Слов за сегодня: ${count}`,
   dailyTitle: 'Цель на сегодня',
   goalWords: count => `${count} слов`,
-  infoHint: 'Описание и настройки тренажёра в разделе «{0}».',
+  infoHint: 'Описание и настройки тренажёра в разделе {0}.',
   dailyComplete: count => `Вы изучили ${count} слов.`,
   extraComplete: count => `Вы изучили ещё ${count} слов.`,
   returnTomorrow: 'Возвращайтесь завтра или позанимайтесь ещё.',

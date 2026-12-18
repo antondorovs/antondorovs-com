@@ -642,16 +642,8 @@
   font-size: .94em;
 }
 
-.english .english__info-link {
-  display: inline;
-  padding: 0;
-  min-height: 0;
-  border: 0;
-  border-radius: 0;
-  color: var(--color-text-strong);
-  text-decoration: underline;
-  text-underline-offset: .15em;
-}
+.english__inline-info { white-space: nowrap; }
+.english__inline-info .english__tool { margin-inline-end: 6px; }
 
 .english__session-result .english__continue {
   justify-self: center;

@@ -70,8 +70,12 @@ export function WordHelp({ copy, courseId, count, openSettings, signedIn, inline
     const [before, after] = copy.infoHint.split('{0}');
     return (
       <p className="english__goal-prompt">
-        {before}<button type="button" className="english__info-link" aria-haspopup="dialog"
-          title={guide.words} onClick={open}>{copy.info}</button>{after}
+        {before}<span className="english__inline-info">
+          <button type="button" className="english__tool" aria-haspopup="dialog"
+            aria-label={guide.words} title={guide.words} onClick={open}>
+            <Icon name="help" />
+          </button>{copy.info}
+        </span>{after}
       </p>
     );
   }
