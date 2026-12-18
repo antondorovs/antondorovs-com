@@ -2,9 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { accountRequest } from '../account/accountApi.js';
 import {
   dailyLimit, doneToday, legacyWordAttempts, localDay, rateWordRound,
-  rememberAttempt, startWordRound, supportedWordGoal,
+  rememberAttempt, supportedWordGoal,
 } from '../english/daily.js';
-import { prepareWord, resumeWords } from './resumeWords.js';
+import {
+  acknowledgeNotice, beginWords, cutoff, expired, nextMidnight, prepareWord, resumeWords, waitingToStart, wordDeadline,
+} from './resumeWords.js';
 import { readPractice, usePracticeSession } from './usePracticeSession.js';
 
 function statistics(history) {
@@ -32,6 +34,7 @@ function oldAttempts(prefix, events) {
 export function useWordPractice({ cards, language, profile, legacy, choices, ordered = false }) {
   const goal = supportedWordGoal(profile.goal) ? profile.goal : dailyLimit;
   const [day, setDay] = useState(localDay);
+  const [afterCutoff, setAfterCutoff] = useState(false);
   const session = usePracticeSession({
     language, profile, section: 'words',
     setup() {
@@ -45,7 +48,7 @@ export function useWordPractice({ cards, language, profile, legacy, choices, ord
         for (const event of events) history[event.id] = rememberAttempt(history, event);
       }
       const restore = (saved, history, target, migrate) => resumeWords({
-        saved, history, day: localDay(), goal: target, cards, choices, ordered, migrate,
+        saved, history, day: localDay(), goal: target ?? goal, cards, choices, ordered, migrate,
       });
       return {
         key, history, restore,
@@ -69,46 +72,96 @@ export function useWordPractice({ cards, language, profile, legacy, choices, ord
   const round = session.ready ? session.value : null;
   const stats = useMemo(() => statistics(history), [history]);
 
+  const { update, snapshot } = session;
   useEffect(() => {
-    const tick = () => setDay(localDay());
-    const timer = window.setInterval(tick, 15000);
+    if (!round) return;
+    let timer;
+    function tick() {
+      if (snapshot().value !== round) return;
+      const now = Date.now();
+      const today = localDay(new Date(now));
+      setDay(today);
+      const end = cutoff(round);
+      setAfterCutoff(now >= end);
+      // Account preference changes are normalized by the sync channel.
+      const resize = !profile.csrf && round.kind === 'daily' && round.pending.length
+        && now < end && target !== round.goal;
+      if (resize || expired(round, today, now)) {
+        update(resumeWords({ saved: round, cards, history, day: today, goal: target, ordered, choices, now }).value);
+        return;
+      }
+      window.clearTimeout(timer);
+      const boundary = Math.min(nextMidnight(today), now < end ? end : wordDeadline(round));
+      timer = window.setTimeout(tick, Math.min(60000, Math.max(1, boundary - now)));
+    }
+    tick();
     window.addEventListener('focus', tick);
+    window.addEventListener('pageshow', tick);
+    document.addEventListener('visibilitychange', tick);
     return () => {
-      window.clearInterval(timer);
+      window.clearTimeout(timer);
       window.removeEventListener('focus', tick);
+      window.removeEventListener('pageshow', tick);
+      document.removeEventListener('visibilitychange', tick);
     };
-  }, []);
+  }, [round, target, history, cards, choices, ordered, update, snapshot, profile.csrf]);
 
-  useEffect(() => {
-    if (!round || (target === round.goal && (round.day === day || round.pending.length))) return;
-    session.update(resumeWords({ saved: round, cards, history, day, goal: target, ordered, choices }).value);
-  }, [day, round, target, cards, history, ordered, choices, session.update]);
+  // A suspended tab can wake up on the very click that would grade an old card.
+  function canAnswer(at) {
+    if (snapshot().value !== round) return false;
+    const today = localDay(new Date(at));
+    if (!expired(round, today, at)) return true;
+    setDay(today);
+    update(resumeWords({ saved: round, cards, history, day: today, goal: target, ordered, choices, now: at }).value);
+    return false;
+  }
+
+  function answer({ deck }) {
+    const at = Date.now();
+    if (canAnswer(at)) update({ ...deck, lastActivityAt: at });
+  }
+
+  function listen() {
+    const at = Date.now();
+    if (!canAnswer(at)) return false;
+    update({ ...round, lastActivityAt: at });
+    return true;
+  }
 
   function rate(level) {
     const at = Date.now();
-    const studiedOn = localDay(new Date(at));
+    if (!canAnswer(at)) return;
     const id = round.pending[0]?.id;
-    const rated = rateWordRound(round, level, studiedOn, history[id]);
+    // The goal keeps its starting date, statistics use the actual date of each grade.
+    const rated = rateWordRound(round, level, round.day, history[id]);
     if (rated === round) return;
     const mastered = !rated.pending.some(item => item.id === id);
-    const attempt = { key: crypto.randomUUID(), id, day: studiedOn, at, level, mastered };
-    setDay(studiedOn);
-    session.update(prepareWord(rated, choices),
+    const attempt = { key: crypto.randomUUID(), id, day: localDay(new Date(at)), at, level, mastered };
+    update(prepareWord({ ...rated, lastActivityAt: at }, choices),
       { ...history, [id]: rememberAttempt(history, attempt) }, attempt);
   }
 
   function start() {
-    if (!round || round.pending.length) return;
-    const today = localDay();
-    const deck = startWordRound(cards, history, today, 'new', ordered, target, round);
-    setDay(today);
-    if (deck.ids.length) session.update(prepareWord(deck, choices));
+    const current = snapshot();
+    const saved = current.value;
+    if (saved !== round || saved.notice || (saved.pending.length && !waitingToStart(saved))) return;
+    const at = Date.now();
+    const today = localDay(new Date(at));
+    if (expired(saved, today, at) && !waitingToStart(saved)) {
+      setDay(today);
+      update(resumeWords({ saved, cards, history: current.history, day: today, goal: target, ordered, choices, now: at }).value);
+      return;
+    }
+    update(beginWords({ saved, cards, history: current.history, day: today, size: target, ordered, choices, now: at }));
   }
 
-  const todayCount = doneToday(history, day).length;
+  function acknowledge() {
+    if (snapshot().value === round && round.notice) update(acknowledgeNotice(round));
+  }
+
   return {
-    round, todayCount,
+    round, todayCount: doneToday(history, day).length, target, afterCutoff,
     stats, syncFailed: session.failed, unsaved: session.unsaved,
-    update: patch => session.update(patch.deck), rate, start,
+    update: answer, rate, start, acknowledge, listen,
   };
 }

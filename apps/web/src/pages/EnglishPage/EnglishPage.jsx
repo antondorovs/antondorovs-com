@@ -105,7 +105,7 @@ function Practice({ copy, profile, openSettings }) {
       {state.mode === 'words' && (
         <WordSession practice={words} copy={copy} courseId="en" count={vocabulary.length}
           openSettings={openSettings} signedIn={Boolean(profile.csrf)}>
-          {deck => <Words copy={copy} update={words.update} deck={deck} onRate={words.rate}
+          {deck => <Words copy={copy} update={words.update} deck={deck} onRate={words.rate} onListen={words.listen}
             autoplay={profile.autoplay} voiceMode={profile.voiceMode} />}
         </WordSession>
       )}

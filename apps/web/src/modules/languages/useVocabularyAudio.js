@@ -191,7 +191,7 @@ async function playClip(player, audio, signal, onPlaying) {
   }
 }
 
-export function useVocabularyAudio({ audio, term, definition, example, lang, language, id, autoplay, voice, nextId, nextVoice, grammarTask, prepareGrammarAudio }) {
+export function useVocabularyAudio({ audio, term, definition, example, lang, language, id, autoplay, voice, nextId, nextVoice, grammarTask, prepareGrammarAudio, onListen }) {
   const run = useRef(null);
   const player = useRef(null);
   const prefetched = useRef(null);
@@ -336,7 +336,7 @@ export function useVocabularyAudio({ audio, term, definition, example, lang, lan
 
   const warmUp = recordings && (recording || grammarTask) ? recordings.warmUp : undefined;
   const speaker = (part = 'word') => ({
-    onPlay: () => play(part),
+    onPlay: () => { if (onListen?.() !== false) void play(part); },
     onPrepare: warmUp,
     busy: audioLoading === part,
   });

@@ -34,6 +34,17 @@ function validateTrainerSnapshot(string $section, mixed $state): void
         trainerStrings($state->touched ?? null, 5000);
         trainerStrings($state->wrong ?? null, 4, 4096);
         trainerStrings($state->choices ?? [], 4, 4096);
+        foreach (['lastActivityAt', 'dayEndsAt'] as $timestamp) {
+            if (property_exists($state, $timestamp)) {
+                trainerCheck(is_int($state->$timestamp) && $state->$timestamp > 0 && $state->$timestamp <= 9999999999999);
+            }
+        }
+        if (property_exists($state, 'notice')) {
+            $notice = $state->notice;
+            trainerCheck($state->kind === 'daily' && $notice instanceof stdClass
+                && in_array($notice->total ?? null, [10, 20, 30, 40, 50, 100], true)
+                && is_int($notice->done ?? null) && $notice->done >= 0 && $notice->done < $notice->total);
+        }
         $ids = array_fill_keys($state->ids, true);
         trainerCheck(count($ids) === count($state->ids) && is_array($state->pending ?? null)
             && array_is_list($state->pending) && count($state->pending) <= 2 * count($ids));

@@ -1,6 +1,6 @@
 import { shuffled } from '../../shared/shuffled.js';
 
-export const dailyLimit = 20;
+export const dailyLimit = 30;
 export const wordGoals = [10, 20, 30, 50, 100];
 export const supportedWordGoal = goal => wordGoals.includes(goal) || goal === 40;
 export const directions = ['ru-en', 'en-ru'];
@@ -51,6 +51,7 @@ export function doneToday(history, day) {
 }
 
 function drawWords(available, history, day, count, ordered, previous) {
+  if (!count) return [];
   const last = new Set(previous?.ids);
   const seen = id => last.has(id) || history[id]?.lastDone || history[id]?.counts?.some(Boolean);
   const old = available.filter(seen)
@@ -83,23 +84,45 @@ function drawWords(available, history, day, count, ordered, previous) {
 
 const wordQuestions = ids => shuffled(ids.flatMap(id => directions.map(direction => ({ id, direction, needed: 1 }))));
 
-export function startWordRound(cards, history, day, kind = 'daily', ordered = false, goal = dailyLimit, previous) {
+export function startWordRound(cards, history, day, kind = 'daily', ordered = false, goal = dailyLimit, previous, credit) {
   const available = cards.map(card => card.id);
   const daily = kind === 'daily';
-  const candidates = daily ? available.filter(id => history[id]?.lastDone !== day) : available;
-  const alreadyDone = available.length - candidates.length;
+  const candidates = daily ? available.filter(id => !credit?.has(id) && history[id]?.lastDone !== day) : available;
+  // Calendar statistics include words finished after midnight for yesterday's
+  // goal. Only completions belonging to this goal reduce its size.
+  const alreadyDone = credit?.size ?? (available.length - candidates.length);
   const count = Math.max(0, goal - alreadyDone);
-  const ids = drawWords(candidates, history, day, count, ordered, daily ? null : previous ?? { ids: [] });
+  let ids;
+  if (daily && previous?.pending.length) {
+    // Keep unfinished words first, but start both directions from scratch. The
+    // order of ids also preserves these priorities if the learner picks fewer.
+    const unfinished = new Set(previous.pending.map(item => item.id));
+    const eligible = new Set(candidates);
+    const priority = [...(previous.difficult ?? []), ...previous.touched, ...previous.ids];
+    const carry = [...new Set(priority)].filter(id => unfinished.has(id) && eligible.has(id)).slice(0, count);
+    const last = new Set(previous.ids);
+    const remaining = count - carry.length;
+    const pool = candidates.filter(id => !last.has(id));
+    const fresh = drawWords(pool, history, day, remaining, ordered);
+    const fallback = candidates.filter(id => last.has(id) && !unfinished.has(id));
+    ids = [...carry, ...fresh, ...fallback.slice(0, remaining - fresh.length)];
+  } else {
+    ids = drawWords(candidates, history, day, count, ordered, daily ? null : previous ?? { ids: [] });
+  }
+  if (credit && ids.length < count) {
+    const used = new Set([...credit, ...ids]);
+    ids.push(...available.filter(id => !used.has(id)).slice(0, count - ids.length));
+  }
   return { day, kind, goal, ids, pending: wordQuestions(ids), touched: [], difficult: [], turn: 0, ...blankAnswer };
 }
 
-export function adjustWordGoal(round, cards, history, day, goal, ordered) {
+export function adjustWordGoal(round, cards, history, day, goal, ordered, credit) {
   if (!round || round.goal === goal) return round;
   const kind = round.kind === 'new' && round.pending.length ? 'new' : 'daily';
-  return startWordRound(cards, history, day, kind, ordered, goal);
+  return startWordRound(cards, history, day, kind, ordered, goal, kind === 'daily' ? round : undefined, credit);
 }
 
-export function restoreWordRound(saved, cards, day) {
+export function restoreWordRound(saved, cards, day = saved?.day) {
   if (!['daily', 'new', 'review'].includes(saved?.kind) || !isDay(saved.day)
     || !Array.isArray(saved.ids) || !Array.isArray(saved.pending)) return null;
   if (saved.day !== day && !saved.pending.length) return null;
@@ -122,6 +145,10 @@ export function restoreWordRound(saved, cards, day) {
     });
   return {
     day: saved.day, kind: saved.kind, touched, goal: supportedWordGoal(saved.goal) ? saved.goal : dailyLimit, ids: saved.ids, pending: saved.pending,
+    ...(Number.isSafeInteger(saved.lastActivityAt) && saved.lastActivityAt > 0 && { lastActivityAt: saved.lastActivityAt }),
+    ...(Number.isSafeInteger(saved.dayEndsAt) && saved.dayEndsAt > 0 && { dayEndsAt: saved.dayEndsAt }),
+    ...(Number.isInteger(saved.notice?.done) && saved.notice.done >= 0 && supportedWordGoal(saved.notice.total)
+      && saved.notice.done < saved.notice.total && { notice: { done: saved.notice.done, total: saved.notice.total } }),
     ...(Array.isArray(saved.difficult) && { difficult: saved.difficult.filter(id => ids.has(id)) }),
     turn: Number.isSafeInteger(saved.turn) && saved.turn >= 0 ? saved.turn : 0,
     revealed: choices !== null && choices.includes(saved.draft) && saved.revealed === true,

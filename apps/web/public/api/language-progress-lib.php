@@ -21,7 +21,7 @@ function languagePreferences(PDO $db, string $userId): array
         ], static fn ($value) => $value !== null);
     }
     return [
-        'dailyWordGoal' => (int) ($row['daily_word_goal'] ?? 20),
+        'dailyWordGoal' => (int) ($row['daily_word_goal'] ?? 30),
         'autoplayWords' => (bool) ($row['autoplay'] ?? 1),
         'languageSettings' => (object) $courses,
     ];
@@ -59,7 +59,7 @@ function saveLanguagePreferences(PDO $db, string $userId, array $body): array
     }
     if ($hasGoal || $hasAutoplay) {
         $autoplay = $autoplay === null ? null : (int) $autoplay;
-        query($db, 'INSERT INTO language_preferences (user_id, daily_word_goal, autoplay) VALUES (?, COALESCE(?, 20), COALESCE(?, 1))
+        query($db, 'INSERT INTO language_preferences (user_id, daily_word_goal, autoplay) VALUES (?, COALESCE(?, 30), COALESCE(?, 1))
             ON DUPLICATE KEY UPDATE daily_word_goal = COALESCE(?, daily_word_goal), autoplay = COALESCE(?, autoplay)',
             $userId, $goal, $autoplay, $goal, $autoplay);
     }

@@ -57,9 +57,9 @@ function restore(key, topics) {
   };
 }
 
-function CourseWord({ course, card, item, deck, onAnswer, onRate, autoplay, copy, voice, nextVoice }) {
+function CourseWord({ course, card, item, deck, onAnswer, onRate, onListen, autoplay, copy, voice, nextVoice }) {
   const playback = useVocabularyAudio({
-    ...card, lang: course.speechLang, language: course.id, autoplay, voice, nextId: deck.pending[1]?.id, nextVoice,
+    ...card, lang: course.speechLang, language: course.id, autoplay, voice, nextId: deck.pending[1]?.id, nextVoice, onListen,
   });
   const toTarget = item.direction === 'ru-en';
   const answer = toTarget ? card.term : card.translation;
@@ -152,7 +152,7 @@ function LanguagePractice({ course, cards, cardsById, topics, profile, openSetti
           {deck => {
             const item = deck.pending[0];
             return <CourseWord key={deck.goal + ':' + deck.turn + ':' + item.id + ':' + item.direction} course={course}
-              card={cardsById.get(item.id)} item={item} deck={deck} copy={copy} onAnswer={answerWord} onRate={words.rate}
+              card={cardsById.get(item.id)} item={item} deck={deck} copy={copy} onAnswer={answerWord} onRate={words.rate} onListen={words.listen}
               autoplay={profile.autoplay} voice={voiceForCard(course.id, profile.voiceMode, deck.turn)}
               nextVoice={voiceForCard(course.id, profile.voiceMode, deck.turn + 1)} />;
           }}

@@ -24,7 +24,13 @@ test('help follows the interface language and shows the actual size, goals and r
     assert.ok(guide.intro && guide.adaptive && guide.repetition && guide.how);
     assert.equal(guide.instructions.length, 5);
     assert.ok(guide.grammar && guide.settings && guide.signIn && copy.rule);
-    assert.ok(copy.practiceMore && copy.sessionResults);
+    assert.ok(copy.practiceMore && copy.sessionResults && copy.extraResults);
+    assert.ok(copy.dailyTitle && copy.goalWords(30).includes('30') && copy.practiceStart);
+    assert.equal(copy.infoHint.split(/[{}]/).length, 3);
+    assert.ok(copy.newDayPrompt(30).includes('30') && copy.finishingYesterday && guide.rollover);
+    assert.ok(copy.rolloverTitle && copy.returnTomorrow && copy.rolloverMessage && copy.ok);
+    assert.ok(copy.rolloverCount(19, 50).includes('19') && copy.rolloverCount(19, 50).includes('50'));
+    assert.ok(copy.dailyComplete(50).includes('50') && copy.extraComplete(10).includes('10'));
     assert.doesNotMatch(JSON.stringify(guide), /undefined|[—–]/);
   }
   assert.equal(titles.size, 7);
@@ -83,7 +89,8 @@ test('voice selection overrides legacy autoplay for a single course and preserve
   assert.deepEqual(courseUpdates(profile, { en: { voice: 'off', dailyWordGoal: 50 } }),
     [{ language: 'en', autoplay: false, dailyWordGoal: 50 }]);
   const guest = { languageSettings: { en: { voiceMode: 'female', autoplay: false } } };
-  assert.deepEqual(coursePreferences(guest, 'en'), { goal: 20, voiceMode: 'female', autoplay: false });
+  assert.deepEqual(coursePreferences(guest, 'en'), { goal: 30, voiceMode: 'female', autoplay: false });
+  assert.equal(coursePreferences({ dailyWordGoal: 20 }, 'en').goal, 20);
   assert.equal(coursePreferences(guest, 'fr').autoplay, true);
   assert.deepEqual(courseUpdates(guest, { en: { dailyWordGoal: 10 } }), [{ language: 'en', dailyWordGoal: 10 }]);
 });

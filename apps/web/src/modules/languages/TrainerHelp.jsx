@@ -5,7 +5,7 @@ import { ratingLevels } from '../english/daily.js';
 import { Icon } from '../english/PracticeUI.jsx';
 import { trainerGuide } from './trainerGuide.js';
 
-export function HelpButton({ label, icon = 'help', title = label, subtitle, children, actions }) {
+export function HelpButton({ label, caption, triggerRef, icon = 'help', title = label, subtitle, children, actions }) {
   const { accountCopy } = useLanguage();
   const heading = useId();
   const dialog = useRef(null);
@@ -18,9 +18,9 @@ export function HelpButton({ label, icon = 'help', title = label, subtitle, chil
 
   return (
     <>
-      <button type="button" className="english__tool" aria-haspopup="dialog"
+      <button ref={triggerRef} type="button" className={caption ? "english__info-button" : "english__tool"} aria-haspopup="dialog"
         aria-label={label} title={label} onClick={open}>
-        <Icon name={icon} />
+        {caption ? <><span className="english__tool"><Icon name={icon} /></span><span className="english__muted">{caption}</span></> : <Icon name={icon} />}
       </button>
       <dialog ref={dialog} className="english__guide" aria-labelledby={heading}
         onClick={event => { if (event.target === event.currentTarget) close(); }}>
@@ -58,14 +58,14 @@ export function TrainerNavigation({ mode, onChange, copy }) {
   );
 }
 
-export function WordHelp({ copy, courseId, count, openSettings, signedIn }) {
+export function WordHelp({ copy, courseId, count, openSettings, signedIn, triggerRef }) {
   const { accountCopy, copy: siteCopy } = useLanguage();
   const guide = useMemo(() => trainerGuide(copy, count), [copy, count]);
   const actions = [{ label: guide.settings, run: openSettings }];
   if (!signedIn) actions.push({ label: accountCopy.signIn, run: trigger => openSettings(trigger, 'signIn') });
 
   return (
-    <HelpButton label={guide.words} actions={actions}
+    <HelpButton label={guide.words} caption={copy.info} triggerRef={triggerRef} actions={actions}
       subtitle={<>{siteCopy.interface.trainer.names[courseId]} · {guide.size}</>}>
       <p>{guide.adaptive}</p>
       <p>{guide.intro}{copy.lang === 'zh' ? '' : ' '}{guide.repetition}</p>
@@ -83,6 +83,7 @@ export function WordHelp({ copy, courseId, count, openSettings, signedIn }) {
       <p>{guide.retry}</p>
       <p>{guide.schedule}</p>
       <p>{guide.options}</p>
+      <p>{guide.rollover}</p>
       <p>{guide.voice}</p>
       <p>{signedIn ? copy.accountStorage : guide.signIn}</p>
     </HelpButton>

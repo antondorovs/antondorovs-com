@@ -175,16 +175,16 @@ const today = '2026-12-14';
 const pass = (deck, grade = 'Good', day = today) => rateWordRound({ ...deck, revealed: true }, grade, day);
 const sample = lessonCards.slice(0, 60);
 
-test('one lesson contains 20 words with two directions and finishes after 40 first-time passes', () => {
+test('a default lesson has 30 words in both directions and takes at least 60 passes', () => {
   assert.equal(localDay(new Date(2026, 11, 14, 0, 1)), today);
   let deck = startWordRound(sample, {}, today, 'daily', true);
-  assert.deepEqual(deck.ids, sample.slice(0, 20).map(card => card.id));
-  assert.equal(deck.pending.length, 40);
+  assert.deepEqual(deck.ids, sample.slice(0, 30).map(card => card.id));
+  assert.equal(deck.pending.length, 60);
   for (const direction of directions) {
     assert.deepEqual(deck.pending.filter(item => item.direction === direction).map(item => item.id).sort(),
       [...deck.ids].sort());
   }
-  for (let approach = 0; approach < 40; approach++) deck = pass(deck, approach % 2 ? 'Good' : 'Easy');
+  for (let approach = 0; approach < 60; approach++) deck = pass(deck, approach % 2 ? 'Good' : 'Easy');
   assert.deepEqual(deck.pending, []);
   assert.deepEqual(pass(deck).pending, []);
   assert.deepEqual(restoreWordRound(deck, sample, today)?.pending, []);
@@ -235,8 +235,8 @@ test('easy words make room for fresh words while continuing on the same day', ()
   const ids = sample.slice(0, 20).map(card => card.id);
   const studied = day => Object.fromEntries(ids.map(id => [id, { counts: [0, 0, 2, 0], lastDone: day }]));
   const history = studied(today);
-  assert.deepEqual(startWordRound(sample, history, today).pending, []);
-  const newRound = startWordRound(sample, history, today, 'new', true);
+  assert.deepEqual(startWordRound(sample, history, today, 'daily', true, 20).pending, []);
+  const newRound = startWordRound(sample, history, today, 'new', true, 20);
   assert.equal(newRound.pending.length, 40);
   assert.ok(newRound.ids.every(id => !ids.includes(id)));
   for (const id of newRound.ids) history[id] = { counts: [0, 0, 2, 0], lastDone: today };
@@ -244,7 +244,7 @@ test('easy words make room for fresh words while continuing on the same day', ()
   const another = startWordRound(sample, history, today, 'new', true, 20, newRound);
   assert.equal(another.pending.length, 40);
   assert.ok(another.ids.every(id => !history[id]));
-  const tomorrow = startWordRound(sample, history, nextDay, 'daily', true);
+  const tomorrow = startWordRound(sample, history, nextDay, 'daily', true, 20);
   assert.equal(tomorrow.pending.length, 40);
   assert.equal(tomorrow.ids.filter(id => history[id]).length, 10);
 });

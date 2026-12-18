@@ -66,7 +66,7 @@ export function usePracticeSession({ profile, language, section, setup }) {
     };
   }, [channel, profile.goal]);
 
-  return { ...view, update: channel.update };
+  return { ...view, update: channel.update, snapshot: channel.snapshot };
 }
 
 export function useGrammarSession({ profile, language, topics, initial }) {

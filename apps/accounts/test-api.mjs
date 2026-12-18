@@ -88,7 +88,7 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal((await client()('login', { identifier: `Noacct-${suffix}`, password }, 401)).error, 'accountNotFound');
   assert.equal((await client()('login', { identifier: name, password: 'wrong' }, 401)).error, 'invalidLogin');
   assert.equal((await client()('login', { identifier: 'invalid@address', password }, 422)).error, 'invalidIdentifier');
-  assert.equal(user.dailyWordGoal, 20);
+  assert.equal(user.dailyWordGoal, 30);
   assert.equal(user.autoplayWords, true);
   assert.equal((await first('languageGoal', { dailyWordGoal: 100, autoplayWords: false })).user.dailyWordGoal, 100);
   const prefs = (await loginClients[0]('me')).user;
@@ -96,7 +96,32 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal((await first('languageGoal', { dailyWordGoal: 50 })).user.autoplayWords, false);
   assert.equal((await first('languageGoal', { dailyWordGoal: 30 })).user.dailyWordGoal, 30);
   assert.equal((await first('languageGoal', { autoplayWords: true })).user.dailyWordGoal, 30);
-  assert.equal((await second('me')).user.dailyWordGoal, 20);
+  assert.equal((await second('me')).user.dailyWordGoal, 30);
+  await t.test('a word rollover notice is acknowledged once across devices', async () => {
+    const read = request => request('trainerSession', { language: 'sr', section: 'words', revision: -1 });
+    const state = {
+      day: '2026-12-19', kind: 'daily', goal: 30, ids: ['word'], touched: [], turn: 0,
+      pending: [{ id: 'word', direction: 'ru-en', needed: 1 }, { id: 'word', direction: 'en-ru', needed: 1 }],
+      draft: '', revealed: false, wrong: [], choices: null, notice: { done: 19, total: 50 },
+    };
+    const write = (request, revision, state, code = 200) => request('trainerSession', {
+      language: 'sr', section: 'words', revision, state, mutation: crypto.randomUUID(),
+    }, code);
+    assert.equal((await write(first, 0, state)).accepted, true);
+    const phone = await read(loginClients[0]);
+    assert.equal(phone.goal, 30);
+    assert.deepEqual(phone.state.notice, state.notice);
+    delete phone.state.notice;
+    await write(loginClients[0], phone.revision, phone.state);
+    assert.equal((await read(first)).state.notice, undefined);
+    assert.equal((await write(first, 1, state)).accepted, false);
+    assert.equal((await read(second)).state, null);
+    const active = { ...phone.state, dayEndsAt: Date.now() + 3600000, lastActivityAt: Date.now() };
+    await write(first, 2, { ...active, dayEndsAt: 'invalid' }, 422);
+    await write(first, 2, { ...active, notice: { done: -1, total: 30 } }, 422);
+    await write(first, 2, active);
+    assert.deepEqual((await read(loginClients[0])).state, active);
+  });
   for (const invalid of [15, 40, '10', null]) await first('languageGoal', { dailyWordGoal: invalid }, 422);
   for (const invalid of [0, 'false', null]) await first('languageGoal', { autoplayWords: invalid }, 422);
   await first('languageGoal', {}, 422);
