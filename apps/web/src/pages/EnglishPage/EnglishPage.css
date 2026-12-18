@@ -339,7 +339,7 @@
 }
 
 .english__guide:has(.english__guide-ratings) {
-  width: min(600px, calc(100% - 24px));
+  width: min(700px, calc(100% - 24px));
 }
 
 .english__guide::backdrop { background: rgb(0 0 0 / 55%); }
