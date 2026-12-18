@@ -613,24 +613,18 @@
   line-height: 1.3;
 }
 
+.english__session-result > p {
+  font-size: inherit;
+  line-height: 1.5;
+}
+
 .english__goal-total {
-  font-size: 1.18em;
   margin-top: 6px;
 }
 
 .english__goal-prompt {
   color: var(--muted);
   margin-top: 8px;
-  font-size: .94em;
-}
-
-.english__session-result[data-state='complete'] > :is(h2, p) {
-  font-size: inherit;
-  line-height: 1.5;
-}
-
-.english__session-result[data-state='complete'] > h2 {
-  font-weight: 600;
 }
 
 .english .english__info-link {
