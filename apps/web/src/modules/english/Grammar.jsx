@@ -14,7 +14,7 @@ import { AnswerChoices } from './AnswerChoices.jsx';
 
 const shortCounters = {
   en: ['Question', 'Answered'], ru: ['Вопрос', 'Ответов'], fr: ['Question', 'Réponses'],
-  'sr-Latn': ['Pitanje', 'Odgovori'], es: ['Pregunta', 'Respuestas'], de: ['Frage', 'Antworten'], zh: ['题目', '已答'],
+  'sr-Cyrl': ['Питање', 'Одговори'], es: ['Pregunta', 'Respuestas'], de: ['Frage', 'Antworten'], zh: ['题目', '已答'],
 };
 
 function Question({ task, copy, answer, submit, lang, translations, courseId, topic, voice, autoplay, prepareGrammarAudio }) {

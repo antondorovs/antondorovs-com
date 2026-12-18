@@ -41,6 +41,19 @@ test('help follows the interface language and shows the actual size, goals and r
   assert.equal(trainerGuide(getTrainerCopy('ru'), 165).size, '165 слов и выражений');
 });
 
+test('Serbian interface, ratings, counters, guide and statistics use Cyrillic', () => {
+  const copy = getTrainerCopy('sr');
+  const { lang, ...labels } = copy;
+  assert.equal(lang, 'sr-Cyrl');
+  const check = value => {
+    if (typeof value === 'function') return check(value(1, 10));
+    if (typeof value === 'string') return assert.doesNotMatch(value, /\p{Script=Latin}/u);
+    if (value && typeof value === 'object') Object.values(value).forEach(check);
+  };
+  check(labels);
+  check(trainerGuide(copy, 3354));
+});
+
 test('voice selection overrides legacy autoplay for a single course and preserves the manual voice', () => {
   assert.deepEqual(voiceOptions, ['combo', 'male', 'female', 'off']);
   const profile = { autoplayWords: false, languageSettings: { en: { voiceMode: 'female' } } };

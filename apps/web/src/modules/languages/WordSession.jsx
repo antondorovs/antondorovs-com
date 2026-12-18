@@ -3,7 +3,7 @@ import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { WordHelp } from './TrainerHelp.jsx';
 
 const AccountDialog = lazy(() => import('../account/AccountDialog.jsx').then(module => ({ default: module.AccountDialog })));
-const sessionLabels = { en: 'Session', ru: 'Занятие', fr: 'Séance', sr: 'Sesija', es: 'Sesión', de: 'Einheit', zh: '本次' };
+const sessionLabels = { en: 'Session', ru: 'Занятие', fr: 'Séance', 'sr-Cyrl': 'Вежба', es: 'Sesión', de: 'Einheit', zh: '本次' };
 
 export function useWordSettings(language) {
   const { accountCopy } = useLanguage();

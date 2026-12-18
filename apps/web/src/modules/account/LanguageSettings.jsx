@@ -11,7 +11,7 @@ const labels = {
   en: ['Language to study', 'Voice', 'Combo', 'Male', 'Female', 'Off'],
   ru: ['Язык для изучения', 'Голос', 'Комбо', 'Мужской', 'Женский', 'Отключить'],
   fr: ['Langue étudiée', 'Voix', 'Alternance', 'Masculine', 'Féminine', 'Désactiver'],
-  sr: ['Jezik za učenje', 'Glas', 'Naizmenično', 'Muški', 'Ženski', 'Isključi'],
+  sr: ['Језик за учење', 'Глас', 'Наизменично', 'Мушки', 'Женски', 'Искључи'],
   es: ['Idioma de estudio', 'Voz', 'Alternar', 'Masculina', 'Femenina', 'Desactivar'],
   de: ['Lernsprache', 'Stimme', 'Abwechselnd', 'Männlich', 'Weiblich', 'Ausschalten'],
   zh: ['学习语言', '语音', '交替', '男声', '女声', '关闭'],
