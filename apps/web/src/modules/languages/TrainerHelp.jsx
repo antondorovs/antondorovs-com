@@ -1,11 +1,11 @@
-import { Fragment, useId, useMemo, useRef } from 'react';
+import { Fragment, useId, useImperativeHandle, useMemo, useRef } from 'react';
 import { DialogCloseButton } from '../../shared/ui/DialogCloseButton.jsx';
 import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { ratingLevels } from '../english/daily.js';
 import { Icon } from '../english/PracticeUI.jsx';
 import { trainerGuide } from './trainerGuide.js';
 
-export function HelpButton({ label, icon = 'help', title = label, subtitle, children, actions }) {
+export function HelpButton({ ref, label, icon = 'help', title = label, subtitle, children, actions }) {
   const { accountCopy } = useLanguage();
   const heading = useId();
   const dialog = useRef(null);
@@ -15,6 +15,7 @@ export function HelpButton({ label, icon = 'help', title = label, subtitle, chil
     content.current.scrollTop = 0;
   };
   const close = () => dialog.current.close();
+  useImperativeHandle(ref, () => ({ open }));
 
   return (
     <>
@@ -58,14 +59,14 @@ export function TrainerNavigation({ mode, onChange, copy }) {
   );
 }
 
-export function WordHelp({ copy, courseId, count, openSettings, signedIn }) {
+export function WordHelp({ ref, copy, courseId, count, openSettings, signedIn }) {
   const { accountCopy, copy: siteCopy } = useLanguage();
   const guide = useMemo(() => trainerGuide(copy, count), [copy, count]);
   const actions = [{ label: guide.settings, run: openSettings }];
   if (!signedIn) actions.push({ label: accountCopy.signIn, run: trigger => openSettings(trigger, 'signIn') });
 
   return (
-    <HelpButton label={guide.words} actions={actions}
+    <HelpButton ref={ref} label={guide.words} actions={actions}
       subtitle={<>{siteCopy.interface.trainer.names[courseId]} · {guide.size}</>}>
       <p>{guide.adaptive}</p>
       <p>{guide.intro}{copy.lang === 'zh' ? '' : ' '}{guide.repetition}</p>

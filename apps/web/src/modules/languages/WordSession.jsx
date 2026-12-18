@@ -24,7 +24,17 @@ export function useWordSettings(language) {
   };
 }
 
-function WordGoal({ practice, copy, welcome }) {
+function InfoHint({ copy, onOpen }) {
+  const [before, after] = copy.infoHint.split('{0}');
+  return (
+    <>
+      {before}<button type="button" className="english__info-link" aria-haspopup="dialog"
+        onClick={onOpen}>{copy.info}</button>{after}
+    </>
+  );
+}
+
+function WordGoal({ practice, copy, welcome, onOpenHelp }) {
   const { round, target, afterCutoff, start } = practice;
   const extra = round.kind !== 'daily';
   const title = welcome ? copy.dailyTitle : extra ? copy.extraResults : copy.sessionResults;
@@ -38,7 +48,7 @@ function WordGoal({ practice, copy, welcome }) {
         {welcome ? copy.goalWords(target) : (extra ? copy.extraComplete : copy.dailyComplete)(total)}
       </p>
       <p className="english__goal-prompt">
-        {welcome ? copy.infoHint.replace('{0}', copy.info) : afterCutoff ? copy.newDayPrompt(target) : copy.returnTomorrow}
+        {welcome ? <InfoHint copy={copy} onOpen={onOpenHelp} /> : afterCutoff ? copy.newDayPrompt(target) : copy.returnTomorrow}
       </p>
       <button type="button" className="english__continue" onClick={start}>
         {welcome || afterCutoff ? copy.practiceStart : copy.practiceMore}
@@ -48,6 +58,7 @@ function WordGoal({ practice, copy, welcome }) {
 }
 
 export function WordSession({ practice, copy, courseId, count, signedIn, openSettings, children }) {
+  const help = useRef(null);
   const { round, todayCount, afterCutoff } = practice;
   if (!round) return <p className="english__muted" role="status">{copy.loading}</p>;
 
@@ -60,7 +71,7 @@ export function WordSession({ practice, copy, courseId, count, signedIn, openSet
     <>
       <div className="english__word-progress english__progress-row">
         <div className="english__info">
-          <WordHelp copy={copy} courseId={courseId} count={count} openSettings={openSettings} signedIn={signedIn} />
+          <WordHelp ref={help} copy={copy} courseId={courseId} count={count} openSettings={openSettings} signedIn={signedIn} />
           <span className="english__muted">{copy.info}</span>
         </div>
         {practicing && (
@@ -75,7 +86,9 @@ export function WordSession({ practice, copy, courseId, count, signedIn, openSet
         </span>
       </div>
       {practicing && afterCutoff && <p className="english__muted english__grace" role="status">{copy.finishingYesterday}</p>}
-      {practicing ? children(round) : <WordGoal practice={practice} copy={copy} welcome={welcome} />}
+      {practicing ? children(round) : (
+        <WordGoal practice={practice} copy={copy} welcome={welcome} onOpenHelp={() => help.current.open()} />
+      )}
     </>
   );
 }

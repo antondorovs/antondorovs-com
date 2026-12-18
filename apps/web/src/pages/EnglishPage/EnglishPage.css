@@ -624,6 +624,19 @@
   font-size: .94em;
 }
 
+.english .english__info-link {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--color-text-strong);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
 .english__session-result .english__continue {
   justify-self: center;
   width: min(100%, 20rem);
