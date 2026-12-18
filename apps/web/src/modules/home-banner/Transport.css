@@ -1,0 +1,7 @@
+.road-wheel { animation: turn-wheel var(--turn,1s) linear infinite; }
+.tail-rotor { transform-origin: 17px 22px; animation: turn-wheel .19s linear infinite; }
+.chopper-blade { transform-origin: 94px 12px; animation: turn-rotor .1s linear infinite alternate; }
+.boat-wake { animation: boat-wake 1.5s ease-in-out infinite alternate; }
+@keyframes turn-wheel { to { transform: rotate(360deg); } }
+@keyframes turn-rotor { to { transform: scaleX(.1); } }
+@keyframes boat-wake { to { transform: translateX(-10px); opacity: .55; } }

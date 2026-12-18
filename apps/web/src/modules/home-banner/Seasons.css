@@ -1,0 +1,29 @@
+.bat-wing, .swallow-wing { transform-origin: 58px 38px; animation: flap .23s ease-in-out infinite alternate; }
+.swallow-wing { animation: glide-and-flap 2.5s ease-in-out infinite; }
+.butterfly-wing { transform-origin: 37px 30px; animation: fold .34s ease-in-out infinite alternate; }
+.bee-wings { transform-origin: 32px 22px; animation: flap .062s linear infinite alternate; }
+.bounding-leg { animation: bound .58s ease-in-out infinite; }
+.hedgehog-feet { transform-origin: 40px 53px; animation: scurry .13s linear infinite alternate; }
+.reindeer { animation: prance .58s ease-in-out infinite alternate; }
+.spider-house { display: block; }
+.spider { animation: descend 18s ease-in-out infinite; }
+.spider-legs { transform-box: fill-box; transform-origin: center; animation: scurry .17s linear infinite alternate; }
+.cobweb { transform-origin: 55px 47px; animation: weave 18s ease-out infinite; }
+.spider-thread { transform-origin: 55px 0; animation: unroll 18s ease-in-out infinite; }
+@keyframes flap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-.65); }
+}
+@keyframes glide-and-flap {
+  0%, 19%, 37% { transform: scaleY(1); }
+  9%, 28% { transform: scaleY(-.6); }
+  46%, 92% { transform: scaleY(.25); }
+  100% { transform: scaleY(1); }
+}
+@keyframes fold { to { transform: scaleX(.19); } }
+@keyframes bound {
+  0%, 100% { transform: rotate(-38deg); }
+  50% { transform: rotate(39deg); }
+}
+@keyframes scurry { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes prance { to { transform: translateY(-6px); } }

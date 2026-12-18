@@ -18,7 +18,7 @@
   --compact: url('../../assets/site/themes/underwater-compact.webp');
   --wide: url('../../assets/site/themes/underwater-wide.webp');
   --focus: 95% 45%;
-  --wide-focus: 70% 71%;
+  --wide-focus: 68% 71%;
 }
 
 [data-scene='winter'] .home-banner {
@@ -55,7 +55,7 @@
   --compact: url('../../assets/site/themes/mountain-compact.webp');
   --wide: url('../../assets/site/themes/mountain-wide.webp');
   --focus: 20% 8%;
-  --wide-focus: 35% 14%;
+  --wide-focus: 48% 47%;
 }
 
 [data-scene='caribbean'] .home-banner {
