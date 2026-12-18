@@ -3,6 +3,8 @@ const formatText = template => (...values) => template.replace(/\{([01])\}/g, (_
 export const trainerTranslations = {
   fr: {
     lang: 'fr',
+    info: "info",
+    session: "séance",
     heading: "Entraînement",
     words: "Réviser les mots",
     grammar: "Grammaire",
@@ -61,6 +63,8 @@ export const trainerTranslations = {
   },
   sr: {
     lang: 'sr-Cyrl',
+    info: "инфо",
+    session: "вежба",
     heading: "Вежбање језика",
     words: "Понављање речи",
     grammar: "Граматика",
@@ -119,6 +123,8 @@ export const trainerTranslations = {
   },
   es: {
     lang: 'es',
+    info: "info",
+    session: "sesión",
     heading: "Práctica de idiomas",
     words: "Repasar palabras",
     grammar: "Gramática",
@@ -177,6 +183,8 @@ export const trainerTranslations = {
   },
   de: {
     lang: 'de',
+    info: "info",
+    session: "einheit",
     heading: "Sprachtraining",
     words: "Wörter wiederholen",
     grammar: "Grammatik",
@@ -235,6 +243,8 @@ export const trainerTranslations = {
   },
   zh: {
     lang: 'zh',
+    info: "说明",
+    session: "本次",
     heading: "语言练习",
     words: "复习单词",
     grammar: "语法",

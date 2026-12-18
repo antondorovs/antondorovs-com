@@ -41,6 +41,19 @@ test('help follows the interface language and shows the actual size, goals and r
   assert.equal(trainerGuide(getTrainerCopy('ru'), 165).size, '165 слов и выражений');
 });
 
+test('word session captions follow the trainer language, including its English fallback', () => {
+  for (const language of ['en', 'ru', 'fr', 'sr', 'es', 'de', 'zh', 'it']) {
+    const { info, session, lang } = getTrainerCopy(language);
+    for (const label of [info, session]) {
+      assert.ok(label.trim());
+      assert.equal(label, label.toLocaleLowerCase(lang));
+    }
+  }
+  assert.equal(getTrainerCopy('ru').info, 'инфо');
+  assert.equal(getTrainerCopy('it').info, 'info');
+  assert.equal(getTrainerCopy('it').session, 'session');
+});
+
 test('Serbian interface, ratings, counters, guide and statistics use Cyrillic', () => {
   const copy = getTrainerCopy('sr');
   const { lang, ...labels } = copy;

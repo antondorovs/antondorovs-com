@@ -1,0 +1,42 @@
+.scene-particle {
+  position: absolute;
+  top: -34px;
+  animation: drift-particle linear infinite;
+}
+.dust--bubble {
+  top: auto;
+  bottom: -32px;
+  opacity: 0;
+  animation-name: rise-bubble;
+}
+@keyframes rise-bubble {
+  0% { transform: translate(0, 0); }
+  9%, 80% { opacity: .65; }
+  48% { transform: translate(18px, -49vh); }
+  100% { transform: translate(-5px, -103vh); opacity: 0; }
+}
+.dust--up { animation-direction: reverse; }
+.dust--fluff { filter: drop-shadow(0 0 1px #9f722d); }
+[data-scene="winter"] .dust--snow { filter: drop-shadow(0 1px 1px #6699bd); }
+.particle-face { display: block; position: relative; }
+.is-popped { animation-play-state: paused; }
+.is-popped .particle-face { animation: pop-particle .46s ease-out both; }
+.is-popped .particle-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px dotted white;
+}
+@keyframes pop-particle {
+  0% { scale: 1; opacity: 1; }
+  28% { scale: 1.52; opacity: .84; }
+  100% { scale: 2.25; opacity: 0; }
+}
+@keyframes drift-particle {
+  0% { transform: translate(0,0) rotate(0); opacity: 0; }
+  17%, 83% { opacity: .53; }
+  28% { transform: translate(var(--drift),28vh) rotate(calc(var(--tilt)*.38)); }
+  63% { transform: translate(calc(var(--drift)*-.5),63vh) rotate(calc(var(--tilt)*.62)); }
+  100% { transform: translate(var(--drift),calc(100vh + 5px)) rotate(var(--tilt)); opacity: 0; }
+}

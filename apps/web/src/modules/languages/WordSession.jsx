@@ -3,7 +3,6 @@ import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { WordHelp } from './TrainerHelp.jsx';
 
 const AccountDialog = lazy(() => import('../account/AccountDialog.jsx').then(module => ({ default: module.AccountDialog })));
-const sessionLabels = { en: 'Session', ru: 'Занятие', fr: 'Séance', 'sr-Cyrl': 'Вежба', es: 'Sesión', de: 'Einheit', zh: '本次' };
 
 export function useWordSettings(language) {
   const { accountCopy } = useLanguage();
@@ -27,16 +26,21 @@ export function WordSession({ practice, copy, courseId, count, signedIn, openSet
   const { round, todayCount, additional, start } = practice;
   if (!round) return <p className="english__muted" role="status">{copy.loading}</p>;
 
-  const help = <WordHelp copy={copy} courseId={courseId} count={count} openSettings={openSettings} signedIn={signedIn} />;
+  const help = (
+    <div className="english__info">
+      <WordHelp copy={copy} courseId={courseId} count={count} openSettings={openSettings} signedIn={signedIn} />
+      <span className="english__muted">{copy.info}</span>
+    </div>
+  );
   if (!round.pending.length) {
     return (
       <section className="english__panel english__result">
         <div className="english__result-heading">
+          {help}
           <div role="status">
             <h2>{copy.sessionResults}</h2>
             <p>{copy.wordsToday(todayCount)}</p>
           </div>
-          {help}
         </div>
         <p className="english__muted">
           {copy.settings[0]}
@@ -57,21 +61,19 @@ export function WordSession({ practice, copy, courseId, count, signedIn, openSet
 
   const total = round.ids.length;
   const completed = total - new Set(round.pending.map(item => item.id)).size;
-  const sessionLabel = sessionLabels[copy.lang] ?? sessionLabels.en;
+  const lowerInitial = text => text.charAt(0).toLocaleLowerCase(copy.lang) + text.slice(1);
   return (
     <>
       <div className="english__word-progress english__progress-row">
+        {help}
         <span className="english__muted" aria-live="polite">
-          <span className="english__counter-full">{copy.wordProgress(completed, total)}</span>
-          <span className="english__counter-short">{sessionLabel} · {completed}/{total}</span>
+          <span className="english__counter-full">{lowerInitial(copy.wordProgress(completed, total))}</span>
+          <span className="english__counter-short">{copy.session} · {completed}/{total}</span>
         </span>
-        <div className="english__today">
-          <span className="english__muted">
-            <span className="english__counter-full">{copy.wordsToday(todayCount)}</span>
-            <span className="english__counter-short">{copy.today} · {todayCount}</span>
-          </span>
-          {help}
-        </div>
+        <span className="english__muted">
+          <span className="english__counter-full">{lowerInitial(copy.wordsToday(todayCount))}</span>
+          <span className="english__counter-short">{lowerInitial(copy.today)} · {todayCount}</span>
+        </span>
       </div>
       {children(round)}
     </>

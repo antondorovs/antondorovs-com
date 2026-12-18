@@ -3,55 +3,57 @@
   inset: var(--site-header-height) 0 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: 2;
+  z-index: 0;
   color: var(--color-icon);
+  contain: strict;
+  user-select: none;
 }
-[data-scene='underwater'] .scene-effects { z-index: 0; }
-[data-scene='underwater'] .intro-section { position: relative; }
-/* Keep passing fish behind text and reduce their contrast below the banner. */
-[data-scene='underwater'] .home-banner ~ :is(.intro-section, .content-section) {
-  background-color: color-mix(in srgb, var(--color-bg) 32%, transparent);
+:root[data-scene] .home-banner ~ :is(.intro-section, .content-section) {
+  position: relative;
+  background-color: color-mix(in srgb, var(--color-bg) 34%, transparent);
 }
-.scene-effects__item {
+.scene-pause { position: absolute; visibility: hidden; }
+.scene-route {
   position: absolute;
-  width: var(--size);
-  left: var(--slot);
-  opacity: 0;
-  animation: var(--motion) var(--duration) linear var(--delay) infinite;
+  left: 0;
+  line-height: 0;
 }
-.scene-effects__item svg { width: 100%; height: auto; }
-.scene-effects__item--fall { --motion: scene-fall; top: -32px; }
-.scene-effects__item--rise { --motion: scene-rise; bottom: -32px; }
-.scene-effects__item--cross, .scene-effects__item--sail, .scene-effects__item--ride {
-  --motion: scene-cross;
-  left: -65px;
-  width: clamp(36px, 5vw, 60px);
-  top: var(--lane);
+.scene-pass {
+  display: block;
+  scale: var(--direction) 1;
+  transform-origin: center;
 }
-.scene-effects__item--sail { top: auto; bottom: 6%; }
-.scene-effects__item--ride { top: auto; bottom: 3%; }
-.scene-effects__item--sail svg { animation: scene-bob 3.5s ease-in-out infinite alternate; }
-[data-scene='halloween'] .scene-effects__item--cross svg { animation: bat-flap .32s ease-in-out infinite alternate; }
-@keyframes bat-flap { to { transform: scaleY(.5); } }
-@keyframes scene-fall {
-  0% { transform: translate(0, 0) rotate(-12deg); }
-  8%, 83% { opacity: .52; }
-  46% { transform: translate(24px, 47vh) rotate(120deg); }
-  100% { transform: translate(-12px, 102vh) rotate(255deg); }
+.scene-effects svg { display: block; width: 100%; height: auto; overflow: visible; }
+.scene-pass--drift { animation: ocean-glide 7s ease-in-out infinite alternate; }
+.scene-pass--glide { animation: ocean-glide 3s ease-in-out infinite alternate; }
+.scene-pass--flutter { animation: wild-flutter 2.3s ease-in-out infinite; }
+.scene-pass--soar { animation: ease-soar 4s ease-in-out infinite alternate; }
+.scene-pass--sail { animation: wave-bob 2.8s ease-in-out infinite alternate; }
+.scene-pass--hop { animation: animal-hop .58s ease-in-out infinite; }
+@keyframes ocean-glide {
+  from { transform: translateY(-4px) rotate(-2deg); }
+  to { transform: translateY(4px) rotate(2deg); }
 }
-@keyframes scene-rise {
-  0% { transform: translate(0, 0); }
-  10%, 68% { opacity: .65; }
-  48% { transform: translate(18px, -49vh); }
-  90%, 100% { transform: translate(-5px, -103vh); opacity: 0; }
+@keyframes wild-flutter {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  24% { transform: translateY(-19px) rotate(6deg); }
+  56% { transform: translateY(9px) rotate(-8deg); }
+  78% { transform: translateY(-7px) rotate(-4deg); }
 }
-@keyframes scene-cross {
-  0% { transform: translateX(0); }
-  6%, 54% { opacity: .56; }
-  68%, 100% { transform: translateX(calc(100vw + 75px)); opacity: 0; }
+@keyframes ease-soar {
+  from { transform: translateY(9px) rotate(4deg); }
+  to { transform: translateY(-14px) rotate(-6deg); }
 }
-@keyframes scene-bob { to { transform: translateY(3px) rotate(4deg); } }
+@keyframes wave-bob {
+  from { transform: translateY(-3px) rotate(-3deg); }
+  to { transform: translateY(3px) rotate(2deg); }
+}
+@keyframes animal-hop {
+  0%, 100% { transform: translateY(0) rotate(3deg); }
+  20% { transform: translateY(-5px) rotate(-10deg); }
+  50% { transform: translateY(-14px) rotate(-3deg); }
+  82% { transform: translateY(-3px) rotate(10deg); }
+}
 @media (prefers-reduced-motion: reduce), print {
   .scene-effects { display: none; }
-  .scene-effects * { animation: none; }
 }
