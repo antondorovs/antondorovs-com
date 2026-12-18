@@ -5,7 +5,7 @@ import { ratingLevels } from '../english/daily.js';
 import { Icon } from '../english/PracticeUI.jsx';
 import { trainerGuide } from './trainerGuide.js';
 
-export function HelpButton({ label, caption, renderTrigger, icon = 'help', title = label, subtitle, children, actions }) {
+export function HelpButton({ label, icon = 'help', title = label, subtitle, children, actions }) {
   const { accountCopy } = useLanguage();
   const heading = useId();
   const dialog = useRef(null);
@@ -18,12 +18,10 @@ export function HelpButton({ label, caption, renderTrigger, icon = 'help', title
 
   return (
     <>
-      {renderTrigger ? renderTrigger(open) : (
-        <button type="button" className={caption ? "english__info-button" : "english__tool"} aria-haspopup="dialog"
-          aria-label={label} title={label} onClick={open}>
-          {caption ? <><span className="english__tool"><Icon name={icon} /></span><span className="english__muted">{caption}</span></> : <Icon name={icon} />}
-        </button>
-      )}
+      <button type="button" className="english__tool" aria-haspopup="dialog"
+        aria-label={label} title={label} onClick={open}>
+        <Icon name={icon} />
+      </button>
       <dialog ref={dialog} className="english__guide" aria-labelledby={heading}
         onClick={event => { if (event.target === event.currentTarget) close(); }}>
         <div className="english__guide-body">
@@ -60,28 +58,14 @@ export function TrainerNavigation({ mode, onChange, copy }) {
   );
 }
 
-export function WordHelp({ copy, courseId, count, openSettings, signedIn, inline }) {
+export function WordHelp({ copy, courseId, count, openSettings, signedIn }) {
   const { accountCopy, copy: siteCopy } = useLanguage();
   const guide = useMemo(() => trainerGuide(copy, count), [copy, count]);
   const actions = [{ label: guide.settings, run: openSettings }];
   if (!signedIn) actions.push({ label: accountCopy.signIn, run: trigger => openSettings(trigger, 'signIn') });
 
-  function renderHint(open) {
-    const [before, after] = copy.infoHint.split('{0}');
-    return (
-      <p className="english__goal-prompt">
-        {before}<span className="english__inline-info">
-          <button type="button" className="english__tool" aria-haspopup="dialog"
-            aria-label={guide.words} title={guide.words} onClick={open}>
-            <Icon name="help" />
-          </button>{copy.info}
-        </span>{after}
-      </p>
-    );
-  }
-
   return (
-    <HelpButton label={guide.words} caption={copy.info} renderTrigger={inline ? renderHint : undefined} actions={actions}
+    <HelpButton label={guide.words} actions={actions}
       subtitle={<>{siteCopy.interface.trainer.names[courseId]} · {guide.size}</>}>
       <p>{guide.adaptive}</p>
       <p>{guide.intro}{copy.lang === 'zh' ? '' : ' '}{guide.repetition}</p>

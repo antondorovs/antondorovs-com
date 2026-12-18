@@ -24,7 +24,7 @@ export function useWordSettings(language) {
   };
 }
 
-function WordGoal({ practice, copy, help, welcome }) {
+function WordGoal({ practice, copy, welcome }) {
   const { round, target, afterCutoff, start } = practice;
   const extra = round.kind !== 'daily';
   const title = welcome ? copy.dailyTitle : extra ? copy.extraResults : copy.sessionResults;
@@ -32,15 +32,14 @@ function WordGoal({ practice, copy, help, welcome }) {
 
   return (
     <section className="english__panel english__session-result">
-      {!welcome && <div className="english__info">{help}</div>}
       <span className="english__session-check"><Icon name={welcome ? 'target' : 'trophy'} /></span>
       <h2 aria-live="polite">{title}</h2>
       <p className="english__goal-total">
         {welcome ? copy.goalWords(target) : (extra ? copy.extraComplete : copy.dailyComplete)(total)}
       </p>
-      {welcome ? help : (
-        <p className="english__goal-prompt">{afterCutoff ? copy.newDayPrompt(target) : copy.returnTomorrow}</p>
-      )}
+      <p className="english__goal-prompt">
+        {welcome ? copy.infoHint.replace('{0}', copy.info) : afterCutoff ? copy.newDayPrompt(target) : copy.returnTomorrow}
+      </p>
       <button type="button" className="english__continue" onClick={start}>
         {welcome || afterCutoff ? copy.practiceStart : copy.practiceMore}
       </button>
@@ -53,31 +52,30 @@ export function WordSession({ practice, copy, courseId, count, signedIn, openSet
   if (!round) return <p className="english__muted" role="status">{copy.loading}</p>;
 
   const welcome = waitingToStart(round);
-  const help = (
-    <WordHelp inline={welcome} copy={copy} courseId={courseId} count={count} openSettings={openSettings} signedIn={signedIn} />
-  );
+  const practicing = !welcome && round.pending.length > 0;
   const total = round.ids.length;
-  if (!round.pending.length || welcome) {
-    return <WordGoal practice={practice} copy={copy} help={help} welcome={welcome} />;
-  }
-
   const completed = total - new Set(round.pending.map(item => item.id)).size;
   const lowerInitial = text => text.charAt(0).toLocaleLowerCase(copy.lang) + text.slice(1);
   return (
     <>
       <div className="english__word-progress english__progress-row">
-        <div className="english__info">{help}</div>
-        <span className="english__muted" aria-live="polite">
-          <span className="english__counter-full">{lowerInitial(copy.wordProgress(completed, total))}</span>
-          <span className="english__counter-short">{copy.session} · {completed}/{total}</span>
-        </span>
+        <div className="english__info">
+          <WordHelp copy={copy} courseId={courseId} count={count} openSettings={openSettings} signedIn={signedIn} />
+          <span className="english__muted">{copy.info}</span>
+        </div>
+        {practicing && (
+          <span className="english__muted" aria-live="polite">
+            <span className="english__counter-full">{lowerInitial(copy.wordProgress(completed, total))}</span>
+            <span className="english__counter-short">{copy.session} · {completed}/{total}</span>
+          </span>
+        )}
         <span className="english__muted">
           <span className="english__counter-full">{lowerInitial(copy.wordsToday(todayCount))}</span>
           <span className="english__counter-short">{lowerInitial(copy.today)} · {todayCount}</span>
         </span>
       </div>
-      {afterCutoff && <p className="english__muted english__grace" role="status">{copy.finishingYesterday}</p>}
-      {children(round)}
+      {practicing && afterCutoff && <p className="english__muted english__grace" role="status">{copy.finishingYesterday}</p>}
+      {practicing ? children(round) : <WordGoal practice={practice} copy={copy} welcome={welcome} />}
     </>
   );
 }

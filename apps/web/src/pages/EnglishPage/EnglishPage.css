@@ -532,7 +532,7 @@
   font-size: .9em;
 }
 
-.english__progress-row > span:first-of-type {
+.english__progress-row > span:first-of-type:not(:last-child) {
   grid-column: 2;
   text-align: center;
 }
@@ -548,18 +548,6 @@
   gap: 8px;
   justify-self: start;
   flex-shrink: 0;
-}
-
-.english .english__info-button {
-  gap: inherit;
-  min-height: 32px;
-  padding: 0;
-  border: 0;
-}
-
-.english__info-button .english__tool {
-  border: var(--line);
-  border-radius: var(--ui-radius);
 }
 
 .english:not(.language-course) .english__word-progress { margin-bottom: 8px; }
@@ -606,12 +594,6 @@
   text-wrap: balance;
 }
 
-.english__session-result .english__info,
-.english__session-check {
-  grid-area: 1 / 1;
-  align-self: center;
-}
-
 .english__session-check {
   display: grid;
   place-items: center;
@@ -641,9 +623,6 @@
   margin-top: 8px;
   font-size: .94em;
 }
-
-.english__inline-info { white-space: nowrap; }
-.english__inline-info .english__tool { margin-inline-end: 6px; }
 
 .english__session-result .english__continue {
   justify-self: center;
