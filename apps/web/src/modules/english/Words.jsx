@@ -4,7 +4,6 @@ import { SoundButton } from './PracticeUI.jsx';
 import { ratingLevels } from './daily.js';
 import { cardForDay } from './data/vocabulary.js';
 import { AnswerChoices } from './AnswerChoices.jsx';
-import { wordChoices } from './choices.js';
 
 function WordCard({ card, direction, deck, update, copy, onRate, autoplay, voice, nextId, nextVoice }) {
   const toEnglish = direction === 'ru-en';
@@ -40,7 +39,7 @@ function WordCard({ card, direction, deck, update, copy, onRate, autoplay, voice
         </p>}
       </div>
       <AnswerChoices columns lang={targetLang} copy={copy} prepareAnswer={speech.prepareAnswer}
-        createChoices={() => deck.choices ?? wordChoices(card, direction)}
+        choices={deck.choices}
         wrong={deck.wrong} correct={deck.revealed ? answer : undefined}
         onAnswer={(choice, choices) => {
           if (deck.revealed || deck.wrong.includes(choice)) return;

@@ -5,6 +5,7 @@ export async function accountRequest(action, { body, csrf, signal, keepalive = f
     headers['X-Account-Request'] = '1';
   }
   if (csrf) headers['X-Account-CSRF'] = csrf;
+  const json = body === undefined ? undefined : JSON.stringify(body);
   const controller = new AbortController();
   const abort = () => controller.abort();
   if (signal?.aborted) abort();
@@ -15,12 +16,12 @@ export async function accountRequest(action, { body, csrf, signal, keepalive = f
   try {
     response = await fetch(`/api/account.php?action=${action}`, {
       method: body === undefined ? 'GET' : 'POST',
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: json,
       headers,
       credentials: action === 'leaderboards' ? 'omit' : 'same-origin',
       cache: 'no-store',
       signal: controller.signal,
-      keepalive,
+      keepalive: keepalive && (!json || new Blob([json]).size < 60000),
     });
     payload = await response.json();
   } catch {

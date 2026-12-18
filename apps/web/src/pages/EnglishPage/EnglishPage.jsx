@@ -4,7 +4,9 @@ import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { useAccount } from '../../modules/account/AccountProvider.jsx';
 import { getTrainerCopy } from '../../modules/english/copy.js';
 import { lessons } from '../../modules/english/data/lessons.js';
-import { vocabulary } from '../../modules/english/data/vocabulary.js';
+import { useGrammarSession } from '../../modules/languages/usePracticeSession.js';
+import { wordChoices } from '../../modules/english/choices.js';
+import { vocabulary, cardForDay } from '../../modules/english/data/vocabulary.js';
 import { localDay } from '../../modules/english/daily.js';
 import { WordSession, useWordSettings } from '../../modules/languages/WordSession.jsx';
 import { useWordPractice } from '../../modules/languages/useWordPractice.js';
@@ -19,6 +21,7 @@ import { Grammar } from '../../modules/english/Grammar.jsx';
 import { TrainerNavigation } from '../../modules/languages/TrainerHelp.jsx';
 import './EnglishPage.css';
 
+const choices = (item, day) => wordChoices(cardForDay(item.id, day), item.direction);
 const prefix = 'anton-english:v1:';
 
 function read(key) {
@@ -80,11 +83,13 @@ function startGrammar(raw, legacyLessonId, guest) {
 }
 
 function Practice({ copy, profile, openSettings }) {
-  const { state, update, unsaved } = useProgress(profile.key + ':practice',
+  const { state, update, unsaved } = useProgress((profile.legacyKey ?? profile.key) + ':practice',
     raw => startSession(raw, profile.guest));
-  const grammar = useProgress(profile.key + ':grammar',
-    raw => startGrammar(raw, state.legacyLessonId, profile.guest));
-  const words = useWordPractice({ cards: vocabulary, language: 'en', profile, legacy: state });
+  const grammar = useGrammarSession({
+    profile, language: 'en', topics,
+    initial: () => startGrammar(read((profile.legacyKey ?? profile.key) + ':grammar'), state.legacyLessonId, profile.guest),
+  });
+  const words = useWordPractice({ cards: vocabulary, language: 'en', profile, legacy: state, choices });
 
   function submitGrammar(task, choice) {
     const day = localDay();
@@ -96,7 +101,7 @@ function Practice({ copy, profile, openSettings }) {
       <h1 className="visually-hidden-counter">{copy.heading}</h1>
       <TrainerNavigation mode={state.mode} onChange={mode => update({ mode })} copy={copy} />
       {(unsaved || words.unsaved || (state.mode !== 'words' && grammar.unsaved)) && <p role="alert">{copy.unsaved}</p>}
-      {words.syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
+      {(words.syncFailed || grammar.failed) && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
       {state.mode === 'words' && (
         <WordSession practice={words} copy={copy} courseId="en" count={vocabulary.length}
           openSettings={openSettings} signedIn={Boolean(profile.csrf)}>
@@ -104,12 +109,13 @@ function Practice({ copy, profile, openSettings }) {
             autoplay={profile.autoplay} voiceMode={profile.voiceMode} />}
         </WordSession>
       )}
-      {state.mode === 'grammar' && (
+      {!grammar.ready && state.mode !== 'words' && <p role="status">{copy.loading}</p>}
+      {grammar.ready && state.mode === 'grammar' && (
         <Grammar copy={copy} topics={topics} translations={translations} round={grammar.state.round}
           update={grammar.update} submit={submitGrammar} autoplay={profile.autoplay} voiceMode={profile.voiceMode}
           onStart={topic => grammar.setState(current => nextGrammarSet(current, topic))} />
       )}
-      {state.mode === 'stats' && <PracticeStats copy={copy} stats={words.stats} grammarHistory={grammar.state.history} />}
+      {grammar.ready && state.mode === 'stats' && <PracticeStats copy={copy} stats={words.stats} grammarHistory={grammar.state.history} />}
     </main>
   );
 }
@@ -121,7 +127,7 @@ export default function EnglishPage() {
   const [visitor] = useState(guestId);
   const { openSettings, settingsDialog } = useWordSettings('en');
   const profile = user && !user.mustChangePassword
-    ? { key: 'account:' + (user.id ?? user.nickname), guest: false, csrf, ...coursePreferences(user, 'en') }
+    ? { key: 'account:' + (user.practiceKey ?? user.nickname), legacyKey: 'account:' + user.nickname, guest: false, csrf, ...coursePreferences(user, 'en') }
     : { key: 'guest:' + visitor, guest: true, csrf: null, ...coursePreferences(guestPreferences, 'en') };
   return (
     <>

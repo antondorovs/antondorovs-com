@@ -1,9 +1,6 @@
-import { useState } from 'react';
-
 export function AnswerChoices({
-  createChoices, lang, onAnswer, prepareAnswer, columns = false, wrong = [], correct, translate, copy,
+  choices, lang, onAnswer, prepareAnswer, columns = false, wrong = [], correct, translate, copy,
 }) {
-  const [choices] = useState(createChoices);
   return (
     <div className={'english__options' + (columns ? ' english__options--words' : '')} lang={lang}>
       {choices.map(choice => {

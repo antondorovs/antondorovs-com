@@ -4,6 +4,7 @@ declare(strict_types=1);
 require __DIR__ . '/account-lib.php';
 require __DIR__ . '/game-records-lib.php';
 require __DIR__ . '/language-progress-lib.php';
+require __DIR__ . '/trainer-session-lib.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: private, no-store');
@@ -69,6 +70,8 @@ final class AccountApi
         if (in_array($action, ['roundStart', 'roundProgress', 'roundFinish'], true)) {
             $scope = $action === 'roundProgress' ? 'roundFinish' : $action;
             limitAccountAction($this->db, $this->config, $scope, $id, 60, 60);
+        } elseif ($action === 'trainerSession') {
+            limitAccountAction($this->db, $this->config, $action, $id, 360, 60);
         } elseif ($action === 'languageProgress') {
             limitAccountAction($this->db, $this->config, $action, $id, 120, 60);
         } elseif (in_array($action, ['profile', 'password', 'deleteAccount', 'languageGoal'], true)) {
@@ -88,9 +91,10 @@ final class AccountApi
             return match ($action) {
                 'logout' => $this->revokeCurrentSession(),
                 'profile' => ['user' => $this->userProfile($this->editProfile($user, $body))],
-                'languageGoal' => ['user' => publicUser($user) + saveLanguagePreferences($this->db, $id, $body)],
+                'languageGoal' => ['user' => $this->trainerProfile($user) + saveLanguagePreferences($this->db, $id, $body)],
                 'password' => $this->changePassword($user, $body),
                 'deleteAccount' => $this->deleteAccount($user, $body),
+                'trainerSession' => trainerSession($this->db, $id, $body),
                 'languageProgress' => languageProgress($this->db, $id, $body),
                 'roundStart' => createGameRound($this->db, $this->sessionHash, $body),
                 'roundFinish', 'roundProgress' => submitGameRound($this->db, $this->sessionHash, $id, $body, $action === 'roundProgress'),
@@ -132,9 +136,14 @@ final class AccountApi
         ];
     }
 
+    private function trainerProfile(array $user): array
+    {
+        return publicUser($user) + ['practiceKey' => hash_hmac('sha256', 'practice:' . $user['id'], hex2bin($this->config['secret']))];
+    }
+
     private function userProfile(array $user): array
     {
-        return publicUser($user) + languagePreferences($this->db, (string) $user['id']);
+        return $this->trainerProfile($user) + languagePreferences($this->db, (string) $user['id']);
     }
 
     private function issueSession(array $user): array
@@ -347,7 +356,7 @@ try {
     $methods = [
         'me' => 'GET', 'records' => 'GET', 'leaderboards' => 'GET', 'login' => 'POST', 'register' => 'POST',
         'logout' => 'POST', 'profile' => 'POST', 'password' => 'POST', 'deleteAccount' => 'POST',
-        'languageProgress' => 'POST', 'languageGoal' => 'POST',
+        'trainerSession' => 'POST', 'languageProgress' => 'POST', 'languageGoal' => 'POST',
         'roundStart' => 'POST', 'roundProgress' => 'POST', 'roundFinish' => 'POST',
     ];
     $action = $_GET['action'] ?? '';
@@ -368,11 +377,12 @@ try {
         if (strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '')[0])) !== 'application/json') {
             throw new AccountProblem(415, 'invalidRequest');
         }
-        $json = file_get_contents('php://input', false, null, 0, 16385);
-        if (strlen($json) > 16384) {
+        $limit = $action === 'trainerSession' ? 1048576 : 16384;
+        $json = file_get_contents('php://input', false, null, 0, $limit + 1);
+        if (strlen($json) > $limit) {
             throw new AccountProblem(413, 'invalidRequest');
         }
-        $decoded = json_decode($json);
+        $decoded = json_decode($json, false, 32);
         if (!$decoded instanceof stdClass) {
             throw new AccountProblem(400, 'invalidRequest');
         }

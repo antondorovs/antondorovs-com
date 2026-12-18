@@ -14,6 +14,7 @@ import { languageWordChoices } from '../../modules/languages/deck.js';
 import { WordSession, useWordSettings } from '../../modules/languages/WordSession.jsx';
 import { useVocabularyAudio } from '../../modules/languages/useVocabularyAudio.js';
 import { coursePreferences, voiceForCard } from '../../modules/languages/languagePreferences.js';
+import { useGrammarSession } from '../../modules/languages/usePracticeSession.js';
 import { useWordPractice } from '../../modules/languages/useWordPractice.js';
 import { LoadingIndicator } from '../../shared/ui/DeferredContent.jsx';
 import '../EnglishPage/EnglishPage.css';
@@ -56,7 +57,7 @@ function restore(key, topics) {
   };
 }
 
-function CourseWord({ course, cards, card, item, deck, onAnswer, onRate, autoplay, copy, voice, nextVoice }) {
+function CourseWord({ course, card, item, deck, onAnswer, onRate, autoplay, copy, voice, nextVoice }) {
   const playback = useVocabularyAudio({
     ...card, lang: course.speechLang, language: course.id, autoplay, voice, nextId: deck.pending[1]?.id, nextVoice,
   });
@@ -93,7 +94,7 @@ function CourseWord({ course, cards, card, item, deck, onAnswer, onRate, autopla
         {card.exampleTranslation && <p className="english__muted" lang="ru">{card.exampleTranslation}</p>}
       </div>
       <AnswerChoices columns lang={targetLang} copy={copy} prepareAnswer={playback.prepareAnswer}
-        createChoices={() => deck.choices ?? languageWordChoices(cards, card, toTarget)}
+        choices={deck.choices}
         wrong={deck.wrong} correct={deck.revealed ? answer : undefined}
         onAnswer={(choice, choices) => {
           onAnswer(choice, choices, answer);
@@ -113,11 +114,14 @@ function CourseWord({ course, cards, card, item, deck, onAnswer, onRate, autopla
 }
 
 function LanguagePractice({ course, cards, cardsById, topics, profile, openSettings, copy, name }) {
-  const key = 'anton-language-practice:v1:' + course.id;
+  const key = 'anton-language-practice:v1:' + course.id + (profile.csrf ? ':' + profile.key : '');
   const [state, setState] = useState(() => restore(key, topics));
   const [unsaved, setUnsaved] = useState(false);
-  const { mode, grammar } = state;
-  const words = useWordPractice({ cards, language: course.id, profile, legacy: profile.csrf ? null : state, ordered: true });
+  const { mode } = state;
+  const grammar = useGrammarSession({ profile, language: course.id, topics, initial: () => state.grammar });
+  const words = useWordPractice({ cards, language: course.id, profile, legacy: profile.csrf ? null : state,
+    ordered: true, choices: item => languageWordChoices(cards, cardsById.get(item.id), item.direction === 'ru-en'),
+  });
 
   useEffect(() => {
     try {
@@ -140,33 +144,30 @@ function LanguagePractice({ course, cards, cardsById, topics, profile, openSetti
       <h1 className="visually-hidden-counter">{name}</h1>
       <TrainerNavigation mode={mode} onChange={mode => setState(current => ({ ...current, mode }))}
         copy={copy} />
-      {(unsaved || words.unsaved) && <p role="alert">{copy.unsaved}</p>}
-      {words.syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
+      {(unsaved || words.unsaved || grammar.unsaved) && <p role="alert">{copy.unsaved}</p>}
+      {(words.syncFailed || grammar.failed) && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
       {mode === 'words' && (
         <WordSession practice={words} copy={copy} courseId={course.id} count={cards.length}
           openSettings={openSettings} signedIn={Boolean(profile.csrf)}>
           {deck => {
             const item = deck.pending[0];
-            return <CourseWord key={deck.goal + ':' + deck.turn + ':' + item.id + ':' + item.direction} course={course} cards={cards}
+            return <CourseWord key={deck.goal + ':' + deck.turn + ':' + item.id + ':' + item.direction} course={course}
               card={cardsById.get(item.id)} item={item} deck={deck} copy={copy} onAnswer={answerWord} onRate={words.rate}
               autoplay={profile.autoplay} voice={voiceForCard(course.id, profile.voiceMode, deck.turn)}
               nextVoice={voiceForCard(course.id, profile.voiceMode, deck.turn + 1)} />;
           }}
         </WordSession>
       )}
-      {mode === 'grammar' && (
-        <Grammar copy={copy} topics={topics} lang={course.lang} courseId={course.id} round={grammar.round}
+      {!grammar.ready && mode !== 'words' && <p role="status">{copy.loading}</p>}
+      {grammar.ready && mode === 'grammar' && (
+        <Grammar copy={copy} topics={topics} lang={course.lang} courseId={course.id} round={grammar.state.round}
           autoplay={profile.autoplay} voiceMode={profile.voiceMode}
-          onStart={topics[0].batchSize ? topic => setState(current => ({
-            ...current, grammar: nextGrammarSet(current.grammar, topic),
-          })) : undefined}
-          update={patch => setState(current => ({ ...current, grammar: { ...current.grammar, ...patch } }))}
-          submit={(task, choice) => setState(current => ({
-            ...current, grammar: recordGrammarChoice(current.grammar, task, choice, localDay()),
-          }))} />
+          onStart={topics[0].batchSize ? topic => grammar.setState(current => nextGrammarSet(current, topic)) : undefined}
+          update={grammar.update}
+          submit={(task, choice) => grammar.setState(current => recordGrammarChoice(current, task, choice, localDay()))} />
       )}
-      {mode === 'stats' && (
-        <PracticeStats copy={copy} stats={words.stats} grammarHistory={grammar.history} />
+      {grammar.ready && mode === 'stats' && (
+        <PracticeStats copy={copy} stats={words.stats} grammarHistory={grammar.state.history} />
       )}
     </main>
   );
@@ -178,7 +179,7 @@ export default function LanguagePage({ course }) {
   const copy = getTrainerCopy(language);
   const { openSettings, settingsDialog } = useWordSettings(course.id);
   const profile = user && !user.mustChangePassword
-    ? { key: 'account:' + (user.id ?? user.nickname), csrf, ...coursePreferences(user, course.id) }
+    ? { key: 'account:' + (user.practiceKey ?? user.nickname), legacyKey: 'account:' + user.nickname, csrf, ...coursePreferences(user, course.id) }
     : { key: 'guest', csrf: null, ...coursePreferences(guestPreferences, course.id) };
   const Practice = courseViews[course.id];
   return (

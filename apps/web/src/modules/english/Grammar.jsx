@@ -50,7 +50,7 @@ function Question({ task, copy, answer, submit, lang, translations, courseId, to
       </div>
       {task.cue && <p className="english__cue" lang={lang}>({task.cue})</p>}
       <p id={translationId} hidden={!translated} className="english__prompt-translation" lang="ru">{prompt}</p>
-      <AnswerChoices lang={lang} copy={copy} createChoices={() => answer.choices}
+      <AnswerChoices lang={lang} copy={copy} choices={answer.choices}
         wrong={answer.wrong} correct={answer.solved ? task.answers[0] : undefined}
         translate={translated ? translate : undefined} prepareAnswer={audio.prepareAnswer} onAnswer={choose} />
       {audio.audioError && <p className="english__muted" role="status">{copy.audioUnavailable}</p>}
