@@ -50,11 +50,13 @@ export function createSessionChannel({ key, section, language, request, storage,
         const read = !flight;
         if (read) pendingRead = false;
         const body = { section, language, ...(flight ?? { revision: initialized ? revision : -1 }) };
+        const goalAtRequest = goal;
         const result = await request(body);
         if (disposed && read && !dirty) break;
         if (!Number.isSafeInteger(result.revision)) throw new Error('invalidRevision');
-        const goalChanged = result.goal && goal !== result.goal;
-        goal = result.goal ?? goal;
+        // A settings save can finish while an older snapshot is in flight.
+        const goalChanged = goalAtRequest === goal && result.goal != null && goal !== result.goal;
+        if (goalChanged) goal = result.goal;
         if (read && result.revision === revision && (dirty || flight)) {
           // A new local answer arrived during a refresh of the same revision.
           if (goalChanged) normalize(value, false);
@@ -109,8 +111,17 @@ export function createSessionChannel({ key, section, language, request, storage,
       return run();
     },
     refresh,
-    connect() {
+    connect(profileGoal) {
       disposed = false;
+      // The profile already confirms the saved goal. Update the counter and
+      // the actual queue together, before the next session request returns.
+      if (section === 'words' && profileGoal != null && profileGoal !== goal) {
+        goal = profileGoal;
+        if (view.ready) {
+          normalize(value, false);
+          publish(view.failed);
+        }
+      }
       void refresh();
       return () => { disposed = true; };
     },

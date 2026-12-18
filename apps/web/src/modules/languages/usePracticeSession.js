@@ -47,7 +47,7 @@ export function usePracticeSession({ profile, language, section, setup }) {
 
   useEffect(() => {
     if (!channel.refresh) return;
-    const disconnect = channel.connect();
+    const disconnect = channel.connect(profile.goal);
     const refresh = () => {
       if (!document.hidden) void channel.refresh();
     };

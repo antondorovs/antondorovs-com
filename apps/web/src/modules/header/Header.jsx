@@ -105,7 +105,7 @@ const getCenterPlacement = ({ centerElement, controlsElement, signInElement, use
   };
 };
 
-export function Header({ centerLinkKey, variant = 'default', activeKey }) {
+export function Header({ centerLinkKey, variant = 'default', activeKey, courseId }) {
   const centerRef = useRef(null);
   const controlsRef = useRef(null);
   const desktopLanguageMenuRef = useRef(null);
@@ -529,7 +529,8 @@ export function Header({ centerLinkKey, variant = 'default', activeKey }) {
 
       {accountView && (
         <Suspense fallback={<span className="site-header__account-loading" role="status">{accountCopy.loading}</span>}>
-          <AccountDialog view={accountView} setView={setAccountView} copy={accountCopy} triggerRef={signInButtonRef} />
+          <AccountDialog view={accountView} setView={setAccountView} copy={accountCopy} triggerRef={signInButtonRef}
+            initialCourse={courseId} />
         </Suspense>
       )}
 

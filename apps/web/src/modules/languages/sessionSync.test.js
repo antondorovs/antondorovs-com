@@ -357,6 +357,54 @@ test('reducing the goal to or below the completed count finishes once and keeps 
   }
 });
 
+test('the welcome goal changes on save even while an older session reply is pending', async () => {
+  const api = server();
+  let goal = 30, hold;
+  const now = midnight - minute;
+  const channel = createSessionChannel({
+    key: 'test', storage: storage(), language: 'fr', section: 'words', goal,
+    request: async body => {
+      const currentGoal = goal;
+      const reply = await api.send(body);
+      if (hold) await hold;
+      return { ...reply, goal: currentGoal };
+    },
+    restore: (saved, history, target, migrate) => resumeWords({
+      saved, history, goal: target, migrate, cards, choices, day, now,
+    }),
+  });
+  await channel.refresh();
+  assert.equal(channel.snapshot().goal, 30);
+  for (const size of [10, 50]) {
+    let unlock;
+    hold = new Promise(resolve => { unlock = resolve; });
+    const refreshing = channel.refresh();
+    goal = size;
+    channel.connect(goal);
+    const check = () => {
+      const snapshot = channel.snapshot();
+      assert.equal(snapshot.goal, size);
+      assert.ok(waitingToStart(snapshot.value));
+      assert.equal(snapshot.value.ids.length, size);
+      assert.equal(snapshot.value.pending.length, 2 * size);
+      assert.equal(completed(snapshot.value), 0);
+      assert.deepEqual(snapshot.history, {});
+    };
+    check();
+    const seen = [];
+    const unsubscribe = channel.subscribe(() => seen.push(channel.snapshot().goal));
+    unlock();
+    await refreshing;
+    unsubscribe();
+    assert.ok(seen.every(value => value === size));
+    check();
+  }
+  const started = begin(channel.snapshot().value, channel.snapshot().goal, now);
+  assert.equal(started.ids.length, 50);
+  assert.ok(started.choices);
+  assert.deepEqual(api.attempts, []);
+});
+
 test('the saved setting resizes extra practice on two devices without submitting any new grades', async () => {
   const api = server();
   let target = 30;

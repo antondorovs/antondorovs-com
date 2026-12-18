@@ -184,7 +184,7 @@ export default function LanguagePage({ course }) {
   const Practice = courseViews[course.id];
   return (
     <>
-      <Header activeKey="languages" />
+      <Header activeKey="languages" courseId={course.id} />
       <div className="site-page-content" dir="ltr" lang={copy.lang}>
         <Suspense fallback={<LoadingIndicator label={copy.loading} />}>
           {status !== 'loading' && <Practice key={profile.key} course={course} profile={profile} openSettings={openSettings}
