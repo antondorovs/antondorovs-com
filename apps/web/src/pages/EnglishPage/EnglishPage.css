@@ -624,6 +624,15 @@
   font-size: .94em;
 }
 
+.english__session-result[data-state='complete'] > :is(h2, p) {
+  font-size: inherit;
+  line-height: 1.5;
+}
+
+.english__session-result[data-state='complete'] > h2 {
+  font-weight: 600;
+}
+
 .english .english__info-link {
   display: inline;
   min-height: 0;

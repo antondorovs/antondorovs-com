@@ -41,7 +41,7 @@ function WordGoal({ practice, copy, welcome, onOpenHelp }) {
   const total = round.ids.length || round.goal;
 
   return (
-    <section className="english__panel english__session-result">
+    <section className="english__panel english__session-result" data-state={welcome ? 'welcome' : 'complete'}>
       <span className="english__session-check"><Icon name={welcome ? 'target' : 'trophy'} /></span>
       <h2 aria-live="polite">{title}</h2>
       <p className="english__goal-total">
