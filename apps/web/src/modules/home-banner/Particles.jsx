@@ -58,7 +58,23 @@ function Particle({ kind, size, seconds, second = false }) {
   );
 }
 
+// Stagger four independent trails. Only the two outer lanes run on small screens.
+const streams = ['1:0F79+1', '01A5/0', 'E71:00B', '91/0C112'];
+function CodeStream({ lane }) {
+  const [turn, setTurn] = useState(0);
+  const code = streams[(lane + turn) % streams.length];
+  return (
+    <span className="scene-particle matrix-stream"
+      onAnimationIteration={() => setTurn(n => (n + 1) % streams.length)}
+      style={{ animationDelay: -(2 + lane * 5) + 's' }}>
+      <span className="matrix-trail">{code.slice(0, -1).split('').join('\n')}</span>
+      <span className="particle-face" data-response="burst">{code.at(-1)}</span>
+    </span>
+  );
+}
+
 export function Particles({ scene }) {
+  if (scene === 'matrix') return streams.map((_, lane) => <CodeStream key={lane} lane={lane} />);
   if (scene === 'underwater') {
     // Stagger the original bubble tracks and a fourth small one near the edge.
     return [0, 1, 2, 3].map(i => (

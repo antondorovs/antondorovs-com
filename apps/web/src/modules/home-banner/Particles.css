@@ -40,3 +40,42 @@
   63% { transform: translate(calc(var(--drift)*-.5),63vh) rotate(calc(var(--tilt)*.62)); }
   100% { transform: translate(var(--drift),calc(100vh + 5px)) rotate(var(--tilt)); opacity: 0; }
 }
+
+/* Movement stays in the margins, with a quiet interval between passes. */
+.matrix-stream {
+  top: -1.25em;
+  width: 1em;
+  color: #42ed7e;
+  font: 600 14px/1.15 ui-monospace, Consolas, monospace;
+  text-align: center;
+  direction: ltr;
+  animation: matrix-fall 20s linear infinite;
+}
+.matrix-stream:nth-child(1) { left: 3%; }
+.matrix-stream:nth-child(2) { right: 10%; font-size: 12px; }
+.matrix-stream:nth-child(3) { right: 3%; }
+.matrix-stream:nth-child(4) { left: 10%; font-size: 12px; }
+.matrix-trail {
+  position: absolute;
+  bottom: 100%;
+  inset-inline: 0;
+  white-space: pre;
+  mask-image: linear-gradient(transparent, #000);
+}
+.matrix-stream .particle-face {
+  color: #cdffde;
+  text-shadow: 0 0 5px #42ed7e;
+}
+.matrix-stream.is-popped { animation-play-state: paused; }
+.matrix-stream.is-popped .matrix-trail { opacity: 0; }
+@keyframes matrix-fall {
+  0% { transform: translateY(0); opacity: 0; }
+  5%, 72% { opacity: .68; }
+  87%, 100% { transform: translateY(calc(100vh + 9em)); opacity: 0; }
+}
+@media (max-width: 1280px) {
+  .matrix-stream:nth-child(even) { display: none; }
+  .matrix-stream { font-size: 12px; }
+  .matrix-stream:nth-child(1) { left: 3px; }
+  .matrix-stream:nth-child(3) { right: 3px; }
+}

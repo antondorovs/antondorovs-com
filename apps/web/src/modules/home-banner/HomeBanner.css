@@ -109,6 +109,13 @@
   --wide-focus: center 73%;
 }
 
+[data-scene='matrix'] .home-banner {
+  --banner: url('../../assets/site/themes/matrix.webp');
+  --compact: url('../../assets/site/themes/matrix-compact.webp');
+  --focus: center 10%;
+  --wide-focus: center 10%;
+}
+
 @media (max-width: 800px) {
   .home-banner { background-image: var(--compact, var(--banner)); }
 }
@@ -125,5 +132,13 @@
 @media (min-width: 1180px) {
   [data-scene='spring'] .home-banner {
     --wide: url('../../assets/site/themes/spring-wide.webp');
+  }
+}
+
+/* Pull back on ultrawide displays to keep both the spire and the avenue in view. */
+@media (min-width: 1600px) {
+  [data-scene='matrix'] .home-banner {
+    --wide: url('../../assets/site/themes/matrix-wide.webp');
+    --wide-focus: center 52%;
   }
 }
