@@ -116,6 +116,18 @@
   --wide-focus: center 10%;
 }
 
+/* Reserve the rain's two side margins before the animation loads. */
+@media (max-width: 1120px) and (prefers-reduced-motion: no-preference) {
+  [data-scene='matrix'] .site-page-content:has(.home-banner) :is(.content-section, .site-footer) {
+    padding-inline: 36px;
+  }
+}
+@media (max-width: 599px) and (prefers-reduced-motion: no-preference) {
+  [data-scene='matrix'] .site-page-content:has(.home-banner) :is(.content-section, .site-footer) {
+    padding-inline: 24px;
+  }
+}
+
 @media (max-width: 800px) {
   .home-banner { background-image: var(--compact, var(--banner)); }
 }

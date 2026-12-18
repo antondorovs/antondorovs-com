@@ -44,17 +44,26 @@
 /* Movement stays in the margins, with a quiet interval between passes. */
 .matrix-stream {
   top: -1.25em;
-  width: 1em;
+  display: flex;
   color: #42ed7e;
   font: 600 14px/1.15 ui-monospace, Consolas, monospace;
   text-align: center;
   direction: ltr;
   animation: matrix-fall 20s linear infinite;
 }
-.matrix-stream:nth-child(1) { left: 3%; }
-.matrix-stream:nth-child(2) { right: 10%; font-size: 12px; }
-.matrix-stream:nth-child(3) { right: 3%; }
-.matrix-stream:nth-child(4) { left: 10%; font-size: 12px; }
+.matrix-stream:nth-child(1) { left: 1.5%; }
+.matrix-stream:nth-child(2) { right: 6.8%; font-size: 12px; }
+.matrix-stream:nth-child(3) { right: 1.5%; }
+.matrix-stream:nth-child(4) { left: 6.8%; font-size: 12px; }
+.matrix-stream:nth-child(n+3) { flex-direction: row-reverse; }
+.matrix-column {
+  position: relative;
+  width: .84em;
+}
+.matrix-column:first-child { bottom: 2.4em; opacity: .65; }
+.matrix-column:nth-child(3) { bottom: 1.15em; opacity: .8; }
+.matrix-column:nth-child(4) { bottom: 3.2em; opacity: .55; }
+.matrix-column:nth-child(5) { bottom: 1.8em; opacity: .72; }
 .matrix-trail {
   position: absolute;
   bottom: 100%;
@@ -71,11 +80,23 @@
 @keyframes matrix-fall {
   0% { transform: translateY(0); opacity: 0; }
   5%, 72% { opacity: .68; }
-  87%, 100% { transform: translateY(calc(100vh + 9em)); opacity: 0; }
+  87%, 100% { transform: translateY(calc(100vh + 11em)); opacity: 0; }
 }
 @media (max-width: 1280px) {
   .matrix-stream:nth-child(even) { display: none; }
   .matrix-stream { font-size: 12px; }
-  .matrix-stream:nth-child(1) { left: 3px; }
-  .matrix-stream:nth-child(3) { right: 3px; }
+  .matrix-stream:nth-child(1) { left: 1%; }
+  .matrix-stream:nth-child(3) { right: 1%; }
+}
+@media (max-width: 1120px) {
+  .matrix-stream { font-size: 11px; }
+  .matrix-stream:nth-child(1) { left: 1px; }
+  .matrix-stream:nth-child(3) { right: 1px; }
+  .matrix-column { width: 8px; }
+  .matrix-column:nth-child(5) { display: none; }
+}
+@media (max-width: 599px) {
+  .matrix-stream { font-size: 10px; }
+  .matrix-column { width: 7px; }
+  .matrix-column:nth-child(4) { display: none; }
 }
