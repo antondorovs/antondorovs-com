@@ -26,7 +26,8 @@ test('help follows the interface language and shows the actual size, goals and r
     assert.ok(guide.grammar && guide.settings && guide.signIn && copy.rule);
     assert.ok(copy.practiceMore && copy.sessionResults && copy.extraResults);
     assert.ok(copy.dailyTitle && copy.goalWords(30).includes('30') && copy.practiceStart);
-    assert.equal(copy.infoHint.split(/[{}]/).length, 3);
+    assert.equal(copy.infoHint.split('{0}').length, 2);
+    assert.equal(copy.info, copy.info.toLocaleLowerCase(copy.lang));
     assert.ok(copy.newDayPrompt(30).includes('30') && copy.finishingYesterday && guide.rollover);
     assert.ok(copy.rolloverTitle && copy.returnTomorrow && copy.rolloverMessage && copy.ok);
     assert.ok(copy.rolloverCount(19, 50).includes('19') && copy.rolloverCount(19, 50).includes('50'));
