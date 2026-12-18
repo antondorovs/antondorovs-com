@@ -214,7 +214,7 @@ final class AccountApi
         $identifiers = [];
         foreach ($columns as $field => $column) {
             try {
-                $key = profileValue([$field => $identifier], $field);
+                $key = profileValue([$field => $identifier], $field, forLogin: true);
             } catch (AccountProblem) {
                 continue;
             }

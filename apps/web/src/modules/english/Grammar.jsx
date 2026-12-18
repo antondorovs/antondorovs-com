@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { DropdownChoices } from '../../shared/ui/Dropdown.jsx';
-import { HelpButton } from '../languages/TrainerHelp.jsx';
+import { GrammarHelp, GrammarRule } from '../languages/TrainerHelp.jsx';
+import { grammarTranslation } from '../languages/grammar/translation.js';
 import { grammarTitle } from '../languages/grammarTitles.js';
 import { voiceForCard } from '../languages/languagePreferences.js';
 import { useGrammarAudioPreload, useVocabularyAudio } from '../languages/useVocabularyAudio.js';
@@ -19,11 +20,10 @@ const shortCounters = {
 function Question({ task, copy, answer, submit, lang, translations, courseId, topic, voice, autoplay, prepareGrammarAudio }) {
   const [translated, setTranslated] = useState(false);
   const translationId = useId();
-  const [prompt, ...glosses] = translations?.[task.id] ?? [task.translation];
-  const translate = choice => glosses[task.choices.indexOf(choice)] ?? glosses[0] ?? prompt;
+  const { prompt, translate } = grammarTranslation(courseId, topic.id, task, translations);
   const audio = useVocabularyAudio({
     grammarTask: task, language: courseId, lang: vocabularySpeechLocales[courseId], voice, id: topic.id + ':' + task.id,
-    prepareGrammarAudio,
+    prepareGrammarAudio, autoplay,
   });
 
   function choose(choice) {
@@ -37,23 +37,22 @@ function Question({ task, copy, answer, submit, lang, translations, courseId, to
         <p className="english__sentence" lang={lang}>{task.prompt}</p>
         <div className="english__prompt-controls">
           <SoundButton lang={copy.lang} label={copy.playExample} busy={audio.audioLoading}
-            onPlay={() => audio.play(answer.solved ? 'answer' : 'prompt')} />
+            onPrepare={audio.prepareAnswer} onPlay={() => audio.play(answer.solved ? 'answer' : 'prompt')} />
           <button className="english__translate" type="button" aria-expanded={translated}
             aria-controls={translationId} aria-label={translated ? copy.hideTranslation : copy.translate}
             title={translated ? copy.hideTranslation : copy.translate}
             onClick={() => setTranslated(!translated)}>
             <Icon name="translate" />
           </button>
-          <HelpButton label={copy.rule} icon="grammar" title={grammarTitle(topic, courseId)}>
-            <p lang="ru">{topic.rule}</p>
-          </HelpButton>
+          <GrammarRule label={copy.rule} title={grammarTitle(topic, courseId)} sections={topic.rule} lang={lang} />
+          <GrammarHelp copy={copy} />
         </div>
       </div>
       {task.cue && <p className="english__cue" lang={lang}>({task.cue})</p>}
       <p id={translationId} hidden={!translated} className="english__prompt-translation" lang="ru">{prompt}</p>
       <AnswerChoices lang={lang} copy={copy} createChoices={() => answer.choices}
         wrong={answer.wrong} correct={answer.solved ? task.answers[0] : undefined}
-        translate={translated && glosses.length ? translate : undefined} onAnswer={choose} />
+        translate={translated ? translate : undefined} prepareAnswer={audio.prepareAnswer} onAnswer={choose} />
       {audio.audioError && <p className="english__muted" role="status">{copy.audioUnavailable}</p>}
       <div role="status" className="english__reason english__reserved" aria-hidden={!answer.solved}>
         <p className="english__sentence" lang={lang}>{solution(task)}</p>
@@ -123,7 +122,8 @@ export function Grammar({ copy, round, update, submit, topics, translations, onS
         </div>
         {round.finished ? (
           <>
-            <Result title={copy.topicResults} rows={[[copy.firstCorrect, score.firstTry], [copy.withErrors, score.mistakes]]}>
+            <Result title={copy.topicResults} help={<GrammarHelp copy={copy} />}
+              rows={[[copy.firstCorrect, score.firstTry], [copy.withErrors, score.mistakes]]}>
               <button type="button" onClick={() => start(topic)}>{onStart ? copy.nextGrammarSet : copy.repeatTopic}</button>
               <button type="button" onClick={() => start(randomTopic(topics, topic.id))}>{copy.randomTopic}</button>
             </Result>

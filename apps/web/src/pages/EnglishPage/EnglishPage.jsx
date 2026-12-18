@@ -3,7 +3,8 @@ import { Header } from '../../modules/header/Header.jsx';
 import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { useAccount } from '../../modules/account/AccountProvider.jsx';
 import { getTrainerCopy } from '../../modules/english/copy.js';
-import { lessons, vocabulary } from '../../modules/english/data/lessons.js';
+import { lessons } from '../../modules/english/data/lessons.js';
+import { vocabulary } from '../../modules/english/data/vocabulary.js';
 import { localDay } from '../../modules/english/daily.js';
 import { WordSession, useWordSettings } from '../../modules/languages/WordSession.jsx';
 import { useWordPractice } from '../../modules/languages/useWordPractice.js';
@@ -93,12 +94,12 @@ function Practice({ copy, profile, openSettings }) {
   return (
     <main className="content-section english">
       <h1 className="visually-hidden-counter">{copy.heading}</h1>
-      <TrainerNavigation mode={state.mode} onChange={mode => update({ mode })} copy={copy} courseId="en"
-        count={vocabulary.length} signedIn={Boolean(profile.csrf)} openSettings={openSettings} />
+      <TrainerNavigation mode={state.mode} onChange={mode => update({ mode })} copy={copy} />
       {(unsaved || words.unsaved || (state.mode !== 'words' && grammar.unsaved)) && <p role="alert">{copy.unsaved}</p>}
       {words.syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
       {state.mode === 'words' && (
-        <WordSession practice={words} copy={copy} openSettings={openSettings} signedIn={Boolean(profile.csrf)}>
+        <WordSession practice={words} copy={copy} courseId="en" count={vocabulary.length}
+          openSettings={openSettings} signedIn={Boolean(profile.csrf)}>
           {deck => <Words copy={copy} update={words.update} deck={deck} onRate={words.rate}
             autoplay={profile.autoplay} voiceMode={profile.voiceMode} />}
         </WordSession>

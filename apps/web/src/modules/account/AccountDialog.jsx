@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { DialogCloseButton } from '../../shared/ui/DialogCloseButton.jsx';
 import { gameRoutes, getGameTitle } from '../../app/routes.js';
 import { useSiteCopy } from '../../shared/i18n/LanguageProvider.jsx';
 import { contactEmail } from '../contact/contactDetails.js';
@@ -7,12 +8,13 @@ import { useAccount } from './AccountProvider.jsx';
 import { LanguageSettings } from './LanguageSettings.jsx';
 import { accountRequest } from './accountApi.js';
 import { accountAge, accountDate, accountErrorText, accountSignInDate } from './accountCopy.js';
-import { CountryField, CountryGlobe, EmailField, Field, NameField, NicknameField, PasswordFields, PhoneField, phoneDigits } from './AccountFields.jsx';
+import { CountryField, CountryGlobe, EmailField, Field, NameField, NicknameField, PasswordFields, PhoneField } from './AccountFields.jsx';
+import { phoneDigits, validPhone } from './countryData.js';
 import { CountryFlag, countryName } from './CountryFlag.jsx';
 import { featuredRecordCategory, lifeFieldSizes } from './recordCategories.js';
 import './AccountDialog.css';
 
-const profileFields = ['nickname', 'country', 'name', 'email', 'phone'];
+const profileFields = ['nickname', 'country', 'name', 'phone', 'email'];
 const inputErrors = {
   nickname: 'invalidNickname',
   identifier: 'invalidIdentifier',
@@ -66,11 +68,10 @@ export function AccountDialog({ view, setView, copy, triggerRef, initialCourse }
       onCancel={(event) => { event.preventDefault(); close(); }}>
       <div className="account-dialog__heading">
         <h2 id={titleId} tabIndex={-1}>{title}</h2>
-        <button type="button" className="account-dialog__close" aria-label={copy.close} onClick={close}>×</button>
+        <DialogCloseButton label={copy.close} onClose={close} />
       </div>
       {(screen === 'signIn' || screen === 'register') &&
         <AuthForm key={screen} screen={screen} setView={setView} copy={copy} />}
-      {screen === 'signIn' && <button type="button" onClick={() => setView('languages')}>{trainer.nav}</button>}
       {screen === 'account' && <Profile key={csrf} user={user} copy={copy} onDeleted={close} passwordChanged={passwordChanged}
         onPasswordChanged={() => setPasswordChanged(true)} />}
       {screen === 'password' && <PasswordForm key={csrf} copy={copy} forced onSuccess={() => {
@@ -92,6 +93,10 @@ function FormError({ copy, error }) {
 function inputError(input) {
   if (!input?.willValidate || !inputErrors[input.name]) return '';
   if (input.validity.valueMissing || (input.name === 'identifier' && !input.value.trim())) return 'requiredField';
+  if (input.name === 'phone') {
+    const digits = phoneDigits(input.value);
+    if (digits !== input.dataset.originalPhone && !validPhone(digits)) return 'invalidPhone';
+  }
   return input.validity.valid ? '' : inputErrors[input.name];
 }
 
@@ -134,19 +139,54 @@ function useFormErrors(copy) {
     });
   };
   const blur = ({ target }) => {
-    if (target.name !== 'email') return;
+    if (target.name !== 'email' && target.name !== 'phone') return;
     const issue = inputError(target);
-    if (issue) setFields((previous) => ({ ...previous, email: issue }));
+    if (issue || fields[target.name]) setFields((previous) => ({ ...previous, [target.name]: issue }));
   };
   const fail = (code) => {
     const field = errorFields[code];
     if (field) setFields({ [field]: code });
     else setError(code);
   };
-  const fieldError = (field) => fields[field] ? accountErrorText(copy, fields[field], minimumPasswordLength) : undefined;
+  const fieldError = (field) => {
+    const code = fields[field];
+    if (!code) return;
+    return { code, message: accountErrorText(copy, code, minimumPasswordLength) };
+  };
   return { fields, error, validate, change, blur, fail, fieldError, minimumPasswordLength,
     clear: () => { setFields({}); setError(''); },
-    clearCountry: () => setFields((previous) => ({ ...previous, country: '' })) };
+    clearField: (field) => setFields((previous) => ({ ...previous, [field]: '' })) };
+}
+
+// Size each slot using its translated messages, including wraps on narrow screens.
+function SignInFeedback({ samples, children }) {
+  return (
+    <div className="account-sign-in-feedback">
+      {samples.map(text => <span key={text} aria-hidden="true">{text}</span>)}
+      {children}
+    </div>
+  );
+}
+
+function PasswordFeedback({ copy, validation, children }) {
+  const recoveryId = useId();
+  const wrongPassword = validation.fields.password === 'invalidLogin';
+  return (
+    <SignInFeedback samples={[copy.errors.unavailable, copy.errors.rateLimited]}>
+      <div className="account-password-feedback" aria-hidden={!wrongPassword}>
+        {wrongPassword ? children : <span>{copy.errors.invalidLogin}</span>}
+        <button type="button" popoverTarget={recoveryId}>
+          {copy.forgotPassword}
+        </button>
+      </div>
+      {!wrongPassword && children}
+      <FormError copy={copy} error={validation.error} />
+      <div popover="auto" id={recoveryId} className="account-recovery">
+        {copy.passwordRecovery}
+        <a href={`mailto:${contactEmail}`} dir="ltr">{contactEmail}</a>
+      </div>
+    </SignInFeedback>
+  );
 }
 
 function AuthForm({ screen, setView, copy }) {
@@ -159,6 +199,7 @@ function AuthForm({ screen, setView, copy }) {
     event.preventDefault();
     if (pending || !validation.validate(event.currentTarget)) return;
     const values = Object.fromEntries(new FormData(event.currentTarget));
+    if (registering) values.phone = phoneDigits(values.phone);
     setPending(true);
     try {
       const { user } = await mutate(registering ? 'register' : 'login', values);
@@ -171,28 +212,39 @@ function AuthForm({ screen, setView, copy }) {
   };
   return (
     <>
-      <form className="account-form ym-disable-submit" noValidate onSubmit={submit} aria-busy={pending}
+      <form className="account-form ym-disable-submit" data-screen={screen} noValidate onSubmit={submit} aria-busy={pending}
         onChange={validation.change} onBlur={validation.blur}>
         {registering
-          ? <NicknameField copy={copy} error={validation.fieldError('nickname')} data-initial-focus />
+          ? <NameField copy={copy} error={validation.fieldError('name')} data-initial-focus />
           : <Field name="identifier" label={[copy.nickname, copy.email, copy.phone].join(' / ')}
             autoComplete="username" dir="auto" required spellCheck={false} autoCapitalize="none"
-            error={validation.fieldError('identifier')} data-initial-focus />}
-        <PasswordFields copy={copy} newPassword={registering} minimum={registering ? validation.minimumPasswordLength : undefined}
-          password={{ name: 'password', label: copy.password, error: validation.fieldError('password') }}
-          confirmation={registering ? { name: 'confirmation', label: copy.confirmation,
-            error: validation.fieldError('confirmation') } : undefined} />
+            error={validation.fieldError('identifier')} data-initial-focus
+            renderFeedback={message => (
+              <SignInFeedback samples={[copy.errors.invalidIdentifier, copy.errors.accountNotFound]}>
+                {message}
+              </SignInFeedback>
+            )} />}
         {registering && <>
-          <NameField copy={copy} error={validation.fieldError('name')} />
-          <CountryField value={country} onChange={(value) => { setCountry(value); validation.clearCountry(); }}
+          <NicknameField copy={copy} error={validation.fieldError('nickname')} />
+          <CountryField value={country} onChange={(value) => { setCountry(value); validation.clearField('country'); }}
             copy={copy} error={validation.fieldError('country')} />
+          <PhoneField copy={copy} country={country} error={validation.fieldError('phone')}
+            onReset={() => validation.clearField('phone')} />
           <EmailField copy={copy} error={validation.fieldError('email')} />
-          <PhoneField copy={copy} country={country} error={validation.fieldError('phone')} />
         </>}
-        <FormError copy={copy} error={validation.error} />
-        {validation.fields.password === 'invalidLogin' && <p className="account-recovery">{copy.passwordRecovery}
-          <a href={`mailto:${contactEmail}`} dir="ltr">{contactEmail}</a>
-        </p>}
+        <PasswordFields copy={copy} newPassword={registering} minimum={registering ? validation.minimumPasswordLength : undefined}
+          password={{ name: 'password', label: copy.password, error: validation.fieldError('password'),
+            renderFeedback: registering ? undefined : message => (
+              <PasswordFeedback copy={copy} validation={validation}>{message}</PasswordFeedback>
+            ) }}
+          confirmation={registering ? { name: 'confirmation', label: copy.confirmation,
+            error: validation.fieldError('confirmation'),
+            renderFeedback: message => (
+              <div className="account-submit-notice">
+                {message}
+                <FormError copy={copy} error={validation.error} />
+              </div>
+            ) } : undefined} />
         <button type="submit" disabled={pending}>{pending ? copy.loading : copy[screen]}</button>
       </form>
       <div className="account-dialog__switch">
@@ -295,7 +347,7 @@ function ProfileEditor({ user, copy, onDone }) {
   return (
     <form className="account-form ym-disable-submit" noValidate onSubmit={submit} aria-busy={pending}
       onChange={validation.change} onBlur={validation.blur} onKeyDown={(event) => {
-      if (event.key !== 'Escape') return;
+      if (event.key !== 'Escape' || event.target.closest('[popover]:popover-open')) return;
       event.stopPropagation();
       event.preventDefault();
       if (!pending) onDone();
@@ -303,11 +355,11 @@ function ProfileEditor({ user, copy, onDone }) {
       <fieldset disabled={pending}>
         <NicknameField ref={input} copy={copy} {...fieldProps('nickname')} />
         <CountryField copy={copy} value={draft.country} error={validation.fieldError('country')}
-          onChange={(value) => { update('country', value); validation.clearCountry(); }} />
+          onChange={(value) => { update('country', value); validation.clearField('country'); }} />
         <NameField copy={copy} {...fieldProps('name')} />
+        <PhoneField copy={copy} country={draft.country} value={draft.phone} original={current.phone} error={validation.fieldError('phone')}
+          onValueChange={(value) => update('phone', value)} onReset={() => validation.clearField('phone')} />
         <EmailField copy={copy} {...fieldProps('email')} />
-        <PhoneField copy={copy} country={draft.country} value={draft.phone} error={validation.fieldError('phone')}
-          onValueChange={(value) => update('phone', value)} />
       </fieldset>
       <FormError copy={copy} error={validation.error} />
       <div className="account-form__actions">

@@ -117,7 +117,26 @@ const ACCOUNT_COUNTRIES =
     'TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU ' .
     'WF WS XK YE YT ZA ZM ZW';
 
-function profileValue(array $body, string $field): ?string
+function validContactNumber(string $digits): bool
+{
+    $plans = require __DIR__ . '/phone-plans.php';
+    for ($length = 1; $length <= 3; $length++) {
+        $prefix = substr($digits, 0, $length);
+        if (!isset($plans[$prefix])) {
+            continue;
+        }
+        $national = substr($digits, $length);
+        foreach ($plans[$prefix] as $pattern) {
+            if (preg_match($pattern, $national)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    return false;
+}
+
+function profileValue(array $body, string $field, bool $forLogin = false): ?string
 {
     $error = 'invalid' . ucfirst($field);
     $value = trim(accountString($body, $field, 1024, $error));
@@ -146,7 +165,9 @@ function profileValue(array $body, string $field): ?string
             } elseif (ctype_digit($value)) {
                 $value = '+' . $value;
             }
-            $valid = preg_match('/^\+[1-9][0-9]{6,14}$/D', $value);
+            // Keep older phone identifiers usable even if a numbering plan changes.
+            $valid = preg_match('/^\+[1-9][0-9]{6,14}$/D', $value)
+                && ($forLogin || validContactNumber(substr($value, 1)));
             break;
         default:
             throw new AccountProblem(422, 'invalidRequest');

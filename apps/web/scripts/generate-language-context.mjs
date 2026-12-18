@@ -5,8 +5,7 @@ import { once } from 'node:events';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Worker, isMainThread, workerData } from 'node:worker_threads';
-import { vocabulary } from '../src/modules/english/data/lessons.js';
-import { meanings } from '../src/modules/english/data/meanings.js';
+import { allCards } from '../src/modules/english/data/vocabulary.js';
 
 const languages = { en: 'en-us', fr: 'fr-fr', sr: 'sr', es: 'es', de: 'de', zh: 'cmn' };
 const textRoot = new URL('../src/modules/languages/decks/', import.meta.url);
@@ -19,7 +18,7 @@ async function synthesize(language, toolRoot) {
   const { createEspeak } = await import(pathToFileURL(join(toolRoot, '@spelling-creator/spellophone/dist/node.js')));
   const engine = await createEspeak();
   engine.setVoice(languages[language]);
-  const cards = language === 'en' ? vocabulary.map(card => [card.id, card.meaning || meanings[card.id], card.example])
+  const cards = language === 'en' ? allCards.map(card => [card.id, card.meaning, card.example])
     : JSON.parse(await readFile(new URL(language + '.json', textRoot), 'utf8')).map(row => [row[0], row[5], row[6]]);
   const encoder = spawn(join(toolRoot, '@ffmpeg-installer/win32-x64/ffmpeg.exe'), [
     '-loglevel', 'error', '-f', 's16le', '-ar', String(sampleRate), '-ac', '1', '-i', 'pipe:0',

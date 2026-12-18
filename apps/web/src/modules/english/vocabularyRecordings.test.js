@@ -99,8 +99,17 @@ test('failed requests are evicted and invalid recording boundaries are rejected'
   assert.ok(await player.play('zh/male/one', 'word', new AbortController().signal));
 });
 
+test('grammar uses predecoded prompt and answer MP3s without a second request', async t => {
+  const { player, requests, starts } = setup(t);
+  const url = 'fr/male/task-answer.mp3';
+  await Promise.all([player.prepare('fr/male/task-prompt.mp3'), player.prepare(url)]);
+  assert.ok(await player.play(url, 'sentence', new AbortController().signal));
+  assert.deepEqual(starts, [[recording().byteLength, 2]]);
+  assert.equal(requests.length, 2);
+});
+
 test('decoded recordings are bounded and recently used cards are retained', async t => {
   const { player, requests } = setup(t);
-  for (const url of ['a', 'b', 'c', 'd', 'a', 'e', 'a', 'b']) await player.prepare(url);
-  assert.deepEqual(requests.map(([url]) => url), ['a', 'b', 'c', 'd', 'e', 'b']);
+  for (const url of ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'a', 'i', 'a', 'b']) await player.prepare(url);
+  assert.deepEqual(requests.map(([url]) => url), ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'b']);
 });

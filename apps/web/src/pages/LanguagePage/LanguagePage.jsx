@@ -139,11 +139,12 @@ function LanguagePractice({ course, cards, cardsById, topics, profile, openSetti
     <main className="content-section english language-course">
       <h1 className="visually-hidden-counter">{name}</h1>
       <TrainerNavigation mode={mode} onChange={mode => setState(current => ({ ...current, mode }))}
-        copy={copy} courseId={course.id} count={cards.length} signedIn={Boolean(profile.csrf)} openSettings={openSettings} />
+        copy={copy} />
       {(unsaved || words.unsaved) && <p role="alert">{copy.unsaved}</p>}
       {words.syncFailed && <p role="status" className="english__muted">{copy.syncUnavailable}</p>}
       {mode === 'words' && (
-        <WordSession practice={words} copy={copy} openSettings={openSettings} signedIn={Boolean(profile.csrf)}>
+        <WordSession practice={words} copy={copy} courseId={course.id} count={cards.length}
+          openSettings={openSettings} signedIn={Boolean(profile.csrf)}>
           {deck => {
             const item = deck.pending[0];
             return <CourseWord key={deck.goal + ':' + deck.turn + ':' + item.id + ':' + item.direction} course={course} cards={cards}

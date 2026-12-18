@@ -58,5 +58,5 @@ const titles = {
 
 export function grammarTitle(topic, course) {
   const title = titles[course]?.[topic.id] ?? topic.title.en ?? topic.title.ru;
-  return title === topic.title.ru ? title : title + ' — ' + topic.title.ru;
+  return title === topic.title.ru ? title : title + ' - ' + topic.title.ru;
 }

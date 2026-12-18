@@ -1,5 +1,6 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
+import { WordHelp } from './TrainerHelp.jsx';
 
 const AccountDialog = lazy(() => import('../account/AccountDialog.jsx').then(module => ({ default: module.AccountDialog })));
 const sessionLabels = { en: 'Session', ru: 'Занятие', fr: 'Séance', sr: 'Sesija', es: 'Sesión', de: 'Einheit', zh: '本次' };
@@ -22,16 +23,20 @@ export function useWordSettings(language) {
   };
 }
 
-export function WordSession({ practice, copy, signedIn, openSettings, children }) {
+export function WordSession({ practice, copy, courseId, count, signedIn, openSettings, children }) {
   const { round, todayCount, additional, start } = practice;
   if (!round) return <p className="english__muted" role="status">{copy.loading}</p>;
 
+  const help = <WordHelp copy={copy} courseId={courseId} count={count} openSettings={openSettings} signedIn={signedIn} />;
   if (!round.pending.length) {
     return (
       <section className="english__panel english__result">
-        <div role="status">
-          <h2>{copy.sessionResults}</h2>
-          <p>{copy.wordsToday(todayCount)}</p>
+        <div className="english__result-heading">
+          <div role="status">
+            <h2>{copy.sessionResults}</h2>
+            <p>{copy.wordsToday(todayCount)}</p>
+          </div>
+          {help}
         </div>
         <p className="english__muted">
           {copy.settings[0]}
@@ -60,10 +65,13 @@ export function WordSession({ practice, copy, signedIn, openSettings, children }
           <span className="english__counter-full">{copy.wordProgress(completed, total)}</span>
           <span className="english__counter-short">{sessionLabel} · {completed}/{total}</span>
         </span>
-        <span className="english__muted">
-          <span className="english__counter-full">{copy.wordsToday(todayCount)}</span>
-          <span className="english__counter-short">{copy.today} · {todayCount}</span>
-        </span>
+        <div className="english__today">
+          <span className="english__muted">
+            <span className="english__counter-full">{copy.wordsToday(todayCount)}</span>
+            <span className="english__counter-short">{copy.today} · {todayCount}</span>
+          </span>
+          {help}
+        </div>
       </div>
       {children(round)}
     </>
