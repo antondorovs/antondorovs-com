@@ -5,7 +5,7 @@ import {
   rememberAttempt, supportedWordGoal,
 } from '../english/daily.js';
 import {
-  beginWords, cutoff, expired, nextMidnight, prepareWord, resumeWords, waitingToStart, wordDeadline,
+  beginWords, cutoff, expired, nextMidnight, prepareWord, resumeWords, shouldResizeWords, waitingToStart, wordDeadline,
 } from './resumeWords.js';
 import { readPractice, usePracticeSession } from './usePracticeSession.js';
 
@@ -84,8 +84,7 @@ export function useWordPractice({ cards, language, profile, legacy, choices, ord
       const end = cutoff(round);
       setAfterCutoff(now >= end);
       // Account preference changes are normalized by the sync channel.
-      const resize = !profile.csrf && round.kind === 'daily' && round.pending.length
-        && now < end && target !== round.goal;
+      const resize = !profile.csrf && shouldResizeWords(round, target, now);
       if (resize || expired(round, today, now)) {
         update(resumeWords({ saved: round, cards, history, day: today, goal: target, ordered, choices, now }).value);
         return;

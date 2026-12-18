@@ -249,31 +249,32 @@ test('easy words make room for fresh words while continuing on the same day', ()
   assert.equal(tomorrow.ids.filter(id => history[id]).length, 10);
 });
 
-test('changing the daily goal restarts the active set and preserves rated history', () => {
-  const original = startWordRound(sample, {}, today, 'daily', true, 20);
-  const attempted = pass(original, 'Hard');
-  const started = original.pending[0];
-  const learnedId = original.ids.find(id => id !== started.id);
-  const history = {
-    [started.id]: rememberAttempt({}, { id: started.id, day: today, level: 'Hard', at: 1, mastered: false }),
-    [learnedId]: rememberAttempt({}, { id: learnedId, day: today, level: 'Good', at: 2, mastered: true }),
-  };
-  const restarted = adjustWordGoal({ ...attempted, revealed: true, wrong: ['wrong'] }, sample, history, today, 30, true);
-  assert.equal(restarted.goal, 30);
-  assert.equal(restarted.ids.length, 29);
-  assert.equal(restarted.pending.length, 58);
-  assert.ok(restarted.pending.every(item => item.needed === 1 && item.id !== learnedId));
-  assert.equal(restarted.revealed, false);
-  assert.deepEqual(restarted.wrong, []);
-  assert.deepEqual(restarted.touched, []);
-  assert.deepEqual(history[started.id].counts, [0, 1, 0, 0]);
-  assert.deepEqual(doneToday(history, today), [learnedId]);
-
-  const extra = startWordRound(sample, history, today, 'new', true, 20);
-  const restartedExtra = adjustWordGoal(pass(extra, 'Hard'), sample, history, today, 30, true);
-  assert.equal(restartedExtra.kind, 'new');
-  assert.equal(restartedExtra.pending.length, 60);
-  assert.ok(restartedExtra.pending.every(item => item.needed === 1));
+test('changing a word goal keeps the current answer, queue and earned retry counts', () => {
+  for (const kind of ['daily', 'new']) {
+    const original = startWordRound(sample, {}, today, kind, true, 20);
+    const id = original.pending[0].id;
+    const history = { [id]: rememberAttempt({}, { id, day: today, level: 'Hard', at: 1, mastered: false }) };
+    const answered = { ...pass(original, 'Hard'), revealed: true, wrong: ['wrong'], draft: 'answer',
+      choices: ['wrong', 'answer', 'x', 'y'] };
+    const small = adjustWordGoal(answered, sample, history, 10, true);
+    const large = adjustWordGoal(small, sample, history, 30, true);
+    for (const round of [small, large]) {
+      assert.equal(round.kind, kind);
+      assert.equal(round.ids.length, round.goal);
+      assert.equal(new Set(round.ids).size, round.goal);
+      assert.equal(round.pending.length, round.goal * 2);
+      assert.deepEqual(round.pending[0], answered.pending[0]);
+      assert.ok(round.pending.some(item => item.id === id && item.needed === 2));
+      assert.deepEqual(round.choices, answered.choices);
+      assert.deepEqual(round.wrong, ['wrong']);
+      assert.equal(round.revealed, true);
+      assert.equal(round.draft, 'answer');
+      assert.deepEqual(round.touched, [id]);
+      assert.deepEqual(round.difficult, [id]);
+    }
+    assert.deepEqual(large.pending.slice(0, small.pending.length), small.pending);
+    assert.deepEqual(history[id].counts, [0, 1, 0, 0]);
+  }
 });
 
 test('legacy ratings, known words and queued repeats seed personalized practice', () => {

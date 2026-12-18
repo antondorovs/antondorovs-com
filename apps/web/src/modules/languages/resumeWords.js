@@ -37,15 +37,13 @@ export function expired(round, day, now) {
   return round.day < day && (!round.lastActivityAt || now >= wordDeadline(round));
 }
 
-function completedIds(round) {
-  const unfinished = new Set(round.pending.map(item => item.id));
-  return new Set(round.ids.filter(id => !unfinished.has(id)));
+export function shouldResizeWords(round, goal, now) {
+  return round.kind !== 'review' && round.pending.length > 0 && round.goal !== goal && now < cutoff(round);
 }
 
 export function resumeWords({ saved, cards, history, day, goal, ordered, migrate, choices, now = Date.now() }) {
   const previous = restoreWordRound(saved, cards);
   const restored = previous && !expired(previous, day, now) ? previous : null;
-  // An extra set has its own size. A changed preference must not undo a reward.
   let round = restored;
   let credit;
   if (!round) {
@@ -54,37 +52,14 @@ export function resumeWords({ saved, cards, history, day, goal, ordered, migrate
     // On reload this new goal must not inherit calendar credit from a late
     // finish. Starting the lesson recalculates the cutoff on that device.
     if (previous?.dayEndsAt) round.dayEndsAt = nextMidnight(day);
-  } else if (round.kind === 'daily' && round.pending.length && round.goal !== goal && now < cutoff(round)) {
-    credit = completedIds(round);
-    round = adjustWordGoal(round, cards, history, round.day, goal, ordered, credit);
-    if (previous.dayEndsAt) round.dayEndsAt = previous.dayEndsAt;
-    if (previous.lastActivityAt) round.lastActivityAt = previous.lastActivityAt;
   }
-  if (round.kind === 'daily' && (round !== restored || (migrate && !round.dayEndsAt))) {
+  // Older clients sometimes saved only the remaining part of the daily goal.
+  if (round.kind === 'daily' && !credit && (!restored || (migrate && !round.dayEndsAt))) {
     const available = new Set(cards.map(card => card.id));
-    const done = credit ?? new Set(doneToday(history, day).filter(id => available.has(id)));
-    const pendingIds = new Set(round.pending.map(item => item.id));
-    // Older clients sometimes saved only the remaining part of the daily goal.
-    const missingProgress = [...done].some(id => !round.ids.includes(id) || pendingIds.has(id));
-    if (missingProgress && (round.pending.length || done.size < goal)) {
-      const remaining = Math.max(0, goal - done.size);
-      const pool = round.ids.filter(id => pendingIds.has(id) && !done.has(id));
-      const selected = new Set([...round.touched, round.pending[0]?.id, ...pool]
-        .filter(id => pendingIds.has(id) && !done.has(id)));
-      const keep = new Set([...selected].slice(0, remaining));
-      const pending = round.pending.filter(item => keep.has(item.id));
-      if (keep.size < remaining) {
-        const extra = startWordRound(cards.filter(card => !keep.has(card.id)), history, day,
-          'daily', ordered, goal - keep.size);
-        extra.ids.forEach(id => keep.add(id));
-        pending.push(...extra.pending);
-      }
-      const same = pending[0] === round.pending[0];
-      round = {
-        ...round, pending, ids: [...done, ...keep], touched: round.touched.filter(id => keep.has(id) || done.has(id)),
-        ...(!same && { choices: null, draft: '', revealed: false, wrong: [] }),
-      };
-    }
+    credit = new Set(doneToday(history, day).filter(id => available.has(id)));
+  }
+  if (shouldResizeWords(round, goal, now) || (credit?.size && round.pending.length > 0)) {
+    round = adjustWordGoal(round, cards, history, goal, ordered, credit);
   }
   const value = prepareWord(round, choices);
   // Retire any pending rollover notice saved by a previous client.

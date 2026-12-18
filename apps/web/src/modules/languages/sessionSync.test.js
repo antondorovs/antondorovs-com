@@ -294,6 +294,95 @@ test('a smaller goal keeps the most difficult unfinished words and a larger goal
   assert.ok(previous.ids.slice(19).every(id => enlarged.ids.includes(id)));
 });
 
+function partialSet(kind, count = 5) {
+  const value = startWordRound(cards, {}, day, kind, true, 30);
+  value.pending = value.pending.filter(item => value.ids.indexOf(item.id) >= count);
+  value.touched = value.ids.slice(0, count);
+  value.turn = count * 2;
+  value.lastActivityAt = midnight - minute;
+  value.dayEndsAt = midnight;
+  value.choices = choices(value.pending[0]);
+  value.wrong = ['x'];
+  // One other word has already passed in one direction.
+  const partial = value.pending.find(item => item.id !== value.pending[0].id);
+  value.pending = value.pending.filter(item => item !== partial);
+  value.touched.push(partial.id);
+  value.turn++;
+  return value;
+}
+
+test('a change from 30 to 10 and back preserves 5 completed words independently of the 19 today', () => {
+  for (const kind of ['daily', 'new']) {
+    const initial = partialSet(kind);
+    const done = [...initial.ids.slice(0, 5), ...cards.slice(-14).map(card => card.id)];
+    const records = Object.fromEntries(done.map(id => [id, { lastDone: day }]));
+    const options = { cards, history: records, day, choices, now: midnight - 1 };
+    let saved = initial;
+    for (const goal of [10, 30, 50, 100, 20]) {
+      const { value, changed } = resumeWords({ ...options, saved, goal });
+      assert.equal(changed, true);
+      assert.equal(value.goal, goal);
+      assert.equal(value.ids.length, goal);
+      assert.equal(new Set(value.ids).size, goal);
+      assert.equal(completed(value), 5);
+      assert.equal(value.pending.length, 2 * (goal - 5) - 1);
+      assert.deepEqual(doneToday(records, day), done);
+      assert.equal(value.kind, kind);
+      assert.equal(value.turn, initial.turn);
+      assert.deepEqual(value.pending[0], initial.pending[0]);
+      assert.deepEqual(value.choices, initial.choices);
+      assert.deepEqual(value.wrong, ['x']);
+      assert.equal(value.dayEndsAt, midnight);
+      const reopened = resumeWords({ ...options, goal, saved: structuredClone(value), migrate: true });
+      assert.deepEqual(reopened.value, value);
+      saved = value;
+    }
+  }
+});
+
+test('reducing the goal to or below the completed count finishes once and keeps the actual total', () => {
+  for (const kind of ['daily', 'new']) {
+    for (const count of [10, 12]) {
+      const saved = partialSet(kind, count);
+      const finished = load(saved, midnight - 1, 10);
+      assert.equal(finished.pending.length, 0);
+      assert.deepEqual(finished.ids, saved.ids.slice(0, count));
+      assert.equal(finished.choices, null);
+      assert.deepEqual(finished.wrong, []);
+      assert.deepEqual(load(finished, midnight - 1, 30), finished);
+      const next = begin(finished, 10, midnight - 1);
+      assert.equal(next.ids.length, 10);
+      assert.equal(completed(next), 0);
+    }
+  }
+});
+
+test('the saved setting resizes extra practice on two devices without submitting any new grades', async () => {
+  const api = server();
+  let target = 30;
+  const make = () => createSessionChannel({
+    key: 'test', storage: storage(), language: 'fr', section: 'words', goal: target,
+    request: async body => ({ ...await api.send(body), goal: target }),
+    initial: partialSet('new'),
+    restore: (saved, history, goal, migrate) => resumeWords({
+      saved, history, goal, migrate, cards, choices, day, now: midnight - 1,
+    }),
+  });
+  const desktop = make(), phone = make();
+  await desktop.refresh();
+  await phone.refresh();
+  for (const goal of [10, 30]) {
+    target = goal;
+    await desktop.refresh();
+    await phone.refresh();
+    const { value } = desktop.snapshot();
+    assert.equal(value.ids.length, goal);
+    assert.equal(completed(value), 5);
+    assert.deepEqual(phone.snapshot().value, value);
+    assert.deepEqual(api.attempts, []);
+  }
+});
+
 test('a midnight rollover on another device cannot replace a more recent answer', async () => {
   const api = server();
   let now = midnight - 6 * minute;

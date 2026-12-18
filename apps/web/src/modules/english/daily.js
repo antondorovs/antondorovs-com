@@ -116,10 +116,36 @@ export function startWordRound(cards, history, day, kind = 'daily', ordered = fa
   return { day, kind, goal, ids, pending: wordQuestions(ids), touched: [], difficult: [], turn: 0, ...blankAnswer };
 }
 
-export function adjustWordGoal(round, cards, history, day, goal, ordered, credit) {
-  if (!round || round.goal === goal) return round;
-  const kind = round.kind === 'new' && round.pending.length ? 'new' : 'daily';
-  return startWordRound(cards, history, day, kind, ordered, goal, kind === 'daily' ? round : undefined, credit);
+export function adjustWordGoal(round, cards, history, goal, ordered, credit = new Set()) {
+  // Count only this round's completed words. Legacy daily snapshots may also
+  // need credit for words omitted from the saved queue.
+  const pendingIds = new Set(round.pending.map(item => item.id));
+  const keep = new Set(round.ids.filter(id => !pendingIds.has(id)));
+  const completed = keep.size;
+  for (const id of credit) keep.add(id);
+  if (round.goal === goal && keep.size === completed) return round;
+
+  // Keep the visible question first, then prioritize difficult and started
+  // words. Filter the existing queue so directions and retry counts survive.
+  const current = round.choices ? [round.pending[0].id] : [];
+  const priority = [...current, ...(round.difficult ?? []), ...round.touched, ...round.ids];
+  for (const id of priority) {
+    if (keep.size >= goal) break;
+    if (pendingIds.has(id)) keep.add(id);
+  }
+  const pending = round.pending.filter(item => keep.has(item.id) && !credit.has(item.id));
+  if (keep.size < goal) {
+    const pool = cards.filter(card => !keep.has(card.id));
+    const extra = startWordRound(pool, history, round.day, round.kind, ordered, goal - keep.size, undefined, new Set());
+    extra.ids.forEach(id => keep.add(id));
+    pending.push(...extra.pending);
+  }
+  return {
+    ...round, goal, ids: [...keep], pending,
+    touched: round.touched.filter(id => keep.has(id)),
+    ...(round.difficult && { difficult: round.difficult.filter(id => keep.has(id)) }),
+    ...(pending[0] !== round.pending[0] && blankAnswer),
+  };
 }
 
 export function restoreWordRound(saved, cards, day = saved?.day) {
