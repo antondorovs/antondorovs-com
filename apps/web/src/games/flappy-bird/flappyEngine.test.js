@@ -3,6 +3,22 @@ import test from 'node:test';
 import { BAMBOO_WIDTH, BIRD_X, createFlight, FIELD_HEIGHT, flap, FLIGHT_REGIONS, getFlightRegionIndex, stepFlight } from './flappyEngine.js';
 
 const STEP = 1 / 120;
+
+test('the opening is slower and each scenery change increases the scrolling pace', () => {
+  const speed = (passedPairs) => {
+    const flight = createFlight();
+    flight.passedPairs = passedPairs;
+    const firstBamboo = flight.bamboo[0];
+    const startX = firstBamboo.x;
+    stepFlight(flight, STEP, 640);
+    return (startX - firstBamboo.x) / STEP;
+  };
+  assert.ok(speed(0) < 148);
+  assert.ok(speed(5) > speed(0));
+  assert.ok(speed(10) - speed(9) > speed(9) - speed(8));
+  assert.ok(speed(25) - speed(24) > speed(24) - speed(23));
+  assert.equal(speed(40), speed(100));
+});
 const midRoll = () => 0.5;
 const heartRoll = () => 0.0125;
 

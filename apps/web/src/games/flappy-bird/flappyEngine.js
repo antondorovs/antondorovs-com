@@ -6,9 +6,9 @@ export const BAMBOO_STEM_INSET = 4;
 export const FEATHER_SERIES_LENGTH = 5;
 export const MAX_SPARE_LIVES = 3;
 export const FLIGHT_REGIONS = [
-  { id: 'valley', startsAt: 0 },
-  { id: 'waterfall', startsAt: 10, gapCenters: [176, 147, 126, 150, 180, 210, 236, 210] },
-  { id: 'gorge', startsAt: 25, gapCenters: [232, 166, 229, 168, 227, 163, 218, 157] },
+  { id: 'valley', startsAt: 0, speedBoost: 0 },
+  { id: 'waterfall', startsAt: 10, speedBoost: 5, gapCenters: [176, 147, 126, 150, 180, 210, 236, 210] },
+  { id: 'gorge', startsAt: 25, speedBoost: 10, gapCenters: [232, 166, 229, 168, 227, 163, 218, 157] },
 ];
 
 const BIRD_RADIUS_X = 12;
@@ -159,7 +159,8 @@ export function stepFlight(flight, seconds, fieldWidth, random = Math.random, on
   flight.recoveryTime = Math.max(0, flight.recoveryTime - seconds);
   flight.velocity = Math.min(504, flight.velocity + GRAVITY * seconds);
   flight.y += flight.velocity * seconds;
-  const speed = 148 + Math.min(56, flight.passedPairs * 2.8);
+  const { speedBoost } = FLIGHT_REGIONS[getFlightRegionIndex(flight.passedPairs)];
+  const speed = 142 + Math.min(62, flight.passedPairs * 2.4) + speedBoost;
   for (const pair of flight.bamboo) pair.x -= speed * seconds;
 
   const hitsEdge = flight.y <= BIRD_RADIUS_Y || flight.y >= FIELD_HEIGHT - BIRD_RADIUS_Y;
