@@ -1,5 +1,6 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
+import { Icon } from '../english/PracticeUI.jsx';
 import { WordHelp } from './TrainerHelp.jsx';
 
 const AccountDialog = lazy(() => import('../account/AccountDialog.jsx').then(module => ({ default: module.AccountDialog })));
@@ -23,7 +24,7 @@ export function useWordSettings(language) {
 }
 
 export function WordSession({ practice, copy, courseId, count, signedIn, openSettings, children }) {
-  const { round, todayCount, additional, start } = practice;
+  const { round, todayCount, canStartNew, start } = practice;
   if (!round) return <p className="english__muted" role="status">{copy.loading}</p>;
 
   const help = (
@@ -32,34 +33,27 @@ export function WordSession({ practice, copy, courseId, count, signedIn, openSet
       <span className="english__muted">{copy.info}</span>
     </div>
   );
+  const total = round.ids.length;
   if (!round.pending.length) {
     return (
-      <section className="english__panel english__result">
-        <div className="english__result-heading">
-          {help}
-          <div role="status">
-            <h2>{copy.sessionResults}</h2>
-            <p>{copy.wordsToday(todayCount)}</p>
+      <section className="english__panel english__session-result">
+        {help}
+        <span className="english__session-check"><Icon name="check" /></span>
+        <h2 aria-live="polite">{copy.sessionResults}</h2>
+        {(total > 0 || canStartNew) && (
+          <div className="english__actions">
+            {total > 0 && (
+              <button type="button" onClick={() => start('review')}><Icon name="repeat" />{copy.reviewSession}</button>
+            )}
+            {canStartNew && (
+              <button type="button" onClick={() => start('new')}><Icon name="plus" />{copy.newWords}</button>
+            )}
           </div>
-        </div>
-        <p className="english__muted">
-          {copy.settings[0]}
-          <button type="button" className="english__settings-link" onClick={event => openSettings(event.currentTarget)}>
-            {copy.settings[1]}
-          </button>
-          {copy.settings[2]}
-        </p>
-        {signedIn && <p className="english__muted">{copy.accountStorage}</p>}
-        {(todayCount > 0 || additional > 0) && <p>{copy.keepGoing}</p>}
-        <div className="english__actions">
-          {todayCount > 0 && <button type="button" onClick={() => start('review')}>{copy.reviewToday(todayCount)}</button>}
-          {additional > 0 && <button type="button" onClick={() => start('new')}>{copy.practiceMore(additional)}</button>}
-        </div>
+        )}
       </section>
     );
   }
 
-  const total = round.ids.length;
   const completed = total - new Set(round.pending.map(item => item.id)).size;
   const lowerInitial = text => text.charAt(0).toLocaleLowerCase(copy.lang) + text.slice(1);
   return (

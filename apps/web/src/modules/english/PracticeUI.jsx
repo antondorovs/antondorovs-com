@@ -1,4 +1,7 @@
 const paths = {
+  check: 'm5 12 4.5 4.5L19 7',
+  repeat: 'M3 4v6h6M3.3 10a9 9 0 1 1 .6 6',
+  plus: 'M5 12h14M12 5v14',
   help: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6ZM14 2v6h6M8 10h3M8 14h8M8 18h8',
   words: 'M4 16 2 6l13-3 1 4 M7 9h15v12H7z M11 15h7',
   back: 'm15 5-7 7 7 7',

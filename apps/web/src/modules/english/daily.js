@@ -63,14 +63,26 @@ function drawWords(available, history, day, count, ordered, prioritizeReviews) {
 
 const wordQuestions = ids => shuffled(ids.flatMap(id => directions.map(direction => ({ id, direction, needed: 1 }))));
 
+function buildWordRound(ids, day, kind, goal) {
+  return { day, kind, goal, ids, pending: wordQuestions(ids), touched: [], turn: 0, ...blankAnswer };
+}
+
+export function reviewWordRound(round, day) {
+  return buildWordRound(round.ids, day, 'review', round.goal);
+}
+
+export function nextWordCards(cards, history, day, round) {
+  const previous = new Set(round.ids);
+  return cards.filter(({ id }) => !previous.has(id) && history[id]?.lastDone !== day);
+}
+
 export function startWordRound(cards, history, day, kind = 'daily', ordered = false, goal = dailyLimit) {
   const available = cards.map(card => card.id);
   const today = new Set(available.filter(id => history[id]?.lastDone === day));
   const candidates = available.filter(id => !today.has(id));
   const count = kind === 'daily' ? Math.max(0, goal - today.size) : goal;
-  const ids = kind === 'review' ? [...today]
-    : drawWords(candidates, history, day, count, ordered, kind === 'daily');
-  return { day, kind, goal, ids, pending: wordQuestions(ids), touched: [], turn: 0, ...blankAnswer };
+  const ids = drawWords(candidates, history, day, count, ordered, kind === 'daily');
+  return buildWordRound(ids, day, kind, goal);
 }
 
 export function adjustWordGoal(round, cards, history, day, goal, ordered) {

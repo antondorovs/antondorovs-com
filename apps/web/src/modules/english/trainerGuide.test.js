@@ -24,6 +24,7 @@ test('help follows the interface language and shows the actual size, goals and r
     assert.ok(guide.intro && guide.adaptive && guide.repetition && guide.how);
     assert.equal(guide.instructions.length, 5);
     assert.ok(guide.grammar && guide.settings && guide.signIn && copy.rule);
+    assert.ok(copy.reviewSession && copy.newWords && copy.sessionResults);
     assert.doesNotMatch(JSON.stringify(guide), /undefined|[—–]/);
   }
   assert.equal(titles.size, 7);
