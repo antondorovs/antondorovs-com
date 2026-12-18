@@ -1,4 +1,4 @@
-name: Prepare Dev vocabulary audio
+name: Prepare English course vocabulary audio
 
 on:
   push:
@@ -17,7 +17,7 @@ jobs:
         run: |
           node --input-type=module <<'NODE' >> "$GITHUB_OUTPUT"
           const parts = [];
-          for (const [language, shards] of Object.entries({ sr: 3, de: 3, fr: 3, es: 3, zh: 3, en: 1 })) {
+          for (const [language, shards] of Object.entries({ en: 9 })) {
             for (const voice of ['male', 'female']) {
               for (let shard = 1; shard <= shards; shard++) parts.push({ language, voice, shard, shards });
             }
@@ -81,3 +81,4 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 1
+
