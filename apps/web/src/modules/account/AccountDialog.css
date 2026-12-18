@@ -80,16 +80,13 @@
 .account-profile__password summary { cursor: pointer; }
 .account-profile__password[open] summary { margin-block-end: 8px; }
 .account-dialog .account-profile__dates { margin-block-start: 24px; font-size: .78em; opacity: .75; }
-.account-profile__dates > div { display: flex; gap: 8px; flex-wrap: wrap; }
-.account-profile__dates .account-profile__last-login {
-  gap: 4px;
-  flex-wrap: nowrap;
-  white-space: nowrap;
-  font-family: var(--font-body);
+.account-profile__dates > div + div { margin-block-start: 8px; }
+.account-profile__dates :is(dt, dd) { display: inline; }
+.account-profile__dates time {
+  display: inline-block;
+  max-width: 100%;
   font-variant-numeric: tabular-nums;
-}
-@media (width < 360px) {
-  .account-profile__dates .account-profile__last-login { font-size: .92em; }
+  overflow-wrap: anywhere;
 }
 .account-profile__password + [role="status"] { margin-block-start: 8px; }
 .account-country__panel { display: grid; gap: 4px; padding: 4px; }

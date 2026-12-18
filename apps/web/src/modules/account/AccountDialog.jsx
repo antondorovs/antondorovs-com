@@ -7,14 +7,14 @@ import { contactEmail } from '../contact/contactDetails.js';
 import { useAccount } from './AccountProvider.jsx';
 import { LanguageSettings } from './LanguageSettings.jsx';
 import { accountRequest } from './accountApi.js';
-import { accountAge, accountDate, accountErrorText, accountSignInDate } from './accountCopy.js';
+import { accountAge, accountDate, accountErrorText, profileDate } from './accountCopy.js';
 import { CountryField, CountryGlobe, EmailField, Field, NameField, NicknameField, PasswordFields, PhoneField } from './AccountFields.jsx';
-import { phoneDigits, validPhone } from './countryData.js';
+import { formatPhone, phoneDigits, validPhone } from './countryData.js';
 import { CountryFlag, countryName } from './CountryFlag.jsx';
 import { featuredRecordCategory, lifeFieldSizes } from './recordCategories.js';
 import './AccountDialog.css';
 
-const profileFields = ['nickname', 'country', 'name', 'phone', 'email'];
+const profileFields = ['name', 'nickname', 'country', 'phone', 'email'];
 const inputErrors = {
   nickname: 'invalidNickname',
   identifier: 'invalidIdentifier',
@@ -257,6 +257,33 @@ function AuthForm({ screen, setView, copy }) {
   );
 }
 
+function ProfileValue({ field, user, copy }) {
+  if (field === 'country') {
+    if (!user.country) return <span role="img" aria-label={copy.noCountry}><CountryGlobe /></span>;
+    return (
+      <span className="account-country-value">
+        <CountryFlag code={user.country} locale={copy.lang} decorative />
+        {countryName(user.country, copy.lang)}
+      </span>
+    );
+  }
+  if (field === 'phone' && user.phone) {
+    const { text, region } = formatPhone(phoneDigits(user.phone), user.country);
+    return (
+      <span className="account-country-value">
+        {region && <CountryFlag code={region} locale={copy.lang} />}
+        <bdi dir="ltr">+{text}</bdi>
+      </span>
+    );
+  }
+  return user[field] || '—';
+}
+
+function ProfileTime({ copy, value }) {
+  if (!value) return '—';
+  return <time dateTime={value}>{profileDate(copy, value)} <bdi>(UTC)</bdi></time>;
+}
+
 function Profile({ user, copy, onDeleted, passwordChanged, onPasswordChanged }) {
   const [editing, setEditing] = useState(false);
   const editButton = useRef(null);
@@ -275,12 +302,7 @@ function Profile({ user, copy, onDeleted, passwordChanged, onPasswordChanged }) 
             {profileFields.map((field) => (
               <div key={field}>
                 <dt>{copy[field]}</dt>
-                <dd>{field === 'country'
-                  ? user.country
-                    ? <span className="account-country-value"><CountryFlag code={user.country} locale={copy.lang} decorative />
-                      {countryName(user.country, copy.lang)}</span>
-                    : <span role="img" aria-label={copy.noCountry}><CountryGlobe /></span>
-                  : user[field] ?? '—'}</dd>
+                <dd><ProfileValue field={field} user={user} copy={copy} /></dd>
               </div>
             ))}
           </dl>
@@ -299,14 +321,13 @@ function Profile({ user, copy, onDeleted, passwordChanged, onPasswordChanged }) 
       {passwordChanged && <p role="status">{copy.passwordChanged}</p>}
       <DeleteAccount copy={copy} onDeleted={onDeleted} />
       <dl className="account-profile__dates">
-        <div><dt>{copy.registered}</dt><dd>{accountAge(copy, user.createdAt)}</dd></div>
         <div>
-          <dt>{copy.createdAt}</dt>
-          <dd><time dateTime={user.createdAt}>{accountDate(copy, user.createdAt, 'UTC')}</time> <bdi>(UTC)</bdi></dd>
+          <dt>{copy.registered}:</dt>{' '}
+          <dd>{accountAge(copy, user.createdAt)}<br /><ProfileTime copy={copy} value={user.createdAt} /></dd>
         </div>
-        <div className="account-profile__last-login">
-          <dt>{copy.lastLoginAt}</dt>
-          <dd><time dateTime={user.lastLoginAt}>{accountSignInDate(copy, user.lastLoginAt)}</time> <bdi>(UTC)</bdi></dd>
+        <div>
+          <dt>{copy.lastLoginAt}:</dt>{' '}
+          <dd><ProfileTime copy={copy} value={user.lastLoginAt} /></dd>
         </div>
       </dl>
     </>
@@ -353,10 +374,10 @@ function ProfileEditor({ user, copy, onDone }) {
       if (!pending) onDone();
     }}>
       <fieldset disabled={pending}>
-        <NicknameField ref={input} copy={copy} {...fieldProps('nickname')} />
+        <NameField ref={input} copy={copy} {...fieldProps('name')} />
+        <NicknameField copy={copy} {...fieldProps('nickname')} />
         <CountryField copy={copy} value={draft.country} error={validation.fieldError('country')}
           onChange={(value) => { update('country', value); validation.clearField('country'); }} />
-        <NameField copy={copy} {...fieldProps('name')} />
         <PhoneField copy={copy} country={draft.country} value={draft.phone} original={current.phone} error={validation.fieldError('phone')}
           onValueChange={(value) => update('phone', value)} onReset={() => validation.clearField('phone')} />
         <EmailField copy={copy} {...fieldProps('email')} />
