@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createSessionChannel } from './sessionSync.js';
 import { resumeWords } from './resumeWords.js';
-import { doneToday, nextWordCards, rateWordRound, rememberAttempt, reviewWordRound, startWordRound } from '../english/daily.js';
+import { doneToday, rateWordRound, rememberAttempt, startWordRound } from '../english/daily.js';
 import { topics as english } from '../english/data/topics.js';
 import { grammarScore, recordGrammarChoice, restoreTopic, startTopic } from '../english/grammarPractice.js';
 import { isCorrect } from '../english/answers.js';
@@ -44,9 +44,9 @@ test('a partial word, wrong choices and extra repeats survive midnight without c
   assert.equal(result.changed, false);
 });
 
-test('another device restores a replay or extra session with its own size', () => {
+test('another device restores adaptive sessions and old replays with their own size', () => {
   const extra = startWordRound(cards, history, day, 'new', false, 50);
-  const review = reviewWordRound({ ids: Object.keys(history), goal: 50 }, day);
+  const review = { ...startWordRound(cards.slice(0, 19), {}, day, 'daily', true, 50), kind: 'review' };
   for (const saved of [extra, review]) {
     const { value } = resumeWords({ saved, cards, history, day, goal: 50, migrate: true, choices });
     assert.equal(value.ids.length, saved.kind === 'review' ? 19 : 50);
@@ -55,10 +55,13 @@ test('another device restores a replay or extra session with its own size', () =
   }
 });
 
-test('19 words yesterday and 31 today replay as one set of 50 in both directions', () => {
+test('after 19 yesterday and 31 today, continue with 50 including the difficult word from yesterday', () => {
   const tomorrow = '2026-12-19';
   const grades = {};
   let round = startWordRound(cards, grades, day, 'daily', false, 50);
+  const hardId = round.pending[0].id;
+  round = rateWordRound({ ...round, revealed: true }, 'Hard', day);
+  grades[hardId] = rememberAttempt(grades, { id: hardId, day, level: 'Hard', at: 1, mastered: false });
   const finish = (date, target) => {
     while (completed(round) < target) {
       const { id } = round.pending[0];
@@ -78,19 +81,44 @@ test('19 words yesterday and 31 today replay as one set of 50 in both directions
   finish(tomorrow, 50);
   assert.equal(doneToday(grades, tomorrow).length, 31);
   assert.deepEqual(restore(round, true), round);
-  const replay = restore(reviewWordRound(restore(round), tomorrow));
-  assert.deepEqual(replay.ids, round.ids);
-  assert.equal(replay.turn, 0);
-  assert.equal(replay.pending.length, 100);
-  for (const id of round.ids) {
-    const pair = replay.pending.filter(item => item.id === id);
+  const next = restore(startWordRound(cards, grades, tomorrow, 'new', false, 50, restore(round)));
+  assert.deepEqual(next.ids.filter(id => round.ids.includes(id)), [hardId]);
+  assert.equal(next.turn, 0);
+  assert.deepEqual(next.difficult, []);
+  assert.equal(next.pending.length, 100);
+  for (const id of next.ids) {
+    const pair = next.pending.filter(item => item.id === id);
     assert.deepEqual(pair.map(item => item.direction).sort(), ['en-ru', 'ru-en']);
     assert.ok(pair.every(item => item.needed === 1));
   }
-  const fresh = startWordRound(nextWordCards(cards, grades, tomorrow, round), grades, tomorrow, 'new', false, 50);
-  assert.equal(fresh.ids.length, 50);
-  assert.ok(fresh.ids.every(id => !round.ids.includes(id)));
   assert.equal(doneToday(grades, tomorrow).length, 31);
+});
+
+test('practice more mixes recent difficulties, older ratings and unseen vocabulary', () => {
+  const previous = startWordRound(cards, {}, day, 'daily', true, 50);
+  const difficult = previous.ids.slice(0, 15);
+  const grades = Object.fromEntries(cards.slice(0, 80).map(({ id }, i) => [id, {
+    lastDone: i < 50 ? day : '2026-12-13',
+    againDay: i < 15 ? day : null,
+    counts: i < 15 ? [2, 0, 4, 0] : [0, 0, 0, 2],
+  }]));
+  const more = previous => startWordRound(cards, grades, day, 'new', false, 50, previous);
+  for (const state of [{ ...previous, difficult }, { ...previous, difficult: undefined }]) {
+    const next = more(state);
+    assert.equal(new Set(next.ids).size, 50);
+    assert.equal(next.ids.filter(id => difficult.includes(id)).length, 12);
+    assert.equal(next.ids.filter(id => grades[id]?.lastDone === '2026-12-13').length, 8);
+    assert.equal(next.ids.filter(id => !grades[id]).length, 30);
+  }
+  assert.ok(more(previous).ids.every(id => !previous.ids.includes(id)));
+});
+
+test('a fully studied deck still produces a full set with no duplicates', () => {
+  const all = Object.fromEntries(cards.map(({ id }) => [id, { lastDone: day, counts: [0, 0, 2, 0] }]));
+  const previous = startWordRound(cards.slice(0, 50), {}, day, 'daily', true, 50);
+  const next = startWordRound(cards, all, day, 'new', false, 50, previous);
+  assert.equal(new Set(next.ids).size, 50);
+  assert.equal(next.pending.length, 100);
 });
 
 function storage() {

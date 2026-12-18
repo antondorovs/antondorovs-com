@@ -50,39 +50,47 @@ export function doneToday(history, day) {
   return Object.keys(history).filter(id => history[id].lastDone === day);
 }
 
-function drawWords(available, history, day, count, ordered, prioritizeReviews) {
-  const old = available.filter(id => history[id]?.counts?.some(Boolean))
-    .map(id => ({ id, priority: -Math.log(1 - Math.random()) / reviewWeight(history[id], day) }))
+function drawWords(available, history, day, count, ordered, previous) {
+  const last = new Set(previous?.ids);
+  const seen = id => last.has(id) || history[id]?.lastDone || history[id]?.counts?.some(Boolean);
+  const old = available.filter(seen)
+    .map(id => {
+      const weight = history[id]?.counts ? reviewWeight(history[id], day) : 1;
+      return { id, priority: -Math.log(1 - Math.random()) / weight };
+    })
     .sort((a, b) => a.priority - b.priority)
     .map(({ id }) => id);
-  const unseen = available.filter(id => !history[id]?.counts?.some(Boolean));
+  const unseen = available.filter(id => !seen(id));
   const fresh = ordered ? unseen : shuffled(unseen);
-  const reviewCount = prioritizeReviews ? Math.min(old.length, Math.floor(count / 2)) : 0;
+  if (previous) {
+    // Pre-upgrade sessions only have the dates of the last difficult grades.
+    const difficult = new Set(previous.difficult ?? previous.ids.filter(id => {
+      const record = history[id];
+      return record?.lastDone && (record.againDay === record.lastDone || record.hardDay === record.lastDone);
+    }));
+    const recent = old.filter(id => difficult.has(id));
+    const earlier = old.filter(id => !last.has(id) && history[id]?.lastDone !== day);
+    // Revisit about four out of five problem words, up to a third of the set.
+    // Reserve a sixth for older reviews, then fill with new words when available.
+    const retries = Math.min(Math.ceil(recent.length * 0.8), Math.floor(count / 3));
+    const reviews = earlier.slice(0, Math.round(count / 6));
+    const ranked = [...recent.slice(0, retries), ...reviews, ...fresh, ...earlier, ...recent, ...old];
+    return [...new Set(ranked)].slice(0, count);
+  }
+  const reviewCount = Math.min(old.length, Math.floor(count / 2));
   return [...old.slice(0, reviewCount), ...fresh, ...old.slice(reviewCount)].slice(0, count);
 }
 
 const wordQuestions = ids => shuffled(ids.flatMap(id => directions.map(direction => ({ id, direction, needed: 1 }))));
 
-function buildWordRound(ids, day, kind, goal) {
-  return { day, kind, goal, ids, pending: wordQuestions(ids), touched: [], turn: 0, ...blankAnswer };
-}
-
-export function reviewWordRound(round, day) {
-  return buildWordRound(round.ids, day, 'review', round.goal);
-}
-
-export function nextWordCards(cards, history, day, round) {
-  const previous = new Set(round.ids);
-  return cards.filter(({ id }) => !previous.has(id) && history[id]?.lastDone !== day);
-}
-
-export function startWordRound(cards, history, day, kind = 'daily', ordered = false, goal = dailyLimit) {
+export function startWordRound(cards, history, day, kind = 'daily', ordered = false, goal = dailyLimit, previous) {
   const available = cards.map(card => card.id);
-  const today = new Set(available.filter(id => history[id]?.lastDone === day));
-  const candidates = available.filter(id => !today.has(id));
-  const count = kind === 'daily' ? Math.max(0, goal - today.size) : goal;
-  const ids = drawWords(candidates, history, day, count, ordered, kind === 'daily');
-  return buildWordRound(ids, day, kind, goal);
+  const daily = kind === 'daily';
+  const candidates = daily ? available.filter(id => history[id]?.lastDone !== day) : available;
+  const alreadyDone = available.length - candidates.length;
+  const count = Math.max(0, goal - alreadyDone);
+  const ids = drawWords(candidates, history, day, count, ordered, daily ? null : previous ?? { ids: [] });
+  return { day, kind, goal, ids, pending: wordQuestions(ids), touched: [], difficult: [], turn: 0, ...blankAnswer };
 }
 
 export function adjustWordGoal(round, cards, history, day, goal, ordered) {
@@ -114,6 +122,7 @@ export function restoreWordRound(saved, cards, day) {
     });
   return {
     day: saved.day, kind: saved.kind, touched, goal: supportedWordGoal(saved.goal) ? saved.goal : dailyLimit, ids: saved.ids, pending: saved.pending,
+    ...(Array.isArray(saved.difficult) && { difficult: saved.difficult.filter(id => ids.has(id)) }),
     turn: Number.isSafeInteger(saved.turn) && saved.turn >= 0 ? saved.turn : 0,
     revealed: choices !== null && choices.includes(saved.draft) && saved.revealed === true,
     draft: typeof saved.draft === 'string' ? saved.draft : '',
@@ -134,14 +143,16 @@ function retryPosition(length, level, counts, random) {
 export function rateWordRound(round, level, day, history, random = Math.random) {
   if (!round.revealed || !round.pending.length || !ratingLevels.includes(level)) return round;
   const [current, ...pending] = round.pending;
+  let difficult = round.difficult;
   if (level === 'Again' || level === 'Hard') {
+    if (difficult && !difficult.includes(current.id)) difficult = [...difficult, current.id];
     const position = retryPosition(pending.length, level, history?.counts ?? [0, 0, 0, 0], random);
     pending.splice(position, 0, { ...current, needed: current.needed + 1 });
   } else if (current.needed > 1) {
     pending.push({ ...current, needed: current.needed - 1 });
   }
   const touched = round.touched.includes(current.id) ? round.touched : [...round.touched, current.id];
-  return { ...round, ...blankAnswer, day, pending, touched, turn: (round.turn ?? 0) + 1 };
+  return { ...round, ...blankAnswer, day, pending, touched, difficult, turn: (round.turn ?? 0) + 1 };
 }
 
 export function legacyWordAttempts(cards, saved) {

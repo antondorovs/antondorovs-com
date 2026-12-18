@@ -4,7 +4,7 @@ import test from 'node:test';
 import { lessons, lessonCards, taskCount } from './data/lessons.js';
 import { isCorrect, solution } from './answers.js';
 import { advance, checkAnswer, newSeries, randomTopic, restore, topicResult, tryGrammarChoice } from './practice.js';
-import { adjustWordGoal, directions, doneToday, legacyWordAttempts, localDay, rateWordRound, rememberAttempt, restoreWordRound, reviewWeight, reviewWordRound, startWordRound } from './daily.js';
+import { adjustWordGoal, directions, doneToday, legacyWordAttempts, localDay, rateWordRound, rememberAttempt, restoreWordRound, reviewWeight, startWordRound } from './daily.js';
 import { currentWordStats, mergeStats, recordWordRating } from './wordStats.js';
 import { answerQuestion, grammarScore, grammarWeek, nextGrammarSet, recordGrammarChoice, restoreTopic, startTopic } from './grammarPractice.js';
 import { meanings } from './data/meanings.js';
@@ -231,7 +231,7 @@ test('all past ratings affect the weight, recent difficulties matter, and repeat
   assert.equal(later.againDay, today);
 });
 
-test('after two sessions on the same day only the most recent set is replayed', () => {
+test('easy words make room for fresh words while continuing on the same day', () => {
   const ids = sample.slice(0, 20).map(card => card.id);
   const studied = day => Object.fromEntries(ids.map(id => [id, { counts: [0, 0, 2, 0], lastDone: day }]));
   const history = studied(today);
@@ -241,9 +241,9 @@ test('after two sessions on the same day only the most recent set is replayed', 
   assert.ok(newRound.ids.every(id => !ids.includes(id)));
   for (const id of newRound.ids) history[id] = { counts: [0, 0, 2, 0], lastDone: today };
   assert.equal(doneToday(history, today).length, 40);
-  const replay = reviewWordRound({ ...newRound, pending: [] }, today);
-  assert.deepEqual(replay.ids, newRound.ids);
-  assert.equal(replay.pending.length, 40);
+  const another = startWordRound(sample, history, today, 'new', true, 20, newRound);
+  assert.equal(another.pending.length, 40);
+  assert.ok(another.ids.every(id => !history[id]));
   const tomorrow = startWordRound(sample, history, nextDay, 'daily', true);
   assert.equal(tomorrow.pending.length, 40);
   assert.equal(tomorrow.ids.filter(id => history[id]).length, 10);

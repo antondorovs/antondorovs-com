@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { accountRequest } from '../account/accountApi.js';
 import {
   dailyLimit, doneToday, legacyWordAttempts, localDay, rateWordRound,
-  nextWordCards, rememberAttempt, reviewWordRound, startWordRound, supportedWordGoal,
+  rememberAttempt, startWordRound, supportedWordGoal,
 } from '../english/daily.js';
 import { prepareWord, resumeWords } from './resumeWords.js';
 import { readPractice, usePracticeSession } from './usePracticeSession.js';
@@ -97,20 +97,17 @@ export function useWordPractice({ cards, language, profile, legacy, choices, ord
       { ...history, [id]: rememberAttempt(history, attempt) }, attempt);
   }
 
-  const nextCards = round && !round.pending.length ? nextWordCards(cards, history, day, round) : [];
-  function start(kind) {
+  function start() {
     if (!round || round.pending.length) return;
     const today = localDay();
-    const deck = kind === 'review'
-      ? reviewWordRound(round, today)
-      : startWordRound(nextCards, history, today, 'new', ordered, target);
+    const deck = startWordRound(cards, history, today, 'new', ordered, target, round);
     setDay(today);
     if (deck.ids.length) session.update(prepareWord(deck, choices));
   }
 
   const todayCount = doneToday(history, day).length;
   return {
-    round, todayCount, canStartNew: nextCards.length > 0,
+    round, todayCount,
     stats, syncFailed: session.failed, unsaved: session.unsaved,
     update: patch => session.update(patch.deck), rate, start,
   };

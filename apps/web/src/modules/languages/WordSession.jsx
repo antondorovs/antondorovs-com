@@ -24,7 +24,7 @@ export function useWordSettings(language) {
 }
 
 export function WordSession({ practice, copy, courseId, count, signedIn, openSettings, children }) {
-  const { round, todayCount, canStartNew, start } = practice;
+  const { round, todayCount, start } = practice;
   if (!round) return <p className="english__muted" role="status">{copy.loading}</p>;
 
   const help = (
@@ -40,16 +40,7 @@ export function WordSession({ practice, copy, courseId, count, signedIn, openSet
         {help}
         <span className="english__session-check"><Icon name="check" /></span>
         <h2 aria-live="polite">{copy.sessionResults}</h2>
-        {(total > 0 || canStartNew) && (
-          <div className="english__actions">
-            {total > 0 && (
-              <button type="button" onClick={() => start('review')}><Icon name="repeat" />{copy.reviewSession}</button>
-            )}
-            {canStartNew && (
-              <button type="button" onClick={() => start('new')}><Icon name="plus" />{copy.newWords}</button>
-            )}
-          </div>
-        )}
+        <button type="button" className="english__continue" onClick={start}>{copy.practiceMore}</button>
       </section>
     );
   }

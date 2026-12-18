@@ -615,13 +615,8 @@
   line-height: 1.3;
 }
 
-.english__session-result .english__actions {
+.english__session-result .english__continue {
+  justify-self: center;
+  width: min(100%, 20rem);
   margin-top: var(--space);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.english__session-result .english__actions button:only-child { grid-column: 1 / -1; }
-
-@media (max-width: 560px) {
-  .english__session-result .english__actions { grid-template-columns: minmax(0, 1fr); }
 }
