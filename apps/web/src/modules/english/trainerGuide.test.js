@@ -27,6 +27,7 @@ test('help follows the interface language and shows the actual size, goals and r
     assert.ok(copy.practiceMore && copy.sessionResults && copy.extraResults);
     assert.ok(copy.dailyTitle && copy.goalWords(30).includes('30') && copy.practiceStart);
     assert.equal(copy.infoHint.split('{0}').length, 2);
+    assert.doesNotMatch(copy.infoHint, /[.。]$/);
     assert.equal(copy.info, copy.info.toLocaleLowerCase(copy.lang));
     assert.ok(copy.newDayPrompt(30).includes('30') && copy.finishingYesterday && guide.rollover);
     assert.ok(copy.returnTomorrow);
