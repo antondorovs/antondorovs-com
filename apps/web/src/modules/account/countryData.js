@@ -1,236 +1,98 @@
-export { countryCodes } from './countryCodes.js';
+import { AsYouType, getCountryCallingCode, getExampleNumber, isSupportedCountry, parseDigits } from 'libphonenumber-js/max';
+import { Metadata } from 'libphonenumber-js/core';
+import metadata from 'libphonenumber-js/metadata.max.json';
+import examples from 'libphonenumber-js/examples.mobile.json';
+import { countryCodes } from './countryCodes.js';
 
-// International calling codes may be shared by several territories.
-export const callingRegions = [
-  ['1', 'US AG AI AS BB BM BS CA DM DO GD GU JM KN KY LC MP MS PR SX TC TT VC VG VI'],
-  ['7', 'RU KZ'],
-  ['20', 'EG'],
-  ['27', 'ZA'],
-  ['30', 'GR'],
-  ['31', 'NL'],
-  ['32', 'BE'],
-  ['33', 'FR'],
-  ['34', 'ES'],
-  ['36', 'HU'],
-  ['39', 'IT VA'],
-  ['40', 'RO'],
-  ['41', 'CH'],
-  ['43', 'AT'],
-  ['44', 'GB GG IM JE'],
-  ['45', 'DK'],
-  ['46', 'SE'],
-  ['47', 'NO SJ'],
-  ['48', 'PL'],
-  ['49', 'DE'],
-  ['51', 'PE'],
-  ['52', 'MX'],
-  ['53', 'CU'],
-  ['54', 'AR'],
-  ['55', 'BR'],
-  ['56', 'CL'],
-  ['57', 'CO'],
-  ['58', 'VE'],
-  ['60', 'MY'],
-  ['61', 'AU CC CX'],
-  ['62', 'ID'],
-  ['63', 'PH'],
-  ['64', 'NZ'],
-  ['65', 'SG'],
-  ['66', 'TH'],
-  ['81', 'JP'],
-  ['82', 'KR'],
-  ['84', 'VN'],
-  ['86', 'CN'],
-  ['90', 'TR'],
-  ['91', 'IN'],
-  ['92', 'PK'],
-  ['93', 'AF'],
-  ['94', 'LK'],
-  ['95', 'MM'],
-  ['98', 'IR'],
-  ['211', 'SS'],
-  ['212', 'MA EH'],
-  ['213', 'DZ'],
-  ['216', 'TN'],
-  ['218', 'LY'],
-  ['220', 'GM'],
-  ['221', 'SN'],
-  ['222', 'MR'],
-  ['223', 'ML'],
-  ['224', 'GN'],
-  ['225', 'CI'],
-  ['226', 'BF'],
-  ['227', 'NE'],
-  ['228', 'TG'],
-  ['229', 'BJ'],
-  ['230', 'MU'],
-  ['231', 'LR'],
-  ['232', 'SL'],
-  ['233', 'GH'],
-  ['234', 'NG'],
-  ['235', 'TD'],
-  ['236', 'CF'],
-  ['237', 'CM'],
-  ['238', 'CV'],
-  ['239', 'ST'],
-  ['240', 'GQ'],
-  ['241', 'GA'],
-  ['242', 'CG'],
-  ['243', 'CD'],
-  ['244', 'AO'],
-  ['245', 'GW'],
-  ['246', 'IO'],
-  ['248', 'SC'],
-  ['249', 'SD'],
-  ['250', 'RW'],
-  ['251', 'ET'],
-  ['252', 'SO'],
-  ['253', 'DJ'],
-  ['254', 'KE'],
-  ['255', 'TZ'],
-  ['256', 'UG'],
-  ['257', 'BI'],
-  ['258', 'MZ'],
-  ['260', 'ZM'],
-  ['261', 'MG'],
-  ['262', 'RE YT'],
-  ['263', 'ZW'],
-  ['264', 'NA'],
-  ['265', 'MW'],
-  ['266', 'LS'],
-  ['267', 'BW'],
-  ['268', 'SZ'],
-  ['269', 'KM'],
-  ['290', 'SH'],
-  ['291', 'ER'],
-  ['297', 'AW'],
-  ['298', 'FO'],
-  ['299', 'GL'],
-  ['350', 'GI'],
-  ['351', 'PT'],
-  ['352', 'LU'],
-  ['353', 'IE'],
-  ['354', 'IS'],
-  ['355', 'AL'],
-  ['356', 'MT'],
-  ['357', 'CY'],
-  ['358', 'FI AX'],
-  ['359', 'BG'],
-  ['370', 'LT'],
-  ['371', 'LV'],
-  ['372', 'EE'],
-  ['373', 'MD'],
-  ['374', 'AM'],
-  ['375', 'BY'],
-  ['376', 'AD'],
-  ['377', 'MC'],
-  ['378', 'SM'],
-  ['380', 'UA'],
-  ['381', 'RS'],
-  ['382', 'ME'],
-  ['383', 'XK'],
-  ['385', 'HR'],
-  ['386', 'SI'],
-  ['387', 'BA'],
-  ['389', 'MK'],
-  ['420', 'CZ'],
-  ['421', 'SK'],
-  ['423', 'LI'],
-  ['500', 'FK'],
-  ['501', 'BZ'],
-  ['502', 'GT'],
-  ['503', 'SV'],
-  ['504', 'HN'],
-  ['505', 'NI'],
-  ['506', 'CR'],
-  ['507', 'PA'],
-  ['508', 'PM'],
-  ['509', 'HT'],
-  ['590', 'GP BL MF'],
-  ['591', 'BO'],
-  ['592', 'GY'],
-  ['593', 'EC'],
-  ['594', 'GF'],
-  ['595', 'PY'],
-  ['596', 'MQ'],
-  ['597', 'SR'],
-  ['598', 'UY'],
-  ['599', 'CW BQ'],
-  ['670', 'TL'],
-  ['672', 'NF'],
-  ['673', 'BN'],
-  ['674', 'NR'],
-  ['675', 'PG'],
-  ['676', 'TO'],
-  ['677', 'SB'],
-  ['678', 'VU'],
-  ['679', 'FJ'],
-  ['680', 'PW'],
-  ['681', 'WF'],
-  ['682', 'CK'],
-  ['683', 'NU'],
-  ['685', 'WS'],
-  ['686', 'KI'],
-  ['687', 'NC'],
-  ['688', 'TV'],
-  ['689', 'PF'],
-  ['690', 'TK'],
-  ['691', 'FM'],
-  ['692', 'MH'],
-  ['850', 'KP'],
-  ['852', 'HK'],
-  ['853', 'MO'],
-  ['855', 'KH'],
-  ['856', 'LA'],
-  ['880', 'BD'],
-  ['886', 'TW'],
-  ['960', 'MV'],
-  ['961', 'LB'],
-  ['962', 'JO'],
-  ['963', 'SY'],
-  ['964', 'IQ'],
-  ['965', 'KW'],
-  ['966', 'SA'],
-  ['967', 'YE'],
-  ['968', 'OM'],
-  ['970', 'PS'],
-  ['971', 'AE'],
-  ['972', 'IL'],
-  ['973', 'BH'],
-  ['974', 'QA'],
-  ['975', 'BT'],
-  ['976', 'MN'],
-  ['977', 'NP'],
-  ['992', 'TJ'],
-  ['993', 'TM'],
-  ['994', 'AZ'],
-  ['995', 'GE'],
-  ['996', 'KG'],
-  ['998', 'UZ'],
-];
+export { countryCodes };
 
-const defaultPhoneRegions = { 1: 'US', 7: 'RU', 44: 'GB' };
-const sharedPhoneRegions = {
-  1: [
-    ['AG', /^268/], ['AI', /^264/], ['AS', /^684/], ['BB', /^246/], ['BM', /^441/], ['BS', /^242/],
-    ['CA', /^(?:2(?:04|[23]6|[48]9|5[07]|[67]3)|3(?:06|43|54|6[578]|82)|4(?:03|1[68]|[26]8|3[178]|50|74)|5(?:06|1[49]|48|79|8[147])|6(?:04|[18]3|39|47|72)|7(?:0[59]|42|53|78|8[02])|8(?:[06]7|19|25|7[39])|9(?:0[25]|42))/],
-    ['DM', /^767/], ['DO', /^8[024]9/], ['GD', /^473/], ['GU', /^671/], ['JM', /^(658|876)/],
-    ['KN', /^869/], ['KY', /^345/], ['LC', /^758/], ['MP', /^670/], ['MS', /^664/], ['PR', /^(787|939)/],
-    ['SX', /^721/], ['TC', /^649/], ['TT', /^868/], ['VC', /^784/], ['VG', /^284/], ['VI', /^340/],
-  ],
-  7: [['KZ', /^[067]/], ['RU', /^[3489]/]],
-  44: [['GG', /^1481/], ['IM', /^(1624|74576|7[56]24)/], ['JE', /^1534/]],
-};
+export const callingCode = Object.fromEntries(countryCodes.filter(country => isSupportedCountry(country))
+  .map(country => [country, getCountryCallingCode(country)]));
+const prefixes = [...new Set(Object.values(callingCode))];
+const sharedDefaults = { 1: 'US', 7: 'RU', 44: 'GB' };
 
-export function phoneRegion(digits, selectedCountry) {
-  if (!digits) return selectedCountry;
-  const match = callingRegions.find(([prefix]) => digits.startsWith(prefix));
-  if (!match) return null;
-  const [prefix, countries] = match;
-  const regions = countries.split(' ');
-  const national = digits.slice(prefix.length);
-  const recognized = sharedPhoneRegions[prefix]?.find(([, pattern]) => pattern.test(national))?.[0];
-  if (recognized) return recognized;
-  if (regions.includes(selectedCountry)) return selectedCountry;
-  return defaultPhoneRegions[prefix] ?? (regions.length === 1 ? regions[0] : null);
+export function phoneDigits(value) {
+  return parseDigits(value ?? '').replace(/^00(?=\d)/, '');
+}
+
+export function cleanCountryQuery(value) {
+  const text = value.normalize('NFKC').trimStart().replace(/[^\p{L}\p{M}\d٠-٩۰-۹+ ]/gu, '');
+  if (/^[+\d٠-٩۰-۹]/.test(text)) return (text.startsWith('+') ? '+' : '') + parseDigits(text);
+  return text.replace(/[^\p{L}\p{M} ]/gu, '');
+}
+
+export function searchCountries(options, search, locale) {
+  const query = search.trim();
+  if (!query) return options;
+  if (/^[+\d]/.test(query)) {
+    const digits = query.replace(/^\+/, '').replace(/^00/, '');
+    const matches = options.filter(item => item.prefix?.startsWith(digits));
+    const preferred = sharedDefaults[digits];
+    if (preferred) matches.sort((a, b) => Number(b.code === preferred) - Number(a.code === preferred));
+    return matches;
+  }
+  const term = query.toLocaleLowerCase(locale).replaceAll(' ', '');
+  return options.filter(option => option.terms.some(name => name.includes(term)));
+}
+
+export function countryTerms(code, name, english, locale) {
+  return [code, name, english].map(text => text.toLocaleLowerCase(locale).replace(/[^\p{L}\p{M}]/gu, ''));
+}
+
+export function withCallingCode(digits, country) {
+  if (country === '') return '';
+  const current = prefixes.find(prefix => digits.startsWith(prefix)) ?? '';
+  if (!callingCode[country]) return digits;
+  if (!current && prefixes.some(prefix => prefix.startsWith(digits))) return callingCode[country];
+  return callingCode[country] + digits.slice(current.length);
+}
+
+export function formatPhone(digits, preferred) {
+  const formatter = new AsYouType();
+  const text = formatter.input('+' + digits).slice(1);
+  const prefix = formatter.getCallingCode();
+  const fallback = prefix === callingCode[preferred] ? preferred : sharedDefaults[prefix];
+  const region = digits ? formatter.getCountry() ?? fallback : preferred;
+  return { text, region: callingCode[region] ? region : '' };
+}
+
+// A calling code can cover both ordinary numbers and longer service numbers.
+// Once the type is known, allow all lengths of that type (including variable mobile lengths).
+export function phoneLimit(digits, preferred) {
+  const region = formatPhone(digits, preferred).region;
+  if (!region || !digits) return 15;
+  const plan = new Metadata(metadata);
+  plan.selectNumberingPlan(region);
+  const prefixLength = callingCode[region].length;
+  const lengths = plan.possibleLengths().map(n => n + prefixLength);
+  let limit = Math.min(15, Math.max(...lengths));
+  for (const length of lengths) {
+    if (length > digits.length || length >= limit) continue;
+    const formatter = new AsYouType();
+    formatter.input('+' + digits.slice(0, length));
+    const type = formatter.getNumber()?.getType();
+    if (!type || type === 'FIXED_LINE_OR_MOBILE') continue;
+    const typeLengths = plan.type(type)?.possibleLengths();
+    if (typeLengths) limit = Math.min(limit, prefixLength + Math.max(...typeLengths));
+  }
+  return limit;
+}
+
+export function limitPhoneInput(digits, preferred) {
+  const bounded = digits.slice(0, 15);
+  return bounded.slice(0, phoneLimit(bounded, preferred));
+}
+
+export function phonePlaceholder(region) {
+  return getExampleNumber(region || 'US', examples).formatInternational().slice(1);
+}
+
+export function validPhone(digits) {
+  if (!digits) return true;
+  if (!/^[1-9]\d{6,14}$/.test(digits)) return false;
+  const formatter = new AsYouType();
+  formatter.input('+' + digits);
+  // Do not accept a number only after silently dropping a national trunk prefix.
+  const number = formatter.getNumber();
+  return Boolean(number && number.number === '+' + digits && callingCode[number.country] && number.isValid());
 }

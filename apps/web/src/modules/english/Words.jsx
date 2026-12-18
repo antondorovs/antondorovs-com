@@ -2,22 +2,19 @@ import { useVocabularyAudio } from '../languages/useVocabularyAudio.js';
 import { voiceForCard } from '../languages/languagePreferences.js';
 import { SoundButton } from './PracticeUI.jsx';
 import { ratingLevels } from './daily.js';
-import { vocabulary } from './data/lessons.js';
-import { ipa } from './data/pronunciation.js';
-import { meanings } from './data/meanings.js';
+import { cardForDay } from './data/vocabulary.js';
 import { AnswerChoices } from './AnswerChoices.jsx';
 import { wordChoices } from './choices.js';
 
-function WordCard({ card, direction, deck, update, copy, onRate, autoplay, voice, nextVoice }) {
+function WordCard({ card, direction, deck, update, copy, onRate, autoplay, voice, nextId, nextVoice }) {
   const toEnglish = direction === 'ru-en';
   const answer = toEnglish ? card.term : card.translation;
   const targetLang = toEnglish ? 'en' : 'ru';
-  const transcription = card.ipa || ipa[card.id];
-  const meaning = card.meaning || meanings[card.id];
+  const { ipa: transcription, meaning } = card;
   const speech = useVocabularyAudio({
-    audio: card.audio ?? (import.meta.env.BASE_URL + 'english-audio/' + card.id + '.wav'),
+    audio: card.audio ?? (card.id.startsWith('anki-') ? null : import.meta.env.BASE_URL + 'english-audio/' + card.id + '.wav'),
     id: card.id, term: card.term, definition: meaning, example: card.example, lang: 'en-US', language: 'en', autoplay, voice,
-    nextId: deck.pending[1]?.id, nextVoice,
+    nextId, nextVoice,
   });
 
   const playback = <SoundButton lang={copy.lang} label={copy.pronounce} {...speech.speaker('word')} />;
@@ -72,13 +69,14 @@ function WordCard({ card, direction, deck, update, copy, onRate, autoplay, voice
 
 export function Words({ copy, deck, update, onRate, autoplay, voiceMode }) {
   const current = deck.pending[0];
-  const card = vocabulary.find(item => item.id === current.id);
+  const card = cardForDay(current.id, deck.day, deck.choices);
+  const next = deck.pending[1];
   return (
     <section className="english__panel">
       <WordCard key={deck.goal + ':' + deck.turn + ':' + current.id + ':' + current.direction}
         card={card} direction={current.direction} deck={deck} update={update} copy={copy}
         onRate={onRate} autoplay={autoplay} voice={voiceForCard('en', voiceMode, deck.turn)}
-        nextVoice={voiceForCard('en', voiceMode, deck.turn + 1)} />
+        nextId={next && cardForDay(next.id, deck.day).id} nextVoice={voiceForCard('en', voiceMode, deck.turn + 1)} />
     </section>
   );
 }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { lessons, vocabulary, taskCount } from './data/lessons.js';
+import { lessons, lessonCards, taskCount } from './data/lessons.js';
 import { isCorrect, solution } from './answers.js';
 import { advance, checkAnswer, newSeries, randomTopic, restore, topicResult, tryGrammarChoice } from './practice.js';
 import { adjustWordGoal, directions, doneToday, legacyWordAttempts, localDay, rateWordRound, rememberAttempt, restoreWordRound, reviewWeight, startWordRound } from './daily.js';
@@ -104,8 +104,8 @@ test('bad storage and obsolete exercise ids recover to a playable lesson', () =>
 test('all lessons have unique keys, linked vocabulary, ten tasks per set and valid answer choices', () => {
   assert.equal(lessons.length, 16);
   assert.equal(taskCount, 190);
-  assert.equal(new Set(vocabulary.map(card => card.id)).size, 165);
-  assert.equal(new Set(vocabulary.map(card => card.term)).size, vocabulary.length);
+  assert.equal(new Set(lessonCards.map(card => card.id)).size, 165);
+  assert.equal(new Set(lessonCards.map(card => card.term)).size, lessonCards.length);
   const sets = lessons.flatMap(unit => unit.series);
   const exercises = sets.flatMap(set => set.tasks);
   assert.equal(new Set(sets.map(set => set.id)).size, sets.length);
@@ -131,12 +131,12 @@ test('all lessons have unique keys, linked vocabulary, ten tasks per set and val
   }
 });
 
-test('each word has four distinct answers in both directions, drawn from the shared vocabulary', () => {
-  const ids = vocabulary.map(card => card.id);
+test('each word has four distinct answers in both directions, drawn from the original lessons', () => {
+  const ids = lessonCards.map(card => card.id);
   assert.deepEqual(wordGroups.flat().sort(), [...ids].sort());
   for (const [direction, field] of [['en-ru', 'translation'], ['ru-en', 'term']]) {
-    const known = new Set(vocabulary.map(card => card[field]));
-    for (const card of vocabulary) {
+    const known = new Set(lessonCards.map(card => card[field]));
+    for (const card of lessonCards) {
       const options = wordChoices(card, direction);
       assert.equal(options.length, 4);
       assert.equal(new Set(options).size, 4);
@@ -173,7 +173,7 @@ test('present and future contractions match their full forms', () => {
 const nextDay = '2026-12-15';
 const today = '2026-12-14';
 const pass = (deck, grade = 'Good', day = today) => rateWordRound({ ...deck, revealed: true }, grade, day);
-const sample = vocabulary.slice(0, 60);
+const sample = lessonCards.slice(0, 60);
 
 test('one lesson contains 20 words with two directions and finishes after 40 first-time passes', () => {
   assert.equal(localDay(new Date(2026, 11, 14, 0, 1)), today);
@@ -286,13 +286,13 @@ test('legacy ratings, known words and queued repeats seed personalized practice'
     [[one, 'Good', true], [two, 'Again', false], [three, 'Hard', false]].sort());
 });
 
-test('every vocabulary entry has an IPA transcription', () => {
-  assert.deepEqual(Object.keys(ipa).sort(), vocabulary.map(card => card.id).sort());
+test('every lesson card has an IPA transcription', () => {
+  assert.deepEqual(Object.keys(ipa).sort(), lessonCards.map(card => card.id).sort());
   for (const transcription of Object.values(ipa)) assert.ok(transcription.length >= 2);
 });
 
-test('every vocabulary entry has a bundled PCM audio file', () => {
-  for (const card of vocabulary) {
+test('every lesson card has a bundled PCM audio file', () => {
+  for (const card of lessonCards) {
     const url = new URL('../../../public/english-audio/' + card.id + '.wav', import.meta.url);
     const bytes = readFileSync(url);
     assert.ok(bytes.length > 44, card.id);
@@ -342,14 +342,14 @@ test('wrong grammar choices stay disabled without exposing the answer, then coun
 });
 
 test('word review can restore an unanswered card with two failed guesses in the original order', () => {
-  const deck = startWordRound(vocabulary, {}, today);
+  const deck = startWordRound(lessonCards, {}, today);
   const { id, direction } = deck.pending[0];
-  const card = vocabulary.find(word => word.id === id);
+  const card = lessonCards.find(word => word.id === id);
   const answer = direction === 'en-ru' ? card.translation : card.term;
   const choices = wordChoices(card, direction);
   const wrong = choices.filter(option => option !== answer).slice(0, 2);
   const session = { ...deck, choices, wrong };
-  assert.deepEqual(restoreWordRound(JSON.parse(JSON.stringify(session)), vocabulary, today), session);
+  assert.deepEqual(restoreWordRound(JSON.parse(JSON.stringify(session)), lessonCards, today), session);
   assert.equal(rateWordRound(session, 'Good', today), session);
   const passed = pass(session);
   assert.deepEqual(passed.wrong, []);
@@ -390,8 +390,8 @@ test('word history counts unique words by latest rating per day and keeps first 
   assert.equal(summary.history.at(-3).total, 0);
 });
 
-test('every current flashcard has an English meaning line', () => {
-  assert.deepEqual(Object.keys(meanings).sort(), vocabulary.map(card => card.id).sort());
+test('every lesson card has an English meaning line', () => {
+  assert.deepEqual(Object.keys(meanings).sort(), lessonCards.map(card => card.id).sort());
   assert.ok(Object.values(meanings).every(meaning => /^[A-Z].+\.$/.test(meaning)));
 });
 

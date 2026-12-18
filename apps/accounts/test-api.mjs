@@ -44,14 +44,14 @@ const start = async (request, game = 'dino', category = 'standard') => {
   return round;
 };
 
-test('account API and real MySQL enforce identity, category, ordering and idempotent records', async () => {
+test('account API and real MySQL enforce identity, category, ordering and idempotent records', async t => {
   const first = client();
   const second = client();
   const publicClient = client();
   const name = `7First-${suffix}`;
   const rivalPassword = 'x';
   const email = `${suffix}+qa@example.test`;
-  const phone = `+1202${String(parseInt(suffix, 16)).slice(-7).padStart(7, '0')}`;
+  const phone = `+120255501${String(parseInt(suffix, 16) % 100).padStart(2, '0')}`;
   const rival = phone.slice(1);
   assert.deepEqual(await publicClient('me'), { user: null, minimumPasswordLength: 1 });
   assert.equal((await publicClient('register', register(name), 403, { Origin: 'https://example.test' })).error, 'invalidOrigin');
@@ -103,6 +103,9 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   await second('languageGoal', { dailyWordGoal: 10 }, 403, { 'X-Account-CSRF': firstCsrf });
   await publicClient('languageGoal', { dailyWordGoal: 50 }, 401);
   assert.equal((await first('me')).user.dailyWordGoal, 30);
+  // The registration checks above intentionally exhaust the fixture's registration limit.
+  await t.test('language preferences save goals and voices independently by course and account',
+    () => checkLanguagePreferences(concurrent.nickname, second));
   const languageProgress = (request, attempts = [], language = 'en', full = true) =>
     request('languageProgress', { language, attempts, full });
   const at = Date.now();
@@ -128,6 +131,11 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
   assert.equal((await second('profile', { field: 'nickname', value: name.toLowerCase() }, 409)).error, 'nicknameTaken');
   assert.equal((await second('profile', { field: 'email', value: email.toUpperCase() }, 409)).error, 'emailTaken');
   assert.equal((await second('profile', { field: 'phone', value: phone }, 409)).error, 'phoneTaken');
+  for (const number of ['+999123456789', '+7 912 345', '+1 000 000 0000']) {
+    assert.equal((await second('profile', { field: 'phone', value: number }, 422)).error, 'invalidPhone');
+  }
+  assert.equal((await second('profile', { field: 'phone', value: '00 382 67 123 456' })).user.phone, '+38267123456');
+  assert.equal((await second('profile', { field: 'phone', value: '' })).user.phone, null);
   assert.equal((await second('profile', { field: 'email', value: 'new@example.test' })).user.email, 'new@example.test');
   assert.equal((await second('me')).user.name, null);
   assert.equal((await first('profile', { field: 'name', value: '', user_id: 2 })).user.name, null);
@@ -252,11 +260,9 @@ test('account API and real MySQL enforce identity, category, ordering and idempo
     [{ nickname: rival, country: null, score: 5 }]);
 });
 
-test('language preferences save goals and voices independently by course and account', async () => {
+async function checkLanguagePreferences(nickname, second) {
   const first = client();
-  const second = client();
-  const nickname = 'Course-' + suffix;
-  const { user } = await first('register', register(nickname));
+  const { user } = await first('login', { identifier: nickname, password });
   assert.deepEqual(user.languageSettings, {});
   await first('languageGoal', { dailyWordGoal: 50, autoplayWords: false });
   const { user: saved } = await first('languageGoal', { languageSettings: [
@@ -272,7 +278,16 @@ test('language preferences save goals and voices independently by course and acc
     zh: { voiceMode: 'male' },
   });
   await first('languageGoal', { languageSettings: [{ language: 'sr', voiceMode: 'female' }] });
+  const { user: muted } = await first('languageGoal', { languageSettings: [
+    { language: 'en', autoplay: true },
+    { language: 'sr', autoplay: false },
+  ] });
+  assert.deepEqual(muted.languageSettings.sr, { dailyWordGoal: 30, voiceMode: 'female', autoplay: false });
+  await first('languageGoal', { languageSettings: [{ language: 'sr', dailyWordGoal: 20 }] });
   for (const languageSettings of [
+    [{ language: 'en', autoplay: null }],
+    [{ language: 'fr', autoplay: 'false' }],
+    [{ language: 'sr', autoplay: 0 }],
     [{ language: 'ja', voiceMode: 'male' }],
     [{ language: 'en', dailyWordGoal: 40 }],
     [{ language: 'en', voiceMode: 'invalid' }],
@@ -281,8 +296,8 @@ test('language preferences save goals and voices independently by course and acc
   const { user: persisted } = await client()('login', { identifier: nickname, password });
   assert.deepEqual(persisted.languageSettings, {
     ...saved.languageSettings,
-    sr: { dailyWordGoal: 30, voiceMode: 'female' },
+    en: { ...saved.languageSettings.en, autoplay: true },
+    sr: { dailyWordGoal: 20, voiceMode: 'female', autoplay: false },
   });
-  const { user: separate } = await second('register', register('Other-' + suffix));
-  assert.deepEqual(separate.languageSettings, {});
-});
+  assert.deepEqual((await second('me')).user.languageSettings, {});
+}

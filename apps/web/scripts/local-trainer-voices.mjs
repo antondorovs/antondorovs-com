@@ -33,12 +33,9 @@ const ringingProfiles = {
 
 export async function readDeck(language) {
   if (language === 'en') {
-    const [{ vocabulary }, { meanings }] = await Promise.all([
-      import('../src/modules/english/data/lessons.js'),
-      import('../src/modules/english/data/meanings.js'),
-    ]);
-    return new Map(vocabulary.map(({ id, term, meaning, example }) =>
-      [id, { word: term, definition: meaning || meanings[id], example }]));
+    const { allCards } = await import('../src/modules/english/data/vocabulary.js');
+    return new Map(allCards.map(({ id, term, meaning, example }) =>
+      [id, { word: term, definition: meaning, example }]));
   }
   const url = new URL('../src/modules/languages/decks/' + language + '.json', import.meta.url);
   const rows = JSON.parse(await readFile(url, 'utf8'));

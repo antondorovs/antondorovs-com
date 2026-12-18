@@ -1,20 +1,27 @@
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import { Dropdown } from '../../shared/ui/Dropdown.jsx';
-import { countryCodes, phoneRegion } from './countryData.js';
+import {
+  callingCode, cleanCountryQuery, countryCodes, countryTerms, formatPhone, limitPhoneInput, phoneDigits, phoneLimit, phonePlaceholder,
+  searchCountries, withCallingCode,
+} from './countryData.js';
 import { CountryFlag, countryName } from './CountryFlag.jsx';
 
 const nicknamePattern = '[A-Za-z0-9][A-Za-z0-9_\\-]{0,23}';
 const formatNickname = (value) => value.replace(/[^A-Za-z0-9_-]/g, '').replace(/^[_-]+/, '');
 const formatName = (value) => value.replace(/[^\p{L}\p{M}\p{Nd} .'’ʼ·-]/gu, '');
 const formatPassword = (value) => value.replace(/[^!-~]/g, '');
-export const phoneDigits = (value) => (value ?? '').replace(/[^0-9]/g, '').slice(0, 15);
 
-function FieldError({ id, children }) {
-  return children && <span id={id} className="account-error" role="alert">{children}</span>;
+function FieldError({ id, error }) {
+  if (!error) return null;
+  if (error.code === 'requiredField' || error.code === 'invalidPhone') {
+    return <span id={id} hidden>{error.message}</span>;
+  }
+  return <span id={id} className="account-error" role="alert">{error.message}</span>;
 }
 
-export function Field({ label, format, required, onChange, trailing, error, ...props }) {
+export function Field({ label, format, required, onChange, trailing, error, renderFeedback, ...props }) {
   const id = useId();
+  const message = <FieldError id={`${id}-error`} error={error} />;
   return (
     <div className="account-field">
       <label htmlFor={id}>{label}{required && <span aria-hidden="true"> *</span>}</label>
@@ -27,7 +34,7 @@ export function Field({ label, format, required, onChange, trailing, error, ...p
           }} />
         {trailing}
       </span>
-      <FieldError id={`${id}-error`}>{error}</FieldError>
+      {renderFeedback ? renderFeedback(message) : message}
     </div>
   );
 }
@@ -78,70 +85,171 @@ export function CountryGlobe() {
   </svg>;
 }
 
-export function CountryField({ value, onChange, copy, error }) {
-  const errorId = useId();
+function CountryPicker({ value, onChange, copy, errorId, phoneAnchor }) {
+  const phone = Boolean(phoneAnchor);
+  const searchInput = useRef(null);
   const [search, setSearch] = useState('');
   const options = useMemo(() => {
     const collator = new Intl.Collator(copy.lang, { sensitivity: 'base' });
-    return countryCodes.map((code) => ({ code, name: countryName(code, copy.lang) }))
+    return countryCodes.filter(code => !phone || callingCode[code])
+      .map(code => {
+        const name = countryName(code, copy.lang);
+        return { code, name, prefix: callingCode[code], terms: countryTerms(code, name, countryName(code, 'en'), copy.lang) };
+      })
       .sort((left, right) => collator.compare(left.name, right.name));
-  }, [copy.lang]);
-  const query = search.trim().toLocaleLowerCase(copy.lang);
-  const matches = options.filter(({ code, name }) => !query ||
-    name.toLocaleLowerCase(copy.lang).includes(query) || code.toLowerCase().includes(query));
+  }, [copy.lang, phone]);
+  const matches = searchCountries(options, search, copy.lang);
+  const name = countryName(value, copy.lang);
+  const searchLabel = copy.phoneSearch;
+  const label = phone ? [searchLabel, name, value && '+' + callingCode[value]].filter(Boolean).join(', ')
+    : value ? copy.country + ', ' + name : copy.chooseCountry;
   return (
-    <div className="account-field">
-      <span>{copy.country}</span>
-      <Dropdown className="account-country"
-        label={value ? copy.country + ', ' + countryName(value, copy.lang) : copy.chooseCountry}
-        invalid={error ? true : undefined} describedBy={error ? errorId : undefined}
-        onClose={() => setSearch('')}
-        value={value ? <><CountryFlag code={value} locale={copy.lang} decorative />
-          <span>{countryName(value, copy.lang)}</span></> : <><CountryGlobe /><span className="account-country__placeholder">{copy.chooseCountry}</span></>}>
-        {close => (
-          <div className="account-country__panel">
+    <Dropdown className="account-country" preferBelow anchorRef={phoneAnchor} label={label}
+      invalid={errorId ? true : undefined} describedBy={errorId} onClose={() => setSearch('')}
+      value={<>
+        {value ? <CountryFlag code={value} locale={copy.lang} decorative /> : <CountryGlobe />}
+        {!phone && (value ? <span>{name}</span> : <span className="account-country__placeholder">{copy.chooseCountry}</span>)}
+      </>}>
+      {close => {
+        function choose(code) {
+          close();
+          onChange(code);
+        }
+        return (
+          <div className="account-country__panel" dir={copy.direction}>
             <div className="account-country__search">
-              <input type="search" aria-label={copy.country} placeholder={copy.country} data-dropdown-focus
-                value={search} onChange={event => setSearch(event.target.value)} />
-              {value && <button type="button" aria-label={copy.noCountry} title={copy.noCountry}
-                onClick={() => { onChange(''); close(); }}><CountryGlobe /></button>}
+              <input ref={searchInput} type="search" aria-label={searchLabel} placeholder={searchLabel} data-dropdown-focus
+                autoComplete="off" value={search} onChange={event => setSearch(event.nativeEvent.isComposing
+                  ? event.target.value : cleanCountryQuery(event.target.value))}
+                onCompositionEnd={event => setSearch(cleanCountryQuery(event.currentTarget.value))}
+                onKeyDown={event => {
+                  if (event.key !== 'Enter' || event.nativeEvent.isComposing) return;
+                  event.preventDefault();
+                  if (search.trim() && matches.length === 1) choose(matches[0].code);
+                }} />
+              {search && (
+                <button type="button" className="account-country__clear" aria-label={copy.clearSearch}
+                  onClick={() => {
+                    setSearch('');
+                    searchInput.current.focus({ preventScroll: true });
+                  }}>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                    strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+                    <path d="m4 4 8 8M12 4l-8 8" />
+                  </svg>
+                </button>
+              )}
             </div>
             <div className="account-country__options">
-              {matches.map(({ code, name }) => (
+              {!search && (
+                <button type="button" aria-current={!value ? 'true' : undefined} onClick={() => choose('')}>
+                  <CountryGlobe />{copy.noCountry}
+                </button>
+              )}
+              {matches.map(({ code, name, prefix }) => (
                 <button key={code} type="button" aria-current={code === value ? 'true' : undefined}
-                  onClick={() => { onChange(code); close(); }}>
+                  onClick={() => choose(code)}>
                   <CountryFlag code={code} locale={copy.lang} decorative />
-                  {name}
+                  <span>{name}</span>
+                  {(phone || /^[+0-9]/.test(search)) && <bdi dir="ltr">+{prefix}</bdi>}
                 </button>
               ))}
             </div>
           </div>
-        )}
-      </Dropdown>
+        );
+      }}
+    </Dropdown>
+  );
+}
+
+export function CountryField({ value, onChange, copy, error }) {
+  const errorId = useId();
+  return (
+    <div className="account-field">
+      <span>{copy.country}</span>
+      <CountryPicker value={value} onChange={onChange} copy={copy} errorId={error ? errorId : undefined} />
       <input type="hidden" name="country" value={value} />
-      <FieldError id={errorId}>{error}</FieldError>
+      <FieldError id={errorId} error={error} />
     </div>
   );
 }
 
-export function PhoneField({ copy, country, value: controlledValue, onValueChange, error }) {
-  const errorId = useId();
+export function PhoneField({ copy, country, value: controlledValue, onValueChange, onReset, error, original }) {
+  const id = useId();
+  const anchor = useRef(null);
+  const input = useRef(null);
   const [localValue, setLocalValue] = useState('');
+  // Follow the profile country until the user chooses a code or explicitly selects no country.
+  const [selected, setSelected] = useState(null);
+  const preferred = selected ?? country;
   const digits = controlledValue ?? localValue;
-  const phoneCountry = phoneRegion(digits, country);
+  const change = onValueChange ?? setLocalValue;
+  const { text, region } = formatPhone(digits, preferred);
+  const hint = phonePlaceholder(region);
+  const full = digits.length >= phoneLimit(digits, preferred);
+
+  function selectCountry(code) {
+    setSelected(code);
+    change(withCallingCode(digits, code));
+    if (!code) onReset();
+    input.current.focus({ preventScroll: true });
+  }
+
+  function editPhone(event) {
+    const field = event.currentTarget;
+    const raw = field.value;
+    let next = phoneDigits(raw);
+    let before = phoneDigits(raw.slice(0, field.selectionStart)).length;
+    const type = event.nativeEvent.inputType;
+    // When deleting a grouping space, remove the adjacent digit instead of reinserting the space.
+    if (next === digits && raw.length < text.length &&
+        (type === 'deleteContentBackward' || type === 'deleteContentForward')) {
+      if (type === 'deleteContentBackward') before = Math.max(0, before - 1);
+      next = next.slice(0, before) + next.slice(before + 1);
+    }
+    if (!type?.startsWith('delete')) {
+      // Reject an extra keystroke even in the middle of a full number, without losing its last digit.
+      if (full && next.length > digits.length && type === 'insertText') {
+        next = digits;
+        before = Math.max(0, before - 1);
+      } else {
+        next = limitPhoneInput(next, preferred);
+      }
+    }
+    if (selected && !next.startsWith(callingCode[selected])) setSelected(null);
+    const formatted = formatPhone(next).text;
+    let caret = 0;
+    for (; caret < formatted.length && before > 0; caret++) {
+      if (/\d/.test(formatted[caret])) before--;
+    }
+    field.value = formatted;
+    field.setSelectionRange(caret, caret);
+    change(next);
+  }
+
   return (
-    <label className="account-field">
-      <span>{copy.phone}</span>
-      <span className="account-phone" dir="ltr">
-        <CountryFlag code={phoneCountry} locale={copy.lang} />
+    <div className="account-field">
+      <label htmlFor={id}>{copy.phone}</label>
+      <div ref={anchor} className="account-phone" dir="ltr">
+        <CountryPicker phoneAnchor={anchor} copy={copy} value={region} onChange={selectCountry} />
         <span aria-hidden="true">+</span>
-        <input type="tel" name="phone" inputMode="numeric" autoComplete="tel" className="ym-disable-keys"
-          aria-invalid={error ? true : undefined} aria-describedby={error ? errorId : undefined}
-          placeholder="1 (212) 555-0101" pattern="[1-9][0-9]{6,14}" value={digits} onChange={(event) => {
-            (onValueChange ?? setLocalValue)(phoneDigits(event.target.value));
-          }} />
-      </span>
-      <FieldError id={errorId}>{error}</FieldError>
-    </label>
+        <span className="account-phone__number">
+          <input id={id} ref={input} type="tel" name="phone" inputMode="tel" autoComplete="tel" className="ym-disable-keys"
+            aria-invalid={error ? true : undefined} aria-describedby={error ? id + '-error' : undefined}
+            maxLength={32}
+            onPaste={event => {
+              // A pasted international number replaces the current code as well as the subscriber number.
+              if (/^(?:\+|00)/.test(event.clipboardData.getData('text').trim())) event.currentTarget.select();
+            }}
+            data-original-phone={original} placeholder={hint} value={text} onChange={editPhone} />
+          {digits && digits === callingCode[region] && (
+            <span className="account-phone__hint" aria-hidden="true">
+              <span>{text}</span>{hint.slice(text.length)}
+            </span>
+          )}
+        </span>
+      </div>
+      <FieldError id={id + '-error'} error={error} />
+    </div>
   );
 }

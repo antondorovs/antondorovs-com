@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { topics as english } from './data/topics.js';
+import { translations } from './data/translations.js';
+import { grammarTranslation } from '../languages/grammar/translation.js';
 import french from '../languages/grammar/fr.js';
 import serbian from '../languages/grammar/sr.js';
 import { grammarTitle } from '../languages/grammarTitles.js';
@@ -60,8 +63,28 @@ for (const [language, topics] of Object.entries({ french, serbian })) {
 }
 
 test('grammar uses course-language titles followed by the Russian title', () => {
-  assert.equal(grammarTitle(french[0], 'fr'), 'Articles et genre — Артикли и род');
-  assert.equal(grammarTitle(serbian[0], 'sr'), 'Prezent i glagol biti — Настоящее время и глагол «быть»');
+  assert.equal(grammarTitle(french[0], 'fr'), 'Articles et genre - Артикли и род');
+  assert.equal(grammarTitle(serbian[0], 'sr'), 'Prezent i glagol biti - Настоящее время и глагол «быть»');
   assert.equal(grammarTitle({ id: 'pronouns', title: { ru: 'Местоимения' } }, 'es'),
-    'Pronombres de complemento y gustar — Местоимения');
+    'Pronombres de complemento y gustar - Местоимения');
+});
+
+test('every grammar choice has a Russian gloss even after shuffling', async () => {
+  for (const course of ['en', 'fr', 'sr', 'de', 'es', 'zh']) {
+    const bank = course === 'en' ? english : (await import('../languages/grammar/' + course + '.js')).default;
+    for (const topic of bank) {
+      for (const task of topic.tasks) {
+        const text = grammarTranslation(course, topic.id, task, course === 'en' ? translations : undefined);
+        assert.match(text.prompt, /[а-яё]/i);
+        assert.doesNotMatch(task.prompt, /\$\{/);
+        for (const choice of [...task.choices].reverse()) {
+          assert.match(text.translate(choice), /[а-яё]/i, [course, task.id, choice].join('/'));
+        }
+      }
+    }
+  }
+  const task = english[0].tasks.find(item => item.id === 'l1-meet-a-deadline');
+  assert.equal(grammarTranslation('en', english[0].id, task, translations).translate('meet'), 'уложиться в');
+  const expanded = english[0].tasks.find(item => item.id.endsWith('-extra-1'));
+  assert.equal(grammarTranslation('en', english[0].id, expanded, translations).translate('prepare'), 'подготовить');
 });

@@ -41,14 +41,6 @@
 .account-dialog button:not(:disabled, .app-dropdown button):hover,
 .account-dialog button:focus-visible,
 .account-profile__password summary:is(:hover, :focus-visible) { color: var(--color-text-strong); background-color: var(--color-control-hover); }
-.account-dialog .account-dialog__close {
-  display: grid;
-  place-items: center;
-  flex: none;
-  inline-size: 40px;
-  block-size: 40px;
-  padding: 0;
-}
 .account-dialog button:disabled { opacity: .65; cursor: wait; }
 .account-dialog button:focus-visible, .account-field input:focus-visible { outline: 2px solid var(--color-border); }
 .account-dialog__switch { display: grid; justify-items: center; gap: 6px; margin-block-start: 14px; text-align: center; }
@@ -79,6 +71,7 @@
 }
 .account-password-toggle svg, .account-country-globe { width: 22px; height: 22px; flex: none; }
 .account-form > button { justify-self: center; }
+.account-submit-notice { min-block-size: 1lh; }
 .account-profile > div, .account-records li { padding-block: 6px; border-block-end: 1px solid var(--color-border); }
 .account-profile dt { font-weight: 700; }
 .account-profile dd, .account-error { overflow-wrap: anywhere; }
@@ -105,10 +98,24 @@
   top: 0;
   background: var(--color-bg);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 4px;
+  grid-template-columns: minmax(0, 1fr);
 }
-.account-country__search button { display: grid; place-items: center; }
+.account-country__search input { padding-inline-end: 36px; }
+.account-country__search input::-webkit-search-cancel-button { appearance: none; }
+.account-country__search .account-country__clear {
+  position: absolute;
+  inset-inline-end: 1px;
+  inset-block: 1px;
+  width: 34px;
+  min-height: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
 .account-country__placeholder { opacity: .65; }
 .account-country__options { display: grid; gap: 4px; }
 .account-country__options button {
@@ -118,19 +125,108 @@
   min-inline-size: 0;
   text-align: start;
 }
-.account-phone { display: flex; align-items: center; gap: 6px; }
-.account-phone input { flex: 1; min-inline-size: 0; min-height: 26px; padding: 0; background: transparent; border: 0; }
+.account-country__options button span { overflow-wrap: anywhere; }
+.account-country__options bdi {
+  margin-inline-start: auto;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.account-phone { display: flex; align-items: center; gap: 6px; padding: 0 8px; }
+.account-phone .account-country { flex: none; }
+.account-phone .app-dropdown__trigger {
+  --arrow-gap: 6px;
+  min-height: 34px;
+  gap: var(--arrow-gap);
+  padding: 0 var(--arrow-gap) 0 0;
+  border: 0;
+  border-radius: 0;
+  border-right: 1px solid var(--color-border);
+}
+.account-phone__number { position: relative; flex: 1; min-inline-size: 0; overflow: hidden; }
+.account-phone__number input {
+  min-inline-size: 0;
+  min-height: 26px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-variant-numeric: tabular-nums;
+}
+.account-phone__hint {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+  opacity: .55;
+}
+.account-phone__hint span { visibility: hidden; }
 .account-phone:focus-within { outline: 2px solid var(--color-border); }
-.account-phone input:focus-visible { outline: none; }
-.account-error { color: var(--color-field-error); font-weight: 700; }
-.account-recovery { font-size: .875em; overflow-wrap: anywhere; }
+.account-phone__number input:focus-visible { outline: none; }
+.account-error { color: var(--color-field-error); font-weight: 400; }
+/* The identifier error shares the line between inputs with the password label. */
+.account-form[data-screen="signIn"] {
+  grid-template-columns: auto minmax(0, 1fr);
+  row-gap: 4px;
+}
+.account-form[data-screen="signIn"] > .account-field { display: contents; }
+.account-form[data-screen="signIn"] :is(label, .account-field__control, .account-sign-in-feedback, button[type="submit"]) {
+  grid-column: 1 / -1;
+}
+.account-form[data-screen="signIn"] .account-field:first-child .account-sign-in-feedback {
+  grid-area: 3 / 2;
+  text-align: end;
+  margin-block-start: 4px;
+}
+.account-form[data-screen="signIn"] .account-field + .account-field > label {
+  grid-area: 3 / 1;
+  margin-block-start: 4px;
+}
+.account-form[data-screen="signIn"] > button { margin-block-start: 4px; }
+.account-sign-in-feedback {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-block-size: 1lh;
+  overflow-wrap: anywhere;
+}
+.account-sign-in-feedback > * {
+  grid-area: 1 / 1;
+  font-size: .875em;
+  align-self: center;
+}
+@media (width < 400px) {
+  .account-sign-in-feedback > * { font-size: .8125em; }
+}
+.account-sign-in-feedback > [aria-hidden="true"] { visibility: hidden; }
+.account-password-feedback {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 8px;
+}
+.account-password-feedback button {
+  padding: 0;
+  border: 0;
+  min-height: 0;
+  background: transparent;
+  text-decoration: underline;
+}
+.account-recovery {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: min(22rem, calc(100% - 48px));
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--ui-radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
+}
 .account-recovery a { display: block; inline-size: fit-content; text-decoration: underline; }
 .account-records { list-style: none; margin: 0; padding: 0; }
 .account-records time { display: inline-block; margin-inline-start: 6px; opacity: .78; font-size: .85em; }
-
-.account-language-audio {
-  display: flex;
-  align-items: center;
-  gap: .6em;
-  min-height: 44px;
-}

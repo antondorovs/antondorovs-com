@@ -12,11 +12,12 @@ function languagePreferences(PDO $db, string $userId): array
 {
     $row = query($db, 'SELECT daily_word_goal, autoplay FROM language_preferences WHERE user_id = ?', $userId)->fetch(PDO::FETCH_ASSOC);
     $courses = [];
-    $saved = query($db, 'SELECT language, daily_word_goal, voice_mode FROM language_course_preferences WHERE user_id = ?', $userId);
+    $saved = query($db, 'SELECT language, daily_word_goal, voice_mode, autoplay FROM language_course_preferences WHERE user_id = ?', $userId);
     foreach ($saved->fetchAll(PDO::FETCH_ASSOC) as $course) {
         $courses[$course['language']] = array_filter([
             'dailyWordGoal' => $course['daily_word_goal'] === null ? null : (int) $course['daily_word_goal'],
             'voiceMode' => $course['voice_mode'],
+            'autoplay' => $course['autoplay'] === null ? null : (bool) $course['autoplay'],
         ], static fn ($value) => $value !== null);
     }
     return [
@@ -47,12 +48,14 @@ function saveLanguagePreferences(PDO $db, string $userId, array $body): array
         }
         $courseGoal = $course->dailyWordGoal ?? null;
         $voice = $course->voiceMode ?? null;
-        if (($courseGoal === null && $voice === null)
+        $courseAutoplay = $course->autoplay ?? null;
+        if (($courseGoal === null && $voice === null && $courseAutoplay === null)
+            || (property_exists($course, 'autoplay') && !is_bool($courseAutoplay))
             || (property_exists($course, 'dailyWordGoal') && !in_array($courseGoal, $wordGoals, true))
             || (property_exists($course, 'voiceMode') && !in_array($voice, ['male', 'female', 'combo'], true))) {
             throw new AccountProblem(422, 'invalidRequest');
         }
-        $courses[$course->language] = [$courseGoal, $voice];
+        $courses[$course->language] = [$courseGoal, $voice, $courseAutoplay === null ? null : (int) $courseAutoplay];
     }
     if ($hasGoal || $hasAutoplay) {
         $autoplay = $autoplay === null ? null : (int) $autoplay;
@@ -60,10 +63,11 @@ function saveLanguagePreferences(PDO $db, string $userId, array $body): array
             ON DUPLICATE KEY UPDATE daily_word_goal = COALESCE(?, daily_word_goal), autoplay = COALESCE(?, autoplay)',
             $userId, $goal, $autoplay, $goal, $autoplay);
     }
-    foreach ($courses as $language => [$courseGoal, $voice]) {
-        query($db, 'INSERT INTO language_course_preferences (user_id, language, daily_word_goal, voice_mode) VALUES (?, ?, ?, ?)
-            ON DUPLICATE KEY UPDATE daily_word_goal = COALESCE(?, daily_word_goal), voice_mode = COALESCE(?, voice_mode)',
-            $userId, $language, $courseGoal, $voice, $courseGoal, $voice);
+    foreach ($courses as $language => [$courseGoal, $voice, $courseAutoplay]) {
+        query($db, 'INSERT INTO language_course_preferences (user_id, language, daily_word_goal, voice_mode, autoplay) VALUES (?, ?, ?, ?, ?)
+            ON DUPLICATE KEY UPDATE daily_word_goal = COALESCE(?, daily_word_goal), voice_mode = COALESCE(?, voice_mode),
+                autoplay = COALESCE(?, autoplay)',
+            $userId, $language, $courseGoal, $voice, $courseAutoplay, $courseGoal, $voice, $courseAutoplay);
     }
     return languagePreferences($db, $userId);
 }

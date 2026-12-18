@@ -1,0 +1,25 @@
+dialog button.dialog-close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: var(--section-divider-height) solid var(--color-border);
+  border-radius: var(--ui-radius);
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+
+dialog button.dialog-close:is(:hover, :focus-visible) {
+  color: var(--color-text-strong);
+  background-color: var(--color-control-hover);
+}
+
+dialog button.dialog-close:focus-visible {
+  outline: 2px solid var(--color-text-strong);
+  outline-offset: 3px;
+}

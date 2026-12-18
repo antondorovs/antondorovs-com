@@ -1,14 +1,14 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import './Dropdown.css';
 
-export function Dropdown({ label, value, children, className = '', disabled, initialFocus, invalid, describedBy, onClose }) {
+export function Dropdown({ label, value, children, className = '', disabled, initialFocus, invalid, describedBy, onClose, anchorRef, preferBelow = false }) {
   const id = useId();
   const trigger = useRef(null);
   const panel = useRef(null);
   const [open, setOpen] = useState(false);
 
   function place() {
-    const button = trigger.current.getBoundingClientRect();
+    const button = (anchorRef?.current ?? trigger.current).getBoundingClientRect();
     const viewport = window.visualViewport;
     const top = (viewport?.offsetTop ?? 0) + 8;
     const bottom = (viewport?.offsetTop ?? 0) + (viewport?.height ?? window.innerHeight) - 8;
@@ -16,7 +16,8 @@ export function Dropdown({ label, value, children, className = '', disabled, ini
     const above = Math.max(0, button.top - top - gap);
     const below = Math.max(0, bottom - button.bottom - gap);
     const menu = panel.current;
-    const flip = below < Math.min(menu.scrollHeight || 280, 280) && above > below;
+    const preferredHeight = preferBelow ? 144 : 280;
+    const flip = below < Math.min(menu.scrollHeight || preferredHeight, preferredHeight) && above > below;
     Object.assign(menu.style, {
       left: button.left + 'px',
       width: button.width + 'px',
@@ -82,6 +83,7 @@ export function Dropdown({ label, value, children, className = '', disabled, ini
           const isOpen = panel.current.matches(':popover-open');
           setOpen(isOpen);
           if (isOpen) {
+            panel.current.scrollTop = 0;
             place();
             panel.current.querySelector('[data-dropdown-focus]')?.focus({ preventScroll: true });
           } else onClose?.();

@@ -18,9 +18,9 @@
     "nav": "Језици",
     "title": "Језичке вежбе",
     "description": "Вежбајте речник и граматику у кратким вежбама.",
-    "audience": "Vežbe su namenjene učenicima koji govore ruski.",
+    "audience": "Вежбе су намењене ученицима који говоре руски.",
     "dailyGoal": "Речи дневно",
-    "autoplay": "Pusti zvuk posle tačnog odgovora",
+    "autoplay": "Пусти звук после тачног одговора",
     "names": {
       "en": "Енглески",
       "fr": "Француски",

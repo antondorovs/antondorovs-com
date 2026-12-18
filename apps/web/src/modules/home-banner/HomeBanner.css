@@ -16,7 +16,7 @@
   font-size: 14px;
   font-weight: 700;
   line-height: 1.18;
-  color: #eee;
+  color: var(--color-text);
   letter-spacing: 0;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
 }
@@ -80,7 +80,6 @@
   background-image: url('../../assets/site/quality-dawn.webp');
 }
 [data-theme='light'] .home-banner__text {
-  color: #253044;
   text-shadow: 0 1px 10px #fff;
 }
 
@@ -90,7 +89,6 @@
 }
 
 [data-scene] .home-banner__text {
-  color: white;
   text-shadow: 0 1px 4px #17232b, 0 0 12px #17232b;
 }
 

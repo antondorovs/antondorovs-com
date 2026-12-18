@@ -21,7 +21,8 @@ function trainerVoiceUrl(language, id, voice, part, grammar, useRecording = true
   const selectedVoice = voice ?? firstVoices[language];
   if (import.meta.env.PROD && grammar && useRecording) {
     const [topic, question] = id.split(':');
-    return base + 'grammar-audio/v1/' + [language, selectedVoice, topic, question + '-' + part + '.mp3'].map(encodeURIComponent).join('/');
+    const version = language === 'sr' && topic === 'instrumental-vocative' ? 'v2' : 'v1';
+    return base + 'grammar-audio/' + version + '/' + [language, selectedVoice, topic, question + '-' + part + '.mp3'].map(encodeURIComponent).join('/');
   }
   if (!useLocalVoices && !devVoiceEndpoint) return null;
   const clip = '__trainer-voice/' + language + '/' + (grammar ? 'grammar/' : '') + encodeURIComponent(id) + '/' + part + '.wav';
@@ -36,7 +37,15 @@ export function useGrammarAudioPreload({ language, topicId, task, voice, solved,
   const answer = task && !solved && autoplay && trainerVoiceUrl(language, topicId + ':' + task.id, voice, 'answer', true);
   const next = nextTask && trainerVoiceUrl(language, topicId + ':' + nextTask.id, nextVoice, nextSolved ? 'answer' : 'prompt', true);
 
+  const nextAnswer = nextTask && autoplay && !nextSolved && trainerVoiceUrl(language, topicId + ':' + nextTask.id, nextVoice, 'answer', true);
+
   useEffect(() => {
+    if (recordings) {
+      // Both files are static. The correct answer must not wait for the prompt to finish loading.
+      for (const url of [answer, current]) if (url) void recordings.prepare(url);
+      for (const url of [next, nextAnswer]) if (url) void recordings.prepare(url, 'low');
+      return;
+    }
     let cancelled = false;
     async function preload() {
       for (const url of [current, answer, next]) {
@@ -47,7 +56,7 @@ export function useGrammarAudioPreload({ language, topicId, task, voice, solved,
     // A fast change of topic must not start several speculative renders at once.
     queue.current = queue.current.then(preload);
     return () => { cancelled = true; };
-  }, [clips, current, answer, next]);
+  }, [clips, current, answer, next, nextAnswer]);
 
   return url => grammarMedia(clips, url).player;
 }
@@ -248,9 +257,10 @@ export function useVocabularyAudio({ audio, term, definition, example, lang, lan
     }
 
     const markPlaying = () => { if (!signal.aborted) setAudioLoading(false); };
-    if (recording) {
+    const url = part === 'all' ? sequenceUrl : trainerVoiceUrl(language, id, voice, part, Boolean(grammarTask));
+    if (recording || (grammarTask && recordings && url)) {
       setAudioLoading(part === 'all' ? 'word' : part);
-      const started = await recordings.play(recording, part, signal);
+      const started = await recordings.play(recording || url, grammarTask ? 'sentence' : part, signal);
       if (signal.aborted) return;
       if (started) {
         markPlaying();
@@ -258,7 +268,6 @@ export function useVocabularyAudio({ audio, term, definition, example, lang, lan
       }
     }
 
-    const url = part === 'all' ? sequenceUrl : trainerVoiceUrl(language, id, voice, part, Boolean(grammarTask));
     if (url) {
       const pending = prefetched.current?.url === url ? prefetched.current.clip : null;
       if (grammarTask) setAudioLoading(true);
@@ -325,7 +334,7 @@ export function useVocabularyAudio({ audio, term, definition, example, lang, lan
     }
   }
 
-  const warmUp = recording ? recordings.warmUp : undefined;
+  const warmUp = recordings && (recording || grammarTask) ? recordings.warmUp : undefined;
   const speaker = (part = 'word') => ({
     onPlay: () => play(part),
     onPrepare: warmUp,

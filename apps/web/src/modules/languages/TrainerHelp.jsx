@@ -1,35 +1,42 @@
-import { useId, useMemo, useRef } from 'react';
+import { Fragment, useId, useMemo, useRef } from 'react';
+import { DialogCloseButton } from '../../shared/ui/DialogCloseButton.jsx';
 import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
+import { ratingLevels } from '../english/daily.js';
 import { Icon } from '../english/PracticeUI.jsx';
 import { trainerGuide } from './trainerGuide.js';
 
-export function HelpButton({ label, icon = 'help', title = label, children, actions }) {
+export function HelpButton({ label, icon = 'help', title = label, subtitle, children, actions }) {
   const { accountCopy } = useLanguage();
   const heading = useId();
-  const trigger = useRef(null);
   const dialog = useRef(null);
+  const content = useRef(null);
+  const open = () => {
+    dialog.current.showModal();
+    content.current.scrollTop = 0;
+  };
   const close = () => dialog.current.close();
 
   return (
     <>
-      <button ref={trigger} type="button" className="english__tool" aria-haspopup="dialog"
-        aria-label={label} title={label} onClick={() => dialog.current.showModal()}>
+      <button type="button" className="english__tool" aria-haspopup="dialog"
+        aria-label={label} title={label} onClick={open}>
         <Icon name={icon} />
       </button>
-      <dialog ref={dialog} className="english__guide site-scrollbar" aria-labelledby={heading}
+      <dialog ref={dialog} className="english__guide" aria-labelledby={heading}
         onClick={event => { if (event.target === event.currentTarget) close(); }}>
         <div className="english__guide-body">
           <div className="english__guide-heading">
             <h2 id={heading}>{title}</h2>
-            <button type="button" className="english__tool" aria-label={accountCopy.close} onClick={close}>
-              <Icon name="close" />
-            </button>
+            <DialogCloseButton label={accountCopy.close} onClose={close} />
           </div>
-          {children}
+          {subtitle && <p className="english__guide-count">{subtitle}</p>}
+          <div ref={content} className="english__guide-content site-scrollbar" tabIndex={0} role="region" aria-labelledby={heading}>
+            {children}
+          </div>
           {actions && (
             <div className="english__guide-actions">
               {actions.map(({ label, run }) => (
-                <button key={label} type="button" onClick={() => { close(); run(trigger.current); }}>{label}</button>
+                <button key={label} type="button" onClick={event => run(event.currentTarget)}>{label}</button>
               ))}
             </div>
           )}
@@ -39,36 +46,78 @@ export function HelpButton({ label, icon = 'help', title = label, children, acti
   );
 }
 
-export function TrainerNavigation({ mode, onChange, copy, courseId, count, openSettings, signedIn }) {
+export function TrainerNavigation({ mode, onChange, copy }) {
+  return (
+    <div className="english__modes" role="group" aria-label={copy.heading}>
+      {['words', 'grammar', 'stats'].map(option => (
+        <button key={option} type="button" aria-pressed={mode === option} onClick={() => onChange(option)}>
+          <Icon name={option === 'stats' ? 'history' : option} />{copy[option]}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function WordHelp({ copy, courseId, count, openSettings, signedIn }) {
   const { accountCopy, copy: siteCopy } = useLanguage();
   const guide = useMemo(() => trainerGuide(copy, count), [copy, count]);
   const actions = [{ label: guide.settings, run: openSettings }];
-  if (!signedIn) actions.push({ label: accountCopy.register, run: trigger => openSettings(trigger, 'register') });
+  if (!signedIn) actions.push({ label: accountCopy.signIn, run: trigger => openSettings(trigger, 'signIn') });
 
   return (
-    <div className="english__toolbar">
-      <div className="english__modes" role="group" aria-label={copy.heading}>
-        {['words', 'grammar', 'stats'].map(option => (
-          <button key={option} type="button" aria-pressed={mode === option} onClick={() => onChange(option)}>
-            <Icon name={option === 'stats' ? 'history' : option} />{copy[option]}
-          </button>
+    <HelpButton label={guide.words} actions={actions}
+      subtitle={<>{siteCopy.interface.trainer.names[courseId]} · {guide.size}</>}>
+      <p>{guide.adaptive}</p>
+      <p>{guide.intro}{copy.lang === 'zh' ? '' : ' '}{guide.repetition}</p>
+      <h3>{guide.how}</h3>
+      <p>{guide.practice}</p>
+      <p>{guide.ratingPrompt}</p>
+      <dl className="english__guide-ratings">
+        {ratingLevels.map(level => (
+          <Fragment key={level}>
+            <dt>{copy.ratings[level]}</dt>
+            <dd>{guide.ratings[level]}</dd>
+          </Fragment>
         ))}
-      </div>
-      {mode === 'words' && (
-        <HelpButton label={guide.words} actions={actions}>
-          <p className="english__guide-count">{siteCopy.interface.trainer.names[courseId]} · {guide.size}</p>
-          <p>{guide.practice}</p>
-          <p>{guide.ratings}</p>
-          <p>{guide.schedule}</p>
-          <p>{guide.options}</p>
-          <p className="english__muted">{signedIn ? copy.accountStorage : guide.register}</p>
-        </HelpButton>
-      )}
-      {mode === 'grammar' && (
-        <HelpButton label={guide.grammar}>
-          {guide.instructions.map(text => <p key={text}>{text}</p>)}
-        </HelpButton>
-      )}
+      </dl>
+      <p>{guide.retry}</p>
+      <p>{guide.schedule}</p>
+      <p>{guide.options}</p>
+      <p>{guide.voice}</p>
+      <p>{signedIn ? copy.accountStorage : guide.signIn}</p>
+    </HelpButton>
+  );
+}
+
+function GrammarExample({ section, lang }) {
+  const [before, focus, after] = section.example;
+  return (
+    <div className="english__guide-example">
+      <p lang={lang}>{before}<strong>{focus}</strong>{after}</p>
+      <p lang="ru">{section.translation}</p>
     </div>
+  );
+}
+
+export function GrammarRule({ label, title, sections, lang }) {
+  return (
+    <HelpButton label={label} icon="grammar" title={title}>
+      {sections.map(section => (
+        <section className="english__guide-rule" lang="ru" key={section.heading}>
+          <h3>{section.heading}</h3>
+          <p>{section.explanation}</p>
+          <GrammarExample section={section} lang={lang} />
+        </section>
+      ))}
+    </HelpButton>
+  );
+}
+
+export function GrammarHelp({ copy }) {
+  const guide = useMemo(() => trainerGuide(copy), [copy]);
+  return (
+    <HelpButton label={guide.grammar}>
+      {guide.instructions.map(text => <p key={text}>{text}</p>)}
+    </HelpButton>
   );
 }

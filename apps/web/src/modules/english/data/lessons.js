@@ -18,5 +18,5 @@ export const lessons = [
   ...laterLessons,
 ].sort((a, b) => a.number - b.number);
 
-export const vocabulary = lessons.flatMap(lesson => lesson.cards);
+export const lessonCards = lessons.flatMap(lesson => lesson.cards);
 export const taskCount = lessons.flatMap(lesson => lesson.series).reduce((sum, set) => sum + set.tasks.length, 0);

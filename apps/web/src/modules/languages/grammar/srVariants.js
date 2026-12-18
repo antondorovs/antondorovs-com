@@ -251,7 +251,7 @@ const instrumental = men.flatMap(([person, gen, dat, ins, voc, , , ruIns, ruVoc]
     e(`Idem ${prep} ${placeAcc} sa ___.`, `Я иду ${ruTo} с ${ruIns}.`, ins, [person, gen, dat], 'Sa в значении совместности употребляется с творительным падежом.', person),
     e(`${time} sam stigao do odredišta ___.`, `${ruTime} я добрался до места назначения ${ruVehicle}.`, byVehicle, [vehicle, vehicleGen, vehicleLoc], 'Средство передвижения ставится в творительном падеже без предлога.', vehicle),
     e(`___, možete li da mi pomognete? Treba da stignem ${prep} ${placeAcc}.`, `${ruVoc}, можете мне помочь? Мне нужно добраться ${ruTo}.`, title, [person, gen, dat, ins].map(form => form[0].toUpperCase() + form.slice(1)), 'В прямом обращении к человеку используется звательный падеж.', person),
-    e('Drago mi je što ste ${time.toLowerCase()} došli, ___!', `Рад(а), что вы пришли, ${ruVoc}!`, voc, [person, gen, dat, ins], 'Даже после основного предложения обращение сохраняет звательный падеж.', person),
+    e(`Drago mi je što ste ${time.toLowerCase()} došli, ___!`, `Рад(а), что вы ${ruTime.toLowerCase()} пришли, ${ruVoc}!`, voc, [person, gen, dat, ins], 'Даже после основного предложения обращение сохраняет звательный падеж.', person),
     e(`${time} sam se poslužio ___.`, `${ruTime} я воспользовался тем, что было под рукой, и взял ${ruThing}.`, thingIns, [thing, acc, thingGen, thingLoc], 'Poslužiti se в значении «воспользоваться» требует творительного падежа.', thing),
   ];
 });

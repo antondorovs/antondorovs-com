@@ -1,6 +1,5 @@
 const paths = {
-  help: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17h.01',
-  close: 'M5 5l14 14M19 5 5 19',
+  help: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6ZM14 2v6h6M8 10h3M8 14h8M8 18h8',
   words: 'M4 16 2 6l13-3 1 4 M7 9h15v12H7z M11 15h7',
   back: 'm15 5-7 7 7 7',
   forward: 'm9 5 7 7-7 7',
@@ -28,10 +27,13 @@ export function Icon({ name }) {
   );
 }
 
-export function Result({ title, rows, children }) {
+export function Result({ title, rows, help, children }) {
   return (
     <div className="english__result">
-      <h3 aria-live="polite">{title}</h3>
+      <div className="english__result-heading">
+        <h3 aria-live="polite">{title}</h3>
+        {help}
+      </div>
       <dl>
         {rows.map(([label, value]) => (
           <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
