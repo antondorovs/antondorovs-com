@@ -88,8 +88,7 @@ export function startWordRound(cards, history, day, kind = 'daily', ordered = fa
   const available = cards.map(card => card.id);
   const daily = kind === 'daily';
   const candidates = daily ? available.filter(id => !credit?.has(id) && history[id]?.lastDone !== day) : available;
-  // Calendar statistics include words finished after midnight for yesterday's
-  // goal. Only completions belonging to this goal reduce its size.
+  // Only completions belonging to this goal reduce its size.
   const alreadyDone = credit?.size ?? (available.length - candidates.length);
   const count = Math.max(0, goal - alreadyDone);
   let ids;

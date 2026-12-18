@@ -27,7 +27,7 @@ export function trainerGuide(copy, count = 0) {
         retry: `Если выбрать «${Again}» или «${Hard}», карточка вернётся в этом же занятии. После «${Again}» она обычно появляется раньше.`,
         schedule: 'Тренажёр учитывает всю историю ваших оценок, поэтому один удачный ответ не отменит прошлых трудностей.',
         options: `В настройках можно выбрать дневную цель: ${goals} слов. После выполнения цели можно изучить ещё столько же слов.`,
-        rollover: "Новый день начинается в полночь по вашему времени. Оценки сохраняются, а незавершённые слова первыми попадают в следующий набор. Если вы занимались перед полуночью, можно продолжить до первой пятиминутной паузы после полуночи.",
+        rollover: "Новый день начинается в полночь по вашему времени. Оценки сохраняются, а незавершённые слова первыми попадают в следующий набор.",
         voice: 'Можно выбрать мужской или женский голос, чередовать их в режиме «Комбо» или совсем отключить автоматическую озвучку.',
         signIn: 'Войдите в аккаунт, чтобы сохранить историю оценок и продолжать занятия на разных устройствах.',
         instructions: [
@@ -57,7 +57,7 @@ export function trainerGuide(copy, count = 0) {
       retry: `Si vous choisissez « ${Again} » ou « ${Hard} », la carte revient pendant la même séance. Elle revient généralement plus tôt après « ${Again} ».`,
       schedule: 'L’outil tient compte de toutes vos évaluations. Une seule bonne réponse n’efface donc pas les difficultés passées.',
       options: `Dans les réglages, choisissez un objectif de ${goals} mots par jour. Une fois cet objectif atteint, vous pouvez travailler autant de mots supplémentaires.`,
-      rollover: "La journée commence à minuit, heure locale. Vos évaluations sont conservées et les mots en cours sont prioritaires le lendemain. Si vous pratiquez à minuit, la séance reste ouverte jusqu’à la première pause de cinq minutes après minuit.",
+      rollover: "La journée commence à minuit, heure locale. Vos évaluations sont conservées et les mots en cours sont prioritaires le lendemain.",
       voice: 'Vous pouvez choisir une voix masculine ou féminine, alterner les deux ou désactiver la lecture automatique.',
       signIn: 'Connectez-vous pour enregistrer vos évaluations et poursuivre vos séances sur différents appareils.',
       instructions: [
@@ -86,7 +86,7 @@ export function trainerGuide(copy, count = 0) {
       retry: `Ако изабереш „${Again}“ или „${Hard}“, картица се враћа током исте вежбе. После оцене „${Again}“ обично се враћа раније.`,
       schedule: 'У обзир се узимају све твоје оцене, па један тачан одговор не брише раније тешкоће.',
       options: `У подешавањима изабери дневни циљ: ${goals} речи. Када га оствариш, можеш да вежбаш још толико речи.`,
-      rollover: "Нови дан почиње у поноћ по локалном времену. Оцене се чувају, а недовршене речи имају предност у следећој вежби. Ако вежбаш око поноћи, можеш да наставиш до прве паузе од пет минута после поноћи.",
+      rollover: "Нови дан почиње у поноћ по локалном времену. Оцене се чувају, а недовршене речи имају предност у следећој вежби.",
       voice: 'Можеш да изабереш мушки или женски глас, да их слушаш наизменично или да искључиш аутоматску репродукцију.',
       signIn: 'Пријави се да сачуваш историју оцена и наставиш да вежбаш на различитим уређајима.',
       instructions: [
@@ -115,7 +115,7 @@ export function trainerGuide(copy, count = 0) {
       retry: `Si eliges «${Again}» o «${Hard}», la tarjeta volverá a aparecer en esta sesión. Con «${Again}» suele volver antes.`,
       schedule: 'El entrenador tiene en cuenta todo tu historial de valoraciones, así que un acierto no borra las dificultades anteriores.',
       options: `En los ajustes puedes elegir un objetivo de ${goals} palabras al día. Al alcanzarlo, puedes estudiar la misma cantidad de palabras adicionales.`,
-      rollover: "El día comienza a medianoche, hora local. Se guardan tus valoraciones y las palabras pendientes tienen prioridad en la próxima sesión. Si estás practicando a medianoche, puedes continuar hasta la primera pausa de cinco minutos del nuevo día.",
+      rollover: "El día comienza a medianoche, hora local. Se guardan tus valoraciones y las palabras pendientes tienen prioridad en la próxima sesión.",
       voice: 'Puedes elegir una voz masculina o femenina, alternar ambas o desactivar la reproducción automática.',
       signIn: 'Inicia sesión para guardar tu historial de valoraciones y seguir practicando en otros dispositivos.',
       instructions: [
@@ -144,7 +144,7 @@ export function trainerGuide(copy, count = 0) {
       retry: `Bei „${Again}“ oder „${Hard}“ siehst du die Karte in dieser Einheit noch einmal. Bei „${Again}“ erscheint sie meist früher.`,
       schedule: 'Der Trainer berücksichtigt alle bisherigen Bewertungen. Eine einzige richtige Antwort hebt frühere Schwierigkeiten also nicht auf.',
       options: `Wähle in den Einstellungen ${goals} Wörter als Tagesziel. Danach kannst du eine weitere Runde mit genauso vielen Wörtern starten.`,
-      rollover: "Der Tag beginnt um Mitternacht Ortszeit. Deine Bewertungen bleiben erhalten und noch offene Wörter haben am nächsten Tag Vorrang. Wenn du um Mitternacht übst, kannst du bis zur ersten fünfminütigen Pause im neuen Tag weitermachen.",
+      rollover: "Der Tag beginnt um Mitternacht Ortszeit. Deine Bewertungen bleiben erhalten und noch offene Wörter haben am nächsten Tag Vorrang.",
       voice: 'Du kannst eine männliche oder weibliche Stimme wählen, beide abwechseln lassen oder die automatische Wiedergabe ausschalten.',
       signIn: 'Melde dich an, um deine Bewertungen zu speichern und auf anderen Geräten weiterzuüben.',
       instructions: [
@@ -173,7 +173,7 @@ export function trainerGuide(copy, count = 0) {
       retry: `选择“${Again}”或“${Hard}”后，卡片会在本次练习中再次出现。选择“${Again}”后，卡片通常会更早出现。`,
       schedule: '训练器会参考你以往的所有评分。即使这次答对了，之前遇到的困难也会计入复习安排。',
       options: `在设置中选择每天练习 ${goals} 个单词。完成目标后，还可以继续练习相同数量的单词。`,
-      rollover: "新的一天从当地时间午夜开始。评分会保留，未完成的单词会优先加入下一组。如果午夜时还在练习，可以继续，直到午夜后连续五分钟没有操作。",
+      rollover: "新的一天从当地时间午夜开始。评分会保留，未完成的单词会优先加入下一组。",
       voice: '你可以选择男声、女声、男女声交替，或关闭自动播放。',
       signIn: '请登录账号以保存评分记录，方便在不同设备上继续练习。',
       instructions: [
@@ -202,7 +202,7 @@ export function trainerGuide(copy, count = 0) {
       retry: `If you choose “${Again}” or “${Hard}”, the card will return in the same session. It usually comes back sooner after “${Again}”.`,
       schedule: 'The trainer uses your full rating history, so one correct answer won’t erase earlier difficulties.',
       options: `In settings, choose a daily goal of ${goals} words. Once you reach it, you can practice another set of the same size.`,
-      rollover: "Your day starts at local midnight. Your ratings are saved, and unfinished words get priority in the next set. If you’re practicing at midnight, you can continue until your first five-minute break in the new day.",
+      rollover: "Your day starts at local midnight. Your ratings are saved, and unfinished words get priority in the next set.",
       voice: 'You can choose a male or female voice, alternate between the two, or turn off autoplay.',
       signIn: 'Sign in to save your rating history and continue practicing on other devices.',
       instructions: [

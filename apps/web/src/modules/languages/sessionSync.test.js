@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createSessionChannel } from './sessionSync.js';
-import { beginWords, dayEnd, expired, nextMidnight, resumeWords, waitingToStart, wordDeadline } from './resumeWords.js';
+import { beginWords, expired, nextMidnight, resumeWords, waitingToStart } from './resumeWords.js';
 import { vocabulary, cardForDay } from '../english/data/vocabulary.js';
 import { wordChoices } from '../english/choices.js';
 import { languageWordChoices } from './deck.js';
@@ -186,7 +186,7 @@ test('the reward survives reopening, extra practice follows settings and gets no
   assert.equal(extra.kind, 'new');
   assert.equal(extra.goal, 50);
   assert.deepEqual(load(extra, midnight - 1), extra);
-  const next = load(extra, midnight + 5 * minute);
+  const next = load(extra, midnight);
   assert.equal(next.notice, undefined);
   assert.ok(waitingToStart(next));
   assert.equal(next.goal, 50);
@@ -212,43 +212,36 @@ test('a saved missed-day dialog is discarded and the current goal starts in one 
   }
 });
 
-test('an idle session resets at local midnight, active work gets five minutes after midnight', () => {
+test('at local midnight even a just-revealed card closes, including on wake from sleep', () => {
   const welcome = load(null, midnight - 6 * minute);
-  const idle = begin(welcome, 50, midnight - 5 * minute - 1);
-  assert.equal(wordDeadline(idle), midnight);
-  assert.ok(waitingToStart(load(idle)));
-  assert.equal(load(idle).notice, undefined);
-  const active = begin(welcome, 50, midnight - 5 * minute);
-  assert.equal(wordDeadline(active), midnight + 5 * minute);
-  assert.deepEqual(load(active, midnight + 5 * minute - 1), active);
-  assert.ok(waitingToStart(load(active, midnight + 5 * minute)));
-  const after = { ...active, lastActivityAt: midnight + 4 * minute, wrong: ['x'] };
-  assert.equal(expired(after, tomorrow, midnight + 5 * minute), false);
-  assert.equal(wordDeadline(after), midnight + 9 * minute);
-  assert.deepEqual(load(after, midnight + 8 * minute), after);
-  assert.ok(waitingToStart(load(after, midnight + 9 * minute)));
-  const finished = { ...after, pending: [], turn: 101 };
-  assert.equal(load(finished, midnight + 5 * minute).pending.length, 0);
-  const fresh = begin(finished, 30, midnight + 5 * minute);
-  assert.equal(fresh.kind, 'daily');
-  assert.equal(fresh.day, tomorrow);
-  assert.equal(fresh.ids.length, 30);
+  for (const last of [midnight - 6 * minute, midnight - 1]) {
+    const active = { ...begin(welcome, 50, last), revealed: true, draft: 'y', wrong: ['x'] };
+    assert.deepEqual(load(active, midnight - 1), active);
+    for (const now of [midnight, midnight + 1, midnight + 60 * minute]) {
+      const fresh = load(active, now);
+      assert.ok(waitingToStart(fresh));
+      assert.equal(fresh.day, tomorrow);
+      assert.equal(fresh.lastActivityAt, undefined);
+      assert.equal(fresh.choices, null);
+      assert.deepEqual(fresh.wrong, []);
+      assert.equal(fresh.notice, undefined);
+      assert.deepEqual(load(fresh, now), fresh);
+    }
+  }
 });
 
-test('a fixed deadline survives a device timezone change and an unknown zone gives a full 24 hours', () => {
-  const at = midnight - minute;
-  const active = begin(load(null, at), 50, at);
+test('local date prevails over an earlier or later deadline from another time zone', () => {
+  const active = begin(load(null, midnight - minute), 50);
   assert.equal(active.dayEndsAt, midnight);
-  const late = { ...active, dayEndsAt: dayEnd(day, at, null) };
-  assert.equal(late.dayEndsAt, at + 86400000);
-  assert.deepEqual(load(late, midnight + 10 * minute), late);
-  assert.equal(expired(late, tomorrow, late.dayEndsAt - 1), false);
-  assert.equal(expired(late, day, late.dayEndsAt), true);
-  assert.equal(expired(active, tomorrow, midnight - 1), false);
-  assert.equal(expired(active, day, midnight + 5 * minute), true);
+  for (const offset of [-3600000, 3600000]) {
+    const synced = { ...active, dayEndsAt: midnight + offset };
+    assert.deepEqual(load(synced, midnight - 1), synced);
+    assert.ok(waitingToStart(load(synced, midnight)));
+  }
+  assert.equal(expired({ day: tomorrow }, day), false);
 });
 
-test('19 before midnight and 31 after count by calendar date, but the new goal still starts at 0/50', () => {
+test('older clients with grades on both sides of midnight still migrate to a fresh goal', () => {
   const records = {};
   let round = begin(load(null, midnight - minute), 50);
   while (round.pending.length) {
@@ -431,7 +424,7 @@ test('the saved setting resizes extra practice on two devices without submitting
   }
 });
 
-test('a midnight rollover on another device cannot replace a more recent answer', async () => {
+test('a midnight rollover on two devices keeps the last saved grade and shares one fresh goal', async () => {
   const api = server();
   let now = midnight - 6 * minute;
   const make = () => createSessionChannel({
@@ -445,14 +438,15 @@ test('a midnight rollover on another device cannot replace a more recent answer'
   await a.update(begin(a.snapshot().value, 50, now));
   await b.refresh();
   const state = a.snapshot().value;
-  const active = { ...state, lastActivityAt: midnight - 1, wrong: ['x'] };
-  await a.update(active);
+  const id = state.pending[0].id;
+  const grade = { id, day, level: 'Hard', at: midnight - 1, mastered: false, key: 'last-grade' };
+  const active = { ...rateWordRound({ ...state, revealed: true }, grade.level, day), lastActivityAt: grade.at };
+  await a.update(active, { [id]: rememberAttempt({}, grade) }, grade);
   now = midnight;
   await b.update(load(b.snapshot().value));
-  assert.deepEqual(b.snapshot().value, active);
-  now = midnight + 5 * minute;
-  await b.update(load(b.snapshot().value, now));
   assert.ok(waitingToStart(b.snapshot().value));
+  assert.equal(b.snapshot().value.ids[0], id);
+  assert.deepEqual(api.attempts, [grade]);
   await a.refresh();
   assert.deepEqual(a.snapshot().value, b.snapshot().value);
   const pending = a.snapshot().value;
@@ -578,10 +572,15 @@ for (const language of ['en', 'fr', 'sr', 'es', 'de', 'zh']) {
     const saved = startWordRound(cards, {}, day, 'daily', true, 50);
     saved.pending = saved.pending.filter(item => saved.ids.indexOf(item.id) >= 19);
     saved.turn = 38;
+    saved.dayEndsAt = midnight;
+    saved.lastActivityAt = midnight - 1;
     const history = Object.fromEntries(saved.ids.slice(0, 19).map(id => [id, { lastDone: day }]));
     const options = { cards, choices, history, ordered: language !== 'en', day: tomorrow, now: midnight };
     const welcome = resumeWords({ ...options, saved, goal: 50 }).value;
     assert.ok(waitingToStart(welcome));
+    assert.equal(completed(welcome), 0);
+    assert.equal(doneToday(history, tomorrow).length, 0);
+    assert.equal(doneToday(history, day).length, 19);
     assert.equal(welcome.notice, undefined);
     const round = beginWords({ ...options, saved: welcome, size: 50 });
     assert.equal(round.pending.length, 100);

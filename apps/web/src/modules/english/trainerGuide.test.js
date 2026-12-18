@@ -27,11 +27,12 @@ test('help follows the interface language and shows the actual size, goals and r
     assert.ok(copy.practiceMore && copy.sessionResults && copy.extraResults);
     assert.ok(copy.dailyTitle && copy.goalWords(30).includes('30') && copy.practiceStart);
     assert.equal(copy.infoHint.split('{0}').length, 2);
-    for (const line of [copy.infoHint, copy.dailyComplete(30), copy.extraComplete(13), copy.returnTomorrow, copy.newDayPrompt(30)]) {
+    for (const line of [copy.infoHint, copy.dailyComplete(30), copy.extraComplete(13), copy.returnTomorrow]) {
       assert.doesNotMatch(line, /[.。]$/);
     }
     assert.equal(copy.info, copy.info.toLocaleLowerCase(copy.lang));
-    assert.ok(copy.newDayPrompt(30).includes('30') && copy.finishingYesterday && guide.rollover);
+    assert.match(guide.rollover, /полночь|midnight|minuit|поноћ|medianoche|Mitternacht|午夜/);
+    assert.doesNotMatch(guide.rollover, /минут|minut|minüt|分钟/i);
     assert.ok(copy.returnTomorrow);
     assert.ok(copy.dailyComplete(50).includes('50') && copy.extraComplete(10).includes('10'));
     assert.doesNotMatch(JSON.stringify(guide), /undefined|[—–]/);

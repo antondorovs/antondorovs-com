@@ -643,8 +643,3 @@
   width: min(100%, 20rem);
   margin-top: var(--space);
 }
-
-.english__grace {
-  text-align: center;
-  margin-bottom: 8px;
-}

@@ -35,7 +35,7 @@ function InfoHint({ copy, onOpen }) {
 }
 
 function WordGoal({ practice, copy, welcome, onOpenHelp }) {
-  const { round, target, afterCutoff, start } = practice;
+  const { round, target, start } = practice;
   const extra = round.kind !== 'daily';
   const title = welcome ? copy.dailyTitle : extra ? copy.extraResults : copy.sessionResults;
   const total = round.ids.length || round.goal;
@@ -48,10 +48,10 @@ function WordGoal({ practice, copy, welcome, onOpenHelp }) {
         {welcome ? copy.goalWords(target) : (extra ? copy.extraComplete : copy.dailyComplete)(total)}
       </p>
       <p className="english__goal-prompt">
-        {welcome ? <InfoHint copy={copy} onOpen={onOpenHelp} /> : afterCutoff ? copy.newDayPrompt(target) : copy.returnTomorrow}
+        {welcome ? <InfoHint copy={copy} onOpen={onOpenHelp} /> : copy.returnTomorrow}
       </p>
       <button type="button" className="english__continue" onClick={start}>
-        {welcome || afterCutoff ? copy.practiceStart : copy.practiceMore}
+        {welcome ? copy.practiceStart : copy.practiceMore}
       </button>
     </section>
   );
@@ -59,7 +59,7 @@ function WordGoal({ practice, copy, welcome, onOpenHelp }) {
 
 export function WordSession({ practice, copy, courseId, count, signedIn, openSettings, children }) {
   const help = useRef(null);
-  const { round, todayCount, afterCutoff } = practice;
+  const { round, todayCount } = practice;
   if (!round) return <p className="english__muted" role="status">{copy.loading}</p>;
 
   const welcome = waitingToStart(round);
@@ -85,7 +85,6 @@ export function WordSession({ practice, copy, courseId, count, signedIn, openSet
           <span className="english__counter-short">{lowerInitial(copy.today)} · {todayCount}</span>
         </span>
       </div>
-      {practicing && afterCutoff && <p className="english__muted english__grace" role="status">{copy.finishingYesterday}</p>}
       {practicing ? children(round) : (
         <WordGoal practice={practice} copy={copy} welcome={welcome} onOpenHelp={() => help.current.open()} />
       )}
