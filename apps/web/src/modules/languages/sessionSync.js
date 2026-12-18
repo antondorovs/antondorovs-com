@@ -22,7 +22,10 @@ export function createSessionChannel({ key, section, language, request, storage,
       const data = { revision, value, history, flight, dirty, attempts };
       storage.setItem(key, JSON.stringify(data));
     } catch { unsaved = true; }
-    view = { value, history, goal, ready: true, failed, unsaved };
+    // Two first-time visitors can propose different shuffles. Only reveal a
+    // confirmed round, or explicitly fall back to local practice when offline.
+    const ready = view.ready || failed || revision > 0;
+    view = { value, history, goal, ready, failed, unsaved };
     listeners.forEach(notify => notify());
   }
 

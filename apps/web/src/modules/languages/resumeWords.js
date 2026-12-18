@@ -3,7 +3,10 @@ import { adjustWordGoal, doneToday, restoreWordRound, startWordRound } from '../
 // Old clients kept only the uncompleted portion on a second device. Rebuild
 // the original denominator once, preserving the order and all partial passes.
 export function resumeWords({ saved, cards, history, day, goal, ordered, migrate, choices }) {
-  const restored = restoreWordRound(saved, cards, day);
+  const previous = restoreWordRound(saved, cards, day);
+  const untouched = previous?.kind === 'daily' && !previous.turn && !previous.touched.length
+    && !previous.revealed && !previous.wrong.length;
+  const restored = untouched && previous.day !== day ? null : previous;
   let round = restored ? adjustWordGoal(restored, cards, history, day, goal, ordered)
     : startWordRound(cards, history, day, 'daily', ordered, goal);
   if (round.kind === 'daily' && round.day === day && (migrate || round !== restored)) {

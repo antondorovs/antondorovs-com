@@ -25,6 +25,13 @@ test('old phone 0/31, old desktop 0/50 and first visit all migrate to 19/50', ()
   }
 });
 
+test('only an untouched previous-day queue rolls over before migration', () => {
+  const saved = startWordRound(cards, {}, '2026-12-17', 'daily', false, 50);
+  const { value } = resumeWords({ saved, cards, history, day, goal: 50, choices, migrate: true });
+  assert.equal(value.day, day);
+  assert.equal(completed(value), 19);
+});
+
 test('a partial word, wrong choices and extra repeats survive midnight without counting a second time', () => {
   const base = startWordRound(cards, history, day, 'daily', true, 50);
   const partial = rateWordRound({ ...base, revealed: true }, 'Hard', day);
@@ -74,6 +81,22 @@ function device(request, cache = storage()) {
     restore: (value, history, goal, fresh) => ({ value, changed: fresh }),
   });
 }
+
+test('a first visit never renders a provisional shuffle while the two clients are racing', async () => {
+  const api = server();
+  const make = initial => createSessionChannel({
+    key: 'test', language: 'sr', section: 'grammar', storage: storage(), request: api.send, initial,
+    restore: (value, history, goal, fresh) => ({ value, changed: fresh }),
+  });
+  const a = make('first order'), b = make('second order');
+  const visible = new Set();
+  for (const device of [a, b]) device.subscribe(() => {
+    if (device.snapshot().ready) visible.add(device.snapshot().value);
+  });
+  await Promise.all([a.refresh(), b.refresh()]);
+  assert.equal(visible.size, 1);
+  assert.equal(a.snapshot().value, b.snapshot().value);
+});
 
 test('a stale client cannot replace a newer session or double count a grade', async () => {
   const api = server();
