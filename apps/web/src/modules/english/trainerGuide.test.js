@@ -29,8 +29,7 @@ test('help follows the interface language and shows the actual size, goals and r
     assert.equal(copy.infoHint.split('{0}').length, 2);
     assert.equal(copy.info, copy.info.toLocaleLowerCase(copy.lang));
     assert.ok(copy.newDayPrompt(30).includes('30') && copy.finishingYesterday && guide.rollover);
-    assert.ok(copy.rolloverTitle && copy.returnTomorrow && copy.rolloverMessage && copy.ok);
-    assert.ok(copy.rolloverCount(19, 50).includes('19') && copy.rolloverCount(19, 50).includes('50'));
+    assert.ok(copy.returnTomorrow);
     assert.ok(copy.dailyComplete(50).includes('50') && copy.extraComplete(10).includes('10'));
     assert.doesNotMatch(JSON.stringify(guide), /undefined|[—–]/);
   }

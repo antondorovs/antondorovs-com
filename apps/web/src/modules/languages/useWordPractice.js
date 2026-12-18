@@ -5,7 +5,7 @@ import {
   rememberAttempt, supportedWordGoal,
 } from '../english/daily.js';
 import {
-  acknowledgeNotice, beginWords, cutoff, expired, nextMidnight, prepareWord, resumeWords, waitingToStart, wordDeadline,
+  beginWords, cutoff, expired, nextMidnight, prepareWord, resumeWords, waitingToStart, wordDeadline,
 } from './resumeWords.js';
 import { readPractice, usePracticeSession } from './usePracticeSession.js';
 
@@ -144,7 +144,7 @@ export function useWordPractice({ cards, language, profile, legacy, choices, ord
   function start() {
     const current = snapshot();
     const saved = current.value;
-    if (saved !== round || saved.notice || (saved.pending.length && !waitingToStart(saved))) return;
+    if (saved !== round || (saved.pending.length && !waitingToStart(saved))) return;
     const at = Date.now();
     const today = localDay(new Date(at));
     if (expired(saved, today, at) && !waitingToStart(saved)) {
@@ -155,13 +155,9 @@ export function useWordPractice({ cards, language, profile, legacy, choices, ord
     update(beginWords({ saved, cards, history: current.history, day: today, size: target, ordered, choices, now: at }));
   }
 
-  function acknowledge() {
-    if (snapshot().value === round && round.notice) update(acknowledgeNotice(round));
-  }
-
   return {
     round, todayCount: doneToday(history, day).length, target, afterCutoff,
     stats, syncFailed: session.failed, unsaved: session.unsaved,
-    update: answer, rate, start, acknowledge, listen,
+    update: answer, rate, start, listen,
   };
 }

@@ -147,8 +147,6 @@ export function restoreWordRound(saved, cards, day = saved?.day) {
     day: saved.day, kind: saved.kind, touched, goal: supportedWordGoal(saved.goal) ? saved.goal : dailyLimit, ids: saved.ids, pending: saved.pending,
     ...(Number.isSafeInteger(saved.lastActivityAt) && saved.lastActivityAt > 0 && { lastActivityAt: saved.lastActivityAt }),
     ...(Number.isSafeInteger(saved.dayEndsAt) && saved.dayEndsAt > 0 && { dayEndsAt: saved.dayEndsAt }),
-    ...(Number.isInteger(saved.notice?.done) && saved.notice.done >= 0 && supportedWordGoal(saved.notice.total)
-      && saved.notice.done < saved.notice.total && { notice: { done: saved.notice.done, total: saved.notice.total } }),
     ...(Array.isArray(saved.difficult) && { difficult: saved.difficult.filter(id => ids.has(id)) }),
     turn: Number.isSafeInteger(saved.turn) && saved.turn >= 0 ? saved.turn : 0,
     revealed: choices !== null && choices.includes(saved.draft) && saved.revealed === true,

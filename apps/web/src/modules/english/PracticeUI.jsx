@@ -1,5 +1,4 @@
 const paths = {
-  hourglass: 'M5 3h14M5 21h14M6 3v2c0 3 2 5 6 7 4-2 6-4 6-7V3M6 21v-2c0-3 2-5 6-7 4 2 6 4 6 7v2M9 18h6M10 7h4',
   target: 'M21 12a9 9 0 1 1-9-9 M17 12a5 5 0 1 1-5-5 M12 12l6-6 M18 6V3l3-2v3h3l-3 2z',
   trophy: 'M6 4h12v5a6 6 0 0 1-12 0z M6 6H3v2a5 5 0 0 0 5 5 M18 6h3v2a5 5 0 0 1-5 5 M12 15v3 M8 21h8 M10 18h4l2 3H8z',
   help: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6ZM14 2v6h6M8 10h3M8 14h8M8 18h8',

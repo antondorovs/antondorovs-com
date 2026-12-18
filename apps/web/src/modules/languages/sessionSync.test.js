@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createSessionChannel } from './sessionSync.js';
-import { acknowledgeNotice, beginWords, dayEnd, expired, nextMidnight, resumeWords, waitingToStart, wordDeadline } from './resumeWords.js';
+import { beginWords, dayEnd, expired, nextMidnight, resumeWords, waitingToStart, wordDeadline } from './resumeWords.js';
 import { vocabulary, cardForDay } from '../english/data/vocabulary.js';
 import { wordChoices } from '../english/choices.js';
 import { languageWordChoices } from './deck.js';
@@ -99,8 +99,8 @@ test('after 19/50 start at 0/50 with the remaining 31 plus 19 replacements, pres
   assert.ok([...carry].every(id => round.ids.includes(id)));
   assert.equal(doneToday(grades, tomorrow).length, 0);
   assert.deepEqual(restore(round), round);
-  assert.deepEqual(round.notice, { done: 19, total: 50 });
-  round = begin(acknowledgeNotice(round), 50, midnight + 1);
+  assert.equal(round.notice, undefined);
+  round = begin(round, 50, midnight + 1);
   finish(tomorrow, 26);
   assert.equal(completed(restore(round, true)), 26);
   finish(tomorrow, 50);
@@ -197,12 +197,27 @@ test('the reward survives reopening, extra practice follows settings and gets no
   assert.equal(load(load(null, midnight - minute), midnight).notice, undefined);
 });
 
+test('a saved missed-day dialog is discarded and the current goal starts in one click', () => {
+  const welcome = load(null, midnight, 30);
+  for (const notice of [{ done: 0, total: 20 }, { done: 19, total: 50 }]) {
+    const { value, changed } = resumeWords({
+      saved: { ...welcome, notice }, cards, history: {}, choices, day: tomorrow, goal: 30, now: midnight,
+    });
+    assert.ok(changed);
+    assert.deepEqual(value, welcome);
+    assert.ok(waitingToStart(value));
+    const started = begin(value, 30, midnight + 1);
+    assert.equal(started.pending.length, 60);
+    assert.ok(started.choices);
+  }
+});
+
 test('an idle session resets at local midnight, active work gets five minutes after midnight', () => {
   const welcome = load(null, midnight - 6 * minute);
   const idle = begin(welcome, 50, midnight - 5 * minute - 1);
   assert.equal(wordDeadline(idle), midnight);
   assert.ok(waitingToStart(load(idle)));
-  assert.deepEqual(load(idle).notice, { done: 0, total: 50 });
+  assert.equal(load(idle).notice, undefined);
   const active = begin(welcome, 50, midnight - 5 * minute);
   assert.equal(wordDeadline(active), midnight + 5 * minute);
   assert.deepEqual(load(active, midnight + 5 * minute - 1), active);
@@ -269,7 +284,7 @@ test('a smaller goal keeps the most difficult unfinished words and a larger goal
   const priority = previous.ids[48];
   previous.difficult = [priority];
   previous.pending = previous.pending.filter(item => previous.ids.indexOf(item.id) >= 19);
-  const welcome = acknowledgeNotice(load(previous));
+  const welcome = load(previous);
   assert.equal(welcome.ids[0], priority);
   const reduced = begin(welcome, 10, midnight + 1);
   assert.ok(reduced.ids.includes(priority));
@@ -304,10 +319,10 @@ test('a midnight rollover on another device cannot replace a more recent answer'
   await a.refresh();
   assert.deepEqual(a.snapshot().value, b.snapshot().value);
   const pending = a.snapshot().value;
-  assert.deepEqual(pending.notice, { done: 0, total: 50 });
-  assert.equal(begin(pending, 50, now), pending);
-  await a.update(acknowledgeNotice(pending));
+  assert.equal(pending.notice, undefined);
+  await a.update(begin(pending, 50, now));
   await b.refresh();
+  assert.ok(b.snapshot().value.choices);
   assert.equal(b.snapshot().value.notice, undefined);
   assert.deepEqual(b.snapshot().value.ids, pending.ids);
 });
@@ -430,8 +445,8 @@ for (const language of ['en', 'fr', 'sr', 'es', 'de', 'zh']) {
     const options = { cards, choices, history, ordered: language !== 'en', day: tomorrow, now: midnight };
     const welcome = resumeWords({ ...options, saved, goal: 50 }).value;
     assert.ok(waitingToStart(welcome));
-    assert.deepEqual(welcome.notice, { done: 19, total: 50 });
-    const round = beginWords({ ...options, saved: acknowledgeNotice(welcome), size: 50 });
+    assert.equal(welcome.notice, undefined);
+    const round = beginWords({ ...options, saved: welcome, size: 50 });
     assert.equal(round.pending.length, 100);
     assert.equal(new Set(round.ids).size, 50);
     assert.equal(round.ids.filter(id => !saved.ids.includes(id)).length, 19);

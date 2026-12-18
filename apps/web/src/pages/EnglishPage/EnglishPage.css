@@ -339,7 +339,7 @@
 }
 
 .english__guide:has(.english__guide-ratings) {
-  width: min(var(--practice-width), calc(100% - 24px));
+  width: min(600px, calc(100% - 24px));
 }
 
 .english__guide::backdrop { background: rgb(0 0 0 / 55%); }
@@ -651,12 +651,6 @@
   color: var(--color-text-strong);
   text-decoration: underline;
   text-underline-offset: .15em;
-}
-
-.english__rollover {
-  width: min(27rem, calc(100% - 32px));
-  padding: var(--space);
-  overflow: auto;
 }
 
 .english__session-result .english__continue {

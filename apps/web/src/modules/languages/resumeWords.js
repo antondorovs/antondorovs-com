@@ -42,12 +42,6 @@ function completedIds(round) {
   return new Set(round.ids.filter(id => !unfinished.has(id)));
 }
 
-export function acknowledgeNotice(round) {
-  if (!round.notice) return round;
-  const { notice, ...welcome } = round;
-  return welcome;
-}
-
 export function resumeWords({ saved, cards, history, day, goal, ordered, migrate, choices, now = Date.now() }) {
   const previous = restoreWordRound(saved, cards);
   const restored = previous && !expired(previous, day, now) ? previous : null;
@@ -60,14 +54,9 @@ export function resumeWords({ saved, cards, history, day, goal, ordered, migrate
     // On reload this new goal must not inherit calendar credit from a late
     // finish. Starting the lesson recalculates the cutoff on that device.
     if (previous?.dayEndsAt) round.dayEndsAt = nextMidnight(day);
-    if (previous?.notice) round.notice = previous.notice;
-    else if (previous?.kind === 'daily' && previous.pending.length && !waitingToStart(previous)) {
-      round.notice = { done: completedIds(previous).size, total: previous.goal };
-    }
   } else if (round.kind === 'daily' && round.pending.length && round.goal !== goal && now < cutoff(round)) {
     credit = completedIds(round);
     round = adjustWordGoal(round, cards, history, round.day, goal, ordered, credit);
-    if (previous.notice) round.notice = previous.notice;
     if (previous.dayEndsAt) round.dayEndsAt = previous.dayEndsAt;
     if (previous.lastActivityAt) round.lastActivityAt = previous.lastActivityAt;
   }
@@ -98,11 +87,12 @@ export function resumeWords({ saved, cards, history, day, goal, ordered, migrate
     }
   }
   const value = prepareWord(round, choices);
-  return { value, changed: migrate || value !== restored };
+  // Retire any pending rollover notice saved by a previous client.
+  return { value, changed: migrate || value !== restored || Boolean(saved?.notice) };
 }
 
 export function beginWords({ saved, cards, history, day, size, ordered, choices, now }) {
-  if (saved.notice || (saved.pending.length && !waitingToStart(saved))) return saved;
+  if (saved.pending.length && !waitingToStart(saved)) return saved;
   const daily = waitingToStart(saved) || now >= cutoff(saved);
   const deck = waitingToStart(saved) && saved.day === day && saved.goal === size ? saved
     : startWordRound(cards, history, daily ? day : saved.day, daily ? 'daily' : 'new', ordered, size, saved,

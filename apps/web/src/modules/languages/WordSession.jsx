@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import { useLanguage } from '../../shared/i18n/LanguageProvider.jsx';
 import { waitingToStart } from './resumeWords.js';
 import { Icon } from '../english/PracticeUI.jsx';
@@ -24,31 +24,8 @@ export function useWordSettings(language) {
   };
 }
 
-function RolloverNotice({ copy, notice, onDismiss }) {
-  const dialog = useRef(null);
-  const titleId = useId();
-  useEffect(() => {
-    const element = dialog.current;
-    element.showModal();
-    return () => element.close();
-  }, []);
-
-  return (
-    <dialog className="english__guide english__rollover" aria-labelledby={titleId} ref={dialog}
-      onCancel={event => { event.preventDefault(); onDismiss(); }}>
-      <div className="english__session-result">
-        <span className="english__session-check"><Icon name="hourglass" /></span>
-        <h2 id={titleId}>{copy.rolloverTitle}</h2>
-        <p className="english__goal-total">{copy.rolloverCount(notice.done, notice.total)}</p>
-        <p className="english__goal-prompt">{copy.rolloverMessage}</p>
-        <button type="button" className="english__continue" onClick={onDismiss}>{copy.ok}</button>
-      </div>
-    </dialog>
-  );
-}
-
 function WordGoal({ practice, copy, help, welcome }) {
-  const { round, target, afterCutoff, start, acknowledge } = practice;
+  const { round, target, afterCutoff, start } = practice;
   const extra = round.kind !== 'daily';
   const title = welcome ? copy.dailyTitle : extra ? copy.extraResults : copy.sessionResults;
   const total = round.ids.length || round.goal;
@@ -67,7 +44,6 @@ function WordGoal({ practice, copy, help, welcome }) {
       <button type="button" className="english__continue" onClick={start}>
         {welcome || afterCutoff ? copy.practiceStart : copy.practiceMore}
       </button>
-      {round.notice && <RolloverNotice copy={copy} notice={round.notice} onDismiss={acknowledge} />}
     </section>
   );
 }
