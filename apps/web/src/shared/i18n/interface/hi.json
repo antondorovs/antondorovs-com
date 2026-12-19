@@ -159,6 +159,7 @@
     "yardSwitch": "स्विच {value}",
     "yardLives": "संभावनाएँ शेष: {value}",
     "relayCharge": "चार्ज · {value}",
+    "relayWait": "एक चाल रुकें",
     "yardControls": [
       "ट्रैक स्विच करने के लिए 1-4 दबाएँ या क्रमांकित बटन टैप करें।",
       "Esc रुक जाता है."

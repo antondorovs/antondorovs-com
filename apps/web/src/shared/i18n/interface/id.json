@@ -159,6 +159,7 @@
     "yardSwitch": "Beralih {value}",
     "yardLives": "Peluang tersisa: {value}",
     "relayCharge": "Daya · {value}",
+    "relayWait": "Tunggu satu giliran",
     "yardControls": [
       "Tekan 1–4 atau ketuk tombol bernomor untuk berpindah trek.",
       "Esc berhenti."

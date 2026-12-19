@@ -159,6 +159,7 @@
     "yardSwitch": "Badilisha {value}",
     "yardLives": "Nafasi zilizobaki: {value}",
     "relayCharge": "Chaji · {value}",
+    "relayWait": "Subiri zamu moja",
     "yardControls": [
       "Bonyeza 1–4 au uguse vitufe vilivyo na nambari ili kubadilisha nyimbo.",
       "Esc inasitisha."

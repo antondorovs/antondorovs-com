@@ -159,6 +159,7 @@
     "yardSwitch": "开关{value}",
     "yardLives": "剩余机会：{value}",
     "relayCharge": "能量 · {value}",
+    "relayWait": "等待一回合",
     "yardControls": [
       "按 1–4 或点击数字按钮可切换曲目。",
       "Esc 暂停。"

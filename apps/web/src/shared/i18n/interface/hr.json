@@ -159,6 +159,7 @@
     "yardSwitch": "Prekidač {value}",
     "yardLives": "Preostale šanse: {value}",
     "relayCharge": "Naboj · {value}",
+    "relayWait": "Pričekaj jedan potez",
     "yardControls": [
       "Pritisnite 1–4 ili dodirnite gumbe s brojevima za promjenu zapisa.",
       "Esc pauzira."

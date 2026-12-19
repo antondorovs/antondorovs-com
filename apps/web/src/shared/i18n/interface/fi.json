@@ -159,6 +159,7 @@
     "yardSwitch": "Kytkin {value}",
     "yardLives": "Jäljellä olevat mahdollisuudet: {value}",
     "relayCharge": "Varaus · {value}",
+    "relayWait": "Odota yksi vuoro",
     "yardControls": [
       "Vaihda raitoja painamalla 1–4 tai napauttamalla numeropainikkeita.",
       "Esc pysähtyy."

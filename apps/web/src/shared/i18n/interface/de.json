@@ -159,6 +159,7 @@
     "yardSwitch": "Schalter {value}",
     "yardLives": "Verbleibende Chancen: {value}",
     "relayCharge": "Ladung · {value}",
+    "relayWait": "Einen Zug warten",
     "yardControls": [
       "Drücken Sie 1–4 oder tippen Sie auf die Zifferntasten, um den Titel zu wechseln.",
       "Esc pausiert."

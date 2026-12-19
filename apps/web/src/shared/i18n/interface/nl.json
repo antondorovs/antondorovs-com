@@ -159,6 +159,7 @@
     "yardSwitch": "Schakelaar {value}",
     "yardLives": "Resterende kansen: {value}",
     "relayCharge": "Lading · {value}",
+    "relayWait": "Wacht één beurt",
     "yardControls": [
       "Druk op 1–4 of tik op de nummerknoppen om van nummer te wisselen.",
       "Esc pauzeert."

@@ -159,6 +159,7 @@
     "yardSwitch": "מתג {value}",
     "yardLives": "סיכויים שנותרו: {value}",
     "relayCharge": "מטען · {value}",
+    "relayWait": "המתן תור אחד",
     "yardControls": [
       "הקש 1–4 או הקש על הלחצנים המספרים כדי להחליף רצועות.",
       "Esc מפסיקים."

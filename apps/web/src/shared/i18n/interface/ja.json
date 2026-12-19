@@ -159,6 +159,7 @@
     "yardSwitch": "スイッチ {value}",
     "yardLives": "残りのチャンス: {value}",
     "relayCharge": "残りの光 · {value}",
+    "relayWait": "1ターン待つ",
     "yardControls": [
       "1 ～ 4 を押すか、番号付きのボタンをタップしてトラックを切り替えます。",
       "Esc で一時停止します。"

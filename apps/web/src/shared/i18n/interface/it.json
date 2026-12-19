@@ -159,6 +159,7 @@
     "yardSwitch": "Cambia {value}",
     "yardLives": "Possibilità rimaste: {value}",
     "relayCharge": "Carica · {value}",
+    "relayWait": "Attendi un turno",
     "yardControls": [
       "Premi 1–4 o tocca i pulsanti numerici per cambiare traccia.",
       "Esc fa una pausa."

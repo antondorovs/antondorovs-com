@@ -159,6 +159,7 @@
     "yardSwitch": "Ndërprerësi {value}",
     "yardLives": "Shanset e mbetura: {value}",
     "relayCharge": "Ngarkesa · {value}",
+    "relayWait": "Prit një radhë",
     "yardControls": [
       "Shtypni 1–4 ose prekni butonat me numër për të ndërruar titujt.",
       "Esc ndalon."

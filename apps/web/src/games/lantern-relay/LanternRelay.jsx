@@ -9,15 +9,16 @@ import './LanternRelay.css';
 const KEYS = {
   arrowleft: 'left', a: 'left', arrowup: 'up', w: 'up',
   arrowdown: 'down', s: 'down', arrowright: 'right', d: 'right',
+  ' ': 'wait',
 };
 const GAME_KEYS = Object.keys(KEYS);
-const BUTTONS = [['left', '←'], ['up', '↑'], ['down', '↓'], ['right', '→']];
+const BUTTONS = [['left', '←'], ['up', '↑'], ['down', '↓'], ['right', '→'], ['wait', '⌛']];
 
 export function LanternRelay() {
   const canvas = useRef(null);
   const [game, setGame] = useState(createRelay);
   const current = useRef(game);
-  const { copy, running } = useGameSession();
+  const { copy, fieldRef, running } = useGameSession();
   const { muted, toggle, play } = useArcadeAudio('lantern-relay');
   const move = useCallback((direction) => {
     if (!running) return;
@@ -49,8 +50,14 @@ export function LanternRelay() {
         aria-label="Lantern Relay" />
       <div className="lantern-relay__buttons" role="group" aria-label={copy.controls}>
         {BUTTONS.map(([direction, icon]) => (
-          <button type="button" key={direction} aria-label={copy[direction]}
-            onClick={() => move(direction)}>{icon}</button>
+          <button type="button" key={direction}
+            aria-label={direction === 'wait' ? copy.relayWait : copy[direction]}
+            aria-keyshortcuts={direction === 'wait' ? 'Space' : undefined}
+            title={direction === 'wait' ? copy.relayWait : undefined}
+            onClick={(event) => {
+              move(direction);
+              if (event.detail > 0) fieldRef.current?.focus({ preventScroll: true });
+            }}>{icon}</button>
         ))}
       </div>
       <span className="lantern-relay__status" role="status">{copy.yardLives(game.lives)} · {copy.relayCharge(game.energy)}</span>

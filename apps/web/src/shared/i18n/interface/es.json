@@ -159,6 +159,7 @@
     "yardSwitch": "Interruptor {value}",
     "yardLives": "Posibilidades restantes: {value}",
     "relayCharge": "Carga · {value}",
+    "relayWait": "Esperar un turno",
     "yardControls": [
       "Presione 1–4 o toque los botones numerados para cambiar de pista.",
       "Esc hace una pausa."

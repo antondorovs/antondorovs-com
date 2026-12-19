@@ -159,6 +159,7 @@
     "yardSwitch": "Switch {value}",
     "yardLives": "Chanser kvar: {value}",
     "relayCharge": "Laddning · {value}",
+    "relayWait": "Vänta ett drag",
     "yardControls": [
       "Tryck på 1–4 eller tryck på sifferknapparna för att byta spår.",
       "Esc pausar."

@@ -1,7 +1,7 @@
 export const COLUMNS = 13;
 export const ROWS = 8;
 export const MAX_CHARGE = 16;
-export const DIRECTIONS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+export const DIRECTIONS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0], wait: [0, 0] };
 
 const HOME = [1, 3];
 const SPARKS = [[2, 3], [10, 1], [3, 6], [11, 3], [5, 0]];
@@ -58,5 +58,6 @@ export function stepRelay(game, direction) {
     return { ...game, player, turn, energy: MAX_CHARGE, cue: 'gather' };
   }
   const energy = Math.max(0, game.energy - 1);
-  return { ...game, player, turn, energy, cue: game.energy === 1 ? 'fade' : null };
+  const cue = game.energy === 1 ? 'fade' : direction === 'wait' ? 'wait' : null;
+  return { ...game, player, turn, energy, cue };
 }

@@ -159,6 +159,7 @@
     "yardSwitch": "Slēdzis {value}",
     "yardLives": "Atlikušās iespējas: {value}",
     "relayCharge": "Uzlāde · {value}",
+    "relayWait": "Pagaidīt vienu gājienu",
     "yardControls": [
       "Nospiediet 1–4 vai pieskarieties numurētajām pogām, lai pārslēgtu ierakstus.",
       "Esc pauzes."

@@ -19,9 +19,9 @@
 
 .lantern-relay__buttons {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
-  width: min(100%, 280px);
+  width: min(100%, 320px);
 }
 
 .game-session .lantern-relay__buttons button {

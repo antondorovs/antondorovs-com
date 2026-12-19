@@ -159,6 +159,7 @@
     "yardSwitch": "Kapcsoló {value}",
     "yardLives": "Maradt esély: {value}",
     "relayCharge": "Töltés · {value}",
+    "relayWait": "Várj egy kört",
     "yardControls": [
       "Nyomja meg az 1–4 gombot, vagy érintse meg a számozott gombokat a számok váltásához.",
       "Az Esc szünetel."

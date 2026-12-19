@@ -159,6 +159,7 @@
     "yardSwitch": "Anahtar {value}",
     "yardLives": "Kalan şanslar: {value}",
     "relayCharge": "Enerji · {value}",
+    "relayWait": "Bir tur bekle",
     "yardControls": [
       "Parçaları değiştirmek için 1-4 tuşlarına basın veya numaralı düğmelere dokunun.",
       "Esc duraklar."

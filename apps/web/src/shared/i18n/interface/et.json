@@ -159,6 +159,7 @@
     "yardSwitch": "Lüliti {value}",
     "yardLives": "Võimalusi veel: {value}",
     "relayCharge": "Laeng · {value}",
+    "relayWait": "Oota üks käik",
     "yardControls": [
       "Lugude vahetamiseks vajutage nuppe 1–4 või puudutage numbrinuppe.",
       "Esc peatub."

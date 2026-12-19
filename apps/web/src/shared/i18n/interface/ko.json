@@ -159,6 +159,7 @@
     "yardSwitch": "스위치 {value}",
     "yardLives": "남은 기회: {value}",
     "relayCharge": "충전량 · {value}",
+    "relayWait": "한 턴 대기",
     "yardControls": [
       "트랙을 전환하려면 1~4를 누르거나 숫자 버튼을 탭하세요.",
       "Esc가 일시 중지됩니다."

@@ -159,6 +159,7 @@
     "yardSwitch": "Comutator {value}",
     "yardLives": "Au rămas șanse: {value}",
     "relayCharge": "Energie · {value}",
+    "relayWait": "Așteaptă o tură",
     "yardControls": [
       "Apăsați 1–4 sau atingeți butoanele numerotate pentru a schimba melodiile.",
       "Esc se întrerupe."

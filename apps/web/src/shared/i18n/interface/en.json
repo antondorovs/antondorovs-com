@@ -159,6 +159,7 @@
     "yardSwitch": "Switch {value}",
     "yardLives": "Chances left: {value}",
     "relayCharge": "Charge · {value}",
+    "relayWait": "Wait one turn",
     "yardControls": [
       "Press 1–4 or tap the numbered buttons to switch tracks.",
       "Esc pauses."

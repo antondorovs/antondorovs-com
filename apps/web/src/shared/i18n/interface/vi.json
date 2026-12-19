@@ -159,6 +159,7 @@
     "yardSwitch": "Chuyển đổi {value}",
     "yardLives": "Cơ hội còn lại: {value}",
     "relayCharge": "Năng lượng · {value}",
+    "relayWait": "Chờ một lượt",
     "yardControls": [
       "Nhấn 1–4 hoặc nhấn vào các nút được đánh số để chuyển bài.",
       "Esc tạm dừng."

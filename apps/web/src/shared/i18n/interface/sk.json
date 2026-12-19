@@ -159,6 +159,7 @@
     "yardSwitch": "Prepínač {value}",
     "yardLives": "Zostávajúce šance: {value}",
     "relayCharge": "Náboj · {value}",
+    "relayWait": "Počkaj jeden ťah",
     "yardControls": [
       "Stlačením 1–4 alebo klepnutím na očíslované tlačidlá prepínate skladby.",
       "Esc sa pozastaví."

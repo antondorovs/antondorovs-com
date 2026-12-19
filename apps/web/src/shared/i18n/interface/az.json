@@ -159,6 +159,7 @@
     "yardSwitch": "{value} açarı",
     "yardLives": "Qalan şanslar: {value}",
     "relayCharge": "Enerji · {value}",
+    "relayWait": "Bir gediş gözlə",
     "yardControls": [
       "Trekləri dəyişmək üçün 1–4 basın və ya nömrələnmiş düymələrə toxunun.",
       "Esc fasilə verir."

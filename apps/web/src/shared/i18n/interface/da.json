@@ -159,6 +159,7 @@
     "yardSwitch": "Switch {value}",
     "yardLives": "Chancer tilbage: {value}",
     "relayCharge": "Energi · {value}",
+    "relayWait": "Vent én tur",
     "yardControls": [
       "Tryk på 1–4, eller tryk på nummerknapperne for at skifte spor.",
       "Esc holder pause."

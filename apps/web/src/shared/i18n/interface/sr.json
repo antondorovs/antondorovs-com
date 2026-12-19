@@ -159,6 +159,7 @@
     "yardSwitch": "Прекидач {value}",
     "yardLives": "Преостале шансе: {value}",
     "relayCharge": "Naboj · {value}",
+    "relayWait": "Sačekaj jedan potez",
     "yardControls": [
       "Притисните 1–4 или додирните нумерисана дугмад да бисте променили нумере.",
       "Есц паузира."

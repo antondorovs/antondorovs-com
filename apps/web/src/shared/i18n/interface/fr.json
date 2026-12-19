@@ -159,6 +159,7 @@
     "yardSwitch": "Commutateur {value}",
     "yardLives": "Chances restantes : {value}",
     "relayCharge": "Charge · {value}",
+    "relayWait": "Attendre un tour",
     "yardControls": [
       "Appuyez sur 1 à 4 ou appuyez sur les touches numériques pour changer de piste.",
       "L'échap fait une pause."

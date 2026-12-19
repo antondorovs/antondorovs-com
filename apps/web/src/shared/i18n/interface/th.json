@@ -159,6 +159,7 @@
     "yardSwitch": "สวิตช์ {value}",
     "yardLives": "โอกาสที่เหลืออยู่: {value}",
     "relayCharge": "พลังงาน · {value}",
+    "relayWait": "รอหนึ่งตา",
     "yardControls": [
       "กด 1–4 หรือแตะปุ่มตัวเลขเพื่อสลับแทร็ก",
       "Esc หยุดชั่วคราว"

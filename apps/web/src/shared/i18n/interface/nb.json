@@ -159,6 +159,7 @@
     "yardSwitch": "Bryter {value}",
     "yardLives": "Sjanser igjen: {value}",
     "relayCharge": "Ladning · {value}",
+    "relayWait": "Vent én tur",
     "yardControls": [
       "Trykk 1–4 eller trykk på nummerknappene for å bytte spor.",
       "Esc tar pause."

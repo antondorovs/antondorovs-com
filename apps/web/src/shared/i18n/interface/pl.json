@@ -159,6 +159,7 @@
     "yardSwitch": "Przełącznik {value}",
     "yardLives": "Pozostałe szanse: {value}",
     "relayCharge": "Ładunek · {value}",
+    "relayWait": "Poczekaj jedną turę",
     "yardControls": [
       "Naciśnij 1–4 lub dotknij przycisków numerycznych, aby przełączyć utwory.",
       "Esc pauzuje."

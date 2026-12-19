@@ -159,6 +159,7 @@
     "yardSwitch": "Stikalo {value}",
     "yardLives": "Ostale možnosti: {value}",
     "relayCharge": "Naboj · {value}",
+    "relayWait": "Počakaj eno potezo",
     "yardControls": [
       "Za zamenjavo skladb pritisnite 1–4 ali se dotaknite oštevilčenih gumbov.",
       "Esc začasno ustavi."

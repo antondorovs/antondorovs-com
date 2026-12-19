@@ -159,6 +159,7 @@
     "yardSwitch": "Kommutator {value}",
     "yardLives": "Imkoniyatlar qoldi: {value}",
     "relayCharge": "Quvvat · {value}",
+    "relayWait": "Bir yurish kuting",
     "yardControls": [
       "Treklarni almashtirish uchun 1–4 ni bosing yoki raqamlangan tugmalarni bosing.",
       "Esc pauza qiladi."

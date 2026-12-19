@@ -159,6 +159,7 @@
     "yardSwitch": "Skipti {value}",
     "yardLives": "Líkur eftir: {value}",
     "relayCharge": "Hleðsla · {value}",
+    "relayWait": "Bíddu eina umferð",
     "yardControls": [
       "Ýttu á 1–4 eða bankaðu á töluhnappana til að skipta um lag.",
       "Esc gerir hlé."

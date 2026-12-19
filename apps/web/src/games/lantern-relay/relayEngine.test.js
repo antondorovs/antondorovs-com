@@ -30,6 +30,20 @@ test('rock and edge moves do not advance the sweepers or use charge', () => {
   assert.equal(stepRelay(blocked, 'left'), blocked);
 });
 
+test('waiting advances patrols and consumes charge without shifting the player or earning points', () => {
+  const start = { ...createRelay(), energy: 5 };
+  const waiting = stepRelay(start, 'wait');
+  assert.deepEqual(waiting.player, start.player);
+  assert.deepEqual([waiting.turn, waiting.energy, waiting.score, waiting.cue], [1, 4, 0, 'wait']);
+  assert.notDeepEqual(relaySweepers(start.turn, 0), relaySweepers(waiting.turn, 0));
+
+  const underPatrol = { ...start, player: [2, 2] };
+  const hit = stepRelay(underPatrol, 'wait');
+  assert.deepEqual([hit.turn, hit.lives, hit.energy, hit.cue], [1, 2, 0, 'hit']);
+  const faded = stepRelay({ ...start, energy: 1 }, 'wait');
+  assert.deepEqual([faded.energy, faded.cue, faded.score], [0, 'fade', 0]);
+});
+
 test('sweepers block their current and forecast tiles and reset the player on contact', () => {
   const start = createRelay();
   const hitCurrent = stepRelay(start, 'up');

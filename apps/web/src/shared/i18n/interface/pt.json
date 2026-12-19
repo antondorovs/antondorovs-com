@@ -159,6 +159,7 @@
     "yardSwitch": "Interruptor {value}",
     "yardLives": "Chances restantes: {value}",
     "relayCharge": "Carga · {value}",
+    "relayWait": "Esperar um turno",
     "yardControls": [
       "Pressione 1–4 ou toque nos botões numerados para mudar de faixa.",
       "Esc faz uma pausa."

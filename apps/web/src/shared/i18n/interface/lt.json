@@ -159,6 +159,7 @@
     "yardSwitch": "Jungiklis {value}",
     "yardLives": "Liko šansų: {value}",
     "relayCharge": "Įkrova · {value}",
+    "relayWait": "Palaukti vieną ėjimą",
     "yardControls": [
       "Norėdami perjungti takelius, paspauskite 1–4 arba palieskite sunumeruotus mygtukus.",
       "Esc pristabdo."
