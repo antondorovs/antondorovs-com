@@ -125,6 +125,27 @@
   gap: 6px;
 }
 
+.english__study-term {
+  padding-top: 20px;
+}
+
+.english__study-text {
+  position: relative;
+  min-width: 0;
+}
+
+.english__part-of-speech {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--muted);
+}
+
 .english__word-answer {
   display: grid;
   justify-items: center;

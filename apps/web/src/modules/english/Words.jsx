@@ -3,12 +3,15 @@ import { voiceForCard } from '../languages/languagePreferences.js';
 import { SoundButton } from './PracticeUI.jsx';
 import { ratingLevels } from './daily.js';
 import { cardForDay } from './data/vocabulary.js';
+import parts from './data/partsOfSpeech.json';
+import { partOfSpeechLabel } from '../languages/partOfSpeech.js';
+import { StudyTerm } from '../languages/StudyTerm.jsx';
 import { AnswerChoices } from './AnswerChoices.jsx';
 
 function WordCard({ card, direction, deck, update, copy, onRate, onListen, autoplay, voice, nextId, nextVoice }) {
   const toEnglish = direction === 'ru-en';
   const answer = toEnglish ? card.term : card.translation;
-  const targetLang = toEnglish ? 'en' : 'ru';
+  const label = partOfSpeechLabel(parts[card.id], 'en', copy.lang);
   const { ipa: transcription, meaning } = card;
   const speech = useVocabularyAudio({
     audio: card.audio ?? (card.id.startsWith('anki-') ? null : import.meta.env.BASE_URL + 'english-audio/' + card.id + '.wav'),
@@ -20,17 +23,17 @@ function WordCard({ card, direction, deck, update, copy, onRate, onListen, autop
   return (
     <>
       <div className="english__word">
-        <div className="english__term">
-          <h2 lang={toEnglish ? 'ru' : 'en'}>{toEnglish ? card.translation : card.term}</h2>
-          {!toEnglish && playback}
-        </div>
+        {toEnglish ? <h2 lang="ru">{card.translation}</h2> : (
+          <StudyTerm label={label} audio={playback}><h2 lang="en">{card.term}</h2></StudyTerm>
+        )}
       </div>
       <div className="english__word-answer english__reserved" role="status" aria-hidden={!deck.revealed} inert={!deck.revealed}>
         {transcription && <p className="english__muted" lang="en">/{transcription}/</p>}
-        <div className="english__term">
-          <p className="english__translation" lang={targetLang}>{answer}</p>
-          {toEnglish && playback}
-        </div>
+        {toEnglish ? (
+          <StudyTerm label={label} audio={playback} visible={deck.revealed}>
+            <p className="english__translation" lang="en">{answer}</p>
+          </StudyTerm>
+        ) : <p className="english__translation" lang="ru">{answer}</p>}
         {meaning && <p className="english__definition" lang="en">
           {meaning}{' '}<SoundButton lang={copy.lang} label={copy.playDefinition} {...speech.speaker('definition')} />
         </p>}
@@ -38,7 +41,7 @@ function WordCard({ card, direction, deck, update, copy, onRate, onListen, autop
           {card.example}{' '}<SoundButton lang={copy.lang} label={copy.playExample} {...speech.speaker('example')} />
         </p>}
       </div>
-      <AnswerChoices columns lang={targetLang} copy={copy} prepareAnswer={speech.prepareAnswer}
+      <AnswerChoices columns lang={toEnglish ? 'en' : 'ru'} copy={copy} prepareAnswer={speech.prepareAnswer}
         choices={deck.choices}
         wrong={deck.wrong} correct={deck.revealed ? answer : undefined}
         onAnswer={(choice, choices) => {

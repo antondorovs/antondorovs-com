@@ -11,6 +11,9 @@ import { getTrainerCopy } from '../../modules/english/copy.js';
 import { localDay, ratingLevels } from '../../modules/english/daily.js';
 import { nextGrammarSet, recordGrammarChoice, restoreTopic } from '../../modules/english/grammarPractice.js';
 import { languageWordChoices } from '../../modules/languages/deck.js';
+import parts from '../../modules/languages/decks/partsOfSpeech.json';
+import { partOfSpeechLabel } from '../../modules/languages/partOfSpeech.js';
+import { StudyTerm } from '../../modules/languages/StudyTerm.jsx';
 import { WordSession, useWordSettings } from '../../modules/languages/WordSession.jsx';
 import { useVocabularyAudio } from '../../modules/languages/useVocabularyAudio.js';
 import { coursePreferences, voiceForCard } from '../../modules/languages/languagePreferences.js';
@@ -63,25 +66,25 @@ function CourseWord({ course, card, item, deck, onAnswer, onRate, onListen, auto
   });
   const toTarget = item.direction === 'ru-en';
   const answer = toTarget ? card.term : card.translation;
-  const targetLang = toTarget ? course.lang : 'ru';
+  const label = partOfSpeechLabel(parts[card.id], course.id, copy.lang);
 
   const audio = <SoundButton lang={copy.lang} label={copy.pronounce} {...playback.speaker('word')} />;
 
   return (
     <section className="english__panel">
       <div className="english__word">
-        <div className="english__term">
-          <h2 lang={toTarget ? 'ru' : course.lang}>{toTarget ? card.translation : card.term}</h2>
-          {!toTarget && audio}
-        </div>
+        {toTarget ? <h2 lang="ru">{card.translation}</h2> : (
+          <StudyTerm label={label} audio={audio}><h2 lang={course.lang}>{card.term}</h2></StudyTerm>
+        )}
         {toTarget && card.hint && <p className="english__muted" lang="ru">{card.hint}</p>}
         {!toTarget && card.reading && <p className="english__cue" lang="zh-Latn-pinyin">{card.reading}</p>}
       </div>
       <div className="english__word-answer english__reserved" role="status" aria-hidden={!deck.revealed} inert={!deck.revealed}>
-        <div className="english__term">
-          <p className="english__translation" lang={targetLang}>{answer}</p>
-          {toTarget && audio}
-        </div>
+        {toTarget ? (
+          <StudyTerm label={label} audio={audio} visible={deck.revealed}>
+            <p className="english__translation" lang={course.lang}>{answer}</p>
+          </StudyTerm>
+        ) : <p className="english__translation" lang="ru">{answer}</p>}
         {toTarget && card.reading && <p className="english__cue" lang="zh-Latn-pinyin">{card.reading}</p>}
         {!toTarget && card.hint && <p className="english__muted">{card.hint}</p>}
         {card.ipa && <p className="english__muted" lang="fr">/{card.ipa}/</p>}
@@ -93,7 +96,7 @@ function CourseWord({ course, card, item, deck, onAnswer, onRate, onListen, auto
         </p>}
         {card.exampleTranslation && <p className="english__muted" lang="ru">{card.exampleTranslation}</p>}
       </div>
-      <AnswerChoices columns lang={targetLang} copy={copy} prepareAnswer={playback.prepareAnswer}
+      <AnswerChoices columns lang={toTarget ? course.lang : 'ru'} copy={copy} prepareAnswer={playback.prepareAnswer}
         choices={deck.choices}
         wrong={deck.wrong} correct={deck.revealed ? answer : undefined}
         onAnswer={(choice, choices) => {
